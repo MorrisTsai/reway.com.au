@@ -7,7 +7,7 @@ const path = (slug = 'reference') => `#/guide/${slug}`;
 const titleZh = entry => entry.titleZh.replace(/^簽證子類別\s+\d{3}\s*[—–-]\s*/, '');
 const chapterById = new Map(topics.map(topic => [topic[0], topic]));
 const common = ['study-path','work-path','partner-path','family-visit-path','bridging'];
-const guideDate = '2026 年 11 月 23 日';
+const guideDate = '2026 年 11 月 23 日，2026 年 12 月 24 日按新修法更新';
 
 function links(items) {
   return `<ul class="guide-links">${items.map(([label, url]) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join('')}</ul>`;

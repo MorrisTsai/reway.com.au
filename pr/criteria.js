@@ -122,7 +122,7 @@ export function extendCriteria(x,a,fields,notes,links){
   field('issued',a.startsWith('Legal')?'邀请日所用准入或执业证明生效日':proof?'注册或准入生效日':a==='AIMS'?'原始第一阶段结果信签发日（后续考试不重置期限）':a==='AIQS'?'最新有效评估信签发日':a==='TRA'||a==='AMSA'?'最终移民评估函签发日':a==='CCEA'?'Stage 1 移民结果函签发日':'评估签发日',{date:true},hasOutcome)
   field('expiry',a==='APC'?'如评估信另列截止日才填写（请勿填临时证书期限）':'证明截止日（无明确截止日可留空）',{date:true,optional:true},hasOutcome)
   if(letterReview(a))yes('letterLimit','已核对本次评估信和机构规定，未列短于三年的期限（如有更短期限请填写截止日）',p=>hasOutcome(p)&&!p[prefix+'expiry']&&letterReview(a,k=>p[prefix+k]))
-  if(!proof)notes.push('邀请后才取得合适评估的情况另核 60 天邀请期。请核对邀请信截止时间、邀请时的申报和实际递交情况。')
+  if(!proof)notes.push('2026 年 12 月 16 日起递交的申请，合适的评估须在发出邀请当天结束前签发，之后才取得的不符合要求。更早递交的申请另核 60 天邀请期。','评估一般以签发后三年为上限。部长可以为指定职业另定期限或不设期限，请按提名职业查核。')
   if(twoYear.has(a))notes.push(a+' 评估信按签发日起两年核对，原信另列更短期限时以较早日期为准。')
   else if(!proof&&!['AITSL','SPA','TRA'].includes(a))notes.push('积分邀请核对以三年为上限。评估信或机构规定的期限如更短，须按较早日期核对。')
  }
@@ -268,6 +268,9 @@ export function extendCriteria(x,a,fields,notes,links){
 import {osap} from './osap.js'
 import {dayIndex} from './acs-days.js'
 
+// Regulation 2.31 fixes the time of invitation at the end of the invitation day
+// for applications made on or after this date (Schedule 13, item 17401(1)).
+const endOfDayRule='2026-12-16'
 // Keep the invitation window separate from the assessment's own expiry.
 // Report a possible post-invitation assessment for review, never as a pass.
 function invitationTiming(a,get,issues,details,p,invalid){
@@ -275,6 +278,7 @@ function invitationTiming(a,get,issues,details,p,invalid){
  const start=get('issued'),end=get('expiry'),date=get('inviteDate'),deadline=get('invitationEnd')
  const lodged=get('visaDay'),at=dayIndex(date),issued=dayIndex(start)
  if(at===null||deadline&&dayIndex(deadline)===null||lodged&&dayIndex(lodged)===null)return
+ const endOfDay=date>=endOfDayRule||!!lodged&&lodged>=endOfDayRule
  const reference=new Date((at+60)*86400000).toISOString().slice(0,10)
  details.push('邀请后第 60 天参考日 · '+reference+'。实际截止时间以邀请信为准。')
  if(deadline&&deadline<date){issues.push('递交截止日早于邀请日，请核对邀请信');return}
@@ -340,10 +344,11 @@ function invitationTiming(a,get,issues,details,p,invalid){
   if(proof){issues.push('邀请时证明尚未生效，请核对当时实际注册或准入资格');return}
   const offset=issued-at
   const timing='邀请后第 '+offset+' 天签发 · '
+  if(endOfDay){issues.push(timing+'2026 年 12 月 16 日起递交的申请，评估须在邀请当天结束前签发，这份评估不符合要求');return}
   if(offset>60||deadline&&start>deadline)issues.push(timing+'超出 60 天参考期或所填邀请信期限，请核对实际截止时间')
   else if(offset===60||start===deadline)issues.push(timing+'处于截止边界，核对签发和递交的具体时间')
   else if(a==='AIMS'&&['science','special','ivfExam','equivalent'].includes(get('route')))issues.push(timing+'第一阶段日期只用于计算期限。请另核取得合适评估的日期和实际递交时间')
-  else issues.push(timing+'可能适用邀请期内取得合适评估的安排，请核实邀请时申报、评估结果和递交时间')
+  else issues.push(timing+(lodged?'可能适用邀请期内取得合适评估的安排，请核实邀请时申报、评估结果和递交时间':'2026 年 12 月 16 日前已递交的申请，可能适用邀请期内取得合适评估的安排。当天或之后递交的，不符合邀请时须有评估的要求。请填写递交日'))
   return
  }
  const limit=twoYear.has(a)||a==='SPA'&&['mra','os'].includes(get('route'))?2:3
@@ -358,8 +363,8 @@ function invitationTiming(a,get,issues,details,p,invalid){
   details.push('邀请日核对 · 评估期限参考边界 '+(stated?end:anniversary)+'（'+basis+'），仍须核实原件。')
  }
  if(end&&date>end)issues.push('邀请时证明已过期')
- else if(!proof&&date>anniversary)issues.push('评估签发至邀请已超过'+(limit===2?'两年':'三年'))
- else if(date===end||date===start||!proof&&date===anniversary)issues.push('边界日期须核对生效时间和截止时间')
+ else if(!proof&&date>anniversary)issues.push('评估签发至邀请已超过'+(limit===2?'两年':'三年')+'。部长可为指定职业另定期限或不设期限，请查提名职业是否在列')
+ else if(date===end||date===start&&!endOfDay||!proof&&date===anniversary)issues.push('边界日期须核对生效时间和截止时间')
  else if(!unconfirmed&&!issues.length&&(a!=='AITSL'||end)&&(!deadline||deadline===reference))details.push('邀请时点未发现日期冲突，仍需核对证明有效性')
 }
 

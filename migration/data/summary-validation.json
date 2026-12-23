@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-11-15T12:02:14.451Z",
+  "generatedAt": "2026-12-23T22:42:16.885Z",
   "documents": [
     {
       "id": "migration-act",
-      "groups": 144,
-      "capsules": 968,
-      "longPages": 303,
-      "coveredPages": 303,
+      "groups": 143,
+      "capsules": 969,
+      "longPages": 302,
+      "coveredPages": 302,
       "headingGuideSections": 0
     },
     {
       "id": "migration-regulations",
-      "groups": 694,
-      "capsules": 3187,
-      "longPages": 1619,
-      "coveredPages": 1619,
-      "headingGuideSections": 412
+      "groups": 718,
+      "capsules": 3199,
+      "longPages": 1613,
+      "coveredPages": 1613,
+      "headingGuideSections": 413
     },
     {
       "id": "agent-code",
       "groups": 85,
-      "capsules": 89,
-      "longPages": 32,
-      "coveredPages": 32,
+      "capsules": 91,
+      "longPages": 34,
+      "coveredPages": 34,
       "headingGuideSections": 0
     },
     {
@@ -60,9 +60,9 @@
     {
       "id": "art-act",
       "groups": 313,
-      "capsules": 427,
-      "longPages": 140,
-      "coveredPages": 140,
+      "capsules": 429,
+      "longPages": 138,
+      "coveredPages": 138,
       "headingGuideSections": 0
     },
     {
@@ -580,6 +580,10 @@
     {
       "doc": "migration-regulations",
       "id": "v1-subdivision-2-9-1-cancellation-under-subdivision-c-of-division-3-of-part-2-of-the-act"
+    },
+    {
+      "doc": "migration-regulations",
+      "id": "v1-2-43a"
     },
     {
       "doc": "migration-regulations",

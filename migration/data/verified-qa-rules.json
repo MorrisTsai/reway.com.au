@@ -1,61 +1,61 @@
 {
   "schema": 1,
-  "reviewedAt": "2026-11-19",
+  "reviewedAt": "2026-12-24",
   "reviewBasis": "Developer comparison with official frozen compilation; not independent legal-expert certification.",
   "sources": {
     "migration-act:v1-56": {
-      "version": "2026-10-08",
-      "sha256": "d637367322493f99c5afaebaa8136d361d5d7c1476383a011887b7c8ba26e7dd",
+      "version": "2026-11-27",
+      "sha256": "db9ab8a2fca58068f9edff179a80028fc47d8d884591960b74878f9770806993",
       "number": "56"
     },
     "migration-act:v1-82": {
-      "version": "2026-10-08",
-      "sha256": "806c989759db685db892ee438278c4a205dabb1cde63f8ea51f116cabaccb6be",
+      "version": "2026-11-27",
+      "sha256": "145f92a337fa1d4b37806d86ffa9bf76b36da8d47ae1e435c3eadc3c608b8d84",
       "number": "82"
     },
     "migration-regulations:v2-417-411": {
-      "version": "2026-11-01",
-      "sha256": "6faec8790f722becb4275c06d8469643f497dadc5fe234e7fe39b9892587d562",
+      "version": "2026-12-16",
+      "sha256": "501486296ce001eab0a47c4b3b6145867290bf3c89ac67ea99dd4f4ae133bf3d",
       "number": "417.411"
     },
     "migration-regulations:v2-417-412": {
-      "version": "2026-11-01",
-      "sha256": "0f935e47453ee5ca91bd4d7925ac7135af8176209eacf90bd2efa454a77fd13b",
+      "version": "2026-12-16",
+      "sha256": "5849158f84b22b85559db607278d77efc928118f9ea53b8ddfe4894ad7d14f89",
       "number": "417.412"
     },
     "migration-regulations:v2-462-411": {
-      "version": "2026-11-01",
-      "sha256": "57ed147e6ad75934770482728031045917322b7b9fa49493f2a7be485c510471",
+      "version": "2026-12-16",
+      "sha256": "8325245899dd667ff1083215888069166815e6d4f00c03de59bc0adc48492b97",
       "number": "462.411"
     },
     "migration-regulations:v2-462-412": {
-      "version": "2026-11-01",
-      "sha256": "357b8d49966c2074c78b0f02e61a1832a38dfae8731509d2e989a0c4387780e5",
+      "version": "2026-12-16",
+      "sha256": "52168837b92e18d5e0bfc20a793dd3c370883265ce93e591603e2587efc657d4",
       "number": "462.412"
     },
     "migration-regulations:v2-155-212": {
-      "version": "2026-11-01",
-      "sha256": "048bf2a20bcbde0ed8bb1a21696d7d8ab1070200c7cf95c69845124f789ffe14",
+      "version": "2026-12-16",
+      "sha256": "6977ff7e3ca4a50494192186f4dc0515cefe44c81430577731c07b6b047185c5",
       "number": "155.212"
     },
     "migration-regulations:v1-2-05": {
-      "version": "2026-11-01",
-      "sha256": "4887a639a3e89f5f8c0cc31b97031dca1d5fc7030f1aa84aa77ad816d8589d00",
+      "version": "2026-12-16",
+      "sha256": "5b927a5d64a25aa2b049bb92ef4e351be77ab6b55878ab7b5f684d12cdfcc687",
       "number": "2.05"
     },
     "migration-regulations:v3-8503": {
-      "version": "2026-11-01",
-      "sha256": "7adc7ff7dc7f47cca0dea8084e51ac9b6724c38c32c06587ba3c08f59a3d502d",
+      "version": "2026-12-16",
+      "sha256": "d28b7cbe1d9d4b08c54b8a18b29cf14eda3bc4f67c91c428f23d45572d7e90f6",
       "number": "8503"
     },
     "migration-regulations:v3-8534": {
-      "version": "2026-11-01",
-      "sha256": "cef05f8d8df29dbc40b4a1311a2ba100928011d0d62e68d9fdfc8cda8690a7e6",
+      "version": "2026-12-16",
+      "sha256": "fbeb9e1045aa1ebcaa9cf6a5457b9773d7e4a1ede133492f77329c0e32d56d57",
       "number": "8534"
     },
     "migration-regulations:v1-2-06aab": {
-      "version": "2026-11-01",
-      "sha256": "536c1b0f8682078006bd44b295c0d24e4b6a4599aa229a8fd81b065762ed152b",
+      "version": "2026-12-16",
+      "sha256": "7af82a1198955f9aa9928da4a6565b459f9d842a20f921ffdf44ba6ceda45176",
       "number": "2.06AAB"
     }
   }
