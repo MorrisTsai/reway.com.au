@@ -19,7 +19,7 @@ import {vetChecks,acsChecks,msaChecks} from './engine.js?v=1.4.2'
 // Only numerical migration eligibility tests count here. AOAC attachment
 // limits and registration exams do not decide a Form 1A assessment.
 export const quantifiedMigration=g=>['ACS','TRA'].includes(g.a)||g.a!=='AOAC'&&g.fields.some(f=>f.unit&&!f.branchOnly)
-export const ruleVersion='2026.12.24-206'
+export const ruleVersion='2026.12.24-207'
 const audit={
  'Engineers Australia':['核对申请类别及工程能力层级','核对课程、校区、入学或毕业年份是否在 Australian / Washington / Sydney / Dublin Accord 认可范围内，或准备 CDR 非认证路径','补齐语言证明或适用豁免、成绩单与课程资料'],
  MedBA:['核对对应执业范围与 Ahpra 注册','积分邀请证明途径需核对完整、无条件或一般注册，或只限专科且无进一步培训或监督要求的专科注册'],

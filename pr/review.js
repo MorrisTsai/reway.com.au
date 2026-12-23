@@ -33,7 +33,7 @@ import {nextActions} from './actions.js'
 import {stateLookup,stateFields as stateInputs,stateChecks} from './nominations.js'
 import {validitySources} from './criteria.js'
 import {activeField,evaluate,rules,ruleVersion,quantifiedMigration} from './rules.js'
-import {pointForm,points,scenario,schedule,table} from './points.js'
+import {pointForm,points,scenario,schedule,table,reformPoints,reformScenario,reform,reformNews} from './points.js'
 import {routes,verifyEvidence} from './engine.js?v=1.4.2'
 import {list} from './sources.js'
 
@@ -444,6 +444,23 @@ export function showReport(out,x,p,ledger){
   make(scores,'small','65 分是参考门槛。达到门槛也不保证收到邀请。')
  }
  link(scores,'计分法规',schedule);link(scores,'官方积分表',table)
+ if(scored){
+  const later=reformPoints(p),d=make(scores,'details')
+  make(d,'summary','2027 年 7 月 1 日起的新计分表　目前能算出 '+later.total+' 分')
+  make(d,'p','上面是现行计分。2027 年 7 月 1 日或之后递交的签证申请，改用新表。按现行规则获邀的人，要在 2027 年 6 月 30 日或之前递交。')
+  const counted=later.rows.filter(([,v])=>v>0)
+  if(counted.length)make(d,'p','已计入的分数来自'+counted.map(([k,v])=>k+' '+v+' 分').join('、')+'。')
+  if(later.missing.length)make(d,'p','还没确认、暂不计分：'+later.missing.join('、')+'。')
+  for(const key of eligible){
+   const {base,min,max}=reformScenario(later,key)
+   const row=make(d,'div','','report-row')
+   make(row,'strong',visaNames[key])
+   make(row,'span',key==='189'?base+' 分':base+' + 5 至 25 = '+min+' 至 '+max+' 分（'+(key==='491F'?'亲属担保':'州或领地提名')+'加分按州分组）')
+  }
+  make(d,'p','各州属于哪一组、哪些职业可拿 50 分的优先技能分，以及新的及格分数，截至 2026 年 12 月 24 日都还没有公布。优先技能分没有计入，也不能用 65 分判断新表是否达标。')
+  make(d,'p','新表取消了职业年和指定研究学历的加分。指定地区学习只计入 190 和 491。2027 年 4 月 2 日起，可以在 SkillSelect 按新表提交或更新意向。')
+  link(d,'新计分法规',reform);link(d,'内政部说明',reformNews)
+ }
  if(!eligible.some(k=>['491S','190'].includes(k)))return groups
  const home=query('#homeCountry')?.value==='AU'?query('#homeState')?.value:''
  const first=p.state||home

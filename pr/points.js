@@ -15,6 +15,14 @@ export const categories={
  skillResult:['已取得目标职业适用且有效的技能评估或获接受的证明']
 }
 const yesNo={yes:'是',no:'否'}
+// Schedule 6D as substituted by F2026L01742, for visa applications made on or after 1 July 2027.
+export const reform='https://www.legislation.gov.au/F2026L01742/asmade/text'
+export const reformNews='https://www.homeaffairs.gov.au/news-subsite/Pages/2026-Dec/new-skilled-visa-points-test-what-you-need-to-know.aspx'
+export const reformCategories={
+ skillLevel:['提名职业的 ANZSCO 技能等级',{1:'1 级',2:'2 级',other:'3 级或以下'}],
+ partnerStudy:['随行配偶学历（同签证、非澳籍非永居、邀请时未满 45 岁）',{none:'没有学士或以上，或不符合括号内条件',bachelor:'获认可学士或以上（非博士）',phd:'获认可博士'}],
+ partnerEnglish:['随行配偶英语（条件同上）',{none:'未达到 Proficient，或不符合条件',proficient:'Proficient',superior:'Superior'}]
+}
 export function pointForm(parent){
  for(const [key,[label,opts]] of Object.entries(categories)){
   const l=document.createElement('label')
@@ -29,6 +37,18 @@ export function pointForm(parent){
   }
   l.append(field);parent.append(l)
  }
+ const later=document.createElement('details'),title=document.createElement('summary')
+ title.textContent='2027 年 7 月 1 日起的新计分表 · 补充资料（选填）'
+ later.append(title)
+ for(const [key,[label,opts]] of Object.entries(reformCategories)){
+  const l=document.createElement('label'),field=document.createElement('select')
+  l.textContent=label
+  field.name=key
+  field.add(new Option('未确认',''))
+  for(const [v,s] of Object.entries(opts))field.add(new Option(s,v))
+  l.append(field);later.append(l)
+ }
+ parent.append(later)
 }
 export function points(p){
  const a=Number(p.age),au=Number(p.domestic),os=Number(p.overseas)
@@ -60,4 +80,37 @@ export function scenario(result,key){
  if(bonus==null)return null
  const total=result.total+bonus
  return {bonus,total,shortfall:Math.max(0,65-total)}
+}
+// One item per Part, highest first (reg 2.26AC(4)). Nomination groups and priority skills await instruments.
+export function reformPoints(p){
+ const a=Number(p.age),au=Number(p.domestic)||0,os=Number(p.overseas)||0,months=au+os
+ const rows=[],missing=[]
+ const add=(key,value)=>rows.push([key,value||0])
+ const need=(...keys)=>{for(const k of keys)if(p[k]==null||p[k]==='')missing.push((categories[k]||reformCategories[k])[0])}
+ if(!p.age)missing.push('年龄')
+ add('年龄',!Number.isInteger(a)||a<18?0:a<21?35:a<30?40:a<34?32:a<37?24:a<40?16:a<42?8:a<44?4:0)
+ need('language')
+ add('英语',({superior:40,proficient:20})[p.language])
+ const invalid=months>120||[au,os].some(v=>v<0||!Number.isInteger(v))
+ need('overseas','domestic')
+ if(months>=24&&!invalid)need('skillLevel')
+ add('工作满 24 个月',invalid||months<24?0:({1:20,2:10})[p.skillLevel])
+ need('education')
+ add('最高学历',({phd:50,bachelor:20,trade:10})[p.education])
+ need('studyPoints','community')
+ add('澳洲学习',p.studyPoints==='yes'?5:0)
+ add('社区语言',p.community==='yes'?5:0)
+ need('partner')
+ if(p.partner&&p.partner!=='single')need('partnerStudy','partnerEnglish')
+ const english={superior:2,proficient:1}[p.partnerEnglish]||0
+ add('配偶或单身',p.partner==='single'?20:!p.partner?0:({phd:[10,15,20],bachelor:[5,10,15]}[p.partnerStudy]||[0,5,10])[english])
+ const regional=p.studyPoints==='yes'&&p.regionStudy==='yes'?5:0
+ if(p.studyPoints==='yes')need('regionStudy')
+ return {rows,missing,regional,total:rows.reduce((n,[,v])=>n+v,0)}
+}
+// Regional study counts for 190 and 491 only. Every nomination or sponsorship group is worth 5 to 25 points.
+export function reformScenario(result,key){
+ if(key==='189')return {base:result.total,min:result.total,max:result.total}
+ const base=result.total+result.regional
+ return {base,min:base+5,max:base+25}
 }
