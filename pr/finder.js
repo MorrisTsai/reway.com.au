@@ -5,6 +5,7 @@ import {setupIntake} from './intake.js'
 import {popular,focus as roleFocus} from './occupation-guide.js'
 import {flow} from './semantic-ui.js'
 import {verdict} from './semantic.js'
+import {keep} from './tokens.js'
 import {targetFit,submittedRank,supportLines,submittedEvidence,majorChoices} from './submitted.js'
 import {documentBreak} from './course-ledger.js'
 import {surveyorSummary} from './maritime.js'
@@ -32,7 +33,7 @@ const link=(p,text,url)=>{const a=el(p,'a',text+' ↗');a.href=url;a.target='_bl
 let rows,stats,page=0
 const intake=setupIntake({extract,el,button,changed:invalidateMatches,loaded:()=>!!rows})
 let transferNotes=[]
-let lastSubmission=null,semantic
+let lastSubmission=null,semantic,paidSubmission=null,openReport=false
 const reportMatches=new Map()
 const {reset:resetDraft,transfer,prepareAI,reviewed}=setupDraft(()=>intake.state().usable.map(v=>v.text),()=>intake.state().usable.map(v=>v.part),clearMatches,intake.background)
 const rankingInputs=()=>intake.state().usable.filter(v=>v.part!=='proof')
@@ -79,8 +80,9 @@ function assess(x,authority){
  panel.classList.remove('report-only')
  const form=$('#profile')
  if(lastSubmission&&select.value){
+  if(paidSubmission)form.dataset.included=paidSubmission
+  openReport=true
   form.requestSubmit()
-  if($('#result .report-actions')&&!$('#error').textContent)panel.classList.add('report-only')
  }
  location.hash='assess'
  switchTab()
@@ -769,17 +771,20 @@ function showMatches(target,results,snapshot,keepNotice=false,prompt='',run=null
 semantic=flow({el,button,host:$('#semanticFlow'),prepareAI,transfer,context:()=>({rows,search,evidence:assessmentEvidence}),
  finish(target,results,snapshot,run){
   transferNotes=run.notes
+  paidSubmission=run.charge
   $('#suggestions').dataset.submitted='yes'
   showMatches(target,results,snapshot,false,'请补充具体职责或修改目标职业。',run)
+  const best=target||results[0]?.row
+  if(!run.reused)keep(run.charge,'match',best?'职业匹配 · '+best.cn:'职业匹配结果',$('#suggestions'))
  }
 })
 $('#localMatch').onclick=()=>{
  if(!intake.state().ready||!rows)return intake.resolveNext()
- semantic.forget();suggest()
+ semantic.forget();paidSubmission=null;suggest()
 }
 $('#suggest').onclick=()=>{
  if(!intake.state().ready||!rows)return intake.resolveNext()
- if(reviewed())return suggest()
+ if(reviewed()){paidSubmission=null;return suggest()}
  if($('#suggestions').dataset.submitted==='yes')explanation()
  semantic.start($('#desire').value.trim(),!intake.state().filled('duties'))
 }
@@ -787,6 +792,7 @@ function invalidateMatches(){resetDraft()}
 function clearMatches(){
  semantic?.forget()
  lastSubmission=null
+ paidSubmission=null;openReport=false
  reportMatches.clear()
  $('#assess').classList.remove('report-only')
  $('#result .report-actions')?.remove()
@@ -848,6 +854,8 @@ try{
     $('#profile').scrollIntoView({block:'start'})
    })
    $('#result').prepend(controls)
+   if(openReport)$('#assess').classList.add('report-only')
+   openReport=false
   }
  })
  const compact=matchMedia('(max-width: 820px)')

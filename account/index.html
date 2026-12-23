@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+<script>if(location.protocol==='http:' && ['reway.com.au','www.reway.com.au'].includes(location.hostname)) location.replace('https://reway.com.au'+location.pathname+location.search+location.hash)</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>会员中心 | Reway 留学移民</title>
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/assets/favicon.png" />
+    <link rel="stylesheet" href="/home.css?v=opal10" />
+    <link rel="stylesheet" href="account.css?v=1" />
+    <script type="module" src="account.js?v=1"></script>
+  </head>
+  <body id="top">
+    <header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/reway-logo.png" alt="" width="48" height="48"><span>Reway<small>留学移民</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="/#visa">签证申请</a>
+      <a href="/pr/#upload">PR 路径评估</a>
+      <a href="/pr/#find">找职业</a>
+      <a href="/#study">大学申请</a>
+      <a href="/#graduate">毕业后规划</a>
+      <a href="/migration/">移民法研读室 ↗</a>
+      <a href="/account/">会员中心</a>
+      <a class="button" href="/#contact">预约咨询 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</header>
+    <main class="account glass">
+      <p class="label">Member</p>
+      <h1 id="title">会员登录</h1>
+      <p id="notice" role="status" aria-live="polite" hidden></p>
+
+      <form id="login" hidden>
+        <label>邮箱<input name="email" type="email" autocomplete="username" maxlength="254" required /></label>
+        <label>密码<input name="password" type="password" autocomplete="current-password" maxlength="128" required /></label>
+        <button type="submit">登录</button>
+        <p class="links"><a href="#register">注册会员</a><a href="#forgot">忘记密码</a></p>
+      </form>
+
+      <form id="register" hidden>
+        <p>注册即送 10 个 Token，可用于 PR 评估和个人条件核对。</p>
+        <label>邮箱<input name="email" type="email" autocomplete="username" maxlength="254" required /></label>
+        <label>设置密码<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required /><small>至少 8 个字符</small></label>
+        <label class="consent"><input name="consent" type="checkbox" required /><span>我已阅读并同意<a href="/privacy.html#members" target="_blank">隐私政策</a>，并同意将账号资料和评估报告保存在中国境内的服务器。</span></label>
+        <button type="submit">获取邮箱验证码</button>
+        <p class="links"><a href="#login">已有账号，直接登录</a></p>
+      </form>
+
+      <form id="verify" hidden>
+        <p>验证码已发送到 <strong class="address"></strong>。没收到时请先查看垃圾邮件箱。</p>
+        <label>6 位验证码<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></label>
+        <button type="submit">完成注册</button>
+        <p class="links"><button type="button" class="resend quiet">重新发送</button><a href="#register">更换邮箱</a></p>
+      </form>
+
+      <form id="forgot" hidden>
+        <label>注册邮箱<input name="email" type="email" autocomplete="username" maxlength="254" required /></label>
+        <button type="submit">获取邮箱验证码</button>
+        <p class="links"><a href="#login">返回登录</a></p>
+      </form>
+
+      <form id="reset" hidden>
+        <p>如果 <strong class="address"></strong> 已注册，你会收到验证码。没收到时请先查看垃圾邮件箱。</p>
+        <label>6 位验证码<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></label>
+        <label>新密码<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required /><small>至少 8 个字符</small></label>
+        <button type="submit">重置密码</button>
+        <p class="links"><button type="button" class="resend quiet">重新发送</button><a href="#login">返回登录</a></p>
+      </form>
+
+      <section id="member" hidden>
+        <p>已登录：<strong class="address"></strong></p>
+        <p>剩余 Token：<strong id="tokens"></strong></p>
+        <p>上传资料评估每次 3 个，个人条件核对每次 1 个。如需更多，请添加微信 RewayAU。</p>
+        <div class="actions"><a class="button" href="/pr/#upload">开始 PR 评估</a><button type="button" id="logout" class="quiet">退出登录</button></div>
+        <h2>历史报告</h2>
+        <p id="reports-note">重看不扣 Token。最多保留最近 50 份。</p>
+        <ul id="reports"></ul>
+        <details><summary>删除账号</summary>
+          <form id="delete">
+            <p>删除后，会员账号、历史报告、登录记录和剩余 Token 会立即移除，无法恢复。同一邮箱再次注册不会重复赠送 Token。</p>
+            <label>输入密码确认<input name="password" type="password" autocomplete="current-password" maxlength="128" required /></label>
+            <button type="submit">永久删除账号</button>
+          </form>
+        </details>
+      </section>
+      <noscript><p>请启用 JavaScript 后使用会员功能。</p></noscript>
+    </main>
+    <footer class="site-footer"><div class="wrap">
+  <strong>Reway 留学移民</strong>
+  <div><a href="/privacy.html">隐私政策</a><a href="/terms.html">使用条款</a><a href="#top">返回顶部 ↑</a></div>
+</div></footer>
+  </body>
+</html>

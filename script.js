@@ -33,7 +33,7 @@ function loadGoogleAnalytics() {
     script.async = true;
     script.fetchPriority = "low";
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GOOGLE_ANALYTICS_MEASUREMENT_ID)}`;
-    script.dataset.rewardSchoolGoogleAnalytics = "true";
+    script.dataset.rewayGoogleAnalytics = "true";
     script.onerror = () => script.remove();
     document.head.appendChild(script);
   } catch (error) {

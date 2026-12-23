@@ -6,18 +6,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>澳洲 PR 路径与职业评估 | 睿澳升学</title>
+<title>澳洲 PR 路径与职业评估 | Reway 留学移民</title>
 <link rel="stylesheet" href="../home.css?v=opal9">
-<link rel="stylesheet" href="planner.css?v=records1">
+<link rel="stylesheet" href="planner.css?v=tokens1">
 <link rel="icon" href="../assets/favicon.png">
-<script type="module" src="planner.js?v=records1"></script>
+<script type="module" src="planner.js?v=tokens1"></script>
 <link rel="stylesheet" href="finder.css?v=intake1">
-<script type="module" src="finder.js?v=records1"></script>
+<script type="module" src="finder.js?v=tokens1"></script>
 </head>
 <body id="top" class="planner">
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/assets/reward-school-logo.png" alt="" width="48" height="48"><span>睿澳升学<small>Reward School</small></span></a>
+    <a class="brand" href="/"><img src="/assets/reway-logo.png" alt="" width="48" height="48"><span>Reway<small>留学移民</small></span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="主导航">
       <a href="/#visa">签证申请</a>
@@ -26,13 +26,15 @@
       <a href="/#study">大学申请</a>
       <a href="/#graduate">毕业后规划</a>
       <a href="/migration/">移民法研读室 ↗</a>
+      <a href="/account/">会员中心</a>
       <a class="button" href="/#contact">预约咨询 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </div>
 </header>
 <main>
 <div class="wrap" id="finder">
-  <div class="tool-banner"><div class="tool-top"><div><p class="label">Reward School　/　Migration</p><h1>澳洲 PR 路径评估</h1></div><small id="snapshot">正在核对职业数据…</small></div>
+  <div class="tool-banner"><div class="tool-top"><div><p class="label">Reway　/　Migration</p><h1>澳洲 PR 路径评估</h1></div><small id="snapshot">正在核对职业数据…</small></div>
+  <a id="tokenBalance" href="/account/" target="_blank" rel="noopener">会员中心</a>
   <nav class="tabs" aria-label="评估工具">
     <a href="#upload"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3M7 8l5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> 上传资料评估</a>
     <a href="#find"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg> 找职业</a>
@@ -117,10 +119,11 @@
         <p role="status" id="extractNotice"></p>
         </div><div id="extractDraft"></div>
       </details>
+      <small>每次提交使用 3 个 Token，处理失败或取消会退回（每天最多 3 次）。从匹配结果查看完整报告不再另外扣除。结果会保存到会员中心的历史报告，可随时删除。</small>
       <small>点击「提交匹配」即同意将遮蔽后的文字和候选职业经本站发送给 DeepSeek 分析，可能涉及境外处理。原文件留在本机。</small>
       <div id="semanticFlow" aria-live="polite"></div>
       <div id="intakeNotice" role="status"></div>
-      <div class="commands"><button id="suggest" aria-describedby="intakeNotice" disabled>提交匹配 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><button class="quiet" id="clearDocs">清除资料</button></div>
+      <div class="commands"><button id="suggest" aria-describedby="intakeNotice" disabled>提交匹配 · 3 Token <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><button class="quiet" id="clearDocs">清除资料</button></div>
     </section>
     <section id="suggestions" aria-live="polite" tabindex="-1"></section>
   </div>
@@ -152,7 +155,7 @@
 <div class="wrap layout" id="assess" hidden>
 <form autocomplete="off" id="profile">
 <h2>你的背景</h2>
-<p>按实际情况填写，不确定的项目可留空。此表在本机计算。</p>
+<p>按实际情况填写，不确定的项目可留空。此表在本机计算，生成的报告会保存到会员中心，可随时删除。</p>
 <label>提名职业<input type="search" id="query" placeholder="中英文职业、职责、代码或评估机构" disabled></label>
 <select id="occupation" aria-label="选择提名职业" required disabled></select>
 <div class="examples"><button type="button" data-code="261313">软件工程师</button><button type="button" data-code="225113">市场营销</button><button type="button" data-code="351311">厨师</button></div>
@@ -190,14 +193,14 @@
 <label>职业注册、评估结果或其他签证记录<textarea name="other" maxlength="2400"></textarea></label>
 </details>
 <p id="error" role="alert"></p>
-<button type="submit" disabled>生成路径报告 →</button>
+<button type="submit" disabled>生成路径报告 · 1 Token →</button>
 <button type="reset" class="quiet">清空资料</button>
 </form>
 <article id="result" tabindex="-1" aria-live="polite"></article>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap">
-  <strong>Reward School　睿澳升学</strong>
+  <strong>Reway 留学移民</strong>
   <div><a href="/privacy.html">隐私政策</a><a href="/terms.html">使用条款</a><a href="#top">返回顶部 ↑</a></div>
 </div></footer>
 </body></html>

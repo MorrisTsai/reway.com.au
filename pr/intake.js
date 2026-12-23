@@ -83,7 +83,7 @@ export function setupIntake({extract,el,button,changed,loaded}){
   if(s.ready)notice.textContent=loaded()?'资料已就绪，提交后再匹配职业。':'正在加载职业资料，请稍候。'
   const submit=get('suggest')
   submit.disabled=s.ready&&!loaded()
-  submit.firstChild.nodeValue=(s.review?'去核对文件':s.pending?'查看读取进度':s.missing.length?'补全必填资料':!loaded()?'加载职业资料中':'提交匹配')+' '
+  submit.firstChild.nodeValue=(s.review?'去核对文件':s.pending?'查看读取进度':s.missing.length?'补全必填资料':!loaded()?'加载职业资料中':'提交匹配 · 3 Token')+' '
  }
  function update(){changed();refresh()}
  let reading=Promise.resolve()

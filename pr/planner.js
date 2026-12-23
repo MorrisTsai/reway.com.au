@@ -7,6 +7,7 @@ import {buildFinder} from './search.js'
 import {setupReview,updateReview,showReport,ready,initialiseProfiles,evidence} from './review.js'
 import {normalizeProfile,verifyCatalog,catalogId,expired,version,pathway,routes} from './engine.js?v=1.4.2'
 import {source,list,directory,home,vet} from './sources.js'
+import {charge,accountLink,keep} from './tokens.js'
 const $=s=>document.querySelector(s),form=$('#profile'),out=$('#result'),select=$('#occupation')
 setupReview(form)
 const visa='https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/'
@@ -168,9 +169,13 @@ function report(x,p){
  out.focus()
  out.scrollIntoView()
 }
-form.onsubmit=e=>{
+const paid=new Map()
+form.onsubmit=async e=>{
  e.preventDefault()
- if(!selected)return
+ // Set by the finder when the report belongs to an upload assessment that was already charged.
+ let chargeId=form.dataset.included
+ delete form.dataset.included
+ if(!selected||form.inert)return
  stale=expired(data.date,Date.now())
  const p=normalizeProfile(Object.fromEntries(new FormData(form)))
  for(const k of Object.keys(months))p[k]??=''
@@ -191,7 +196,22 @@ form.onsubmit=e=>{
  if(p.regionStudy==='yes'&&p.studyPoints!=='yes'){$('#error').textContent='计入地区学习前须先确认满足澳洲学习要求。';return}
  if((+p.domestic||0)+(+p.overseas||0)>120){$('#error').textContent='十年内的可计分月数不能超过 120 个月。';return}
  if(selected.conflict||stale){intro(selected);out.scrollIntoView();return}
- report(selected,p)
+ const x=selected,key=JSON.stringify([select.value,p])
+ chargeId||=paid.get(key)
+ if(!chargeId){
+  form.inert=true
+  $('#error').textContent='正在确认会员 Token…'
+  try{chargeId=(await charge('check')).id}
+  catch(e){
+   $('#error').textContent=e.message+' '
+   if(e.account)accountLink($('#error'))
+   return
+  }finally{form.inert=false}
+  $('#error').textContent=''
+  paid.set(key,chargeId)
+ }
+ report(x,p)
+ keep(chargeId,'report',select.selectedOptions[0]?.text.split(' · ').filter((s,i)=>i!==1).join(' · ')||x.name,out)
 }
 try{
  await ready
