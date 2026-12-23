@@ -1,0 +1,3328 @@
+{
+ "15 October 2026": {
+  "Actuary": {
+   "189": 85
+  },
+  "Agricultural Consultant": {
+   "189": 80
+  },
+  "Agricultural Scientist": {
+   "189": 80
+  },
+  "Airconditioning and Mechanical Services Plumber": {
+   "189": 65
+  },
+  "Airconditioning and Refrigeration Mechanic": {
+   "189": 65
+  },
+  "Architect": {
+   "189": 85
+  },
+  "Arts Administrator or Manager": {
+   "189": 65
+  },
+  "Audiologist": {
+   "189": 70
+  },
+  "Automotive Electrician": {
+   "189": 65
+  },
+  "Barrister": {
+   "189": 70
+  },
+  "Biotechnologist": {
+   "189": 90
+  },
+  "Boat Builder and Repairer": {
+   "189": 65
+  },
+  "Bricklayer": {
+   "189": 65
+  },
+  "Cabinetmaker": {
+   "189": 65
+  },
+  "Cardiologist": {
+   "189": 75
+  },
+  "Carpenter": {
+   "189": 65
+  },
+  "Carpenter and Joiner": {
+   "189": 65
+  },
+  "Cartographer": {
+   "189": 85
+  },
+  "Chemical Engineer": {
+   "189": 85
+  },
+  "Chemist": {
+   "189": 80
+  },
+  "Child Care Centre Manager": {
+   "189": 85
+  },
+  "Chiropractor": {
+   "189": 80
+  },
+  "Clinical Psychologist": {
+   "189": 90
+  },
+  "Conservator": {
+   "189": 90
+  },
+  "Construction Project Manager": {
+   "189": 80
+  },
+  "Dancer or Choreographer": {
+   "189": 65
+  },
+  "Dermatologist": {
+   "189": 85
+  },
+  "Diagnostic and Interventional Radiologist": {
+   "189": 75
+  },
+  "Drainer": {
+   "189": 65
+  },
+  "Early Childhood (Pre-primary School) Teacher": {
+   "189": 90
+  },
+  "Economist": {
+   "189": 65
+  },
+  "Educational Psychologist": {
+   "189": 65
+  },
+  "Electrical Engineering Draftsperson": {
+   "189": 65
+  },
+  "Electrical Engineering Technician": {
+   "189": 65
+  },
+  "Electrician (General)": {
+   "189": 65
+  },
+  "Electrician (Special Class)": {
+   "189": 65
+  },
+  "Electronic Equipment Trades Worker": {
+   "189": 65
+  },
+  "Electronic Instrument Trades Worker (General)": {
+   "189": 65
+  },
+  "Electronic Instrument Trades Worker (Special Class)": {
+   "189": 65
+  },
+  "Electronics Engineer": {
+   "189": 95
+  },
+  "Emergency Medicine Specialist": {
+   "189": 70
+  },
+  "Endocrinologist": {
+   "189": 80
+  },
+  "Engineering Manager": {
+   "189": 80
+  },
+  "Environmental Consultant": {
+   "189": 65
+  },
+  "Environmental Manager": {
+   "189": 65
+  },
+  "Environmental Research Scientist": {
+   "189": 65
+  },
+  "Environmental Scientists nec": {
+   "189": 65
+  },
+  "Fibrous Plasterer": {
+   "189": 65
+  },
+  "Fitter (General)": {
+   "189": 80
+  },
+  "Fitter-Welder": {
+   "189": 80
+  },
+  "Food Technologist": {
+   "189": 80
+  },
+  "Footballer": {
+   "189": 70
+  },
+  "Forester": {
+   "189": 80
+  },
+  "Gasfitter": {
+   "189": 70
+  },
+  "Gastroenterologist": {
+   "189": 75
+  },
+  "General Practitioner": {
+   "189": 70
+  },
+  "Geophysicist": {
+   "189": 80
+  },
+  "Glazier": {
+   "189": 65
+  },
+  "Horse Trainer": {
+   "189": 65
+  },
+  "Hydrogeologist": {
+   "189": 80
+  },
+  "ICT Security Specialist": {
+   "189": 100
+  },
+  "Intensive Care Specialist": {
+   "189": 75
+  },
+  "Joiner": {
+   "189": 65
+  },
+  "Land Economist": {
+   "189": 65
+  },
+  "Landscape Architect": {
+   "189": 85
+  },
+  "Life Scientist (General)": {
+   "189": 90
+  },
+  "Life Scientists nec": {
+   "189": 90
+  },
+  "Lift Mechanic": {
+   "189": 80
+  },
+  "Locksmith": {
+   "189": 65
+  },
+  "Management Consultant": {
+   "189": 80
+  },
+  "Marine Biologist": {
+   "189": 95
+  },
+  "Materials Engineer": {
+   "189": 85
+  },
+  "Medical Diagnostic Radiographer": {
+   "189": 70
+  },
+  "Medical Laboratory Scientist": {
+   "189": 80
+  },
+  "Medical Oncologist": {
+   "189": 70
+  },
+  "Medical Practitioners nec": {
+   "189": 70
+  },
+  "Medical Radiation Therapist": {
+   "189": 75
+  },
+  "Metal Fabricator": {
+   "189": 80
+  },
+  "Metal Machinist (First Class)": {
+   "189": 80
+  },
+  "Metallurgist": {
+   "189": 80
+  },
+  "Meteorologist": {
+   "189": 85
+  },
+  "Microbiologist": {
+   "189": 90
+  },
+  "Midwife": {
+   "189": 70
+  },
+  "Mining Engineer (excluding Petroleum)": {
+   "189": 80
+  },
+  "Multimedia Specialist": {
+   "189": 90
+  },
+  "Music Director": {
+   "189": 70
+  },
+  "Musician (Instrumental)": {
+   "189": 65
+  },
+  "Natural and Physical Science Professionals nec": {
+   "189": 85
+  },
+  "Neurologist": {
+   "189": 75
+  },
+  "Neurosurgeon": {
+   "189": 85
+  },
+  "Nuclear Medicine Technologist": {
+   "189": 70
+  },
+  "Nurse Practitioner": {
+   "189": 70
+  },
+  "Nursing Clinical Director": {
+   "189": 75
+  },
+  "Obstetrician and Gynaecologist": {
+   "189": 70
+  },
+  "Occupational Therapist": {
+   "189": 70
+  },
+  "Ophthalmologist": {
+   "189": 80
+  },
+  "Optometrist": {
+   "189": 80
+  },
+  "Orthopaedic Surgeon": {
+   "189": 80
+  },
+  "Orthotist or Prosthetist": {
+   "189": 80
+  },
+  "Osteopath": {
+   "189": 80
+  },
+  "Other Spatial Scientist": {
+   "189": 80
+  },
+  "Paediatrician": {
+   "189": 70
+  },
+  "Painting Trades Worker": {
+   "189": 70
+  },
+  "Panelbeater": {
+   "189": 65
+  },
+  "Pathologist": {
+   "189": 70
+  },
+  "Petroleum Engineer": {
+   "189": 80
+  },
+  "Physicist": {
+   "189": 80
+  },
+  "Physiotherapist": {
+   "189": 70
+  },
+  "Plumber (General)": {
+   "189": 65
+  },
+  "Podiatrist": {
+   "189": 70
+  },
+  "Primary Health Organisation Manager": {
+   "189": 65
+  },
+  "Psychiatrist": {
+   "189": 70
+  },
+  "Psychologists nec": {
+   "189": 80
+  },
+  "Radiocommunications Technician": {
+   "189": 85
+  },
+  "Registered Nurse (Aged Care)": {
+   "189": 70
+  },
+  "Registered Nurse (Child and Family Health)": {
+   "189": 70
+  },
+  "Registered Nurse (Community Health)": {
+   "189": 70
+  },
+  "Registered Nurse (Critical Care and Emergency)": {
+   "189": 70
+  },
+  "Registered Nurse (Developmental Disability)": {
+   "189": 70
+  },
+  "Registered Nurse (Disability and Rehabilitation)": {
+   "189": 70
+  },
+  "Registered Nurse (Medical Practice)": {
+   "189": 70
+  },
+  "Registered Nurse (Medical)": {
+   "189": 70
+  },
+  "Registered Nurse (Mental Health)": {
+   "189": 70
+  },
+  "Registered Nurse (Paediatrics)": {
+   "189": 70
+  },
+  "Registered Nurse (Perioperative)": {
+   "189": 70
+  },
+  "Registered Nurse (Surgical)": {
+   "189": 70
+  },
+  "Registered Nurses nec": {
+   "189": 70
+  },
+  "Roof Plumber": {
+   "189": 65
+  },
+  "Secondary School Teacher": {
+   "189": 80
+  },
+  "Sheetmetal Trades Worker": {
+   "189": 65
+  },
+  "Shipwright": {
+   "189": 65
+  },
+  "Social Worker": {
+   "189": 80
+  },
+  "Solicitor": {
+   "189": 65
+  },
+  "Solid Plasterer": {
+   "189": 65
+  },
+  "Sonographer": {
+   "189": 75
+  },
+  "Special Education Teachers nec": {
+   "189": 80
+  },
+  "Special Needs Teacher": {
+   "189": 80
+  },
+  "Specialist Physician (General Medicine)": {
+   "189": 75
+  },
+  "Specialist Physicians nec": {
+   "189": 85
+  },
+  "Speech Pathologist": {
+   "189": 70
+  },
+  "Statistician": {
+   "189": 85
+  },
+  "Stonemason": {
+   "189": 65
+  },
+  "Surgeon (General)": {
+   "189": 90
+  },
+  "Surveyor": {
+   "189": 80
+  },
+  "Technical Cable Jointer": {
+   "189": 70
+  },
+  "Telecommunications Engineer": {
+   "189": 85
+  },
+  "Telecommunications Field Engineer": {
+   "189": 85
+  },
+  "Telecommunications Network Engineer": {
+   "189": 85
+  },
+  "Telecommunications Network Planner": {
+   "189": 85
+  },
+  "Telecommunications Technical Officer or Technologist": {
+   "189": 85
+  },
+  "Tennis Coach": {
+   "189": 65
+  },
+  "University Lecturer": {
+   "189": 90
+  },
+  "Urologist": {
+   "189": 100
+  },
+  "Valuer": {
+   "189": 65
+  },
+  "Veterinarian": {
+   "189": 80
+  },
+  "Wall and Floor Tiler": {
+   "189": 65
+  },
+  "Welder (First Class)": {
+   "189": 80
+  },
+  "Welfare Centre Manager": {
+   "189": 65
+  },
+  "Zoologist": {
+   "189": 95
+  }
+ },
+ "4 June 2026": {
+  "Actuary": {
+   "189": 90
+  },
+  "Agricultural Consultant": {
+   "189": 80
+  },
+  "Agricultural Scientist": {
+   "189": 80
+  },
+  "Airconditioning and Mechanical Services Plumber": {
+   "189": 65
+  },
+  "Airconditioning and Refrigeration Mechanic": {
+   "189": 80
+  },
+  "Architect": {
+   "189": 85
+  },
+  "Arts Administrator or Manager": {
+   "189": 80
+  },
+  "Audiologist": {
+   "189": 75
+  },
+  "Automotive Electrician": {
+   "189": 80
+  },
+  "Barrister": {
+   "189": 80
+  },
+  "Biotechnologist": {
+   "189": 95
+  },
+  "Boat Builder and Repairer": {
+   "189": 80
+  },
+  "Bricklayer": {
+   "189": 65
+  },
+  "Cabinetmaker": {
+   "189": 80
+  },
+  "Cardiologist": {
+   "189": 80
+  },
+  "Carpenter": {
+   "189": 65
+  },
+  "Carpenter and Joiner": {
+   "189": 65
+  },
+  "Cartographer": {
+   "189": 85
+  },
+  "Chemist": {
+   "189": 85
+  },
+  "Child Care Centre Manager": {
+   "189": 80
+  },
+  "Chiropractor": {
+   "189": 80
+  },
+  "Clinical Psychologist": {
+   "189": 75
+  },
+  "Construction Project Manager": {
+   "189": 80
+  },
+  "Dancer or Choreographer": {
+   "189": 80
+  },
+  "Dermatologist": {
+   "189": 85
+  },
+  "Diagnostic and Interventional Radiologist": {
+   "189": 85
+  },
+  "Drainer": {
+   "189": 65
+  },
+  "Economist": {
+   "189": 80
+  },
+  "Electrical Engineering Draftsperson": {
+   "189": 80
+  },
+  "Electrical Engineering Technician": {
+   "189": 80
+  },
+  "Electrician (General)": {
+   "189": 65
+  },
+  "Electrician (Special Class)": {
+   "189": 65
+  },
+  "Electronic Equipment Trades Worker": {
+   "189": 80
+  },
+  "Electronic Instrument Trades Worker (General)": {
+   "189": 80
+  },
+  "Electronic Instrument Trades Worker (Special Class)": {
+   "189": 80
+  },
+  "Electronics Engineer": {
+   "189": 95
+  },
+  "Emergency Medicine Specialist": {
+   "189": 75
+  },
+  "Endocrinologist": {
+   "189": 80
+  },
+  "Engineering Manager": {
+   "189": 80
+  },
+  "Environmental Consultant": {
+   "189": 80
+  },
+  "Environmental Manager": {
+   "189": 80
+  },
+  "Environmental Research Scientist": {
+   "189": 80
+  },
+  "Environmental Scientists nec": {
+   "189": 80
+  },
+  "Fibrous Plasterer": {
+   "189": 65
+  },
+  "Fitter (General)": {
+   "189": 80
+  },
+  "Fitter and Turner": {
+   "189": 80
+  },
+  "Food Technologist": {
+   "189": 85
+  },
+  "Footballer": {
+   "189": 80
+  },
+  "Forester": {
+   "189": 80
+  },
+  "Gasfitter": {
+   "189": 70
+  },
+  "Gastroenterologist": {
+   "189": 85
+  },
+  "General Practitioner": {
+   "189": 75
+  },
+  "Geophysicist": {
+   "189": 80
+  },
+  "Glazier": {
+   "189": 65
+  },
+  "Hydrogeologist": {
+   "189": 80
+  },
+  "Intensive Care Specialist": {
+   "189": 80
+  },
+  "Joiner": {
+   "189": 65
+  },
+  "Land Economist": {
+   "189": 80
+  },
+  "Landscape Architect": {
+   "189": 85
+  },
+  "Life Scientist (General)": {
+   "189": 95
+  },
+  "Life Scientists nec": {
+   "189": 95
+  },
+  "Lift Mechanic": {
+   "189": 80
+  },
+  "Management Consultant": {
+   "189": 80
+  },
+  "Marine Biologist": {
+   "189": 95
+  },
+  "Medical Diagnostic Radiographer": {
+   "189": 80
+  },
+  "Medical Laboratory Scientist": {
+   "189": 80
+  },
+  "Medical Practitioners nec": {
+   "189": 75
+  },
+  "Medical Radiation Therapist": {
+   "189": 80
+  },
+  "Metal Fabricator": {
+   "189": 80
+  },
+  "Metal Machinist (First Class)": {
+   "189": 85
+  },
+  "Metallurgist": {
+   "189": 80
+  },
+  "Meteorologist": {
+   "189": 85
+  },
+  "Microbiologist": {
+   "189": 95
+  },
+  "Midwife": {
+   "189": 75
+  },
+  "Mining Engineer (excluding Petroleum)": {
+   "189": 80
+  },
+  "Multimedia Specialist": {
+   "189": 95
+  },
+  "Music Director": {
+   "189": 80
+  },
+  "Musician (Instrumental)": {
+   "189": 80
+  },
+  "Natural and Physical Science Professionals nec": {
+   "189": 80
+  },
+  "Nuclear Medicine Technologist": {
+   "189": 80
+  },
+  "Nurse Practitioner": {
+   "189": 80
+  },
+  "Obstetrician and Gynaecologist": {
+   "189": 85
+  },
+  "Occupational Therapist": {
+   "189": 75
+  },
+  "Ophthalmologist": {
+   "189": 80
+  },
+  "Optometrist": {
+   "189": 80
+  },
+  "Organisational Psychologist": {
+   "189": 80
+  },
+  "Orthopaedic Surgeon": {
+   "189": 85
+  },
+  "Orthotist or Prosthetist": {
+   "189": 80
+  },
+  "Osteopath": {
+   "189": 80
+  },
+  "Other Spatial Scientist": {
+   "189": 80
+  },
+  "Paediatrician": {
+   "189": 75
+  },
+  "Panelbeater": {
+   "189": 80
+  },
+  "Petroleum Engineer": {
+   "189": 80
+  },
+  "Physicist": {
+   "189": 80
+  },
+  "Physiotherapist": {
+   "189": 75
+  },
+  "Plumber (General)": {
+   "189": 65
+  },
+  "Podiatrist": {
+   "189": 75
+  },
+  "Primary Health Organisation Manager": {
+   "189": 80
+  },
+  "Psychiatrist": {
+   "189": 80
+  },
+  "Psychologists nec": {
+   "189": 75
+  },
+  "Registered Nurse (Aged Care)": {
+   "189": 75
+  },
+  "Registered Nurse (Child and Family Health)": {
+   "189": 80
+  },
+  "Registered Nurse (Community Health)": {
+   "189": 75
+  },
+  "Registered Nurse (Critical Care and Emergency)": {
+   "189": 75
+  },
+  "Registered Nurse (Developmental Disability)": {
+   "189": 80
+  },
+  "Registered Nurse (Disability and Rehabilitation)": {
+   "189": 80
+  },
+  "Registered Nurse (Medical Practice)": {
+   "189": 75
+  },
+  "Registered Nurse (Medical)": {
+   "189": 75
+  },
+  "Registered Nurse (Mental Health)": {
+   "189": 75
+  },
+  "Registered Nurse (Paediatrics)": {
+   "189": 80
+  },
+  "Registered Nurse (Perioperative)": {
+   "189": 75
+  },
+  "Registered Nurse (Surgical)": {
+   "189": 75
+  },
+  "Registered Nurses nec": {
+   "189": 75
+  },
+  "Roof Plumber": {
+   "189": 65
+  },
+  "Secondary School Teacher": {
+   "189": 75
+  },
+  "Sheetmetal Trades Worker": {
+   "189": 80
+  },
+  "Shipwright": {
+   "189": 80
+  },
+  "Social Worker": {
+   "189": 75
+  },
+  "Solicitor": {
+   "189": 80
+  },
+  "Solid Plasterer": {
+   "189": 65
+  },
+  "Sonographer": {
+   "189": 85
+  },
+  "Special Education Teachers nec": {
+   "189": 85
+  },
+  "Special Needs Teacher": {
+   "189": 75
+  },
+  "Specialist Physician (General Medicine)": {
+   "189": 80
+  },
+  "Specialist Physicians nec": {
+   "189": 80
+  },
+  "Speech Pathologist": {
+   "189": 75
+  },
+  "Statistician": {
+   "189": 90
+  },
+  "Stonemason": {
+   "189": 65
+  },
+  "Surgeon (General)": {
+   "189": 85
+  },
+  "Surveyor": {
+   "189": 80
+  },
+  "Telecommunications Engineer": {
+   "189": 95
+  },
+  "Telecommunications Network Engineer": {
+   "189": 95
+  },
+  "Tennis Coach": {
+   "189": 80
+  },
+  "Thoracic Medicine Specialist": {
+   "189": 95
+  },
+  "Urologist": {
+   "189": 100
+  },
+  "Valuer": {
+   "189": 80
+  },
+  "Veterinarian": {
+   "189": 80
+  },
+  "Wall and Floor Tiler": {
+   "189": 65
+  },
+  "Welder (First Class)": {
+   "189": 80
+  },
+  "Welfare Centre Manager": {
+   "189": 85
+  }
+ },
+ "13 November 2025": {
+  "Actuary": {
+   "189": 85
+  },
+  "Agricultural Consultant": {
+   "189": 85
+  },
+  "Agricultural Scientist": {
+   "189": 85
+  },
+  "Airconditioning and Mechanical Services Plumber": {
+   "189": 65,
+   "491F": 70
+  },
+  "Architect": {
+   "189": 85
+  },
+  "Artistic Director": {
+   "189": 85
+  },
+  "Arts Administrator or Manager": {
+   "189": 85
+  },
+  "Audiologist": {
+   "189": 75,
+   "491F": 80
+  },
+  "Automotive Electrician": {
+   "189": 85
+  },
+  "Barrister": {
+   "189": 90
+  },
+  "Biochemist": {
+   "189": 85
+  },
+  "Biotechnologist": {
+   "189": 85
+  },
+  "Boat Builder and Repairer": {
+   "189": 85
+  },
+  "Botanist": {
+   "189": 85
+  },
+  "Bricklayer": {
+   "189": 65,
+   "491F": 70
+  },
+  "Cabinetmaker": {
+   "189": 85
+  },
+  "Cardiologist": {
+   "189": 80,
+   "491F": 80
+  },
+  "Carpenter": {
+   "189": 65,
+   "491F": 65
+  },
+  "Carpenter and Joiner": {
+   "189": 65,
+   "491F": 95
+  },
+  "Cartographer": {
+   "189": 90
+  },
+  "Chemical Engineer": {
+   "189": 85
+  },
+  "Chemist": {
+   "189": 85
+  },
+  "Child Care Centre Manager": {
+   "189": 75
+  },
+  "Chiropractor": {
+   "189": 85
+  },
+  "Civil Engineering Draftsperson": {
+   "189": 85
+  },
+  "Civil Engineering Technician": {
+   "189": 85
+  },
+  "Clinical Psychologist": {
+   "189": 80
+  },
+  "Construction Project Manager": {
+   "189": 85
+  },
+  "Dermatologist": {
+   "189": 100
+  },
+  "Diagnostic and Interventional Radiologist": {
+   "189": 80
+  },
+  "Drainer": {
+   "189": 70
+  },
+  "Early Childhood (Pre-primary School) Teacher": {
+   "189": 85,
+   "491F": 90
+  },
+  "Economist": {
+   "189": 85
+  },
+  "Electrical Engineering Draftsperson": {
+   "189": 85
+  },
+  "Electrical Engineering Technician": {
+   "189": 85
+  },
+  "Electrician (General)": {
+   "189": 65,
+   "491F": 65
+  },
+  "Electrician (Special Class)": {
+   "189": 70
+  },
+  "Electronic Equipment Trades Worker": {
+   "189": 85
+  },
+  "Electronic Instrument Trades Worker (General)": {
+   "189": 95
+  },
+  "Electronic Instrument Trades Worker (Special Class)": {
+   "189": 95
+  },
+  "Emergency Medicine Specialist": {
+   "189": 75
+  },
+  "Engineering Manager": {
+   "189": 85
+  },
+  "Environmental Consultant": {
+   "189": 85
+  },
+  "Environmental Manager": {
+   "189": 85
+  },
+  "Environmental Research Scientist": {
+   "189": 85
+  },
+  "Environmental Scientists nec": {
+   "189": 85
+  },
+  "Fibrous Plasterer": {
+   "189": 65,
+   "491F": 65
+  },
+  "Fitter (General)": {
+   "189": 85
+  },
+  "Food Technologist": {
+   "189": 85
+  },
+  "Forester": {
+   "189": 85
+  },
+  "Gasfitter": {
+   "189": 65,
+   "491F": 80
+  },
+  "General Practitioner": {
+   "189": 75,
+   "491F": 85
+  },
+  "Geophysicist": {
+   "189": 85
+  },
+  "Glazier": {
+   "189": 65
+  },
+  "Hydrogeologist": {
+   "189": 90
+  },
+  "Intensive Care Specialist": {
+   "189": 80
+  },
+  "Joiner": {
+   "189": 65
+  },
+  "Land Economist": {
+   "189": 85
+  },
+  "Landscape Architect": {
+   "189": 85
+  },
+  "Life Scientist (General)": {
+   "189": 85
+  },
+  "Life Scientists nec": {
+   "189": 85
+  },
+  "Management Consultant": {
+   "189": 85
+  },
+  "Marine Biologist": {
+   "189": 85
+  },
+  "Materials Engineer": {
+   "189": 85
+  },
+  "Medical Diagnostic Radiographer": {
+   "189": 75,
+   "491F": 85
+  },
+  "Medical Laboratory Scientist": {
+   "189": 85
+  },
+  "Medical Oncologist": {
+   "189": 80
+  },
+  "Medical Practitioners nec": {
+   "189": 75,
+   "491F": 90
+  },
+  "Medical Radiation Therapist": {
+   "189": 75
+  },
+  "Metal Fabricator": {
+   "189": 85
+  },
+  "Metal Machinist (First Class)": {
+   "189": 95
+  },
+  "Metallurgist": {
+   "189": 85
+  },
+  "Microbiologist": {
+   "189": 85
+  },
+  "Midwife": {
+   "189": 75,
+   "491F": 75
+  },
+  "Mining Engineer (excluding Petroleum)": {
+   "189": 85
+  },
+  "Motorcycle Mechanic": {
+   "189": 85
+  },
+  "Multimedia Specialist": {
+   "189": 90
+  },
+  "Musician (Instrumental)": {
+   "189": 90
+  },
+  "Natural and Physical Science Professionals nec": {
+   "189": 85
+  },
+  "Neurologist": {
+   "189": 80
+  },
+  "Nurse Practitioner": {
+   "189": 80
+  },
+  "Obstetrician and Gynaecologist": {
+   "189": 75
+  },
+  "Occupational Therapist": {
+   "189": 75,
+   "491F": 80
+  },
+  "Ophthalmologist": {
+   "189": 80
+  },
+  "Optometrist": {
+   "189": 75,
+   "491F": 85
+  },
+  "Organisational Psychologist": {
+   "189": 80
+  },
+  "Orthopaedic Surgeon": {
+   "189": 85
+  },
+  "Osteopath": {
+   "189": 100
+  },
+  "Other Spatial Scientist": {
+   "189": 85
+  },
+  "Paediatrician": {
+   "189": 75
+  },
+  "Painting Trades Worker": {
+   "189": 70,
+   "491F": 70
+  },
+  "Pathologist": {
+   "189": 75
+  },
+  "Petroleum Engineer": {
+   "189": 85
+  },
+  "Physicist": {
+   "189": 85
+  },
+  "Physiotherapist": {
+   "189": 75,
+   "491F": 75
+  },
+  "Plumber (General)": {
+   "189": 65,
+   "491F": 70
+  },
+  "Podiatrist": {
+   "189": 75
+  },
+  "Primary Health Organisation Manager": {
+   "189": 85
+  },
+  "Psychiatrist": {
+   "189": 75
+  },
+  "Psychologists nec": {
+   "189": 75
+  },
+  "Radiation Oncologist": {
+   "491F": 85
+  },
+  "Registered Nurse (Aged Care)": {
+   "189": 75,
+   "491F": 80
+  },
+  "Registered Nurse (Child and Family Health)": {
+   "189": 75
+  },
+  "Registered Nurse (Community Health)": {
+   "189": 75,
+   "491F": 80
+  },
+  "Registered Nurse (Critical Care and Emergency)": {
+   "189": 75,
+   "491F": 75
+  },
+  "Registered Nurse (Developmental Disability)": {
+   "189": 80,
+   "491F": 80
+  },
+  "Registered Nurse (Disability and Rehabilitation)": {
+   "189": 75
+  },
+  "Registered Nurse (Medical Practice)": {
+   "189": 75,
+   "491F": 75
+  },
+  "Registered Nurse (Medical)": {
+   "189": 75,
+   "491F": 75
+  },
+  "Registered Nurse (Mental Health)": {
+   "189": 75,
+   "491F": 80
+  },
+  "Registered Nurse (Paediatrics)": {
+   "189": 75,
+   "491F": 75
+  },
+  "Registered Nurse (Perioperative)": {
+   "189": 75,
+   "491F": 80
+  },
+  "Registered Nurse (Surgical)": {
+   "189": 75,
+   "491F": 80
+  },
+  "Registered Nurses nec": {
+   "189": 75,
+   "491F": 75
+  },
+  "Roof Plumber": {
+   "189": 70
+  },
+  "Secondary School Teacher": {
+   "189": 75,
+   "491F": 85
+  },
+  "Social Worker": {
+   "189": 75,
+   "491F": 85
+  },
+  "Solicitor": {
+   "189": 85
+  },
+  "Solid Plasterer": {
+   "189": 65,
+   "491F": 65
+  },
+  "Sonographer": {
+   "189": 75
+  },
+  "Special Education Teachers nec": {
+   "189": 75
+  },
+  "Special Needs Teacher": {
+   "189": 75,
+   "491F": 90
+  },
+  "Specialist Physician (General Medicine)": {
+   "189": 80
+  },
+  "Specialist Physicians nec": {
+   "189": 85
+  },
+  "Speech Pathologist": {
+   "189": 75,
+   "491F": 85
+  },
+  "Statistician": {
+   "189": 85
+  },
+  "Stonemason": {
+   "189": 65
+  },
+  "Surgeon (General)": {
+   "189": 80
+  },
+  "Surveyor": {
+   "189": 85
+  },
+  "Telecommunications Engineer": {
+   "189": 90
+  },
+  "Telecommunications Field Engineer": {
+   "189": 90
+  },
+  "Telecommunications Network Engineer": {
+   "189": 90
+  },
+  "Telecommunications Network Planner": {
+   "189": 90
+  },
+  "Telecommunications Technical Officer or Technologist": {
+   "189": 90
+  },
+  "Tennis Coach": {
+   "189": 85
+  },
+  "Thoracic Medicine Specialist": {
+   "189": 80
+  },
+  "Urologist": {
+   "189": 80
+  },
+  "Valuer": {
+   "189": 85
+  },
+  "Vascular Surgeon": {
+   "189": 75
+  },
+  "Veterinarian": {
+   "189": 85
+  },
+  "Wall and Floor Tiler": {
+   "189": 65,
+   "491F": 75
+  },
+  "Welder (First Class)": {
+   "189": 85
+  },
+  "Welfare Centre Manager": {
+   "189": 85
+  },
+  "Zoologist": {
+   "189": 85
+  }
+ },
+ "21 August 2025": {
+  "Actuary": {
+   "189": 90
+  },
+  "Agricultural Consultant": {
+   "189": 90
+  },
+  "Agricultural Scientist": {
+   "189": 90
+  },
+  "Airconditioning and Mechanical Services Plumber": {
+   "189": 65,
+   "491F": 70
+  },
+  "Architect": {
+   "189": 90
+  },
+  "Arts Administrator or Manager": {
+   "189": 90
+  },
+  "Audiologist": {
+   "189": 80,
+   "491F": 65
+  },
+  "Barrister": {
+   "189": 95
+  },
+  "Biochemist": {
+   "189": 90
+  },
+  "Biotechnologist": {
+   "189": 90
+  },
+  "Boat Builder and Repairer": {
+   "189": 90
+  },
+  "Bricklayer": {
+   "189": 65,
+   "491F": 70
+  },
+  "Cardiologist": {
+   "189": 80,
+   "491F": 80
+  },
+  "Carpenter": {
+   "189": 65
+  },
+  "Carpenter and Joiner": {
+   "189": 65
+  },
+  "Cartographer": {
+   "189": 90
+  },
+  "Chemical Engineer": {
+   "189": 90
+  },
+  "Chemist": {
+   "189": 90
+  },
+  "Child Care Centre Manager": {
+   "189": 90
+  },
+  "Civil Engineering Draftsperson": {
+   "189": 90
+  },
+  "Civil Engineering Technician": {
+   "189": 90
+  },
+  "Clinical Psychologist": {
+   "189": 75
+  },
+  "Conservator": {
+   "189": 90
+  },
+  "Construction Project Manager": {
+   "189": 90
+  },
+  "Dermatologist": {
+   "189": 100
+  },
+  "Diagnostic and Interventional Radiologist": {
+   "189": 85
+  },
+  "Drainer": {
+   "189": 65
+  },
+  "Early Childhood (Pre-primary School) Teacher": {
+   "189": 85,
+   "491F": 80
+  },
+  "Economist": {
+   "189": 90
+  },
+  "Educational Psychologist": {
+   "189": 85
+  },
+  "Electrical Engineering Draftsperson": {
+   "189": 90
+  },
+  "Electrical Engineering Technician": {
+   "189": 90
+  },
+  "Electrician (General)": {
+   "189": 65,
+   "491F": 75
+  },
+  "Electrician (Special Class)": {
+   "189": 65
+  },
+  "Electronic Equipment Trades Worker": {
+   "189": 110
+  },
+  "Electronic Instrument Trades Worker (Special Class)": {
+   "189": 95
+  },
+  "Electronics Engineer": {
+   "189": 95
+  },
+  "Emergency Medicine Specialist": {
+   "189": 80
+  },
+  "Engineering Manager": {
+   "189": 90
+  },
+  "Environmental Consultant": {
+   "189": 90
+  },
+  "Environmental Manager": {
+   "189": 90
+  },
+  "Environmental Research Scientist": {
+   "189": 90
+  },
+  "Environmental Scientists nec": {
+   "189": 90
+  },
+  "Fibrous Plasterer": {
+   "189": 90
+  },
+  "Food Technologist": {
+   "189": 90
+  },
+  "Forester": {
+   "189": 90
+  },
+  "Gasfitter": {
+   "189": 65,
+   "491F": 80
+  },
+  "Gastroenterologist": {
+   "189": 80
+  },
+  "General Practitioner": {
+   "189": 80
+  },
+  "Geophysicist": {
+   "189": 90
+  },
+  "Glazier": {
+   "189": 65
+  },
+  "Hydrogeologist": {
+   "189": 90
+  },
+  "Intensive Care Specialist": {
+   "189": 80
+  },
+  "Joiner": {
+   "189": 65
+  },
+  "Land Economist": {
+   "189": 90
+  },
+  "Landscape Architect": {
+   "189": 90
+  },
+  "Life Scientist (General)": {
+   "189": 90
+  },
+  "Life Scientists nec": {
+   "189": 90
+  },
+  "Management Consultant": {
+   "189": 90
+  },
+  "Marine Biologist": {
+   "189": 90
+  },
+  "Materials Engineer": {
+   "189": 90
+  },
+  "Medical Diagnostic Radiographer": {
+   "189": 80,
+   "491F": 90
+  },
+  "Medical Laboratory Scientist": {
+   "189": 90
+  },
+  "Medical Practitioners nec": {
+   "189": 80
+  },
+  "Medical Radiation Therapist": {
+   "189": 80
+  },
+  "Metal Fabricator": {
+   "189": 105
+  },
+  "Metal Machinist (First Class)": {
+   "189": 85
+  },
+  "Metallurgist": {
+   "189": 90
+  },
+  "Meteorologist": {
+   "189": 95
+  },
+  "Microbiologist": {
+   "189": 90
+  },
+  "Midwife": {
+   "189": 80,
+   "491F": 75
+  },
+  "Mining Engineer (excluding Petroleum)": {
+   "189": 90
+  },
+  "Musician (Instrumental)": {
+   "189": 90
+  },
+  "Natural and Physical Science Professionals nec": {
+   "189": 90
+  },
+  "Neurologist": {
+   "189": 80
+  },
+  "Nuclear Medicine Technologist": {
+   "189": 80
+  },
+  "Nurse Practitioner": {
+   "189": 80
+  },
+  "Obstetrician and Gynaecologist": {
+   "189": 80
+  },
+  "Occupational Therapist": {
+   "189": 80
+  },
+  "Ophthalmologist": {
+   "189": 80
+  },
+  "Optometrist": {
+   "189": 80
+  },
+  "Orthopaedic Surgeon": {
+   "189": 85
+  },
+  "Osteopath": {
+   "189": 100
+  },
+  "Other Spatial Scientist": {
+   "189": 90
+  },
+  "Paediatric Surgeon": {
+   "189": 85
+  },
+  "Paediatrician": {
+   "189": 85
+  },
+  "Painting Trades Worker": {
+   "189": 70
+  },
+  "Panelbeater": {
+   "189": 90
+  },
+  "Petroleum Engineer": {
+   "189": 90
+  },
+  "Physicist": {
+   "189": 90
+  },
+  "Physiotherapist": {
+   "189": 80,
+   "491F": 80
+  },
+  "Plumber (General)": {
+   "189": 65,
+   "491F": 80
+  },
+  "Podiatrist": {
+   "189": 80
+  },
+  "Primary Health Organisation Manager": {
+   "189": 90
+  },
+  "Psychiatrist": {
+   "189": 80
+  },
+  "Psychologists nec": {
+   "189": 85
+  },
+  "Registered Nurse (Aged Care)": {
+   "189": 80,
+   "491F": 80
+  },
+  "Registered Nurse (Child and Family Health)": {
+   "189": 80
+  },
+  "Registered Nurse (Community Health)": {
+   "189": 80
+  },
+  "Registered Nurse (Critical Care and Emergency)": {
+   "189": 80,
+   "491F": 65
+  },
+  "Registered Nurse (Developmental Disability)": {
+   "189": 80
+  },
+  "Registered Nurse (Disability and Rehabilitation)": {
+   "189": 80
+  },
+  "Registered Nurse (Medical Practice)": {
+   "189": 80
+  },
+  "Registered Nurse (Medical)": {
+   "189": 80,
+   "491F": 65
+  },
+  "Registered Nurse (Mental Health)": {
+   "189": 80,
+   "491F": 90
+  },
+  "Registered Nurse (Paediatrics)": {
+   "189": 80,
+   "491F": 85
+  },
+  "Registered Nurse (Perioperative)": {
+   "189": 80,
+   "491F": 85
+  },
+  "Registered Nurse (Surgical)": {
+   "189": 80,
+   "491F": 80
+  },
+  "Registered Nurses nec": {
+   "189": 80
+  },
+  "Roof Plumber": {
+   "189": 65
+  },
+  "Secondary School Teacher": {
+   "189": 85,
+   "491F": 80
+  },
+  "Social Worker": {
+   "189": 85,
+   "491F": 80
+  },
+  "Solicitor": {
+   "189": 90
+  },
+  "Solid Plasterer": {
+   "189": 65
+  },
+  "Sonographer": {
+   "189": 80
+  },
+  "Special Needs Teacher": {
+   "189": 85,
+   "491F": 80
+  },
+  "Specialist Physician (General Medicine)": {
+   "189": 80
+  },
+  "Specialist Physicians nec": {
+   "189": 80
+  },
+  "Speech Pathologist": {
+   "189": 80,
+   "491F": 65
+  },
+  "Statistician": {
+   "189": 90
+  },
+  "Stonemason": {
+   "189": 65
+  },
+  "Surveyor": {
+   "189": 90
+  },
+  "Tennis Coach": {
+   "189": 95
+  },
+  "Thoracic Medicine Specialist": {
+   "189": 80
+  },
+  "University Lecturer": {
+   "189": 85,
+   "491F": 80
+  },
+  "Urologist": {
+   "189": 80
+  },
+  "Valuer": {
+   "189": 90
+  },
+  "Veterinarian": {
+   "189": 90
+  },
+  "Wall and Floor Tiler": {
+   "189": 65,
+   "491F": 75
+  },
+  "Welder (First Class)": {
+   "189": 90
+  },
+  "Zoologist": {
+   "189": 90
+  }
+ },
+ "7 November 2024": {
+  "Accountant (General)": {
+   "189": 95
+  },
+  "Actuary": {
+   "189": 85
+  },
+  "Aeronautical Engineer": {
+   "189": 85
+  },
+  "Agricultural Consultant": {
+   "189": 85
+  },
+  "Agricultural Engineer": {
+   "189": 90
+  },
+  "Agricultural Scientist": {
+   "189": 90
+  },
+  "Airconditioning and Mechanical Services Plumber": {
+   "189": 70
+  },
+  "Analyst Programmer": {
+   "189": 85
+  },
+  "Architect": {
+   "189": 70
+  },
+  "Arts Administrator or Manager": {
+   "189": 90
+  },
+  "Audiologist": {
+   "189": 75
+  },
+  "Biochemist": {
+   "189": 90
+  },
+  "Biomedical Engineer": {
+   "189": 85
+  },
+  "Biotechnologist": {
+   "189": 85
+  },
+  "Boat Builder and Repairer": {
+   "189": 90
+  },
+  "Bricklayer": {
+   "189": 65
+  },
+  "Cabinetmaker": {
+   "189": 65
+  },
+  "Cardiothoracic Surgeon": {
+   "189": 85
+  },
+  "Carpenter": {
+   "189": 65
+  },
+  "Carpenter and Joiner": {
+   "189": 65
+  },
+  "Chef": {
+   "189": 85
+  },
+  "Chemical Engineer": {
+   "189": 85
+  },
+  "Chemist": {
+   "189": 90
+  },
+  "Child Care Centre Manager": {
+   "189": 75
+  },
+  "Chiropractor": {
+   "189": 75
+  },
+  "Civil Engineer": {
+   "189": 85
+  },
+  "Civil Engineering Draftsperson": {
+   "189": 70
+  },
+  "Civil Engineering Technician": {
+   "189": 70
+  },
+  "Clinical Psychologist": {
+   "189": 75
+  },
+  "Computer Network and Systems Engineer": {
+   "189": 95
+  },
+  "Construction Project Manager": {
+   "189": 70
+  },
+  "Dancer or Choreographer": {
+   "189": 90
+  },
+  "Dermatologist": {
+   "189": 75
+  },
+  "Developer Programmer": {
+   "189": 95
+  },
+  "Diagnostic and Interventional Radiologist": {
+   "189": 80
+  },
+  "Diesel Motor Mechanic": {
+   "189": 95
+  },
+  "Early Childhood (Pre-primary School) Teacher": {
+   "189": 70
+  },
+  "Economist": {
+   "189": 90
+  },
+  "Educational Psychologist": {
+   "189": 75
+  },
+  "Electrical Engineer": {
+   "189": 85
+  },
+  "Electrical Engineering Draftsperson": {
+   "189": 90
+  },
+  "Electrical Engineering Technician": {
+   "189": 90
+  },
+  "Electrician (General)": {
+   "189": 65
+  },
+  "Electronic Instrument Trades Worker (Special Class)": {
+   "189": 90
+  },
+  "Electronics Engineer": {
+   "189": 95
+  },
+  "Emergency Medicine Specialist": {
+   "189": 75
+  },
+  "Engineering Manager": {
+   "189": 90
+  },
+  "Engineering Professionals nec": {
+   "189": 85
+  },
+  "Engineering Technologist": {
+   "189": 85
+  },
+  "Environmental Consultant": {
+   "189": 90
+  },
+  "Environmental Engineer": {
+   "189": 85
+  },
+  "Environmental Manager": {
+   "189": 90
+  },
+  "Environmental Research Scientist": {
+   "189": 90
+  },
+  "Environmental Scientists nec": {
+   "189": 90
+  },
+  "External Auditor": {
+   "189": 85
+  },
+  "Fibrous Plasterer": {
+   "189": 65
+  },
+  "Food Technologist": {
+   "189": 90
+  },
+  "Forester": {
+   "189": 90
+  },
+  "General Practitioner": {
+   "189": 75
+  },
+  "Geophysicist": {
+   "189": 90
+  },
+  "Geotechnical Engineer": {
+   "189": 70
+  },
+  "Hydrogeologist": {
+   "189": 90
+  },
+  "ICT Business Analyst": {
+   "189": 95
+  },
+  "ICT Security Specialist": {
+   "189": 95
+  },
+  "Industrial Engineer": {
+   "189": 85
+  },
+  "Intensive Care Specialist": {
+   "189": 75
+  },
+  "Internal Auditor": {
+   "189": 90
+  },
+  "Landscape Architect": {
+   "189": 70
+  },
+  "Life Scientist (General)": {
+   "189": 90
+  },
+  "Life Scientists nec": {
+   "189": 90
+  },
+  "Lift Mechanic": {
+   "189": 65
+  },
+  "Management Accountant": {
+   "189": 95
+  },
+  "Management Consultant": {
+   "189": 85
+  },
+  "Marine Biologist": {
+   "189": 90
+  },
+  "Materials Engineer": {
+   "189": 85
+  },
+  "Mechanical Engineer": {
+   "189": 85
+  },
+  "Medical Diagnostic Radiographer": {
+   "189": 75
+  },
+  "Medical Laboratory Scientist": {
+   "189": 75
+  },
+  "Medical Practitioners nec": {
+   "189": 75
+  },
+  "Medical Radiation Therapist": {
+   "189": 75
+  },
+  "Metal Fabricator": {
+   "189": 75
+  },
+  "Metal Machinist (First Class)": {
+   "189": 90
+  },
+  "Metallurgist": {
+   "189": 90
+  },
+  "Meteorologist": {
+   "189": 90
+  },
+  "Microbiologist": {
+   "189": 90
+  },
+  "Midwife": {
+   "189": 70
+  },
+  "Mining Engineer (excluding Petroleum)": {
+   "189": 90
+  },
+  "Motor Mechanic (General)": {
+   "189": 85
+  },
+  "Multimedia Specialist": {
+   "189": 85
+  },
+  "Music Director": {
+   "189": 90
+  },
+  "Musician (Instrumental)": {
+   "189": 90
+  },
+  "Natural and Physical Science Professionals nec": {
+   "189": 90
+  },
+  "Naval Architect": {
+   "189": 90
+  },
+  "Neurologist": {
+   "189": 75
+  },
+  "Nuclear Medicine Technologist": {
+   "189": 75
+  },
+  "Nurse Practitioner": {
+   "189": 80
+  },
+  "Nursing Clinical Director": {
+   "189": 115
+  },
+  "Obstetrician and Gynaecologist": {
+   "189": 90
+  },
+  "Occupational Therapist": {
+   "189": 75
+  },
+  "Optometrist": {
+   "189": 75
+  },
+  "Orthopaedic Surgeon": {
+   "189": 75
+  },
+  "Orthotist or Prosthetist": {
+   "189": 75
+  },
+  "Osteopath": {
+   "189": 75
+  },
+  "Other Spatial Scientist": {
+   "189": 90
+  },
+  "Paediatrician": {
+   "189": 75
+  },
+  "Painting Trades Worker": {
+   "189": 65
+  },
+  "Pathologist": {
+   "189": 75
+  },
+  "Petroleum Engineer": {
+   "189": 85
+  },
+  "Physicist": {
+   "189": 90
+  },
+  "Physiotherapist": {
+   "189": 75
+  },
+  "Plumber (General)": {
+   "189": 65
+  },
+  "Podiatrist": {
+   "189": 75
+  },
+  "Primary Health Organisation Manager": {
+   "189": 95
+  },
+  "Production or Plant Engineer": {
+   "189": 85
+  },
+  "Psychiatrist": {
+   "189": 75
+  },
+  "Psychologists nec": {
+   "189": 75
+  },
+  "Quantity Surveyor": {
+   "189": 70
+  },
+  "Registered Nurse (Aged Care)": {
+   "189": 70
+  },
+  "Registered Nurse (Child and Family Health)": {
+   "189": 75
+  },
+  "Registered Nurse (Community Health)": {
+   "189": 75
+  },
+  "Registered Nurse (Critical Care and Emergency)": {
+   "189": 70
+  },
+  "Registered Nurse (Developmental Disability)": {
+   "189": 75
+  },
+  "Registered Nurse (Disability and Rehabilitation)": {
+   "189": 75
+  },
+  "Registered Nurse (Medical Practice)": {
+   "189": 75
+  },
+  "Registered Nurse (Medical)": {
+   "189": 70
+  },
+  "Registered Nurse (Mental Health)": {
+   "189": 75
+  },
+  "Registered Nurse (Paediatrics)": {
+   "189": 70
+  },
+  "Registered Nurse (Perioperative)": {
+   "189": 75
+  },
+  "Registered Nurse (Surgical)": {
+   "189": 75
+  },
+  "Registered Nurses nec": {
+   "189": 70
+  },
+  "Secondary School Teacher": {
+   "189": 70
+  },
+  "Sheetmetal Trades Worker": {
+   "189": 70
+  },
+  "Social Worker": {
+   "189": 70
+  },
+  "Software and Applications Programmers nec": {
+   "189": 85
+  },
+  "Software Engineer": {
+   "189": 95
+  },
+  "Solicitor": {
+   "189": 85
+  },
+  "Solid Plasterer": {
+   "189": 70
+  },
+  "Sonographer": {
+   "189": 75
+  },
+  "Special Education Teachers nec": {
+   "189": 75
+  },
+  "Special Needs Teacher": {
+   "189": 70
+  },
+  "Specialist Physician (General Medicine)": {
+   "189": 75
+  },
+  "Specialist Physicians nec": {
+   "189": 75
+  },
+  "Speech Pathologist": {
+   "189": 75
+  },
+  "Statistician": {
+   "189": 90
+  },
+  "Structural Engineer": {
+   "189": 70
+  },
+  "Surveyor": {
+   "189": 90
+  },
+  "Systems Analyst": {
+   "189": 95
+  },
+  "Taxation Accountant": {
+   "189": 85
+  },
+  "Telecommunications Engineer": {
+   "189": 85
+  },
+  "Telecommunications Field Engineer": {
+   "189": 85
+  },
+  "Telecommunications Network Engineer": {
+   "189": 85
+  },
+  "Telecommunications Network Planner": {
+   "189": 90
+  },
+  "Telecommunications Technical Officer or Technologist": {
+   "189": 90
+  },
+  "Thoracic Medicine Specialist": {
+   "189": 75
+  },
+  "Transport Engineer": {
+   "189": 70
+  },
+  "University Lecturer": {
+   "189": 90
+  },
+  "Valuer": {
+   "189": 90
+  },
+  "Veterinarian": {
+   "189": 85
+  },
+  "Wall and Floor Tiler": {
+   "189": 65
+  },
+  "Welder (First Class)": {
+   "189": 70
+  },
+  "Zoologist": {
+   "189": 90
+  }
+ },
+ "5 September 2024": {
+  "Accountant (General)": {
+   "189": 95
+  },
+  "Actuary": {
+   "189": 90
+  },
+  "Aeronautical Engineer": {
+   "189": 90
+  },
+  "Agricultural Consultant": {
+   "189": 95
+  },
+  "Agricultural Engineer": {
+   "189": 95
+  },
+  "Agricultural Scientist": {
+   "189": 95
+  },
+  "Airconditioning and Mechanical Services Plumber": {
+   "189": 65
+  },
+  "Analyst Programmer": {
+   "189": 90
+  },
+  "Architect": {
+   "189": 75
+  },
+  "Audiologist": {
+   "189": 75
+  },
+  "Biochemist": {
+   "189": 95
+  },
+  "Biomedical Engineer": {
+   "189": 90
+  },
+  "Biotechnologist": {
+   "189": 90
+  },
+  "Bricklayer": {
+   "189": 65
+  },
+  "Cabinetmaker": {
+   "189": 65
+  },
+  "Cardiologist": {
+   "189": 80
+  },
+  "Cardiothoracic Surgeon": {
+   "189": 85
+  },
+  "Carpenter": {
+   "189": 65
+  },
+  "Carpenter and Joiner": {
+   "189": 65
+  },
+  "Chef": {
+   "189": 90
+  },
+  "Chemical Engineer": {
+   "189": 90
+  },
+  "Chemist": {
+   "189": 90
+  },
+  "Child Care Centre Manager": {
+   "189": 80
+  },
+  "Chiropractor": {
+   "189": 80
+  },
+  "Civil Engineer": {
+   "189": 90
+  },
+  "Civil Engineering Draftsperson": {
+   "189": 75
+  },
+  "Civil Engineering Technician": {
+   "189": 75
+  },
+  "Clinical Psychologist": {
+   "189": 85
+  },
+  "Computer Network and Systems Engineer": {
+   "189": 100
+  },
+  "Construction Project Manager": {
+   "189": 75
+  },
+  "Developer Programmer": {
+   "189": 100
+  },
+  "Diagnostic and Interventional Radiologist": {
+   "189": 80
+  },
+  "Diesel Motor Mechanic": {
+   "189": 90
+  },
+  "Drainer": {
+   "189": 65
+  },
+  "Early Childhood (Pre-primary School) Teacher": {
+   "189": 75
+  },
+  "Economist": {
+   "189": 90
+  },
+  "Electrical Engineer": {
+   "189": 90
+  },
+  "Electrician (General)": {
+   "189": 65
+  },
+  "Electrician (Special Class)": {
+   "189": 70
+  },
+  "Electronics Engineer": {
+   "189": 90
+  },
+  "Emergency Medicine Specialist": {
+   "189": 80
+  },
+  "Engineering Manager": {
+   "189": 95
+  },
+  "Engineering Professionals nec": {
+   "189": 90
+  },
+  "Engineering Technologist": {
+   "189": 90
+  },
+  "Environmental Consultant": {
+   "189": 90
+  },
+  "Environmental Engineer": {
+   "189": 95
+  },
+  "Environmental Manager": {
+   "189": 95
+  },
+  "Environmental Research Scientist": {
+   "189": 95
+  },
+  "External Auditor": {
+   "189": 90
+  },
+  "Fibrous Plasterer": {
+   "189": 65
+  },
+  "Food Technologist": {
+   "189": 90
+  },
+  "Gasfitter": {
+   "189": 65
+  },
+  "Gastroenterologist": {
+   "189": 85
+  },
+  "General Practitioner": {
+   "189": 75
+  },
+  "Geophysicist": {
+   "189": 100
+  },
+  "Geotechnical Engineer": {
+   "189": 75
+  },
+  "Glazier": {
+   "189": 65
+  },
+  "ICT Business Analyst": {
+   "189": 95
+  },
+  "ICT Security Specialist": {
+   "189": 95
+  },
+  "Industrial Engineer": {
+   "189": 90
+  },
+  "Intensive Care Specialist": {
+   "189": 80
+  },
+  "Internal Auditor": {
+   "189": 95
+  },
+  "Joiner": {
+   "189": 65
+  },
+  "Landscape Architect": {
+   "189": 75
+  },
+  "Life Scientist (General)": {
+   "189": 90
+  },
+  "Life Scientists nec": {
+   "189": 95
+  },
+  "Lift Mechanic": {
+   "189": 65
+  },
+  "Management Accountant": {
+   "189": 95
+  },
+  "Management Consultant": {
+   "189": 90
+  },
+  "Marine Biologist": {
+   "189": 95
+  },
+  "Materials Engineer": {
+   "189": 90
+  },
+  "Mechanical Engineer": {
+   "189": 90
+  },
+  "Medical Diagnostic Radiographer": {
+   "189": 75
+  },
+  "Medical Laboratory Scientist": {
+   "189": 75
+  },
+  "Medical Practitioners nec": {
+   "189": 75
+  },
+  "Metal Fabricator": {
+   "189": 75
+  },
+  "Microbiologist": {
+   "189": 90
+  },
+  "Midwife": {
+   "189": 75
+  },
+  "Mining Engineer (excluding Petroleum)": {
+   "189": 105
+  },
+  "Motor Mechanic (General)": {
+   "189": 90
+  },
+  "Multimedia Specialist": {
+   "189": 90
+  },
+  "Naval Architect": {
+   "189": 95
+  },
+  "Nuclear Medicine Technologist": {
+   "189": 80
+  },
+  "Nurse Practitioner": {
+   "189": 85
+  },
+  "Nursing Clinical Director": {
+   "189": 115
+  },
+  "Obstetrician and Gynaecologist": {
+   "189": 90
+  },
+  "Occupational Therapist": {
+   "189": 75
+  },
+  "Ophthalmologist": {
+   "189": 85
+  },
+  "Optometrist": {
+   "189": 80
+  },
+  "Orthotist or Prosthetist": {
+   "189": 80
+  },
+  "Other Spatial Scientist": {
+   "189": 100
+  },
+  "Paediatrician": {
+   "189": 80
+  },
+  "Painting Trades Worker": {
+   "189": 65
+  },
+  "Pathologist": {
+   "189": 85
+  },
+  "Petroleum Engineer": {
+   "189": 95
+  },
+  "Physicist": {
+   "189": 95
+  },
+  "Physiotherapist": {
+   "189": 75
+  },
+  "Plumber (General)": {
+   "189": 65
+  },
+  "Podiatrist": {
+   "189": 80
+  },
+  "Primary Health Organisation Manager": {
+   "189": 95
+  },
+  "Production or Plant Engineer": {
+   "189": 90
+  },
+  "Psychiatrist": {
+   "189": 80
+  },
+  "Psychologists nec": {
+   "189": 80
+  },
+  "Quantity Surveyor": {
+   "189": 75
+  },
+  "Registered Nurse (Aged Care)": {
+   "189": 75
+  },
+  "Registered Nurse (Child and Family Health)": {
+   "189": 80
+  },
+  "Registered Nurse (Community Health)": {
+   "189": 80
+  },
+  "Registered Nurse (Critical Care and Emergency)": {
+   "189": 75
+  },
+  "Registered Nurse (Disability and Rehabilitation)": {
+   "189": 75
+  },
+  "Registered Nurse (Medical Practice)": {
+   "189": 75
+  },
+  "Registered Nurse (Medical)": {
+   "189": 75
+  },
+  "Registered Nurse (Mental Health)": {
+   "189": 75
+  },
+  "Registered Nurse (Paediatrics)": {
+   "189": 80
+  },
+  "Registered Nurse (Perioperative)": {
+   "189": 75
+  },
+  "Registered Nurse (Surgical)": {
+   "189": 75
+  },
+  "Registered Nurses nec": {
+   "189": 75
+  },
+  "Roof Plumber": {
+   "189": 65
+  },
+  "Secondary School Teacher": {
+   "189": 75
+  },
+  "Sheetmetal Trades Worker": {
+   "189": 75
+  },
+  "Shipwright": {
+   "189": 105
+  },
+  "Social Worker": {
+   "189": 75
+  },
+  "Software and Applications Programmers nec": {
+   "189": 90
+  },
+  "Software Engineer": {
+   "189": 100
+  },
+  "Solicitor": {
+   "189": 90
+  },
+  "Solid Plasterer": {
+   "189": 65
+  },
+  "Sonographer": {
+   "189": 80
+  },
+  "Special Education Teachers nec": {
+   "189": 80
+  },
+  "Special Needs Teacher": {
+   "189": 80
+  },
+  "Specialist Physician (General Medicine)": {
+   "189": 80
+  },
+  "Specialist Physicians nec": {
+   "189": 80
+  },
+  "Speech Pathologist": {
+   "189": 80
+  },
+  "Statistician": {
+   "189": 90
+  },
+  "Stonemason": {
+   "189": 70
+  },
+  "Structural Engineer": {
+   "189": 75
+  },
+  "Surgeon (General)": {
+   "189": 80
+  },
+  "Surveyor": {
+   "189": 95
+  },
+  "Systems Analyst": {
+   "189": 95
+  },
+  "Taxation Accountant": {
+   "189": 90
+  },
+  "Telecommunications Engineer": {
+   "189": 90
+  },
+  "Telecommunications Field Engineer": {
+   "189": 95
+  },
+  "Telecommunications Network Engineer": {
+   "189": 90
+  },
+  "Transport Engineer": {
+   "189": 75
+  },
+  "University Lecturer": {
+   "189": 90
+  },
+  "Urologist": {
+   "189": 80
+  },
+  "Valuer": {
+   "189": 95
+  },
+  "Veterinarian": {
+   "189": 95
+  },
+  "Wall and Floor Tiler": {
+   "189": 65
+  },
+  "Welder (First Class)": {
+   "189": 75
+  },
+  "Zoologist": {
+   "189": 90
+  }
+ },
+ "13 June 2024": {
+  "Accountant (General)": {
+   "189": 100
+  },
+  "Actuary": {
+   "189": 95
+  },
+  "Aeronautical Engineer": {
+   "189": 95
+  },
+  "Agricultural Consultant": {
+   "189": 95
+  },
+  "Agricultural Engineer": {
+   "189": 95
+  },
+  "Agricultural Scientist": {
+   "189": 95
+  },
+  "Airconditioning and Mechanical Services Plumber": {
+   "189": 65
+  },
+  "Analyst Programmer": {
+   "189": 95
+  },
+  "Architect": {
+   "189": 85
+  },
+  "Audiologist": {
+   "189": 85
+  },
+  "Biomedical Engineer": {
+   "189": 95
+  },
+  "Biotechnologist": {
+   "189": 95
+  },
+  "Bricklayer": {
+   "189": 65
+  },
+  "Cabinetmaker": {
+   "189": 65
+  },
+  "Carpenter": {
+   "189": 65
+  },
+  "Carpenter and Joiner": {
+   "189": 65
+  },
+  "Chef": {
+   "189": 95
+  },
+  "Chemical Engineer": {
+   "189": 95
+  },
+  "Chemist": {
+   "189": 95
+  },
+  "Child Care Centre Manager": {
+   "189": 85
+  },
+  "Chiropractor": {
+   "189": 85
+  },
+  "Civil Engineer": {
+   "189": 90
+  },
+  "Civil Engineering Draftsperson": {
+   "189": 85
+  },
+  "Civil Engineering Technician": {
+   "189": 85
+  },
+  "Clinical Psychologist": {
+   "189": 85
+  },
+  "Computer Network and Systems Engineer": {
+   "189": 100
+  },
+  "Construction Project Manager": {
+   "189": 85
+  },
+  "Dancer or Choreographer": {
+   "189": 95
+  },
+  "Developer Programmer": {
+   "189": 100
+  },
+  "Diagnostic and Interventional Radiologist": {
+   "189": 85
+  },
+  "Drainer": {
+   "189": 65
+  },
+  "Early Childhood (Pre-primary School) Teacher": {
+   "189": 85
+  },
+  "Economist": {
+   "189": 95
+  },
+  "Electrical Engineer": {
+   "189": 90
+  },
+  "Electrician (General)": {
+   "189": 65
+  },
+  "Electrician (Special Class)": {
+   "189": 70
+  },
+  "Electronics Engineer": {
+   "189": 95
+  },
+  "Emergency Medicine Specialist": {
+   "189": 85
+  },
+  "Endocrinologist": {
+   "189": 95
+  },
+  "Engineering Manager": {
+   "189": 95
+  },
+  "Engineering Professionals nec": {
+   "189": 95
+  },
+  "Engineering Technologist": {
+   "189": 95
+  },
+  "Environmental Consultant": {
+   "189": 95
+  },
+  "Environmental Engineer": {
+   "189": 95
+  },
+  "Environmental Research Scientist": {
+   "189": 95
+  },
+  "External Auditor": {
+   "189": 95
+  },
+  "Fibrous Plasterer": {
+   "189": 65
+  },
+  "Food Technologist": {
+   "189": 95
+  },
+  "Forester": {
+   "189": 95
+  },
+  "Gasfitter": {
+   "189": 65
+  },
+  "General Practitioner": {
+   "189": 85
+  },
+  "Geophysicist": {
+   "189": 95
+  },
+  "Geotechnical Engineer": {
+   "189": 85
+  },
+  "Glazier": {
+   "189": 65
+  },
+  "ICT Business Analyst": {
+   "189": 100
+  },
+  "ICT Security Specialist": {
+   "189": 100
+  },
+  "Industrial Engineer": {
+   "189": 95
+  },
+  "Internal Auditor": {
+   "189": 95
+  },
+  "Joiner": {
+   "189": 65
+  },
+  "Land Economist": {
+   "189": 95
+  },
+  "Landscape Architect": {
+   "189": 85
+  },
+  "Life Scientist (General)": {
+   "189": 95
+  },
+  "Life Scientists nec": {
+   "189": 95
+  },
+  "Lift Mechanic": {
+   "189": 65
+  },
+  "Management Accountant": {
+   "189": 100
+  },
+  "Management Consultant": {
+   "189": 95
+  },
+  "Marine Biologist": {
+   "189": 95
+  },
+  "Materials Engineer": {
+   "189": 95
+  },
+  "Mechanical Engineer": {
+   "189": 90
+  },
+  "Medical Diagnostic Radiographer": {
+   "189": 85
+  },
+  "Medical Laboratory Scientist": {
+   "189": 85
+  },
+  "Medical Oncologist": {
+   "189": 65
+  },
+  "Medical Practitioners nec": {
+   "189": 65
+  },
+  "Metal Fabricator": {
+   "189": 85
+  },
+  "Metallurgist": {
+   "189": 95
+  },
+  "Microbiologist": {
+   "189": 95
+  },
+  "Midwife": {
+   "189": 85
+  },
+  "Mining Engineer (excluding Petroleum)": {
+   "189": 95
+  },
+  "Motor Mechanic (General)": {
+   "189": 95
+  },
+  "Multimedia Specialist": {
+   "189": 95
+  },
+  "Naval Architect": {
+   "189": 100
+  },
+  "Obstetrician and Gynaecologist": {
+   "189": 65
+  },
+  "Occupational Therapist": {
+   "189": 65
+  },
+  "Other Spatial Scientist": {
+   "189": 95
+  },
+  "Paediatrician": {
+   "189": 85
+  },
+  "Painting Trades Worker": {
+   "189": 65
+  },
+  "Pathologist": {
+   "189": 85
+  },
+  "Petroleum Engineer": {
+   "189": 95
+  },
+  "Physicist": {
+   "189": 95
+  },
+  "Physiotherapist": {
+   "189": 85
+  },
+  "Plumber (General)": {
+   "189": 65
+  },
+  "Production or Plant Engineer": {
+   "189": 90
+  },
+  "Psychiatrist": {
+   "189": 85
+  },
+  "Psychologists nec": {
+   "189": 85
+  },
+  "Quantity Surveyor": {
+   "189": 85
+  },
+  "Registered Nurse (Aged Care)": {
+   "189": 85
+  },
+  "Registered Nurse (Child and Family Health)": {
+   "189": 85
+  },
+  "Registered Nurse (Community Health)": {
+   "189": 90
+  },
+  "Registered Nurse (Critical Care and Emergency)": {
+   "189": 85
+  },
+  "Registered Nurse (Medical Practice)": {
+   "189": 85
+  },
+  "Registered Nurse (Medical)": {
+   "189": 85
+  },
+  "Registered Nurse (Mental Health)": {
+   "189": 85
+  },
+  "Registered Nurse (Paediatrics)": {
+   "189": 85
+  },
+  "Registered Nurse (Perioperative)": {
+   "189": 85
+  },
+  "Registered Nurse (Surgical)": {
+   "189": 85
+  },
+  "Registered Nurses nec": {
+   "189": 85
+  },
+  "Roof Plumber": {
+   "189": 65
+  },
+  "Secondary School Teacher": {
+   "189": 85
+  },
+  "Sheetmetal Trades Worker": {
+   "189": 85
+  },
+  "Shipwright": {
+   "189": 105
+  },
+  "Social Worker": {
+   "189": 85
+  },
+  "Software and Applications Programmers nec": {
+   "189": 95
+  },
+  "Software Engineer": {
+   "189": 100
+  },
+  "Solicitor": {
+   "189": 95
+  },
+  "Solid Plasterer": {
+   "189": 65
+  },
+  "Special Needs Teacher": {
+   "189": 85
+  },
+  "Specialist Physician (General Medicine)": {
+   "189": 85
+  },
+  "Speech Pathologist": {
+   "189": 85
+  },
+  "Statistician": {
+   "189": 95
+  },
+  "Stonemason": {
+   "189": 65
+  },
+  "Structural Engineer": {
+   "189": 85
+  },
+  "Surveyor": {
+   "189": 95
+  },
+  "Systems Analyst": {
+   "189": 100
+  },
+  "Taxation Accountant": {
+   "189": 95
+  },
+  "Telecommunications Engineer": {
+   "189": 95
+  },
+  "Telecommunications Field Engineer": {
+   "189": 100
+  },
+  "Telecommunications Network Engineer": {
+   "189": 95
+  },
+  "Telecommunications Network Planner": {
+   "189": 90
+  },
+  "Transport Engineer": {
+   "189": 85
+  },
+  "University Lecturer": {
+   "189": 95
+  },
+  "Valuer": {
+   "189": 95
+  },
+  "Veterinarian": {
+   "189": 95
+  },
+  "Wall and Floor Tiler": {
+   "189": 65
+  },
+  "Welder (First Class)": {
+   "189": 85
+  },
+  "Zoologist": {
+   "189": 95
+  }
+ },
+ "18 December 2023": {
+  "Audiologist": {
+   "189": 65,
+   "491F": 70
+  },
+  "Child Care Centre Manager": {
+   "189": 65
+  },
+  "Chiropractor": {
+   "189": 65
+  },
+  "Clinical Haematologist": {
+   "189": 65
+  },
+  "Clinical Psychologist": {
+   "189": 70,
+   "491F": 90
+  },
+  "Dermatologist": {
+   "189": 80
+  },
+  "Diagnostic and Interventional Radiologist": {
+   "189": 65
+  },
+  "Early Childhood (Pre-primary School) Teacher": {
+   "189": 65,
+   "491F": 65
+  },
+  "Educational Psychologist": {
+   "189": 70
+  },
+  "Emergency Medicine Specialist": {
+   "189": 65
+  },
+  "Endocrinologist": {
+   "189": 95
+  },
+  "General Practitioner": {
+   "189": 65
+  },
+  "Intensive Care Specialist": {
+   "189": 65
+  },
+  "Medical Diagnostic Radiographer": {
+   "189": 65,
+   "491F": 65
+  },
+  "Medical Laboratory Scientist": {
+   "189": 65,
+   "491F": 75
+  },
+  "Medical Oncologist": {
+   "189": 65
+  },
+  "Medical Practitioners nec": {
+   "189": 65,
+   "491F": 75
+  },
+  "Medical Radiation Therapist": {
+   "189": 65
+  },
+  "Midwife": {
+   "189": 65,
+   "491F": 70
+  },
+  "Neurosurgeon": {
+   "189": 80
+  },
+  "Nuclear Medicine Technologist": {
+   "189": 65
+  },
+  "Nurse Practitioner": {
+   "189": 65
+  },
+  "Obstetrician and Gynaecologist": {
+   "189": 65
+  },
+  "Occupational Therapist": {
+   "189": 65,
+   "491F": 70
+  },
+  "Ophthalmologist": {
+   "189": 80
+  },
+  "Optometrist": {
+   "189": 65
+  },
+  "Orthopaedic Surgeon": {
+   "189": 65
+  },
+  "Orthotist or Prosthetist": {
+   "189": 65
+  },
+  "Osteopath": {
+   "189": 65
+  },
+  "Paediatrician": {
+   "189": 65
+  },
+  "Pathologist": {
+   "189": 80
+  },
+  "Physiotherapist": {
+   "189": 65,
+   "491F": 65
+  },
+  "Plastic and Reconstructive Surgeon": {
+   "189": 70
+  },
+  "Podiatrist": {
+   "189": 65
+  },
+  "Psychiatrist": {
+   "189": 65
+  },
+  "Psychologists nec": {
+   "189": 65,
+   "491F": 65
+  },
+  "Registered Nurse (Aged Care)": {
+   "189": 65,
+   "491F": 65
+  },
+  "Registered Nurse (Child and Family Health)": {
+   "189": 65
+  },
+  "Registered Nurse (Community Health)": {
+   "189": 65
+  },
+  "Registered Nurse (Critical Care and Emergency)": {
+   "189": 65,
+   "491F": 65
+  },
+  "Registered Nurse (Developmental Disability)": {
+   "189": 70
+  },
+  "Registered Nurse (Disability and Rehabilitation)": {
+   "189": 65,
+   "491F": 90
+  },
+  "Registered Nurse (Medical Practice)": {
+   "189": 65
+  },
+  "Registered Nurse (Medical)": {
+   "189": 65,
+   "491F": 65
+  },
+  "Registered Nurse (Mental Health)": {
+   "189": 65
+  },
+  "Registered Nurse (Paediatrics)": {
+   "189": 65,
+   "491F": 85
+  },
+  "Registered Nurse (Perioperative)": {
+   "189": 65
+  },
+  "Registered Nurse (Surgical)": {
+   "189": 65
+  },
+  "Registered Nurses nec": {
+   "189": 65,
+   "491F": 65
+  },
+  "Secondary School Teacher": {
+   "189": 65,
+   "491F": 70
+  },
+  "Social Worker": {
+   "189": 65,
+   "491F": 70
+  },
+  "Sonographer": {
+   "189": 65
+  },
+  "Special Education Teachers nec": {
+   "189": 65
+  },
+  "Special Needs Teacher": {
+   "189": 65
+  },
+  "Specialist Physician (General Medicine)": {
+   "189": 65
+  },
+  "Specialist Physicians nec": {
+   "189": 65
+  },
+  "Speech Pathologist": {
+   "189": 65,
+   "491F": 85
+  },
+  "Surgeon (General)": {
+   "189": 80
+  }
+ }
+}

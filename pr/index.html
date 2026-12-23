@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>澳洲 PR 路径与职业评估 | 睿澳升学</title>
+<link rel="stylesheet" href="../home.css?v=opal9">
+<link rel="stylesheet" href="planner.css?v=records1">
+<link rel="icon" href="../assets/favicon.png">
+<script type="module" src="planner.js?v=records1"></script>
+<link rel="stylesheet" href="finder.css?v=intake1">
+<script type="module" src="finder.js?v=records1"></script>
+</head>
+<body id="top" class="planner">
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/reward-school-logo.png" alt="" width="48" height="48"><span>睿澳升学<small>Reward School</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="/#visa">签证申请</a>
+      <a href="/pr/#upload">PR 路径评估</a>
+      <a href="/pr/#find">找职业</a>
+      <a href="/#study">大学申请</a>
+      <a href="/#graduate">毕业后规划</a>
+      <a href="/migration/">移民法研读室 ↗</a>
+      <a class="button" href="/#contact">预约咨询 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap" id="finder">
+  <div class="tool-banner"><div class="tool-top"><div><p class="label">Reward School　/　Migration</p><h1>澳洲 PR 路径评估</h1></div><small id="snapshot">正在核对职业数据…</small></div>
+  <nav class="tabs" aria-label="评估工具">
+    <a href="#upload"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3M7 8l5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> 上传资料评估</a>
+    <a href="#find"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg> 找职业</a>
+    <a href="#assess"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg> 个人条件核对</a>
+  </nav>
+  <button id="restartFind" class="quiet" type="button" hidden disabled title="清空搜索、筛选和比较，保留已上传的资料"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.9 8"/></svg>清理重来</button>
+  </div>
+  <div id="upload" class="workspace">
+    <section class="upload-form">
+      <div class="intake-heading"><h2>准备评估资料</h2><strong id="intakeCount" aria-live="polite">必填 0 / 2</strong></div>
+      <p>请填写个人背景和学历。个人履历、英语与职业资格可选填。无需提供姓名或证件号码。</p>
+      <details class="intake-settings"><summary>文件格式与扫描识别设置</summary>
+      <small>PDF、DOCX、TXT、PNG、JPG · 每份最多 12 MB，合计最多 10 份。扫描件请先选语言。</small>
+      <label>扫描页识别语言<select id="ocrLang"><option value="eng">英文</option><option value="chi_sim+eng">简体中文 + 英文</option><option value="chi_tra+eng">繁体中文 + 英文</option></select></label></details>
+      <div id="readStatus">
+        <section class="intake" data-part="background" aria-labelledby="title-background">
+          <div><h3 id="title-background"><span>01</span>个人背景</h3><small class="part-state">待填写</small></div>
+
+          <div class="part-body" id="personalFields">
+            <small>只有现居国家或地区必填。个人背景只在本机读取。</small>
+            <label class="drop background-drop"><input type="file" accept=".txt,.json" aria-label="导入一份个人背景文件"><strong>＋ 导入个人背景</strong> 或拖到本区</label>
+            <small>一次只导入一份背景文件（TXT 或 JSON）。<a href="./background-template.txt" download>下载模板</a></small>
+            <div class="background-status" role="status"></div>
+            <div class="background-grid">
+              <label>现居国家或地区 <span>必填</span><select id="homeCountry" required><option value="">请选择</option></select></label>
+              <label id="homeStateRow" hidden>目前所在州或领地<select id="homeState"><option value="">请选择</option><option>NSW</option><option>VIC</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>ACT</option><option>NT</option></select></label>
+              <label>国籍<select id="citizenship"><option value="">请选择</option></select></label>
+              <label>出生年月<input id="birthMonth" type="month" autocomplete="off"></label>
+              <label>当前澳洲签证<input id="currentVisa" list="visaChoices" placeholder="输入类别、代码或无签证" maxlength="80" autocomplete="off"></label>
+              <datalist id="visaChoices"><option value="无澳洲签证"><option value="500 学生签证"><option value="485 毕业生签证"><option value="482 雇主担保签证"><option value="491 偏远地区签证"><option value="600 访客签证"><option value="417 打工度假签证"><option value="462 打工度假签证"><option value="过桥签证"></datalist>
+              <label id="visaExpiryRow">签证到期日<input id="visaExpiry" type="date"></label>
+              <label>伴侣情况<select id="familyStatus"><option value="">请选择</option><option value="single">无配偶或事实伴侣</option><option value="partner">有配偶或事实伴侣</option></select></label>
+              <label>愿意去偏远地区吗？<select id="regionalChoice"><option value="">尚未决定</option><option value="yes">愿意</option><option value="no">不愿意</option><option value="either">都可以</option></select></label>
+            </div>
+            <label>期望职业 <span>选填</span><input type="search" id="desire" placeholder="输入职业名称或代码，留空可获取推荐"></label>
+          </div>
+        </section>
+        <section class="intake" data-part="study" aria-labelledby="title-study">
+          <div><h3 id="title-study"><span>02</span>学历与成绩</h3><small class="part-state">待填写</small></div>
+
+          <div class="part-body">
+          <label class="intake-text">学位、专业与毕业时间<textarea id="studyNote" rows="2" placeholder="可直接填写，或上传多所学校的成绩单、毕业证与课程大纲。" maxlength="15000"></textarea></label>
+          <label class="drop"><input id="documents" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg" multiple aria-label="上传成绩单或学历文件"><strong><em>＋ 上传成绩单或学历文件</em> <span>或拖放至此</span></strong></label>
+          <div class="part-files" aria-live="polite"></div>
+          </div>
+        </section>
+        <section class="intake" data-part="duties" aria-labelledby="title-duties">
+          <div><h3 id="title-duties"><span>03</span>个人履历</h3><small class="part-state">选填</small></div>
+          <div class="part-body">
+          <small>CV、雇主信、劳动合同和工资单可一起上传，无需拆分。</small>
+          <label class="intake-text">职位、起止时间、每周工时与职责<textarea id="workNote" rows="2" placeholder="例如：2023 年至今，每周 38 小时，负责软件开发与测试。" maxlength="15000"></textarea></label>
+          <label class="drop"><input id="upload-duties" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg" multiple aria-label="上传个人履历或工作证明"><strong><em>＋ 上传个人履历或工作证明</em> <span>或拖放至此</span></strong></label>
+          <div class="part-files" aria-live="polite"></div>
+          </div>
+        </section>
+        <section class="intake" data-part="proof" aria-labelledby="title-proof">
+          <div><h3 id="title-proof"><span>04</span>英语与职业资格</h3><small class="part-state">选填</small></div>
+
+          <div class="part-body">
+
+          <label class="drop"><input id="upload-proof" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg" multiple aria-label="上传英语成绩、注册证书或评估信"><strong><em>＋ 上传英语成绩、注册证书或评估信</em> <span>或拖放至此</span></strong></label>
+          <div class="part-files" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+      <small>试用版仅供职业初筛。请核对文件类别、课程与工作日期。结果未经真实获批案例校准，不能用来预测职业评估或签证通过率。</small>
+
+      <details id="extractPanel">
+        <summary>隐私设置与本机工具</summary>
+        <p>点击「仅在本机匹配」可在浏览器中初筛，不发送资料。请勿提供原始证件或无关个人资料。<a href="/privacy.html" target="_blank" rel="noopener">隐私说明 ↗</a></p>
+        <label>本地遮蔽词（姓名、学校、雇主、别名等，以逗号分隔）<textarea id="maskTerms" rows="2" maxlength="800" autocomplete="off" spellcheck="false"></textarea></label>
+        <small>本机会自动遮蔽部分号码、联系方式和学校名称，可能有遗漏。请补充遮蔽词。遮蔽词不会发送。</small>
+        <small>独立大纲文件请用 Unit code: ABC123 或「课程大纲 ABC123」标明科目。遇到相同代码，请在下一行写 Unit title: 和成绩单上的完整科目名称。识别成功的文件整份留在本机。未识别的大纲可能随其他文字一起发送。</small>
+        <button type="button" id="attachOutlines" class="quiet">从已读文件匹配课程大纲（仅本机）</button>
+        <p id="outlineNotice" role="status"></p>
+        <button type="button" id="localMatch" class="quiet">仅在本机匹配</button>
+        <button type="button" id="extractLocal" class="quiet">仅在本机整理成绩单和履历</button>
+        <div hidden><button type="button" id="extractPrepare" class="quiet">从已读文件和经历生成预览</button>
+        <label>待发送文字（最多 15,000 字）<textarea id="extractText" spellcheck="false" rows="5" maxlength="15000" autocomplete="off"></textarea></label>
+        <label><input type="checkbox" id="extractConsent" disabled> 我已核对并同意把以上文字发送给 DeepSeek</label>
+        <button type="button" id="extractSend" disabled>发送并提取原文</button>
+        <p role="status" id="extractNotice"></p>
+        </div><div id="extractDraft"></div>
+      </details>
+      <small>点击「提交匹配」即同意将遮蔽后的文字和候选职业经本站发送给 DeepSeek 分析，可能涉及境外处理。原文件留在本机。</small>
+      <div id="semanticFlow" aria-live="polite"></div>
+      <div id="intakeNotice" role="status"></div>
+      <div class="commands"><button id="suggest" aria-describedby="intakeNotice" disabled>提交匹配 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><button class="quiet" id="clearDocs">清除资料</button></div>
+    </section>
+    <section id="suggestions" aria-live="polite" tabindex="-1"></section>
+  </div>
+  <template id="start-guide">
+    <div class="guide">
+      <img class="guide-art" src="../assets/campus.webp" width="1774" height="887" alt="澳洲大学校园">
+      <div>
+        <h2>提交后，你会看到</h2>
+        <div class="step"><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg></span><div><strong>目标职业与其他选择</strong><p>查看哪些履历用词与职业相符。</p></div></div>
+        <div class="step"><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></span><div><strong>职业评估要求</strong><p>对照学历、工作年限和评估机构原文。</p></div></div>
+        <div class="step"><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20"/></svg></span><div><strong>历年 PR 核签记录</strong><p>了解已收录的核签数量，不代表个人获批率。</p></div></div>
+        <a href="#find">还没想好？先找职业 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="privacy-hint"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3M8 12l3 3 5-6"/></svg><p>请在提交前移除姓名、联系方式和证件号码。可在隐私设置中添加遮蔽词，或选择仅在本机匹配。</p></div>
+  </template>
+<section id="find" hidden>
+<div class="search-panel">
+<div class="searchbar"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><input type="search" aria-label="搜索职业" placeholder="输入职业、代码、工作内容或专业，例如：主修：Graphic Design" id="lookup"></div>
+<div id="popular" class="examples"></div><small>按职业名称、别名和工作内容匹配。排序仅反映搜索相关性，不代表评估或获签概率。<a href="https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022" target="_blank" rel="noopener">ABS ANZSCO ↗</a></small></div><div class="directory">
+<details class="filterpanel" open><summary>筛选条件</summary><div class="filters" id="filters"></div><button class="quiet" id="resetList">重置筛选</button></details>
+<section class="listing"><div class="finderbar"><span id="count" role="status"></span><div id="sortbox"></div><button id="compare" disabled>比较职业 (0/3)</button></div>
+<div id="cards"></div>
+<div id="pager" class="commands"></div></section></div>
+</section>
+<dialog id="detail"><div class="finderbar"><strong>职业与评估要求</strong><button class="quiet" id="close">关闭 ×</button></div><div id="detailBody"></div></dialog>
+</div>
+
+<div class="wrap layout" id="assess" hidden>
+<form autocomplete="off" id="profile">
+<h2>你的背景</h2>
+<p>按实际情况填写，不确定的项目可留空。此表在本机计算。</p>
+<label>提名职业<input type="search" id="query" placeholder="中英文职业、职责、代码或评估机构" disabled></label>
+<select id="occupation" aria-label="选择提名职业" required disabled></select>
+<div class="examples"><button type="button" data-code="261313">软件工程师</button><button type="button" data-code="225113">市场营销</button><button type="button" data-code="351311">厨师</button></div>
+<p id="match" role="status"></p>
+<div class="pair">
+<label>年龄<input name="age" type="number" min="16" max="100"></label>
+<label>意向州或领地<select name="state"><option value="">未定</option><option>NSW</option><option>VIC</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>ACT</option><option>NT</option></select></label>
+</div>
+<div id="questions"></div>
+<details open><summary>学历与课程</summary>
+<label>预估澳洲同等学历<select name="degree"><option value="">待确认</option><option value="Bachelor">本科 / 硕士 / 博士</option><option value="Diploma">Diploma / Advanced Diploma / 副学士</option><option>Certificate IV</option><option>Certificate III</option><option>Certificate II</option></select></label>
+<label>所学专业与提名职业<select name="field"><option value="">尚不清楚</option><option value="related">高度相关</option><option value="other">非高度相关</option></select></label>
+<label id="extra">额外的高度相关学历<select name="extra"><option value="">无或待确认</option><option>Certificate IV</option><option value="Diploma">Diploma 或以上</option></select></label>
+<label id="ict">IT 课程结构<select name="ict"><option value="">尚未确认</option><option value="major">IT 主修</option><option value="minor">IT 辅修</option></select></label>
+</details>
+<details open id="workFields"><summary>相关带薪工作</summary>
+<p>只填职责高度相关、技能层级相符且每周至少 20 小时的月份，重叠期间只算一次。未知请留空。其他机构可能采用不同口径。</p>
+<div class="pair" id="experience"></div>
+</details>
+<div id="recordFacts" class="box" hidden></div>
+<div id="authorityReview"></div>
+<div class="assessment-ledger" id="ledger" hidden></div>
+<details open id="trade" hidden><summary>TRA · 全职等值经验</summary>
+<p>仅填直接相关带薪工作，兼职按全职比例折算。近期经验按每周 38 小时折算。</p>
+<label>累计全职等值月数<input name="fte" type="number" min="0" max="960"></label>
+<label>近三年全职等值月数<input name="currency" type="number" min="0" max="36"></label>
+</details>
+<details><summary>技术移民积分试算 · 189 / 190 / 491</summary><p>以邀请时点和已核实的合资格期间填写。只计算近十年符合要求的提名或密切相关工作，重叠期间不重复，澳洲工作须另核签证及工作权利。留空不计分。</p><div id="scoreFields"></div></details><fieldset id="qldReview" hidden disabled><legend>昆州 · 境内技术工作分支</legend><label>核对这一分支<select name="qldStream"><option value="">不适用或未定</option><option value="yes">核对</option></select></label><label>近 12 个月昆州居住与合资格工作月数<input name="qld12" type="number" min="0" max="12"></label><label>近 9 个月昆州指定地区居住及合资格工作月数<input name="qld9" type="number" min="0" max="9"></label></fieldset><details><summary>补充资料与证明</summary>
+<p>学历、课程大纲及工作记录用于本机初筛。其余内容作为核对笔记，不会自动确认资格。</p>
+<label>当前签证、到期日与所在地<input name="visa" maxlength="1200"></label>
+<label>英语成绩、考试日期与配偶情况<input name="english" maxlength="1200"></label>
+<label>学位、专业、院校与毕业日期<textarea name="study" maxlength="15000"></textarea></label>
+<label>课程大纲（仅本机，按科目代码匹配）<textarea name="outlines" rows="5" maxlength="150000" placeholder="Unit code: ABC123&#10;Unit title: Software Development&#10;Learning outcomes: ..."></textarea></label>
+<label>工作起止日期、工时、职责与证明<textarea name="duties" rows="4" maxlength="15000"></textarea></label>
+<label>职业注册、评估结果或其他签证记录<textarea name="other" maxlength="2400"></textarea></label>
+</details>
+<p id="error" role="alert"></p>
+<button type="submit" disabled>生成路径报告 →</button>
+<button type="reset" class="quiet">清空资料</button>
+</form>
+<article id="result" tabindex="-1" aria-live="polite"></article>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <strong>Reward School　睿澳升学</strong>
+  <div><a href="/privacy.html">隐私政策</a><a href="/terms.html">使用条款</a><a href="#top">返回顶部 ↑</a></div>
+</div></footer>
+</body></html>

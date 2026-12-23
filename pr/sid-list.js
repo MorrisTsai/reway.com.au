@@ -1,0 +1,27 @@
+// IMMI 18/039 F2025C00062 ss 5-6. Codes in the legal instrument are indicative.
+export const sidList={
+ "321111":{"item":1,"title":"automotive electrician","authority":"TRA","countries":["Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"321111"},
+ "351111":{"item":2,"title":"baker","authority":"TRA","countries":["China","Fiji","Hong Kong","India","Macau","Papua New Guinea","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"351111"},
+ "394112":{"item":3,"title":"cabinetmaker","authority":"TRA","countries":["Brazil","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"394111"},
+ "331212":{"item":4,"title":"carpenter","authority":"TRA","countries":["Brazil","Fiji","Hong Kong","India","Macau","Papua New Guinea","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"331212"},
+ "331211":{"item":5,"title":"carpenter and joiner","authority":"TRA","countries":["Brazil","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"331211"},
+ "351311":{"item":6,"title":"chef","authority":"TRA","countries":["Bangladesh","Brazil","China","Fiji","Hong Kong","India","Macau","Nepal","Pakistan","Papua New Guinea","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"351311"},
+ "351411":{"item":7,"title":"cook","authority":"TRA","countries":["Bangladesh","Brazil","China","Fiji","Hong Kong","India","Macau","Nepal","Pakistan","Papua New Guinea","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"351411"},
+ "321212":{"item":8,"title":"diesel motor mechanic","authority":"TRA","countries":["Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"321212"},
+ "341111":{"item":9,"title":"electrician (general)","authority":"TRA","countries":["Fiji","Hong Kong","India","Macau","Philippines","South Africa","Vietnam"],"traCode":"341111"},
+ "341112":{"item":10,"title":"electrician (special class)","authority":"TRA","countries":["Fiji","Hong Kong","India","Macau","Philippines","South Africa","Vietnam"],"traCode":"341112"},
+ "323211":{"item":11,"title":"fitter (general)","authority":"TRA","countries":["Brazil","China","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"323211"},
+ "323212":{"item":12,"title":"fitter and turner","authority":"TRA","countries":["Brazil","China","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"323212"},
+ "323213":{"item":13,"title":"fitter-welder","authority":"TRA","countries":["Brazil","China","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"323213"},
+ "331213":{"item":14,"title":"joiner","authority":"TRA","countries":["Brazil","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"331213"},
+ "322311":{"item":15,"title":"metal fabricator","authority":"TRA","countries":["Brazil","China","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"322311"},
+ "323299":{"item":16,"title":"metal fitters and machinists (nec)","authority":"TRA","countries":["Brazil","China","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"323299"},
+ "323214":{"item":17,"title":"metal machinist (first class)","authority":"TRA","countries":["Brazil","China","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"323214"},
+ "321211":{"item":18,"title":"motor mechanic (general)","authority":"TRA","countries":["Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"321211"},
+ "324111":{"item":19,"title":"panelbeater","authority":"TRA","countries":["China","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"324111"},
+ "351112":{"item":20,"title":"pastrycook","authority":"TRA","countries":["Brazil","China","Fiji","Hong Kong","India","Macau","Papua New Guinea","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"351112"},
+ "511112":{"item":21,"title":"program or project administrator","authority":"VETASSESS","countries":null},
+ "322211":{"item":22,"title":"sheetmetal trades worker","authority":"TRA","countries":["Brazil","China","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"322211"},
+ "323412":{"item":24,"title":"toolmaker","authority":"TRA","countries":["Brazil","China","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"323412"},
+ "322313":{"item":25,"title":"welder (first class)","authority":"TRA","countries":["Brazil","China","Fiji","Hong Kong","India","Macau","Philippines","South Africa","Thailand","Vietnam","Zimbabwe"],"traCode":"322313"}
+}

@@ -1,0 +1,2808 @@
+{
+ "qld": {
+  "121111": "491",
+  "121211": "491",
+  "121213": "491",
+  "121214": "491",
+  "121299": "491",
+  "121311": "491",
+  "121312": "491",
+  "121321": "491",
+  "121411": "491",
+  "133111": "both*",
+  "133112": "491*",
+  "133211": "both*",
+  "133411": "both",
+  "133512": "both",
+  "133513": "both",
+  "134111": "both",
+  "139912": "both",
+  "139914": "both",
+  "141111": "491",
+  "141311": "491",
+  "141999": "491",
+  "231111": "491",
+  "232212": "both",
+  "232214": "both",
+  "232611": "both",
+  "233111": "both",
+  "233112": "both",
+  "233211": "both",
+  "233212": "both",
+  "233213": "both",
+  "233214": "both",
+  "233215": "both",
+  "233311": "both",
+  "233411": "both",
+  "233511": "both",
+  "233512": "both",
+  "233513": "both",
+  "233611": "both",
+  "233612": "both",
+  "233912": "both",
+  "233913": "both",
+  "233915": "both",
+  "233999": "both",
+  "234111": "both",
+  "234112": "both",
+  "234113": "both",
+  "234211": "both",
+  "234212": "both",
+  "234312": "both",
+  "234411": "both",
+  "234413": "both",
+  "234513": "both",
+  "234514": "both",
+  "234599": "both",
+  "234611": "both",
+  "234711": "both",
+  "234912": "both",
+  "234915": "491",
+  "241111": "both",
+  "241213": "both",
+  "241311": "both",
+  "241411": "both",
+  "241511": "both",
+  "241512": "both",
+  "241513": "both",
+  "241599": "both",
+  "242211": "491",
+  "251111": "both",
+  "251211": "both",
+  "251212": "both",
+  "251213": "both",
+  "251214": "both",
+  "251311": "491",
+  "251511": "both",
+  "251513": "both",
+  "251912": "both",
+  "252311": "both",
+  "252312": "491",
+  "252411": "both",
+  "252511": "both",
+  "252611": "both",
+  "252711": "both",
+  "252712": "both",
+  "253111": "both",
+  "253112": "both",
+  "253211": "491",
+  "253311": "both",
+  "253312": "both",
+  "253313": "both",
+  "253314": "both",
+  "253315": "both",
+  "253316": "both",
+  "253317": "both",
+  "253318": "both",
+  "253321": "both",
+  "253322": "both",
+  "253323": "both",
+  "253324": "both",
+  "253399": "both",
+  "253411": "both",
+  "253511": "both",
+  "253512": "both",
+  "253513": "both",
+  "253514": "both",
+  "253515": "both",
+  "253516": "both",
+  "253518": "both",
+  "253521": "both",
+  "253911": "both",
+  "253912": "both",
+  "253913": "both",
+  "253914": "both",
+  "253915": "both",
+  "253917": "both",
+  "253918": "both",
+  "253999": "both",
+  "254111": "both",
+  "254411": "both",
+  "254412": "both",
+  "254413": "both",
+  "254414": "both",
+  "254415": "both",
+  "254416": "both",
+  "254417": "both",
+  "254418": "both",
+  "254421": "both",
+  "254422": "both",
+  "254423": "both",
+  "254424": "both",
+  "254425": "both",
+  "254499": "both",
+  "261311": "both",
+  "261312": "both",
+  "261313": "both",
+  "261399": "both",
+  "262112": "both",
+  "272199": "both",
+  "272311": "both",
+  "272312": "both",
+  "272313": "both",
+  "272314": "both",
+  "272399": "both",
+  "272511": "both",
+  "272613": "491",
+  "311111": "491",
+  "311213": "both",
+  "312111": "both*",
+  "312113": "both*",
+  "312114": "491*",
+  "312116": "491*",
+  "312199": "both*",
+  "312211": "both*",
+  "312212": "both*",
+  "312311": "both*",
+  "312312": "both*",
+  "312511": "491*",
+  "312512": "both*",
+  "312611": "491*",
+  "312912": "both",
+  "312913": "both",
+  "312999": "491*",
+  "321111": "491",
+  "321211": "491",
+  "321212": "491",
+  "322211": "both*",
+  "322311": "both*",
+  "322312": "both*",
+  "322313": "both*",
+  "323111": "both*",
+  "323112": "both*",
+  "323113": "both*",
+  "323211": "both*",
+  "323212": "both*",
+  "323213": "both*",
+  "323214": "both*",
+  "323299": "both*",
+  "331111": "both*",
+  "331112": "both*",
+  "331211": "both*",
+  "331212": "both*",
+  "331213": "both*",
+  "332111": "491*",
+  "332211": "both",
+  "333111": "both*",
+  "333211": "both*",
+  "333212": "both*",
+  "333311": "both*",
+  "333411": "both*",
+  "334111": "both*",
+  "334112": "both*",
+  "334113": "both*",
+  "334114": "both*",
+  "334115": "both*",
+  "341111": "both*",
+  "341112": "both*",
+  "341113": "both",
+  "342111": "both*",
+  "342211": "491*",
+  "342212": "both",
+  "351311": "491",
+  "351411": "491",
+  "394111": "both",
+  "399111": "491",
+  "399213": "both",
+  "411211": "491",
+  "411213": "491",
+  "411214": "491",
+  "411411": "491",
+  "411716": "491"
+ },
+ "qldoff": {
+  "133111": "both",
+  "133112": "491",
+  "133211": "both",
+  "232212": "both",
+  "232611": "both",
+  "233111": "both",
+  "233211": "both",
+  "233212": "both",
+  "233213": "both",
+  "233214": "both",
+  "233311": "both",
+  "233512": "both",
+  "233611": "both",
+  "233912": "both",
+  "233915": "both",
+  "234411": "both",
+  "234413": "both",
+  "234711": "both",
+  "241511": "both",
+  "241512": "both*",
+  "241513": "both*",
+  "241599": "both*",
+  "242211": "491",
+  "251211": "both",
+  "251212": "both",
+  "251213": "both",
+  "251214": "both",
+  "252411": "both",
+  "252511": "both",
+  "252611": "both",
+  "252711": "both",
+  "252712": "both",
+  "253411": "both",
+  "254111": "both",
+  "254411": "both",
+  "254412": "both",
+  "254413": "both",
+  "254414": "both",
+  "254415": "both",
+  "254416": "both",
+  "254417": "both",
+  "254418": "both",
+  "254421": "both",
+  "254422": "both",
+  "254423": "both",
+  "254424": "both",
+  "254425": "both",
+  "254499": "both",
+  "262112": "both",
+  "272311": "both",
+  "272312": "both",
+  "272313": "both",
+  "272314": "both",
+  "272399": "both",
+  "312111": "both",
+  "312113": "both",
+  "312114": "491",
+  "312116": "491",
+  "312199": "both",
+  "312211": "both",
+  "312212": "both",
+  "312312": "both",
+  "312511": "491",
+  "312512": "both",
+  "312912": "both",
+  "322211": "both",
+  "322311": "both",
+  "322312": "both*",
+  "322313": "both*",
+  "323111": "both",
+  "323112": "both",
+  "323113": "both",
+  "323211": "both",
+  "323212": "both",
+  "323213": "both",
+  "323214": "both",
+  "323299": "both",
+  "331111": "both",
+  "331112": "both",
+  "331211": "both",
+  "331212": "both",
+  "331213": "both",
+  "332111": "491",
+  "333111": "both",
+  "333211": "both",
+  "333212": "both",
+  "333311": "both",
+  "333411": "both",
+  "334111": "both",
+  "334112": "both",
+  "334113": "both",
+  "334114": "both",
+  "334115": "both",
+  "341111": "both",
+  "341112": "both",
+  "342111": "both",
+  "342211": "491"
+ },
+ "nt4": {
+  "121111": "offshore",
+  "121221": "offshore",
+  "121312": "offshore",
+  "132411": "offshore",
+  "133112": "offshore",
+  "133211": "offshore",
+  "133513": "offshore",
+  "133611": "offshore",
+  "134111": "offshore",
+  "134211": "offshore",
+  "134212": "offshore",
+  "134214": "offshore",
+  "134299": "offshore",
+  "134311": "offshore",
+  "134499": "offshore",
+  "139999": "offshore",
+  "141111": "offshore",
+  "141311": "offshore",
+  "141999": "offshore",
+  "224412": "offshore",
+  "231111": "licence",
+  "231114": "licence",
+  "231213": "licence",
+  "232112": "offshore",
+  "232212": "offshore",
+  "233212": "offshore",
+  "233214": "offshore",
+  "233511": "offshore",
+  "233611": "offshore",
+  "233911": "offshore",
+  "234411": "offshore",
+  "234611": "licence",
+  "234915": "offshore",
+  "241111": "licence",
+  "241213": "licence",
+  "241311": "licence",
+  "241411": "licence",
+  "241511": "licence",
+  "241599": "licence",
+  "251111": "offshore",
+  "251211": "licence",
+  "251214": "offshore",
+  "251312": "offshore",
+  "251411": "licence",
+  "251911": "offshore",
+  "251999": "offshore",
+  "252111": "licence",
+  "252312": "licence",
+  "252411": "licence",
+  "252511": "licence",
+  "252611": "licence",
+  "252712": "offshore",
+  "253111": "licence",
+  "253112": "licence",
+  "253311": "licence",
+  "253321": "licence",
+  "253411": "licence",
+  "253514": "licence",
+  "253912": "licence",
+  "253915": "licence",
+  "253917": "licence",
+  "253999": "licence",
+  "254111": "licence",
+  "254211": "licence",
+  "254212": "offshore",
+  "254311": "licence",
+  "254411": "licence",
+  "254412": "licence",
+  "254413": "licence",
+  "254414": "licence",
+  "254415": "licence",
+  "254416": "licence",
+  "254417": "licence",
+  "254418": "licence",
+  "254421": "licence",
+  "254422": "licence",
+  "254423": "licence",
+  "254424": "licence",
+  "254425": "licence",
+  "254499": "licence",
+  "263112": "offshore",
+  "271299": "offshore",
+  "271311": "licence",
+  "272112": "offshore",
+  "272115": "offshore",
+  "272199": "offshore",
+  "272311": "licence",
+  "272312": "offshore",
+  "272399": "licence",
+  "272499": "offshore",
+  "272511": "offshore",
+  "272613": "offshore",
+  "312114": "offshore",
+  "312116": "offshore",
+  "312511": "offshore",
+  "312512": "offshore",
+  "312999": "offshore",
+  "321211": "offshore",
+  "321212": "offshore",
+  "321213": "offshore",
+  "321214": "offshore",
+  "322311": "offshore",
+  "322313": "offshore",
+  "323111": "offshore",
+  "323112": "offshore",
+  "323211": "offshore",
+  "323212": "offshore",
+  "323213": "offshore",
+  "324111": "offshore",
+  "331111": "offshore",
+  "331211": "offshore",
+  "331212": "offshore",
+  "332111": "offshore",
+  "333111": "offshore",
+  "333311": "offshore",
+  "333411": "offshore",
+  "334111": "offshore",
+  "334112": "licence",
+  "341111": "licence",
+  "341112": "licence",
+  "342111": "offshore",
+  "342311": "offshore",
+  "342313": "offshore",
+  "351111": "offshore",
+  "351112": "offshore",
+  "351311": "offshore",
+  "351411": "offshore",
+  "362211": "offshore",
+  "362213": "offshore",
+  "391111": "offshore",
+  "399213": "offshore",
+  "411214": "licence",
+  "411411": "licence",
+  "411711": "offshore",
+  "411712": "offshore",
+  "411713": "offshore",
+  "411715": "offshore",
+  "411716": "offshore",
+  "612112": "offshore"
+ },
+ "act2": {
+  "133111": "list",
+  "133112": "491",
+  "133211": "list",
+  "133611": "list",
+  "133612": "491",
+  "134111": "list",
+  "134211": "491",
+  "134212": "list",
+  "134213": "list",
+  "134214": "list",
+  "134299": "list",
+  "135112": "list",
+  "135199": "list",
+  "139911": "list",
+  "139912": "list",
+  "139913": "list",
+  "139914": "list",
+  "139915": "491",
+  "139999": "list",
+  "141111": "list",
+  "141311": "list",
+  "221111": "list",
+  "221112": "list",
+  "221113": "list",
+  "221211": "list",
+  "221213": "list",
+  "221214": "list",
+  "224213": "list",
+  "232111": "list",
+  "232112": "list",
+  "232212": "list",
+  "232611": "list",
+  "233211": "list",
+  "233212": "list",
+  "233213": "list",
+  "233214": "list",
+  "233215": "list",
+  "233311": "list",
+  "233411": "list",
+  "233511": "list",
+  "233512": "list",
+  "233513": "list",
+  "233911": "list",
+  "233912": "list",
+  "233913": "list",
+  "233914": "list",
+  "233915": "list",
+  "233916": "list",
+  "233999": "list",
+  "234311": "491",
+  "234312": "list",
+  "234313": "list",
+  "234399": "list",
+  "234511": "list",
+  "234599": "list",
+  "234611": "list",
+  "234711": "list",
+  "234914": "list",
+  "234999": "list",
+  "241111": "list",
+  "241213": "list",
+  "241311": "list",
+  "241411": "list",
+  "241511": "list",
+  "241512": "list",
+  "241513": "list",
+  "241599": "list",
+  "242211": "491",
+  "251111": "list",
+  "251112": "list",
+  "251211": "list",
+  "251212": "list",
+  "251213": "list",
+  "251214": "list",
+  "251311": "491",
+  "251312": "list",
+  "251411": "list",
+  "251412": "list",
+  "251511": "list",
+  "251512": "list",
+  "251513": "list",
+  "251911": "list",
+  "251912": "list",
+  "251999": "list",
+  "252111": "list",
+  "252112": "list",
+  "252211": "list",
+  "252213": "list",
+  "252214": "list",
+  "252299": "list",
+  "252311": "list",
+  "252312": "491",
+  "252411": "list",
+  "252511": "list",
+  "252611": "list",
+  "252711": "list",
+  "252712": "list",
+  "253111": "list",
+  "253112": "list",
+  "253211": "491",
+  "253311": "list",
+  "253312": "list",
+  "253313": "list",
+  "253314": "list",
+  "253315": "list",
+  "253316": "list",
+  "253317": "list",
+  "253318": "list",
+  "253321": "list",
+  "253322": "list",
+  "253323": "list",
+  "253324": "list",
+  "253399": "list",
+  "253411": "list",
+  "253511": "list",
+  "253512": "list",
+  "253513": "list",
+  "253514": "list",
+  "253515": "list",
+  "253516": "list",
+  "253517": "list",
+  "253518": "list",
+  "253521": "list",
+  "253911": "list",
+  "253912": "list",
+  "253913": "list",
+  "253914": "list",
+  "253915": "list",
+  "253917": "list",
+  "253918": "list",
+  "253999": "list",
+  "254111": "list",
+  "254211": "list",
+  "254212": "list",
+  "254311": "list",
+  "254411": "list",
+  "254412": "list",
+  "254413": "list",
+  "254414": "list",
+  "254415": "list",
+  "254416": "list",
+  "254417": "list",
+  "254418": "list",
+  "254421": "list",
+  "254422": "list",
+  "254423": "list",
+  "254424": "list",
+  "254425": "list",
+  "254499": "list",
+  "261111": "list",
+  "261112": "list",
+  "261311": "list",
+  "261312": "list",
+  "261313": "list",
+  "261314": "list",
+  "261399": "list",
+  "262111": "list",
+  "262112": "list",
+  "262113": "list",
+  "263111": "list",
+  "263112": "list",
+  "263113": "list",
+  "263211": "list",
+  "263212": "list",
+  "263213": "list",
+  "263299": "list",
+  "263311": "list",
+  "263312": "list",
+  "271311": "list",
+  "272111": "list",
+  "272112": "list",
+  "272113": "list",
+  "272114": "list",
+  "272115": "list",
+  "272199": "list",
+  "272311": "list",
+  "272312": "list",
+  "272313": "list",
+  "272314": "list",
+  "272399": "list",
+  "272511": "list",
+  "272611": "491",
+  "272612": "list",
+  "272613": "list",
+  "311211": "list",
+  "311212": "list",
+  "311213": "list",
+  "311214": "491",
+  "311215": "list",
+  "311216": "491",
+  "311299": "list",
+  "311411": "list",
+  "311412": "list",
+  "311413": "list",
+  "311499": "list",
+  "312111": "list",
+  "312113": "list",
+  "312114": "491",
+  "312116": "491",
+  "312199": "list",
+  "312211": "list",
+  "312212": "list",
+  "312311": "list",
+  "312312": "list",
+  "312511": "list",
+  "312512": "list",
+  "312911": "491",
+  "312912": "list",
+  "312999": "491",
+  "313111": "list",
+  "313112": "list",
+  "313113": "list",
+  "313199": "list",
+  "313211": "list",
+  "313212": "list",
+  "313213": "list",
+  "313214": "list",
+  "321111": "list",
+  "321211": "list",
+  "321212": "list",
+  "321213": "list",
+  "321214": "list",
+  "323111": "list",
+  "323112": "list",
+  "323113": "list",
+  "323211": "list",
+  "323212": "list",
+  "323213": "list",
+  "323214": "list",
+  "323299": "list",
+  "323313": "list",
+  "323314": "list",
+  "324111": "list",
+  "324211": "list",
+  "324212": "list",
+  "324311": "491",
+  "331111": "list",
+  "331112": "list",
+  "331211": "list",
+  "331212": "list",
+  "331213": "list",
+  "332111": "491",
+  "332211": "list",
+  "333111": "list",
+  "333211": "list",
+  "333212": "list",
+  "333311": "list",
+  "333411": "list",
+  "334111": "list",
+  "334112": "list",
+  "334113": "list",
+  "334114": "list",
+  "334115": "list",
+  "341111": "list",
+  "341112": "list",
+  "341113": "list",
+  "342111": "list",
+  "342211": "491",
+  "342212": "list",
+  "342411": "list",
+  "342413": "list",
+  "351211": "list",
+  "351311": "list",
+  "351411": "list",
+  "361311": "list",
+  "411111": "list",
+  "411112": "list",
+  "411211": "491",
+  "411213": "list",
+  "411214": "491",
+  "411311": "list",
+  "411411": "list",
+  "411711": "list",
+  "411712": "list",
+  "411713": "list",
+  "411715": "list",
+  "411716": "list",
+  "511111": "list",
+  "511112": "list"
+ },
+ "nsw": {
+  "1213": "group",
+  "1331": "group",
+  "1335": "group",
+  "1341": "group",
+  "1342": "group",
+  "2241": "group",
+  "2245": "group",
+  "2251": "group",
+  "2322": "group",
+  "2325": "group",
+  "2332": "group",
+  "2333": "group",
+  "2336": "group",
+  "2339": "group",
+  "2341": "group",
+  "2347": "group",
+  "2411": "group",
+  "2412": "group",
+  "2413": "group",
+  "2414": "group",
+  "2415": "group",
+  "2492": "group",
+  "2493": "group",
+  "2511": "group",
+  "2512": "group",
+  "2515": "group",
+  "2521": "group",
+  "2523": "group",
+  "2524": "group",
+  "2525": "group",
+  "2526": "group",
+  "2527": "group",
+  "2531": "group",
+  "2533": "group",
+  "2534": "group",
+  "2535": "group",
+  "2539": "group",
+  "2541": "group",
+  "2543": "group",
+  "2544": "group",
+  "2612": "group",
+  "2613": "group",
+  "2621": "group",
+  "2631": "group",
+  "2723": "group",
+  "2725": "group",
+  "3112": "group",
+  "3121": "group",
+  "3122": "group",
+  "3123": "group",
+  "3125": "group",
+  "3129": "group",
+  "3211": "group",
+  "3212": "group",
+  "3221": "group",
+  "3222": "group",
+  "3223": "group",
+  "3231": "group",
+  "3232": "group",
+  "3234": "group",
+  "3311": "group",
+  "3312": "group",
+  "3322": "group",
+  "3331": "group",
+  "3332": "group",
+  "3333": "group",
+  "3334": "group",
+  "3341": "group",
+  "3411": "group",
+  "3421": "group",
+  "3422": "group",
+  "3423": "group",
+  "3424": "group",
+  "3613": "group",
+  "3941": "group",
+  "4114": "group",
+  "4117": "group",
+  "4523": "group"
+ },
+ "sa": {
+  "131112": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "131114": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "132111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "132211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "132311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "132411": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "132511": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "133111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "133112": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "133211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "133411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "133511": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "133512": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "133513": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "133611": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "133612": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "134111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "134211": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "134212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "134213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "134214": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "134299": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "134311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "134412": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "134499": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "135112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "135199": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "139912": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "139913": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "139914": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "139999": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "141111": {
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "141311": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "141999": {
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "149212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "149311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "149413": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "149913": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "221111": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "221112": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "221113": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "221213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "221214": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "222112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "222113": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "222199": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "222311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "222312": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "223111": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "223112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "223113": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "224111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "224112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "224113": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "224213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "224214": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "224311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "224412": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "224711": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "224712": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "224912": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "224999": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "225112": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "225113": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "225211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "225212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "225213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "225311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "232111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "232112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "232212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "232214": {
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "232312": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "232411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "232412": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "232413": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "232414": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "232511": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "232611": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "233111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233214": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233215": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233511": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233512": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233513": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233611": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233612": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233911": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233912": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233913": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233914": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233915": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233916": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "233999": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "234112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "234211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234213": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "234311": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "234312": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234313": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234399": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234412": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234413": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234511": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234513": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234514": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234515": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234516": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234517": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234599": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234611": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234711": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234912": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234914 Physicist (Medical Physicist Only)": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "491"
+  },
+  "234914 Physicist (non-medical)": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "234915": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "234999": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "241111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "241213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "241311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "241411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "241511": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "241512": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "241513": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "241599": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "242111": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "242211 Vocational Education Teacher (Non-Trades)": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "242211 Vocational Education Teacher (Trades)": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "249111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "249311": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "251111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "251112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "251211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "251212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "251213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "251214": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "251311": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "251411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "251412": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "251511": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "251512": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "251513": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "251911": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "251912": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "251999": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "252111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "252112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "252311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "252312": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "252411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "252511": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "252611": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "252711": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "252712": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253211": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "253311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253312": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253313": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253314": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253315": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253316": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253317": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253318": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253321": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253322": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253323": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253324": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253399": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253511": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253512": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253513": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253514": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253515": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253516": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253517": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253518": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253521": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253911": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253912": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253913": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253914": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253915": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253917": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253918": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "253999": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254412": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254413": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254414": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254415": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254416": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254417": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254418": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254421": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254422": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254423": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254424": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254425": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "254499": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "261111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "261112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "261211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "261212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "261311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "261312": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "261313": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "261314": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "261399": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "262111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "262112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "262113": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "263111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "263112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "263113": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "263211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "263212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "263213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "263299": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "263311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "263312": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "271299": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "271311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "272111": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "272112": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "272113": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "272114": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "272115": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "272199": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "272311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "272312": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "272313": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "272314": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "272399": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "272499": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "272511": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "272612": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "272613": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "311111": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "311211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "311212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "311213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "311214": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "311215": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "311216": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "311299": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "311312": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "311399": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "311411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "311412": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "311413": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "311499": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "312111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "312113": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "312114": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "312116": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "312199": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "312211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "312212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "312311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "312312": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "312511": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "312512": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "312611": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "312911": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "312912": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "312999": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "313211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "313212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "313213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "313214": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "321111": {
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "321211": {
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "321212": {
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "322211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "322311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "322312": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "322313": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "323111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "323112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "323113": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "323211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "323212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "323213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "323214": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "323299": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "331111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "331112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "331211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "331212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "331213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "332111": {
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "332211": {
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "491"
+  },
+  "333111": {
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "333211": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "333212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "333311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "333411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "334111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "334112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "334113": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "334114": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "334115": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "341111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "341112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "341113": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "342111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "342211": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "342212": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "342313": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "342314": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "342315": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "342411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "342413": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "351111": {
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "351311": {
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "351411": {
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "361311": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "362213": {
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "393311": {
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "394111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "411111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "411112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "411211": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "411213": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "411214": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  },
+  "411311": {
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "411411": {
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "411611": {
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "411711": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "411712": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "411713": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "411715": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "411716": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491"
+  },
+  "452411": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both"
+  },
+  "511111": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "511112": {
+   "South Australian Graduates": "both",
+   "Skilled Employment in South Australia": "both",
+   "Outer Regional Skilled Employment": "both",
+   "Offshore": "both"
+  },
+  "599915": {
+   "South Australian Graduates": "491",
+   "Skilled Employment in South Australia": "491",
+   "Outer Regional Skilled Employment": "491",
+   "Offshore": "491"
+  }
+ }
+}
