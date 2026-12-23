@@ -83,6 +83,8 @@ summary i{font:italic 20px Georgia;color:var(--teal);margin-right:16px}
 .choices a{margin-top:auto}
 .wechat-card{gap:18px;margin-top:28px}
 .wechat-card img{border-radius:14px;padding:6px;background:white}
+.wechat-card p{margin:6px 0 0}
+.wechat-id{font-weight:600;user-select:all}
 .contact-form{padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .contact-form>*{grid-column:1/-1;min-width:0}
 .contact-form label:nth-of-type(-n+2){grid-column:auto}
