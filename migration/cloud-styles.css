@@ -9,5 +9,5 @@ html:not(:lang(zh)) .topnav a{white-space:nowrap}
 @media(min-width:701px){html:not(:lang(zh)) .topbar{gap:22px}html:not(:lang(zh)) .topnav{gap:18px}html:not(:lang(zh)) .topnav a{font-size:14px}html:not(:lang(zh)) .topbar .brand strong{font-size:17px;letter-spacing:.03em}}
 @media(min-width:701px) and (max-width:1000px){html:not(:lang(zh)) .topbar .brand strong{font-size:15px}html:not(:lang(zh)) .topnav{gap:12px}html:not(:lang(zh)) .topnav a{font-size:12px}}
 @media(max-width:700px){html:not(:lang(zh)) .topbar .topnav{overflow-x:auto;justify-content:flex-start;gap:16px}html:not(:lang(zh)) .topbar .topnav a{font-size:13px;flex:none}}
-.segmented[hidden]{display:none}
+.segmented[hidden],.finder-languages[hidden]{display:none}
 @media(min-width:701px) and (max-width:1160px){html:not(:lang(zh)) .search-trigger kbd{display:none}html:not(:lang(zh)) .topbar{padding:0 18px;gap:16px}}

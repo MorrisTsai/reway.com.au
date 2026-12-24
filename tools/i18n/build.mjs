@@ -29,7 +29,7 @@ for(const page of pages){
   const entries=load(l.code),t=translator(entries,l.code),root=parse(mark(text,page,l),htmlOptions)
   const tr=s=>{const r=t(s);if(cjk.test(r)&&!entries[s.replace(/\s+/g,' ').trim()]){missing++;console.log(l.code+' '+page+' missing: '+s.trim().slice(0,90))}return r}
   const input=mark(text,page,l),edits=[]
-  const near=n=>n&&(n.nodeType===3?n.text:n.nodeType===1&&inline.has(n.tagName)?n.text||'x':'')
+  const near=n=>n&&(n.nodeType===3?n.text:n.tagName==='BR'?'x':n.nodeType===1&&inline.has(n.tagName)?n.text||'x':'')
   const side=(n,by)=>n.parentNode.childNodes[n.parentNode.childNodes.indexOf(n)+by]
   const url=v=>{
    if(!v||/^(#|[a-z]+:|\/\/)/i.test(v))return v
