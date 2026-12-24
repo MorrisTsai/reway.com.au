@@ -10906,12 +10906,15 @@
  "{0} 表 {1}": "{0} table {1}",
  "{0} 认证标准": "{0} accreditation standards",
  "{0}份": "{0}",
+ "{0}周": "{0} weeks",
+ "{0}场": "{0}",
  "{0}家": "{0}",
  "{0}篇": "{0}",
  "{0}级": "{0}",
  "{0}（参考 {1}）": "{0} (reference {1})",
  "{0}（意向地区）": "{0} (preferred region)",
  "{0}（按适用分支判断）": "{0} (depends on the applicable stream)",
+ "{0}（无则填 0）": "{0} (enter 0 if none)",
  "{0}（现居地）": "{0} (where you live now)",
  "不高度相关": "Not highly relevant",
  "互认协议": "Mutual recognition agreement",
@@ -10944,6 +10947,7 @@
  "每段": "Each period",
  "每段：{0}": "Each period: {0}",
  "每行 {0} | {1} | 临床 | {2} 天": "One per line: {0} | {1} | Clinical | {2} days",
+ "每行填 日期 | 活动代码 | 数量 | 唯一编号 | 已核。例如 2026-08-10 | A1 | 2 | 01 | 已核。勿填客户资料或译文。": "Enter one per line: date | activity code | quantity | unique number | yes. For example 2026-08-10 | A1 | 2 | 01 | yes. \"yes\" means you have checked the entry. Do not enter client information or translations.",
  "每行示例：CPD {0} | 协会 | {1} | GNSS 培训 | 掌握质量控制 | Y": "Example line: CPD {0} | Association | {1} | GNSS training | Quality control skills | Y",
  "澳洲自雇": "Self-employed in Australia",
  "申请手册 ({0})": "Application handbook ({0})",
@@ -10959,8 +10963,6 @@
  "邀请时注册有效且涵盖 {0}": "Registration was valid at the time of invitation and covers {0}",
  "阅读成绩": "Reading score",
  "需核对适用性与层级": "check that they are applicable and at the right level",
- "{0}场": "{0}",
- "{0}周": "{0} weeks",
  "（无则填 0）": "(enter 0 if none)",
- "{0}（无则填 0）": "{0} (enter 0 if none)"
+ "无薪 {0}": "Unpaid {0}"
 }

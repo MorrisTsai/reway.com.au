@@ -109,7 +109,7 @@ function leaveCalendar(active,entries,issues){
   for(const [i,line] of raw.split(/\r?\n/).entries()){
    if(!line.trim())continue
    if(line.includes('待核 · 第 ')){issues.push('工作段 '+r.i+' · 休假第 '+(i+1)+' 行日期或薪资性质待核');continue}
-   const m=line.trim().match(/^(paid|unpaid|带薪|帶薪|无薪|無薪)\s+(\d{4}-\d{2}-\d{2})(?:\s*(?:至|到|~|–|-)\s*(\d{4}-\d{2}-\d{2}))?$/i)
+   const m=line.trim().match(/^(paid|unpaid|带薪|帶薪|无薪|無薪)\s+(\d{4}-\d{2}-\d{2})(?:\s*(?:to|至|到|~|–|-)\s*(\d{4}-\d{2}-\d{2}))?$/i)
    const a=m&&dayIndex(m[2]),b=m&&dayIndex(m[3]||m[2])
    if(a===null||b===null||a>b||a<r.from||b>r.to){
     issues.push('工作段 '+r.i+' · 休假第 '+(i+1)+' 行日期无效或超出本段核算范围')
