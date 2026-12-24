@@ -11,24 +11,25 @@
   <meta name="mrr-search-api" content="https://api.reway.com.au/">
   <title>移民法研讀室 · Migration Reading Room</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23214c42'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='42' fill='%23fff' font-family='serif'%3E法%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=1d57e4324855f891">
-  <link rel="stylesheet" href="summary-styles.css?v=1d57e4324855f891">
-  <link rel="stylesheet" href="reading-palette.css?v=1d57e4324855f891">
-  <link rel="stylesheet" href="case-styles.css?v=1d57e4324855f891">
-  <link rel="stylesheet" href="cloud-styles.css?v=1d57e4324855f891">
-  <link rel="stylesheet" href="law-finder.css?v=long1">
-  <link rel="stylesheet" href="visa-guide.css?v=1d57e4324855f891">
+  <link rel="stylesheet" href="styles.css?v=lang1">
+  <link rel="stylesheet" href="summary-styles.css?v=lang1">
+  <link rel="stylesheet" href="reading-palette.css?v=lang1">
+  <link rel="stylesheet" href="case-styles.css?v=lang1">
+  <link rel="stylesheet" href="cloud-styles.css?v=lang1">
+  <link rel="stylesheet" href="law-finder.css?v=lang1">
+  <link rel="stylesheet" href="visa-guide.css?v=lang1">
   <!-- asset-version:start -->
-  <script type="importmap">{"imports":{"./app.js":"./app.js?v=1d57e4324855f891","./cases.js":"./cases.js?v=1d57e4324855f891","./chapter-menu.js":"./chapter-menu.js?v=1d57e4324855f891","./chapter-summaries.js":"./chapter-summaries.js?v=1d57e4324855f891","./cloud-ask.js":"./cloud-ask.js?v=1d57e4324855f891","./cloud-core.js":"./cloud-core.js?v=1d57e4324855f891","./cloud-retrieval.js":"./cloud-retrieval.js?v=1d57e4324855f891","./guide-topics.js":"./guide-topics.js?v=1d57e4324855f891","./guide-visas.js":"./guide-visas.js?v=1d57e4324855f891","./law-finder.js":"./law-finder.js?v=long2","./reading-layout.js":"./reading-layout.js?v=1d57e4324855f891","./reading-notes.js":"./reading-notes.js?v=1d57e4324855f891","./references.js":"./references.js?v=1d57e4324855f891","./search-worker.js":"./search-worker.js?v=1d57e4324855f891","./strict-answers.js":"./strict-answers.js?v=1d57e4324855f891","./textbook-chapters.js":"./textbook-chapters.js?v=1d57e4324855f891","./textbook.js":"./textbook.js?v=1d57e4324855f891","./visa-guide.js":"./visa-guide.js?v=1d57e4324855f891"}}</script>
+  <script type="importmap">{"imports":{"./app.js":"./app.js?v=lang1","./cases.js":"./cases.js?v=lang1","./chapter-menu.js":"./chapter-menu.js?v=lang1","./chapter-summaries.js":"./chapter-summaries.js?v=lang1","./cloud-ask.js":"./cloud-ask.js?v=lang1","./cloud-core.js":"./cloud-core.js?v=lang1","./cloud-retrieval.js":"./cloud-retrieval.js?v=lang1","./guide-topics.js":"./guide-topics.js?v=lang1","./guide-visas.js":"./guide-visas.js?v=lang1","./law-finder.js":"./law-finder.js?v=lang1","./reading-layout.js":"./reading-layout.js?v=lang1","./reading-notes.js":"./reading-notes.js?v=lang1","./references.js":"./references.js?v=lang1","./search-worker.js":"./search-worker.js?v=lang1","./strict-answers.js":"./strict-answers.js?v=lang1","./textbook-chapters.js":"./textbook-chapters.js?v=lang1","./textbook.js":"./textbook.js?v=lang1","./visa-guide.js":"./visa-guide.js?v=lang1"}}</script>
   <!-- asset-version:end -->
-  <script type="module" src="app.js?v=1d57e4324855f891"></script>
+  <script type="module" src="app.js?v=lang1"></script>
+<!-- languages-head:start --><meta name="i18n" content="site library data cases services"><link rel="alternate" hreflang="zh-CN" href="https://reway.com.au/migration/"><link rel="alternate" hreflang="en" href="https://reway.com.au/en/migration/"><link rel="alternate" hreflang="x-default" href="https://reway.com.au/migration/"><script type="module" src="/i18n/i18n.js"></script><!-- languages-head:end -->
 </head>
 <body>
   <a class="skip" href="#main">跳至閱讀內容</a>
   <header class="topbar">
-    <a class="brand" href="#/library" aria-label="移民法研讀室首頁"><span class="seal">法</span><span><strong>移民法研讀室</strong><small>MIGRATION READING ROOM</small></span></a>
-    <nav class="topnav" aria-label="主選單"><a href="#/library" id="nav-library">書庫</a><a href="#/textbook" id="nav-textbook">移民規例課本</a><a href="#/find" id="nav-find">找法條</a><a href="#/cases" id="nav-cases">案例</a><a href="#/bookmarks" id="nav-bookmarks">我的書籤 <span id="bookmark-count">0</span></a><a href="#/about" id="nav-about">閱讀說明</a></nav>
-    <button class="search-trigger" id="search-open"><span class="search-icon" aria-hidden="true"></span><span>搜尋法條、簽證或關鍵字</span><kbd>Ctrl K</kbd></button>
+    <a class="brand" href="#/library" aria-label="移民法研讀室首頁"><span class="seal" data-text="seal">法</span><span><strong>移民法研讀室</strong><small>MIGRATION READING ROOM</small></span></a>
+    <nav class="topnav" data-text="lawnav" aria-label="主選單"><a href="#/library" id="nav-library">書庫</a><a href="#/textbook" id="nav-textbook">移民規例課本</a><a href="#/find" id="nav-find">找法條</a><a href="#/cases" id="nav-cases">案例</a><a href="#/bookmarks" id="nav-bookmarks">我的書籤 <span id="bookmark-count">0</span></a><a href="#/about" id="nav-about">閱讀說明</a><!-- languages:start --><a class="language-link" data-language href="/en/migration/" hreflang="en" lang="en">English</a><!-- languages:end --></nav>
+    <button class="search-trigger" id="search-open"><span class="search-icon" aria-hidden="true"></span><span data-text="lawnav">搜尋法條、簽證或關鍵字</span><kbd>Ctrl K</kbd></button>
     <button class="icon-button mobile-menu" id="mobile-menu" aria-label="開啟目錄">☰</button>
   </header>
   <div class="app-shell">

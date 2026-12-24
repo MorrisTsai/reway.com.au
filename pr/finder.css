@@ -28,7 +28,7 @@
 #lookup::placeholder{color:#405775;font-size:17px}
 .search-panel:focus-within{border-color:var(--teal)}
 #popular{margin:12px 0 0;border-top:1px solid var(--line);padding-top:13px}
-#popular:before{content:'试试';font-size:13px;margin:0 6px;color:var(--muted)}
+#popular:before{content:var(--try,'试试');font-size:13px;margin:0 6px;color:var(--muted)}
 .directory{display:grid;grid-template-columns:242px minmax(0,1fr);align-items:start;gap:20px}
 .filterpanel{padding:0 20px 20px}
 .filterpanel summary{font-size:17px;padding:18px 0}
@@ -84,7 +84,7 @@ td:first-child,th:first-child{position:sticky;left:0;background:#e1f0f7}
 @media(max-width:900px){
  #detailBody{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
  #detailBody section{flex:0 0 100%;scroll-snap-align:start}
- dialog:has(#detailBody>section+section) .finderbar strong:after{content:"　左右滑动比较";font-size:12px;color:var(--teal)}
+ dialog:has(#detailBody>section+section) .finderbar strong:after{content:var(--swipe,"　左右滑动比较");font-size:12px;color:var(--teal)}
 }
 @media(max-width:820px){
  .directory{display:block}

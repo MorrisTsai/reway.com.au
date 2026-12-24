@@ -1,0 +1,15 @@
+
+Country of residence: 
+State: 
+Citizenship: 
+Birth month: 
+Current visa: 
+Visa expiry: 
+Partner status: 
+Regional preference: 
+Desired occupation: 
+
+Only the country of residence is required. You can use two-letter country codes (for example AU or CN) and state abbreviations such as VIC.
+Write the birth month as YYYY-MM and the visa expiry date as YYYY-MM-DD.
+Partner status can be single or partner. Regional preference can be yes, no or either.
+Leave the desired occupation blank to get suggestions automatically.

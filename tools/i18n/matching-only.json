@@ -1,0 +1,18 @@
+{
+ "pr/search.js": [
+  "职业名称",
+  "ABS 别名或细分职业",
+  "ABS 职责词",
+  "VETASSESS 职责词",
+  "工作线索",
+  "职业组线索",
+  "专业方向探索 · 仅供找职业，未判定资格或工作经历",
+  "VETASSESS 专业示例 · 另核学历及工作要求",
+  "部分文字"
+ ],
+ "pr/topics.js": [],
+ "pr/study-fields.js": [],
+ "pr/activities.js": [],
+ "pr/duty-cues.js": [],
+ "pr/role-cues.js": []
+}

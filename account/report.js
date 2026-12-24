@@ -1,4 +1,5 @@
 import { call, session } from "./client.js";
+import { locale } from "../i18n/i18n.js";
 import { restore } from "./report-content.js";
 
 const $ = (selector) => document.querySelector(selector);
@@ -20,7 +21,7 @@ async function load() {
     const report = await call("/reports/" + id);
     const content = JSON.parse(report.content);
     $("#title").textContent = report.title;
-    $("#notice").textContent = `生成时间 ${new Date(report.createdAt).toLocaleString("zh-CN")}。这是当时的结果，职业清单和规则可能已更新，申请前请核对最新官方要求。`;
+    $("#notice").textContent = `生成时间 ${new Date(report.createdAt).toLocaleString(locale)}。这是当时的结果，职业清单和规则可能已更新，申请前请核对最新官方要求。`;
     $("#saved").append(restore(content));
     $("#print").hidden = false;
   } catch (error) {

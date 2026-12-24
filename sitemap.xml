@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://reway.com.au/</loc></url>
+  <url><loc>https://reway.com.au/pr/</loc></url>
   <url><loc>https://reway.com.au/migration/</loc></url>
+  <url><loc>https://reway.com.au/en/</loc></url>
+  <url><loc>https://reway.com.au/en/pr/</loc></url>
+  <url><loc>https://reway.com.au/en/migration/</loc></url>
 </urlset>

@@ -1,5 +1,6 @@
 // Member points (shown as 代币, a coin; the API field is still called tokens) for the PR tools. Prices are decided by the member API; COST is only for display.
 import {KEY,session,call} from '../account/client.js'
+import {lang} from '../i18n/i18n.js'
 import {capture} from '../account/report-content.js'
 export const COST={upload:3,check:1}
 export const icon='<svg class="point-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd564" stroke="#b9770a" stroke-width="1.3"/><circle cx="12" cy="12" r="7.2" fill="#ffe594" stroke="#d99a1e" stroke-width="1"/><path d="M12 7.2l1.45 3 3.3.45-2.4 2.3.6 3.25L12 14.65 9.05 16.2l.6-3.25-2.4-2.3 3.3-.45z" fill="#b9770a"/></svg>'
@@ -80,7 +81,7 @@ export function assessment(){
  }
  const ask=async(stage,text,ids,signal)=>{
   try{
-   const r=await call('/assess',{id,stage,text,ids},signal)
+   const r=await call('/assess',{id,stage,text,ids,lang},signal)
    paint(r.tokens)
    if(stage==='compare')open=false
    return r.result

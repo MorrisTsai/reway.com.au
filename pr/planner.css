@@ -144,3 +144,10 @@ summary{font-size:17px;padding:16px 0}
 .tiers p{font-size:14px}
 .tiers .gate-actions{align-self:end}
 @media(max-width:760px){.tiers{grid-template-columns:1fr;margin-left:-44px}#tokenBalance{width:auto;justify-self:stretch;align-self:stretch;margin:0;padding:4px 14px 12px;border:0;border-radius:0;background:#ffffffe0}.gate{padding:14px;gap:10px}.gate-actions .button,.gate-actions button{padding:10px 14px;font-size:14px}}
+/* Languages with longer words than Chinese: keep the heading off the picture */
+@media(min-width:681px){
+ html:not(:lang(zh)) .tool-top{max-width:46%}
+ html:not(:lang(zh)) .tool-top h1{font-size:clamp(28px,2.7vw,40px)}
+ html:not(:lang(zh)) .tool-banner:before{width:60%}
+}
+html:lang(en){--try:"Try";--swipe:"  Swipe to compare"}

@@ -1,3 +1,4 @@
+import {t,translated} from '../i18n/i18n.js'
 import {issueText} from './report-copy.js'
 import {suggestionPrompt} from './recommendation-signals.js'
 import {matchSources} from './intake-transfer.js'
@@ -153,7 +154,7 @@ function summary(x){
 }
 function detail(p,x){
  el(p,'h2',x.cn)
- el(p,'p',x.name)
+ if(x.cn!==x.name)el(p,'p',x.name)
  el(p,'p',Object.entries(x.codes).map(([v,c])=>v+' · '+c).join(' / ')+'　'+x.lists.join(' · '))
  let selected
  const action=button(p,lastSubmission?'查看完整报告':'用此职业核对个人条件',()=>assess(x,selected),'')
@@ -241,7 +242,7 @@ function card(p,x,hits=[],compare=false,subject=null){
  el(meta,'b',x.code)
  el(meta,'span',x.authorities.join(' / ')||'未列一般机构')
  el(c,'h3',x.cn)
- el(c,'p',x.name,'english')
+ if(x.cn!==x.name)el(c,'p',x.name,'english')
  if(x.name==='Hydrographer')el(c,'p','311415 · 水流、水质和水资源监测。专业水文测量也可比较 232212 Surveyor 的 C 途径。')
  if(x.name==='Surveyor')el(c,'p','232212 · 土地或专业水文测量。以水资源监测为主时也请比较 311415 Hydrographer。')
  if(!compare)evidence(c,x,hits,subject)
@@ -285,12 +286,14 @@ function initFilters(){
  dropdown('history','核签数据',[...all,['yes','有完整财年 PR 记录'],['no','未匹配完整财年 PR'],['partial','有当期 189 或 190 记录'],['regional','有当期 491 临时签证记录'],['annual491','有完整财年 491 临时签证记录']])
  dropdown('sort','排序',[['rank','相关性'],['name','英文 A–Z'],['reverse','英文 Z–A'],['code','职业代码'],['count','清单分支数 ↓'],['years','VET 最短分支年资 ↑'],...['189','190','491'].map(v=>[v+'-partial',interimVisa(v)+' 核签数 ↓ '+interimLabel()]),['491','491 临时签证核签数 ↓ '+stats.regional.years.at(-1)],...['189','190','186'].map(v=>[v,v+' 核签数 ↓ '+stats.years.at(-1)])])
 }
+// The example buttons are translated; searching one gives the same result in every language.
+const examples=new Map()
 function render(){
  const f=Object.fromEntries(Object.entries(filters).map(([k,s])=>[k,s.value]))
  const paths=x=>x.pages.flatMap(p=>p.paths).filter(r=>!r.manual&&(!f.degree||r.degree===f.degree)&&(!f.years||r.years===+f.years))
  const count=Object.keys(f).filter(k=>k!=='sort'&&f[k]).length
  $('.filterpanel summary').textContent='筛选条件'+(count?' · '+count:'')
- const items=search($('#lookup').value).filter(({row:x})=>
+ const items=search(examples.get($('#lookup').value)||$('#lookup').value).filter(({row:x})=>
   ['groups','visas','authorities','lists','kind','coverage','invitation'].every(k=>k==='visas'&&f[k]==='407'?training(x):!f[k]||x[k].includes(f[k]))&&
   ((!f.degree&&!f.years)||(!x.conflict&&paths(x).length))&&
   (!f.history||(f.history==='annual491'?regionalRows(x,stats).length>0:f.history==='partial'||f.history==='regional'?interimRows(x,stats).some(r=>(r.visa==='491')===(f.history==='regional')):(grantRows(x,stats).length>0)===(f.history==='yes'))))
@@ -311,7 +314,7 @@ function render(){
  if(!items.length)el($('#cards'),'p','无匹配结果。尝试缩短搜索词或清除筛选。')
  for(const {row,hits,reason,examples} of items.slice(page*12,page*12+12)){
   const c=card($('#cards'),row,hits,true)
-  if(reason)el(c,'small','主要依据 · '+reason+(examples?.length?'　相关词：'+examples.join('、'):''))
+  if(reason)el(c,'small','主要依据 · '+reason+(examples?.length&&!translated?'　相关词：'+examples.join('、'):''))
   if(/^\d/.test(f.sort))el(c,'small','核签记录 '+(grantNumbers(row,stats,f.sort).join(' / ')||'未列'))
  }
  const pager=$('#pager')
@@ -333,7 +336,7 @@ $('#resetList').onclick=$('#restartFind').onclick=()=>{
  $('#lookup').focus({preventScroll:true})
 }
 for(const text of ['写代码','做账','广告投放','护理','烘焙','土木工程','幼教','数据分析']){
- button($('#popular'),text,()=>{reset();$('#lookup').value=text;render()})
+ button($('#popular'),text,()=>{reset();examples.set(t(text),text);$('#lookup').value=t(text);render()})
 }
 function explanation(){
  const box=$('#suggestions')
@@ -809,7 +812,7 @@ $('#clearDocs').onclick=()=>{
 }
 try{
  await ready
- const get=async file=>(await fetch(file+'.json',{cache:'no-cache'})).json()
+ const get=async file=>(await fetch(new URL(file+'.json',import.meta.url),{cache:'no-cache'})).json()
  const [catalog,labels,history,index]=await Promise.all(['catalog','labels','grants','search-index'].map(get))
  if(!await verifyCatalog(catalog)||!/^https:\/\/www\.homeaffairs\.gov\.au\/foi\/files\/data-request-\d{4}\/da-\d+-document-released\.pdf$/i.test(history.interim?.url)||!/^https:\/\/www\.homeaffairs\.gov\.au\/foi\/files\//.test(history.url)||catalog.occupations.some((x,i)=>x.name!==labels[i]?.name))throw Error()
  stats=history

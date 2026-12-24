@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol==='http:' && ['reway.com.au','www.reway.com.au'].includes(location.hostname)) location.replace('https://reway.com.au'+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Australian PR pathways and skills assessment | Reway Education &amp; Migration</title>
+<link rel="stylesheet" href="/home.css?v=lang2">
+<link rel="stylesheet" href="/pr/planner.css?v=lang1">
+<link rel="icon" href="/assets/favicon.png">
+<script type="importmap">{"imports":{"/pr/tokens.js":"/pr/tokens.js?v=lang1","/pr/intake.js":"/pr/intake.js?v=coin1","/pr/semantic-ui.js":"/pr/semantic-ui.js?v=coin1"}}</script>
+<script type="module" src="/pr/planner.js?v=lang1"></script>
+<link rel="stylesheet" href="/pr/finder.css?v=lang1">
+<script type="module" src="/pr/finder.js?v=lang1"></script>
+<!-- languages-head:start --><meta name="i18n" content="site pr data services"><link rel="alternate" hreflang="zh-CN" href="https://reway.com.au/pr/"><link rel="alternate" hreflang="en" href="https://reway.com.au/en/pr/"><link rel="alternate" hreflang="x-default" href="https://reway.com.au/pr/"><script type="module" src="/i18n/i18n.js"></script><!-- languages-head:end -->
+</head>
+<body id="top" class="planner">
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/en/"><img src="/assets/reway-logo.png" alt="" width="48" height="48"><span>Reway<small>Education &amp; Migration</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation menu"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" data-text="nav" aria-label="Main navigation">
+      <a href="/en/#visa">Visas</a>
+      <a href="/en/pr/#upload">PR assessment</a>
+      <a href="/en/pr/#find">Occupations</a>
+      <a href="/en/#study">University</a>
+      <a href="/en/#graduate">After graduation</a>
+      <a href="/en/migration/">Law library ↗</a>
+      <a href="/en/account/">Account</a>
+      <!-- languages:start --><a class="language-link" data-language href="/pr/" hreflang="zh-CN" lang="zh-CN">简体中文</a><!-- languages:end -->
+      <a class="button" href="/en/#contact">Book a consultation <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap" id="finder">
+  <div class="tool-banner"><div class="tool-top"><div><p class="label">Reway　/　Migration</p><h1>Australian PR pathway assessment</h1></div><small id="snapshot">Checking occupation data…</small></div>
+  <a id="tokenBalance" href="/en/account/" target="_blank" rel="noopener">Member centre</a>
+  <nav class="tabs" data-text="tabs" aria-label="Assessment tools">
+    <a href="#upload"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3M7 8l5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> Upload &amp; assess</a>
+    <a href="#find"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg> Occupations</a>
+    <a href="#assess"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg> Eligibility check</a>
+  </nav>
+  <button id="restartFind" class="quiet" type="button" hidden disabled title="Clear search, filters and comparison, and keep uploaded documents"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.9 8"/></svg>Clear and start again</button>
+  </div>
+  <div id="upload" class="workspace">
+    <section class="upload-form">
+      <div class="intake-heading"><h2>Prepare assessment documents</h2><strong id="intakeCount" aria-live="polite">Required 0 / 2</strong></div>
+      <p>Please fill in your personal background and qualifications. CV, English and professional credentials are optional. No name or ID numbers are needed.</p>
+      <section class="gate" data-gate="upload" aria-live="polite"></section>
+      <details class="intake-settings"><summary>File format and scan recognition settings</summary>
+      <small>PDF, DOCX, TXT, PNG, JPG · Up to 12 MB each, 10 files in total at most. For scans, choose the language first.</small>
+      <label>Language for reading scanned pages<select id="ocrLang"><option value="eng">English</option><option value="chi_sim+eng">Simplified Chinese + English</option><option value="chi_tra+eng">Traditional Chinese + English</option></select></label></details>
+      <div id="readStatus">
+        <section class="intake" data-part="background" aria-labelledby="title-background">
+          <div><h3 id="title-background"><span>01</span> Personal background</h3><small class="part-state">To be completed</small></div>
+
+          <div class="part-body" id="personalFields">
+            <small>Only current country or region of residence is required. Personal background is read on this device only.</small>
+            <label class="drop background-drop"><input type="file" accept=".txt,.json" aria-label="Import a personal background file"><strong>+ Import personal background</strong> or drag it here</label>
+            <small>Import only one background file at a time (TXT or JSON). <a href="/i18n/en/background-template.txt" download>Download template</a></small>
+            <div class="background-status" role="status"></div>
+            <div class="background-grid">
+              <label>Current country or region of residence <span>Required</span><select id="homeCountry" required><option value="">Please select</option></select></label>
+              <label id="homeStateRow" hidden>Current state or territory<select id="homeState"><option value="">Please select</option><option>NSW</option><option>VIC</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>ACT</option><option>NT</option></select></label>
+              <label>Citizenship<select id="citizenship"><option value="">Please select</option></select></label>
+              <label>Month and year of birth<input id="birthMonth" type="month" autocomplete="off"></label>
+              <label>Current Australian visa<input id="currentVisa" list="visaChoices" placeholder="Enter the type, code or no visa" maxlength="80" autocomplete="off"></label>
+              <datalist id="visaChoices"><option value="无澳洲签证"><option value="500 学生签证"><option value="485 毕业生签证"><option value="482 雇主担保签证"><option value="491 偏远地区签证"><option value="600 访客签证"><option value="417 打工度假签证"><option value="462 打工度假签证"><option value="过桥签证"></datalist>
+              <label id="visaExpiryRow">Visa expiry date<input id="visaExpiry" type="date"></label>
+              <label>Partner status<select id="familyStatus"><option value="">Please select</option><option value="single">No spouse or de facto partner</option><option value="partner">Has a spouse or de facto partner</option></select></label>
+              <label>Willing to go to a regional area?<select id="regionalChoice"><option value="">Not decided yet</option><option value="yes">Willing</option><option value="no">Not willing</option><option value="either">Either is fine</option></select></label>
+            </div>
+            <label>Preferred occupation <span>Optional</span><input type="search" id="desire" placeholder="Enter an occupation name or code, or leave blank to get suggestions"></label>
+          </div>
+        </section>
+        <section class="intake" data-part="study" aria-labelledby="title-study">
+          <div><h3 id="title-study"><span>02</span> Qualifications and results</h3><small class="part-state">To be completed</small></div>
+
+          <div class="part-body">
+          <label class="intake-text">Degree, major and graduation date<textarea id="studyNote" rows="2" placeholder="You can type them in, or upload transcripts, degree certificates and course outlines from several institutions." maxlength="15000"></textarea></label>
+          <label class="drop"><input id="documents" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg" multiple aria-label="Upload transcripts or qualification documents"><strong><em>+ Upload transcripts or qualification documents</em> <span>or drag and drop here</span></strong></label>
+          <div class="part-files" aria-live="polite"></div>
+          </div>
+        </section>
+        <section class="intake" data-part="duties" aria-labelledby="title-duties">
+          <div><h3 id="title-duties"><span>03</span> CV</h3><small class="part-state">Optional</small></div>
+          <div class="part-body">
+          <small>You can upload your CV, employer references, employment contracts and payslips together, with no need to split them.</small>
+          <label class="intake-text">Position, start and end dates, weekly hours and duties<textarea id="workNote" rows="2" placeholder="For example: 2023 to present, 38 hours a week, responsible for software development and testing." maxlength="15000"></textarea></label>
+          <label class="drop"><input id="upload-duties" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg" multiple aria-label="Upload your CV or proof of employment"><strong><em>+ Upload your CV or proof of employment</em> <span>or drag and drop here</span></strong></label>
+          <div class="part-files" aria-live="polite"></div>
+          </div>
+        </section>
+        <section class="intake" data-part="proof" aria-labelledby="title-proof">
+          <div><h3 id="title-proof"><span>04</span> English and professional credentials</h3><small class="part-state">Optional</small></div>
+
+          <div class="part-body">
+
+          <label class="drop"><input id="upload-proof" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg" multiple aria-label="Upload English test results, registration certificates or assessment letters"><strong><em>+ Upload English test results, registration certificates or assessment letters</em> <span>or drag and drop here</span></strong></label>
+          <div class="part-files" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+      <small>The trial version is for preliminary occupation screening only. Check file categories, courses and work dates. The results have not been calibrated against real approved cases and cannot be used to predict skills assessment or visa success rates.</small>
+
+      <details id="extractPanel">
+        <summary>Privacy settings and on-device tools</summary>
+        <p>Click "Basic version matching" to run a preliminary screening in your browser without sending any information. Do not provide original identity documents or unrelated personal information. <a href="/en/privacy.html" target="_blank" rel="noopener">Privacy information ↗</a></p>
+        <label>Local mask words (names, schools, employers, aliases and so on, separated by commas)<textarea id="maskTerms" rows="2" maxlength="800" autocomplete="off" spellcheck="false"></textarea></label>
+        <small>This device automatically masks some ID numbers, contact details and school names, but may miss some. Please add mask words. Mask words are not sent.</small>
+        <small>For separate course outline files, mark the subject with "Unit code: ABC123" or "课程大纲 ABC123". If codes are the same, write "Unit title:" and the full subject name from the transcript on the next line. Files recognised successfully stay entirely on this device. Unrecognised outlines may be sent with other text.</small>
+        <button type="button" id="attachOutlines" class="quiet">Match course outlines from files already read (this device only)</button>
+        <p id="outlineNotice" role="status"></p>
+        <button type="button" id="localMatch" class="quiet">Basic version matching (this device only)</button>
+        <button type="button" id="extractLocal" class="quiet">Organise transcripts and CV on this device only</button>
+        <div hidden><button type="button" id="extractPrepare" class="quiet">Generate a preview from files already read and your experience</button>
+        <label>Text to be organised (15,000 characters at most)<textarea id="extractText" spellcheck="false" rows="5" maxlength="15000" autocomplete="off"></textarea></label>
+        <p role="status" id="extractNotice"></p>
+        </div><div id="extractDraft"></div>
+      </details>
+      <small>Each Smart version submission uses 3 tokens, which are returned if processing fails or is cancelled (3 times a day at most). Viewing the full report from the matching results costs nothing extra. Results are saved to saved reports in Member centre and can be deleted at any time.</small>
+      <small>By clicking "Submit for matching" you agree that the masked text and candidate occupations are sent via this site to DeepSeek for analysis, which may involve processing outside Australia. Original files stay on this device.</small>
+      <div id="semanticFlow" aria-live="polite"></div>
+      <div id="intakeNotice" role="status"></div>
+      <div class="commands"><button id="suggest" aria-describedby="intakeNotice" disabled>Submit for matching (Smart version) · 3 tokens <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><button type="button" id="localSubmit">Basic version matching · free</button><button class="quiet" id="clearDocs">Clear information</button></div>
+    </section>
+    <section id="suggestions" aria-live="polite" tabindex="-1"></section>
+  </div>
+  <template id="start-guide">
+    <div class="guide">
+      <img class="guide-art" src="/assets/campus.webp" width="1774" height="887" alt="Australian university campus">
+      <div>
+        <h2>After you submit, you will see</h2>
+        <div class="step"><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg></span><div><strong>Target occupation and other options</strong><p>See which wording in your CV matches the occupation.</p></div></div>
+        <div class="step"><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></span><div><strong>Skills assessment requirements</strong><p>Check your qualifications and years of experience against the assessing authority's original text.</p></div></div>
+        <div class="step"><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20"/></svg></span><div><strong>PR grant records over the years</strong><p>See the number of recorded grants. It does not mean your personal chance of approval.</p></div></div>
+        <a href="#find">Not sure yet? Find an occupation first <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="privacy-hint"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3M8 12l3 3 5-6"/></svg><p>Please remove names, contact details and ID numbers before submitting. You can add mask words in privacy settings, or use the Basic version instead (matching on this device only).</p></div>
+  </template>
+<section id="find" hidden>
+<div class="search-panel">
+<div class="searchbar"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><input type="search" aria-label="Search occupations" placeholder="Enter an occupation, code, duties or major, for example: Major: Graphic Design" id="lookup"></div>
+<div id="popular" class="examples"></div><small>Matches on occupation name, alternative titles and duties. The order reflects search relevance only and does not mean the likelihood of a successful assessment or invitation. <a href="https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022" target="_blank" rel="noopener">ABS ANZSCO ↗</a></small></div><div class="directory">
+<details class="filterpanel" open><summary>Filters</summary><div class="filters" id="filters"></div><button class="quiet" id="resetList">Reset filters</button></details>
+<section class="listing"><div class="finderbar"><span id="count" role="status"></span><div id="sortbox"></div><button id="compare" disabled>Compare occupations (0/3)</button></div>
+<div id="cards"></div>
+<div id="pager" class="commands"></div></section></div>
+</section>
+<dialog id="detail"><div class="finderbar"><strong>Occupations and assessment requirements</strong><button class="quiet" id="close">Close ×</button></div><div id="detailBody"></div></dialog>
+</div>
+
+<div class="wrap layout" id="assess" hidden>
+<form autocomplete="off" id="profile">
+<h2>Your background</h2>
+<p>Fill in according to your actual situation. You may leave items blank if unsure. This form is calculated on this device, and the report generated is saved to Member centre and can be deleted at any time.</p>
+<section class="gate" data-gate="check" aria-live="polite"></section>
+<label>Nominated occupation<input type="search" id="query" placeholder="Occupation, duties, code or assessing authority in Chinese or English" disabled></label>
+<select id="occupation" aria-label="Select a nominated occupation" required disabled></select>
+<div class="examples"><button type="button" data-code="261313">Software Engineer</button><button type="button" data-code="225113">Marketing</button><button type="button" data-code="351311">Chef</button></div>
+<p id="match" role="status"></p>
+<div class="pair">
+<label>Age<input name="age" type="number" min="16" max="100"></label>
+<label>Preferred state or territory<select name="state"><option value="">Undecided</option><option>NSW</option><option>VIC</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>ACT</option><option>NT</option></select></label>
+</div>
+<div id="questions"></div>
+<details open><summary>Qualifications and courses</summary>
+<label>Estimated comparable Australian qualification<select name="degree"><option value="">To be confirmed</option><option value="Bachelor">Bachelor / master's / PhD</option><option value="Diploma">Diploma / Advanced Diploma / Associate Degree</option><option>Certificate IV</option><option>Certificate III</option><option>Certificate II</option></select></label>
+<label>Your major and the nominated occupation<select name="field"><option value="">Not yet sure</option><option value="related">Highly relevant</option><option value="other">Not highly relevant</option></select></label>
+<label id="extra">Additional highly relevant qualification<select name="extra"><option value="">None or to be confirmed</option><option>Certificate IV</option><option value="Diploma">Diploma or above</option></select></label>
+<label id="ict">IT course structure<select name="ict"><option value="">Not yet confirmed</option><option value="major">IT major</option><option value="minor">IT minor</option></select></label>
+</details>
+<details open id="workFields"><summary>Relevant paid work</summary>
+<p>Enter only months where duties were highly relevant, the skill level matched and you worked at least 20 hours a week; count overlapping periods only once. Leave blank if unknown. Other authorities may use different criteria.</p>
+<div class="pair" id="experience"></div>
+</details>
+<div id="recordFacts" class="box" hidden></div>
+<div id="authorityReview"></div>
+<div class="assessment-ledger" id="ledger" hidden></div>
+<details open id="trade" hidden><summary>TRA · full-time equivalent experience</summary>
+<p>Enter only directly relevant paid work, with part-time work converted to full-time equivalent. Recent experience is converted at 38 hours a week.</p>
+<label>Total full-time equivalent months<input name="fte" type="number" min="0" max="960"></label>
+<label>Full-time equivalent months in the last three years<input name="currency" type="number" min="0" max="36"></label>
+</details>
+<details><summary>Skilled migration points trial calculation · 189 / 190 / 491</summary><p>Fill in as at the time of invitation and using verified eligible periods. Count only qualifying nominated or closely related work in the last ten years, do not double count overlapping periods, and check visa and work rights separately for work in Australia. Blank items score no points.</p><div id="scoreFields"></div></details><fieldset id="qldReview" hidden disabled><legend>Queensland · onshore skilled worker stream</legend><label>Check this stream<select name="qldStream"><option value="">Not applicable or undecided</option><option value="yes">Check</option></select></label><label>Months of Queensland residence and eligible work in the last 12 months<input name="qld12" type="number" min="0" max="12"></label><label>Months of residence and eligible work in a Queensland designated regional area in the last 9 months<input name="qld9" type="number" min="0" max="9"></label></fieldset><details><summary>Additional information and evidence</summary>
+<p>Qualifications, course outlines and work records are used for preliminary screening on this device. Other content is kept as check notes and does not automatically confirm eligibility.</p>
+<label>Current visa, expiry date and location<input name="visa" maxlength="1200"></label>
+<label>English results, test date and spouse or partner situation<input name="english" maxlength="1200"></label>
+<label>Degree, major, institution and graduation date<textarea name="study" maxlength="15000"></textarea></label>
+<label>Course outlines (this device only, matched by subject code)<textarea name="outlines" rows="5" maxlength="150000" placeholder="Unit code: ABC123&#10;Unit title: Software Development&#10;Learning outcomes: ..."></textarea></label>
+<label>Work start and end dates, hours, duties and evidence<textarea name="duties" rows="4" maxlength="15000"></textarea></label>
+<label>Professional registration, assessment results or other visa records<textarea name="other" maxlength="2400"></textarea></label>
+</details>
+<p id="error" role="alert"></p>
+<button type="submit" disabled>Generate pathway report · 1 token →</button>
+<button type="reset" class="quiet">Clear information</button>
+</form>
+<article id="result" tabindex="-1" aria-live="polite"></article>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <strong>Reway Education &amp; Migration</strong>
+  <div><a href="/en/privacy.html">Privacy policy</a><a href="/en/terms.html">Terms of use</a><a href="#top">Back to top ↑</a></div>
+</div></footer>
+</body></html>

@@ -1,10 +1,16 @@
 import {escapeHtml as esc, routeFor} from './references.js';
-import {abbreviations, conditionMeanings, forms, formUrl, instruments, official, topics, visaList} from './guide-topics.js';
-import {visaForms, visaGroups, visas} from './guide-visas.js';
+import * as guideTopics from './guide-topics.js';
+import * as guideVisas from './guide-visas.js';
+import {localize, translated} from '../i18n/i18n.js';
+
+const {formUrl, official, visaList} = guideTopics;
+const [abbreviations, conditionMeanings, forms, instruments, topics] = localize([guideTopics.abbreviations, guideTopics.conditionMeanings, guideTopics.forms, guideTopics.instruments, guideTopics.topics]);
+const {visaForms} = guideVisas;
+const [visaGroups, visas] = localize([guideVisas.visaGroups, guideVisas.visas]);
 
 const regulations = 'migration-regulations';
 const path = (slug = 'reference') => `#/guide/${slug}`;
-const titleZh = entry => entry.titleZh.replace(/^簽證子類別\s+\d{3}\s*[—–-]\s*/, '');
+const titleZh = entry => entry.titleZh.replace(/^(?:簽證子類別|Subclass)\s+\d{3}\s*[—–-]\s*/, '');
 const chapterById = new Map(topics.map(topic => [topic[0], topic]));
 const common = ['study-path','work-path','partner-path','family-visit-path','bridging'];
 const guideDate = '2026 年 11 月 23 日，2026 年 12 月 24 日按新修法更新';
@@ -93,7 +99,7 @@ function renderConditionVisas(matches, condition) {
   const items = matches.map(match => {
     const {visa} = match;
     const title = titleZh(visa);
-    const name = title.includes('簽證') || visa.number === '601' ? title : title.replace(/（|$/, '簽證$&');
+    const name = translated || title.includes('簽證') || visa.number === '601' ? title : title.replace(/（|$/, '簽證$&');
     return `<li><a href="${path(visa.number)}">${esc(visa.number)} ${esc(name)}</a> <span class="guide-condition-citations">${mandatorySource(match)}</span></li>`;
   });
   return `<p class="guide-condition-label">核發時一定會附這項條件的簽證</p><ul class="guide-condition-visas" aria-label="必須附加 ${esc(condition)} 的簽證">${items.join('')}</ul>`;

@@ -1,3 +1,4 @@
+import {translated} from '../i18n/i18n.js'
 const fields=[
  ['计算机与通信',/^(26|313|135|3424|3423|6212|2252)|\bICT\b|Web |Data (Analyst|Scientist)|Cyber /i],
  ['医学与护理',/^(25|4111|4112|4114|3112|1342)|Medical|Health|Nurs|Pharma|Therap/i],
@@ -25,7 +26,7 @@ export function enrich(x,l,i){
  const groups=fields.filter(([,pattern])=>pattern.test(code+' '+x.name)).map(([name])=>name)
  if(!groups.length)groups.push('其他领域')
  const words=new Set(norm(l.text+' '+l.tw+' '+x.name).split(' ').filter(w=>w.length>=2&&!broad.has(w)))
- const cn=l.text.split(' ')[0]
+ const cn=translated?x.name:l.text.split(' ')[0] // other languages use the official ANZSCO name
  const kind=x.conflict?'代码待核':x.pages.length?'VETASSESS 条件':x.authorities.includes('TRA')?'TRA · MSA':x.authorities.includes('ACS')&&!/^Data (Analyst|Scientist)/.test(x.name)?'ACS · IT':'人工核对'
  return {...x,i,code,cn,kind,groups,urls:l.urls,words:[...words],terms:norm([l.text,l.tw,x.name,...Object.values(x.codes),...x.authorities,...groups].join(' '))}
 }

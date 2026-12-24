@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+<script>if(location.protocol==='http:' && ['reway.com.au','www.reway.com.au'].includes(location.hostname)) location.replace('https://reway.com.au'+location.pathname+location.search+location.hash)</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Member centre | Reway Education &amp; Migration</title>
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/assets/favicon.png" />
+    <link rel="stylesheet" href="/home.css?v=lang2" />
+    <link rel="stylesheet" href="/account/account.css?v=2" />
+    <script type="module" src="/account/account.js?v=lang1"></script>
+  <!-- languages-head:start --><meta name="i18n" content="site account services"><script type="module" src="/i18n/i18n.js"></script><!-- languages-head:end -->
+</head>
+  <body id="top">
+    <header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/en/"><img src="/assets/reway-logo.png" alt="" width="48" height="48"><span>Reway<small>Education &amp; Migration</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation menu"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" data-text="nav" aria-label="Main navigation">
+      <a href="/en/#visa">Visas</a>
+      <a href="/en/pr/#upload">PR assessment</a>
+      <a href="/en/pr/#find">Occupations</a>
+      <a href="/en/#study">University</a>
+      <a href="/en/#graduate">After graduation</a>
+      <a href="/en/migration/">Law library ↗</a>
+      <a href="/en/account/">Account</a>
+      <!-- languages:start --><a class="language-link" data-language href="/account/" hreflang="zh-CN" lang="zh-CN">简体中文</a><!-- languages:end -->
+      <a class="button" href="/en/#contact">Book a consultation <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</header>
+    <main class="account glass">
+      <p class="label">Member</p>
+      <h1 id="title">Member sign in</h1>
+      <p id="notice" role="status" aria-live="polite" hidden></p>
+
+      <form id="login" hidden>
+        <label>Email<input name="email" type="email" autocomplete="username" maxlength="254" required /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" maxlength="128" required /></label>
+        <button type="submit">Sign in</button>
+        <p class="links"><a href="#register">Register as a member</a><a href="#forgot">Forgot password</a></p>
+      </form>
+
+      <form id="register" hidden>
+        <p>Get 10 tokens when you register. They can be used for PR assessment and Eligibility check.</p>
+        <label>Email<input name="email" type="email" autocomplete="username" maxlength="254" required /></label>
+        <label>Set a password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required /><small>At least 8 characters</small></label>
+        <label class="consent"><input name="consent" type="checkbox" required /><span>I have read and agree to the <a href="/en/privacy.html#members" target="_blank">Privacy policy</a>, and I agree that my account information and assessment reports are stored on servers in Hong Kong, China.</span></label>
+        <button type="submit">Get email verification code</button>
+        <p class="links"><a href="#login">Already have an account? Sign in</a></p>
+      </form>
+
+      <form id="verify" hidden>
+        <p>A verification code has been sent to <strong class="address"></strong>. If you have not received it, check your spam folder first.</p>
+        <label>6-digit verification code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></label>
+        <button type="submit">Complete registration</button>
+        <p class="links"><button type="button" class="resend quiet">Send again</button><a href="#register">Use a different email</a></p>
+      </form>
+
+      <form id="forgot" hidden>
+        <label>Registered email<input name="email" type="email" autocomplete="username" maxlength="254" required /></label>
+        <button type="submit">Get email verification code</button>
+        <p class="links"><a href="#login">Back to sign in</a></p>
+      </form>
+
+      <form id="reset" hidden>
+        <p>If <strong class="address"></strong> is registered, you will receive a verification code. If you have not received it, check your spam folder first.</p>
+        <label>6-digit verification code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></label>
+        <label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required /><small>At least 8 characters</small></label>
+        <button type="submit">Reset password</button>
+        <p class="links"><button type="button" class="resend quiet">Send again</button><a href="#login">Back to sign in</a></p>
+      </form>
+
+      <section id="member" hidden>
+        <p>Signed in: <strong class="address"></strong></p>
+        <p class="points"><svg class="point-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd564" stroke="#b9770a" stroke-width="1.3"/><circle cx="12" cy="12" r="7.2" fill="#ffe594" stroke="#d99a1e" stroke-width="1"/><path d="M12 7.2l1.45 3 3.3.45-2.4 2.3.6 3.25L12 14.65 9.05 16.2l.6-3.25-2.4-2.3 3.3-.45z" fill="#b9770a"/></svg>Remaining <strong id="tokens"></strong></p>
+        <p>Each upload document assessment uses 3 tokens and each Eligibility check uses 1. If you need more, add RewayAU on WeChat.</p>
+        <div class="actions"><a class="button" href="/en/pr/#upload">Start PR assessment</a><button type="button" id="logout" class="quiet">Sign out</button></div>
+        <h2>Saved reports</h2>
+        <p id="reports-note">Viewing them again does not use tokens. At most the latest 50 are kept.</p>
+        <ul id="reports"></ul>
+        <details><summary>Delete account</summary>
+          <form id="delete">
+            <p>Deleting removes your member account, saved reports, sign-in records and remaining tokens immediately, and they cannot be recovered. Registering again with the same email will not give the bonus tokens again.</p>
+            <label>Enter your password to confirm<input name="password" type="password" autocomplete="current-password" maxlength="128" required /></label>
+            <button type="submit">Permanently delete account</button>
+          </form>
+        </details>
+      </section>
+      <noscript><p>Please turn on JavaScript to use member features.</p></noscript>
+    </main>
+    <footer class="site-footer"><div class="wrap">
+  <strong>Reway Education &amp; Migration</strong>
+  <div><a href="/en/privacy.html">Privacy policy</a><a href="/en/terms.html">Terms of use</a><a href="#top">Back to top ↑</a></div>
+</div></footer>
+  </body>
+</html>

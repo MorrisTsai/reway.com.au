@@ -1,8 +1,9 @@
+import {lang,t} from '../i18n/i18n.js'
 // Only the local profile receives these fields. Keep them out of document extraction.
 export function backgroundFields(root,onChange){
  const get=id=>root.querySelector('#'+id)
  const home=get('homeCountry'),nationality=get('citizenship'),birth=get('birthMonth')
- const names=new Intl.DisplayNames(['zh-CN'],{type:'region'})
+ const names=new Intl.DisplayNames([lang],{type:'region'})
  const codes='AU CN TW HK MO MY SG NZ IN US GB CA JP KR VN ID TH PH AF AL DZ AD AO AG AR AM AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CF TD CL CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IR IQ IE IL IT JM JO KZ KE KI KP KW KG LA LV LB LS LR LY LI LT LU MG MW MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NI NE NG MK NO OM PK PW PS PA PG PY PE PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SK SI SB SO ZA SS ES LK SD SR SE CH SY TJ TZ TL TG TO TT TN TR TM TV UG UA AE UY UZ VU VA VE YE ZM ZW'.split(' ')
  for(const select of [home,nationality]){
   for(const code of codes)select.add(new Option(names.of(code),code))
@@ -13,7 +14,7 @@ export function backgroundFields(root,onChange){
  function sync(){
   get('homeStateRow').hidden=home.value!=='AU'
   if(home.value!=='AU')get('homeState').value=''
-  get('visaExpiryRow').hidden=get('currentVisa').value.trim()==='无澳洲签证'
+  get('visaExpiryRow').hidden=['无澳洲签证',t('无澳洲签证')].includes(get('currentVisa').value.trim())
   if(get('visaExpiryRow').hidden)get('visaExpiry').value=''
  }
  root.addEventListener('input',e=>{if(e.target.id!=='desire'){sync();onChange()}})

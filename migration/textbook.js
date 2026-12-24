@@ -1,5 +1,8 @@
 import {escapeHtml as esc} from './references.js';
-import {units} from './textbook-chapters.js';
+import {units as chinese} from './textbook-chapters.js';
+import {localize} from '../i18n/i18n.js';
+
+const units = localize(chinese);
 
 const title = '《移民規例 1994》白話課本';
 const path = chapter => `#/textbook${chapter ? '/'+chapter : ''}`;

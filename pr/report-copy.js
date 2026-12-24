@@ -1,3 +1,4 @@
+import {translated} from '../i18n/i18n.js'
 export const regions={
  NSW:['新南威尔士州','申请 190 时，先看你的职业是否在州清单上，再确认你的居住时间或工作经历是否符合要求。491 有单独的地区条件。'],
  VIC:['维多利亚州','申请 190 时，州政府会考虑你住在哪里、是否愿意留在维州工作和生活，以及你提交的州提名意向是否获选。申请 491 还要看工作和居住地区。'],
@@ -37,6 +38,7 @@ export function issueText(value){
  if(value.includes('护士或助产士类别'))return '请确认注册类别和你实际从事的护理工作是否与所选职业一致。'
  if(value.includes('按澳新现行注册'))return '在澳洲或新西兰有有效注册，可先看简化评估（Modified）。其他情况要结合注册地、学历和工作经历判断能否申请完整评估（Full）。'
  if(value.includes('注册证明直送'))return '请确认注册机构能否直接寄送证明，并准备临床主管的推荐信和适用的英语证明。'
+ if(translated)return value.replace(/^待(?:核|填|选择) · /,'')
  return value.replace(/^待核 · 核对/,'请确认').replace(/^待填 · /,'请补充').replace(/^待选择 · /,'请选择').replace(/^待核 · /,'请确认')
 }
 

@@ -1,3 +1,4 @@
+import {t,sourceText} from '../i18n/i18n.js'
 const fields={
  homeCountry:'现居国家或地区|現居國家或地區|现居国家|現居國家|现居|現居|country of residence|homeCountry',
  homeState:'所在州|州或领地|州或領地|state|homeState',
@@ -5,8 +6,8 @@ const fields={
  birthMonth:'出生年月|birth month|birthMonth',
  currentVisa:'当前澳洲签证|當前澳洲簽證|目前澳洲簽證|签证|簽證|current visa|currentVisa',
  visaExpiry:'签证到期日|簽證到期日|visa expiry|visaExpiry',
- familyStatus:'伴侣情况|伴侶情況|伴侶狀況|familyStatus',
- regionalChoice:'偏远地区意向|偏遠地區意向|regionalChoice',
+ familyStatus:'伴侣情况|伴侶情況|伴侶狀況|partner status|familyStatus',
+ regionalChoice:'偏远地区意向|偏遠地區意向|regional preference|regionalChoice',
  desire:'期望职业|期望職業|目标职业|目標職業|desired occupation|desire'
 }
 const keys=new Map(Object.entries(fields).flatMap(([id,list])=>list.split('|').map(k=>[k.toLowerCase(),id])))
@@ -42,8 +43,8 @@ export function backgroundImport(host,update){
    const skipped=[],apply=[]
    for(const [key,value] of Object.entries(values)){
     const field=get(key),copy=field.cloneNode(true)
-    if(copy.options)copy.value=[...copy.options].find(o=>o.value.toLowerCase()===value.toLowerCase()||o.text===value)?.value||''
-    else copy.value=value
+    if(copy.options)copy.value=[...copy.options].find(o=>o.value.toLowerCase()===value.toLowerCase()||o.text===value||sourceText(o)===value)?.value||''
+    else copy.value=field.id==='currentVisa'?t(value):value
     if(!copy.value||!copy.validity.valid||copy.maxLength>0&&value.length>copy.maxLength||field.value&&field.value!==copy.value){
      skipped.push(field.closest('label').firstChild.textContent.trim());continue
     }

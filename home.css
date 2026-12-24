@@ -26,6 +26,11 @@ button:disabled{opacity:.52;cursor:default}
 .site-nav{gap:clamp(14px,2vw,30px);font-size:14px}
 .site-nav a:not(.button){font-weight:500}
 .site-nav .button{padding:10px 18px}
+/* Languages with longer words than Chinese */
+html:not(:lang(zh)) .site-nav{gap:clamp(12px,1.5vw,24px)}
+html:not(:lang(zh)) .site-nav a{white-space:nowrap}
+html:not(:lang(zh)) .brand{flex:none}
+.site-nav .language-link{padding:4px 11px;border:1px solid var(--line);border-radius:20px;white-space:nowrap}
 .menu-toggle{display:none}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{line-height:1.28;letter-spacing:-.025em}
@@ -164,3 +169,10 @@ textarea{resize:vertical}
 #contact .wechat-card{flex-wrap:wrap}
 #graduate .section>p{width:fit-content;background:#ffffff5c;backdrop-filter:blur(12px);padding:8px 16px;border-radius:15px;color:var(--ink)}
 @media(max-width:760px){#contact .split>div{padding:20px}.pass{margin-bottom:12px}}
+@media(min-width:961px) and (max-width:1240px){
+ html:not(:lang(zh)) .menu-toggle{display:grid;gap:5px;background:transparent;border:0;padding:12px;box-shadow:none}
+ html:not(:lang(zh)) .menu-toggle span{width:21px;height:2px;background:var(--ink)}
+ html:not(:lang(zh)) .site-nav{display:none;position:absolute;top:calc(100% + 8px);width:100%;left:0;padding:14px 5% 20px;background:#f8fffff7;box-shadow:0 16px 40px #0005;max-height:76vh;overflow:auto;border:var(--edge);border-radius:22px}
+ html:not(:lang(zh)) .site-nav.is-open{display:grid;gap:0}
+ html:not(:lang(zh)) .site-nav a{font-size:15px;padding:11px 0}
+}

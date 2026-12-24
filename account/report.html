@@ -8,18 +8,19 @@
     <meta name="robots" content="noindex" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" href="/assets/favicon.png" />
-    <link rel="stylesheet" href="/home.css?v=opal10" />
-    <link rel="stylesheet" href="/pr/planner.css?v=coin1" />
-    <link rel="stylesheet" href="/pr/finder.css?v=intake1" />
+    <link rel="stylesheet" href="/home.css?v=lang2" />
+    <link rel="stylesheet" href="/pr/planner.css?v=lang1" />
+    <link rel="stylesheet" href="/pr/finder.css?v=lang1" />
     <link rel="stylesheet" href="account.css?v=1" />
-    <script type="module" src="report.js?v=1"></script>
-  </head>
+    <script type="module" src="report.js?v=lang1"></script>
+  <!-- languages-head:start --><meta name="i18n" content="site account pr data services"><script type="module" src="/i18n/i18n.js"></script><!-- languages-head:end -->
+</head>
   <body id="top" class="planner">
     <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/assets/reway-logo.png" alt="" width="48" height="48"><span>Reway<small>留学移民</small></span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span><span></span></button>
-    <nav class="site-nav" id="site-nav" aria-label="主导航">
+    <nav class="site-nav" id="site-nav" data-text="nav" aria-label="主导航">
       <a href="/#visa">签证申请</a>
       <a href="/pr/#upload">PR 路径评估</a>
       <a href="/pr/#find">找职业</a>
@@ -27,6 +28,7 @@
       <a href="/#graduate">毕业后规划</a>
       <a href="/migration/">移民法研读室 ↗</a>
       <a href="/account/">会员中心</a>
+      <!-- languages:start --><a class="language-link" data-language href="/en/account/report.html" hreflang="en" lang="en">English</a><!-- languages:end -->
       <a class="button" href="/#contact">预约咨询 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </div>

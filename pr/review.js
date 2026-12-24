@@ -55,7 +55,7 @@ const link=(p,label,url)=>{if(surveySources[url])label=surveySources[url];if(qua
 export let evidence
 let history,regionData
 async function load(){
- const get=async k=>{const r=await fetch(k+'.json',{cache:'no-cache'});if(!r.ok)throw Error(k);return r.json()}
+ const get=async k=>{const r=await fetch(new URL(k+'.json',import.meta.url),{cache:'no-cache'});if(!r.ok)throw Error(k);return r.json()}
  const e=await get('evidence')
  if(!await verifyEvidence(e))throw Error('Evidence mismatch')
  evidence=e
@@ -422,7 +422,7 @@ export function showReport(out,x,p,ledger){
  const scores=make(out.parentNode,'details','','report-fold')
  make(scores,'summary',scored?'移民积分　目前能算出 '+score.total+' 分'+(score.missing.length?'，还有资料未确认':''):'移民积分　暂时没有足够的资料')
  const earned=score.rows.filter(([,v])=>v>0)
- if(earned.length)make(scores,'p','已计入的分数来自'+earned.map(([k,v])=>k+' '+v+' 分').join('、')+'。')
+ if(earned.length)make(scores,'p','已计入的分数来自'+earned.map(([k,v])=>k+' '+v+' 分').join('；')+'。')
  if(score.missing.length){
   make(scores,'p','还没确认的项目暂时不计分。补充后，总分可能会变化。')
   const d=make(scores,'details')
@@ -449,7 +449,7 @@ export function showReport(out,x,p,ledger){
   make(d,'summary','2027 年 7 月 1 日起的新计分表　目前能算出 '+later.total+' 分')
   make(d,'p','上面是现行计分。2027 年 7 月 1 日或之后递交的签证申请，改用新表。按现行规则获邀的人，要在 2027 年 6 月 30 日或之前递交。')
   const counted=later.rows.filter(([,v])=>v>0)
-  if(counted.length)make(d,'p','已计入的分数来自'+counted.map(([k,v])=>k+' '+v+' 分').join('、')+'。')
+  if(counted.length)make(d,'p','已计入的分数来自'+counted.map(([k,v])=>k+' '+v+' 分').join('；')+'。')
   if(later.missing.length)make(d,'p','还没确认、暂不计分：'+later.missing.join('、')+'。')
   for(const key of eligible){
    const {base,min,max}=reformScenario(later,key)

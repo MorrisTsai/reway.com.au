@@ -1,0 +1,8 @@
+// The languages of this website. The first one is the language the pages are written in.
+// To add a language, see i18n/README.md.
+export const languages=[
+ {code:'zh-CN',path:'',name:'简体中文',og:'zh_CN'},
+ {code:'en',path:'/en',name:'English',og:'en_AU'}
+]
+// Pages that exist in every language.
+export const pages=['/','/pr/','/migration/','/account/','/account/report.html','/privacy.html','/terms.html']

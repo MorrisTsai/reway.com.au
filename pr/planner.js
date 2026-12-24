@@ -215,12 +215,12 @@ form.onsubmit=async e=>{
 }
 try{
  await ready
- const res=await fetch('./catalog.json',{cache:'no-cache'})
+ const res=await fetch(new URL('./catalog.json',import.meta.url),{cache:'no-cache'})
  if(!res.ok)throw Error()
  data=await res.json()
  if(!(data.occupations?.length>=700)||!Number.isFinite(Date.parse(data.date)))throw Error()
  if(version!=='1.4.2'||!await verifyCatalog(data))throw Error('Version mismatch')
- const [labels,index]=await Promise.all(['labels','search-index'].map(async f=>(await fetch(f+'.json',{cache:'no-cache'})).json()))
+ const [labels,index]=await Promise.all(['labels','search-index'].map(async f=>(await fetch(new URL(f+'.json',import.meta.url),{cache:'no-cache'})).json()))
  const enriched=data.occupations.map((x,i)=>enrich(x,labels[i],i))
  initialiseProfiles(enriched,index)
  search=buildFinder(enriched,index,evidence)

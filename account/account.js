@@ -1,4 +1,5 @@
 import { session, call } from "./client.js";
+import { lang, locale } from "../i18n/i18n.js";
 
 const TITLES = { login: "会员登录", register: "注册会员", verify: "验证邮箱", forgot: "忘记密码", reset: "重置密码", member: "会员中心" };
 const $ = (selector) => document.querySelector(selector);
@@ -51,7 +52,7 @@ async function listReports() {
     const item = document.createElement("li"), link = document.createElement("a"), info = document.createElement("small"), remove = document.createElement("button");
     link.href = "/account/report.html#" + report.id;
     link.textContent = report.title;
-    info.textContent = `${report.kind === "match" ? "资料评估" : "完整报告"} · ${new Date(report.createdAt).toLocaleString("zh-CN", { dateStyle: "medium", timeStyle: "short" })}`;
+    info.textContent = `${report.kind === "match" ? "资料评估" : "完整报告"} · ${new Date(report.createdAt).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" })}`;
     remove.type = "button";
     remove.className = "quiet";
     remove.textContent = "删除";
@@ -110,9 +111,9 @@ function signedIn({ token }) {
 }
 
 submit("login", async ({ email, password }) => signedIn(await call("/login", { email, password })));
-submit("register", async ({ email, password, consent }) => { await requestCode("/register", { email, password, consent: consent === "on" }); go("verify"); });
+submit("register", async ({ email, password, consent }) => { await requestCode("/register", { email, password, consent: consent === "on", lang }); go("verify"); });
 submit("verify", async ({ code }) => signedIn(await call("/verify", { ticket: pending.ticket, code })));
-submit("forgot", async ({ email }) => { await requestCode("/request-reset", { email }); go("reset"); });
+submit("forgot", async ({ email }) => { await requestCode("/request-reset", { email, lang }); go("reset"); });
 submit("reset", async ({ code, password }, form) => {
   await call("/reset", { ticket: pending.ticket, code, password });
   pending = null;
