@@ -778,6 +778,7 @@ semantic=flow({el,button,host:$('#semanticFlow'),prepareAI,transfer,context:()=>
   if(!run.reused)keep(run.charge,'match',best?'职业匹配 · '+best.cn:'职业匹配结果',$('#suggestions'))
  }
 })
+$('#localSubmit')?.addEventListener('click',()=>$('#localMatch').click())
 $('#localMatch').onclick=()=>{
  if(!intake.state().ready||!rows)return intake.resolveNext()
  semantic.forget();paidSubmission=null;suggest()

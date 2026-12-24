@@ -8,11 +8,12 @@
 <meta name="referrer" content="no-referrer">
 <title>澳洲 PR 路径与职业评估 | Reway 留学移民</title>
 <link rel="stylesheet" href="../home.css?v=opal9">
-<link rel="stylesheet" href="planner.css?v=tokens1">
+<link rel="stylesheet" href="planner.css?v=points1">
 <link rel="icon" href="../assets/favicon.png">
-<script type="module" src="planner.js?v=tokens1"></script>
+<script type="importmap">{"imports":{"/pr/tokens.js":"/pr/tokens.js?v=points1","/pr/intake.js":"/pr/intake.js?v=points1","/pr/semantic-ui.js":"/pr/semantic-ui.js?v=points1"}}</script>
+<script type="module" src="planner.js?v=points1"></script>
 <link rel="stylesheet" href="finder.css?v=intake1">
-<script type="module" src="finder.js?v=tokens2"></script>
+<script type="module" src="finder.js?v=points1"></script>
 </head>
 <body id="top" class="planner">
 <header class="site-header">
@@ -46,6 +47,7 @@
     <section class="upload-form">
       <div class="intake-heading"><h2>准备评估资料</h2><strong id="intakeCount" aria-live="polite">必填 0 / 2</strong></div>
       <p>请填写个人背景和学历。个人履历、英语与职业资格可选填。无需提供姓名或证件号码。</p>
+      <section class="gate" data-gate="upload" aria-live="polite"></section>
       <details class="intake-settings"><summary>文件格式与扫描识别设置</summary>
       <small>PDF、DOCX、TXT、PNG、JPG · 每份最多 12 MB，合计最多 10 份。扫描件请先选语言。</small>
       <label>扫描页识别语言<select id="ocrLang"><option value="eng">英文</option><option value="chi_sim+eng">简体中文 + 英文</option><option value="chi_tra+eng">繁体中文 + 英文</option></select></label></details>
@@ -117,11 +119,11 @@
         <p role="status" id="extractNotice"></p>
         </div><div id="extractDraft"></div>
       </details>
-      <small>每次提交使用 3 个 Token，处理失败或取消会退回（每天最多 3 次）。从匹配结果查看完整报告不再另外扣除。结果会保存到会员中心的历史报告，可随时删除。</small>
+      <small>每次提交使用 3 张船票，处理失败或取消会退回（每天最多 3 次）。从匹配结果查看完整报告不再另外扣除。结果会保存到会员中心的历史报告，可随时删除。</small>
       <small>点击「提交匹配」即同意将遮蔽后的文字和候选职业经本站发送给 DeepSeek 分析，可能涉及境外处理。原文件留在本机。</small>
       <div id="semanticFlow" aria-live="polite"></div>
       <div id="intakeNotice" role="status"></div>
-      <div class="commands"><button id="suggest" aria-describedby="intakeNotice" disabled>提交匹配 · 3 Token <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><button class="quiet" id="clearDocs">清除资料</button></div>
+      <div class="commands"><button id="suggest" aria-describedby="intakeNotice" disabled>提交匹配 · 3 张船票 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><button type="button" id="localSubmit">仅在本机匹配 · 免费</button><button class="quiet" id="clearDocs">清除资料</button></div>
     </section>
     <section id="suggestions" aria-live="polite" tabindex="-1"></section>
   </div>
@@ -154,6 +156,7 @@
 <form autocomplete="off" id="profile">
 <h2>你的背景</h2>
 <p>按实际情况填写，不确定的项目可留空。此表在本机计算，生成的报告会保存到会员中心，可随时删除。</p>
+<section class="gate" data-gate="check" aria-live="polite"></section>
 <label>提名职业<input type="search" id="query" placeholder="中英文职业、职责、代码或评估机构" disabled></label>
 <select id="occupation" aria-label="选择提名职业" required disabled></select>
 <div class="examples"><button type="button" data-code="261313">软件工程师</button><button type="button" data-code="225113">市场营销</button><button type="button" data-code="351311">厨师</button></div>
@@ -191,7 +194,7 @@
 <label>职业注册、评估结果或其他签证记录<textarea name="other" maxlength="2400"></textarea></label>
 </details>
 <p id="error" role="alert"></p>
-<button type="submit" disabled>生成路径报告 · 1 Token →</button>
+<button type="submit" disabled>生成路径报告 · 1 张船票 →</button>
 <button type="reset" class="quiet">清空资料</button>
 </form>
 <article id="result" tabindex="-1" aria-live="polite"></article>
