@@ -12,7 +12,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <script type="module" src="planner.js?v=tokens1"></script>
 <link rel="stylesheet" href="finder.css?v=intake1">
-<script type="module" src="finder.js?v=tokens1"></script>
+<script type="module" src="finder.js?v=tokens2"></script>
 </head>
 <body id="top" class="planner">
 <header class="site-header">
@@ -113,9 +113,7 @@
         <button type="button" id="localMatch" class="quiet">仅在本机匹配</button>
         <button type="button" id="extractLocal" class="quiet">仅在本机整理成绩单和履历</button>
         <div hidden><button type="button" id="extractPrepare" class="quiet">从已读文件和经历生成预览</button>
-        <label>待发送文字（最多 15,000 字）<textarea id="extractText" spellcheck="false" rows="5" maxlength="15000" autocomplete="off"></textarea></label>
-        <label><input type="checkbox" id="extractConsent" disabled> 我已核对并同意把以上文字发送给 DeepSeek</label>
-        <button type="button" id="extractSend" disabled>发送并提取原文</button>
+        <label>待整理文字（最多 15,000 字）<textarea id="extractText" spellcheck="false" rows="5" maxlength="15000" autocomplete="off"></textarea></label>
         <p role="status" id="extractNotice"></p>
         </div><div id="extractDraft"></div>
       </details>

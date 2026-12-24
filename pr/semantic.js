@@ -1,4 +1,3 @@
-export const prEndpoint=path=>['www.reway.com.au','reway.com.au'].includes(globalThis.location?.hostname)?'https://migration-law-reading-room.fluffybrowndiscord.chatgpt.site'+path:path
 import {documentBreak} from './course-ledger.js'
 import {submittedRank,submittedEvidence} from './submitted.js'
 import {prepare,analyse} from './assessment-record.js'
@@ -118,9 +117,4 @@ export function finalise(ctx,snapshot,short,target,analysis,fields={}){
 export function verdict(m){
  const [state,label]={related:['related','职责或课程相关'],partial:['pending','部分匹配'],unknown:['pending','待确认'],mismatch:['mismatch','不匹配']}[m.fit]
  return {state,label,reason:m.reason,holdWork:!m.work.length||m.fit==='unknown'||m.fit==='mismatch'}
-}
-export async function requestAI(payload,signal){
- const r=await fetch(prEndpoint('/api/pr/analyse'),{method:'POST',credentials:'omit',redirect:'error',signal,headers:{'Content-Type':'application/json','X-PR-Consent':'analyse-v1'},body:JSON.stringify(payload)})
- if(!r.ok)throw Error(r.status===429?'请求较多，请稍后重试。':'AI 未完成分析，请重试或选择本机初筛。')
- return r.json()
 }

@@ -1,4 +1,4 @@
-import {pack,prEndpoint} from './semantic.js'
+import {pack} from './semantic.js'
 import {checkedSelection,fieldLabels,reviewPlan,combineEvidence,localDraft,planTransfer} from './intake-transfer.js'
 import {boardLine} from './board-registration.js'
 import {osteoLine} from './osteopathy.js'
@@ -13,12 +13,11 @@ import {outlines} from './outlines.js'
 import {setEvidence} from './report-audit.js'
 import {mask,maskFiles} from './mask.js'
 import {reviewFlags} from './record-check.js'
-// No API calls with document content until the user reviews and explicitly submits.
+// This panel works entirely in the browser and sends nothing.
 export function setupDraft(getText,getParts=()=>[],onChange=()=>{},getBackground=()=>({})){
  const $=id=>document.getElementById(id)
- const preview=$('extractText'),send=$('extractSend'),notice=$('extractNotice'),draft=$('extractDraft'),consent=$('extractConsent')
+ const preview=$('extractText'),notice=$('extractNotice'),draft=$('extractDraft')
  const labels={study:'学历与课程',duties:'工作记录',english:'英语成绩',visa:'签证与背景',other:'职业注册与证明'}
- let controller,available=false
  const written=new Map(),edited=new Set()
  let reviewed=false,selectionNotes=[]
  const form=$('profile')
@@ -42,13 +41,8 @@ export function setupDraft(getText,getParts=()=>[],onChange=()=>{},getBackground
  function changed(){
   selectionNotes=[]
   setEvidence()
-  controller?.abort()
-  controller=null
-  consent.disabled=!available
-  consent.checked=false
   draft.replaceChildren()
-  send.disabled=true
-  notice.textContent=available?'只发送上方文字。请删除姓名、联系方式、证件号码及敏感内容。':'当前未连接 AI 服务，仍可使用本地匹配及手动核对。'
+  notice.textContent=''
  }
  function clearWritten(all=false){for(const [input,v] of written){if(!all&&['outlines','gate_Engineers_matrix','gate_TRA_psaDate','gate_TRA_jreDate','gate_TRA_jrpStart','gate_TRA_milestone'].includes(input.name))continue;written.delete(input);if(input.value===v){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}))}}}
  function reset(){reviewed=false;onChange();for(const node of document.querySelectorAll('[data-ea-index] + p,[data-jrp-read] + p'))node.textContent='';$('outlineNotice').textContent='';clearWritten(true);preview.value='';changed()}
@@ -91,7 +85,6 @@ export function setupDraft(getText,getParts=()=>[],onChange=()=>{},getBackground
  })
  $('maskTerms').oninput=reset
  preview.oninput=()=>{reviewed=true;onChange();clearWritten();changed()}
- consent.onchange=()=>{send.disabled=!available||!consent.checked||!preview.value.trim()||!!controller}
  $('attachOutlines').onclick=()=>{
   const {local}=splitFiles(),input=$('profile').elements.outlines
   const data=local.join('\n===\n')
@@ -114,35 +107,19 @@ export function setupDraft(getText,getParts=()=>[],onChange=()=>{},getBackground
   preview.value=text.slice(0,15000)
   notice.textContent=!text?'请先上传文件或补充经历。':text.length>15000?'仅取前 15,000 字，请删减并核对。':notice.textContent
  }
- const review=(ai,offline=false)=>{
+ const review=()=>{
   const {normal,categories}=splitFiles()
   const none=!categories.includes('duties')
   const {source,local,values,edited:changedPreview}=reviewPlan(preview.value,normal,categories,none)
   setEvidence(preview.value,values)
   const p=document.createElement('p')
-  p.textContent='本机按上传分区和文件内容整理。DeepSeek 建议供核对，只有勾选的原文会填入表格。'
   draft.append(p)
-  if(offline)p.textContent='本机识别了 '+local+' 份成绩单、履历或职业证明。请核实分段，未识别的文件需另行补充。'
+  p.textContent='本机识别了 '+local+' 份成绩单、履历或职业证明。请核实分段，未识别的文件需另行补充。'
   if(changedPreview&&values.some(v=>v.key==='manual')){
    const warning=document.createElement('p')
    warning.className='warn'
    warning.textContent='部分修改后的文字无法对应原文件，请逐条选择归属。每条未关联的文字单独处理。如需保留同一份成绩单或履历的上下文，请在上传区修正原文。'
    draft.append(warning)
-  }
-  const disagreements=new Map()
-  if(!offline){
-   const mapped=new Map(values.map(v=>[v.line,v]))
-   for(const e of ai){
-    const item=mapped.get(e.line)
-    if(!item||item.text!==e.text||!Object.hasOwn(labels,e.key)||item.key===e.key||none&&e.key==='duties')continue
-    if(!disagreements.has(e.line))disagreements.set(e.line,new Set())
-    disagreements.get(e.line).add(e.key)
-   }
-   const d=document.createElement('details'),title=document.createElement('summary')
-   title.textContent='查看 DeepSeek 原始建议'+(disagreements.size?' · '+disagreements.size+' 段分类不同':'')
-   d.append(title)
-   for(const e of ai){const row=document.createElement('p');row.textContent=labels[e.key]+' · 第 '+e.line+' 段 · '+e.text;d.append(row)}
-   draft.append(d)
   }
   const selected=[]
   for(const msg of reviewFlags(preview.value,values)){
@@ -167,12 +144,7 @@ export function setupDraft(getText,getParts=()=>[],onChange=()=>{},getBackground
    draft.append(line)
    const item=[key,v,check,id]
    selected.push(item)
-   if(disagreements.has(id)){
-    const note=document.createElement('small')
-    note.textContent='DeepSeek 建议归入'+[...disagreements.get(id)].map(k=>labels[k]).join('或')+'。请对照原文，未修改时按本地分类。'
-    draft.append(note)
-   }
-   if(key==='manual'||disagreements.has(id)||['background','proof'].includes(categories[source[id-1]])){
+   if(key==='manual'||['background','proof'].includes(categories[source[id-1]])){
     const edit=document.createElement('select')
     edit.setAttribute('aria-label','第 '+id+' 段填入位置')
     if(key==='manual')edit.add(new Option('请选择填入位置','manual'))
@@ -214,43 +186,7 @@ export function setupDraft(getText,getParts=()=>[],onChange=()=>{},getBackground
   $('extractPrepare').click()
   if(!preview.value)return
   if(normal.join('\n').trim().length>15000){notice.textContent='资料超出 15,000 字，请分批整理。';return}
-  review([],true)
- }
- send.onclick=async()=>{
-  if(!available||!consent.checked||!preview.value.trim()||controller)return
-  const full=splitFiles().normal.join('\n').trim()
-  if(full.length>15000&&preview.value===full.slice(0,15000)){
-   notice.textContent='预览仅显示前 15,000 字，未发送或整理。请按完整学历或工作记录分批处理，以免漏掉结尾的状态说明。'
-   return
-  }
-  const clean=mask(preview.value,$('maskTerms').value)
-  if(clean!==preview.value){preview.value=clean;changed();notice.textContent='已补充遮蔽，请再核对一次。';return}
-  const current=controller=new AbortController()
-  const deadline=setTimeout(()=>current.abort(),35000)
-  send.disabled=consent.disabled=true
-  draft.replaceChildren()
-  notice.textContent='正在整理已确认的文字…'
-  try{
-   const r=await fetch(prEndpoint('/api/pr/extract'),{method:'POST',credentials:'omit',redirect:'error',signal:current.signal,headers:{'Content-Type':'application/json','X-PR-Consent':'extract-v1'},body:JSON.stringify({text:preview.value})})
-   if(!r.ok)throw Error()
-   const data=await r.json()
-   if(!Array.isArray(data?.evidence))throw Error()
-   if(current===controller)review(data.evidence)
-  }catch{
-   if(current!==controller)return
-   draft.replaceChildren()
-   const original=splitFiles().normal.join('\n').trim()
-   if(original.length>15000&&preview.value===original.slice(0,15000)){
-    notice.textContent='AI 服务暂不可用。预览超出 15,000 字，未自动整理截断资料，请分批核对。'
-    return
-   }
-   review([],true)
-   notice.textContent='AI 服务暂不可用。已按当前预览在本机整理，未自动填表或重发。'+notice.textContent
-  }finally{
-   clearTimeout(deadline)
-   if(current===controller){controller=null;consent.checked=false}
-   if(!controller)consent.disabled=!available
-  }
+  review()
  }
  function transfer(approved){
   if(approved){
@@ -290,13 +226,6 @@ export function setupDraft(getText,getParts=()=>[],onChange=()=>{},getBackground
   const added=Object.keys(local.fields).filter(k=>form.elements[k].value===local.fields[k])
   const summary=added.length?'本机已带入'+added.map(k=>fieldLabels[k]).join('、')+'。请在个人条件中核对原文。':'未自动带入资料，请检查个人条件。'
   return [summary,...profileNotes,...plan.notes,...(approved?[]:local.notes)]
- }
- $('extractPanel').ontoggle=async()=>{
-  if(!$('extractPanel').open||available)return
-  try{
-   const r=await fetch(prEndpoint('/api/pr/status'),{credentials:'omit',cache:'no-store',redirect:'error'})
-   if(r.ok&&(await r.json()).enabled===true){available=true;consent.disabled=false;if(!draft.childElementCount)changed()}
-  }catch{/* The static site supports local-only operation. */}
  }
  reset()
  function prepareAI(){
