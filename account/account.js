@@ -32,7 +32,7 @@ async function route() {
       const { email, tokens } = await call("/me");
       show("member");
       $("#member .address").textContent = email;
-      $("#tokens").textContent = tokens + " 张船票";
+      $("#tokens").textContent = tokens + " 个代币";
       await listReports();
       return;
     } catch (error) {
@@ -46,7 +46,7 @@ async function route() {
 
 async function listReports() {
   const { reports } = await call("/reports");
-  $("#reports-note").textContent = reports.length ? "重看不用船票。最多保留最近 50 份。" : "还没有报告。完成评估后会自动保存在这里。";
+  $("#reports-note").textContent = reports.length ? "重看不用代币。最多保留最近 50 份。" : "还没有报告。完成评估后会自动保存在这里。";
   $("#reports").replaceChildren(...reports.map((report) => {
     const item = document.createElement("li"), link = document.createElement("a"), info = document.createElement("small"), remove = document.createElement("button");
     link.href = "/account/report.html#" + report.id;

@@ -200,7 +200,7 @@ form.onsubmit=async e=>{
  chargeId||=paid.get(key)
  if(!chargeId){
   form.inert=true
-  $('#error').textContent='正在确认船票…'
+  $('#error').textContent='正在确认代币…'
   try{chargeId=(await charge('check')).id}
   catch(e){
    $('#error').textContent=e.message+' '

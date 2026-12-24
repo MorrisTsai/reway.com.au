@@ -10,7 +10,7 @@
     <link rel="icon" href="/assets/favicon.png" />
     <link rel="stylesheet" href="/home.css?v=opal10" />
     <link rel="stylesheet" href="account.css?v=2" />
-    <script type="module" src="account.js?v=2"></script>
+    <script type="module" src="account.js?v=3"></script>
   </head>
   <body id="top">
     <header class="site-header">
@@ -42,7 +42,7 @@
       </form>
 
       <form id="register" hidden>
-        <p>注册送 10 张船票，可用于 PR 评估和个人条件核对。</p>
+        <p>注册送 10 个代币，可用于 PR 评估和个人条件核对。</p>
         <label>邮箱<input name="email" type="email" autocomplete="username" maxlength="254" required /></label>
         <label>设置密码<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required /><small>至少 8 个字符</small></label>
         <label class="consent"><input name="consent" type="checkbox" required /><span>我已阅读并同意<a href="/privacy.html#members" target="_blank">隐私政策</a>，并同意将账号资料和评估报告保存在中国香港的服务器。</span></label>
@@ -73,15 +73,15 @@
 
       <section id="member" hidden>
         <p>已登录：<strong class="address"></strong></p>
-        <p class="points"><svg class="point-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18a1.5 1.5 0 0 1 1.5 1.5v3a2.5 2.5 0 0 0 0 5v3A1.5 1.5 0 0 1 21 19H3a1.5 1.5 0 0 1-1.5-1.5v-3a2.5 2.5 0 0 0 0-5v-3A1.5 1.5 0 0 1 3 5z" fill="#ffd564" stroke="#b9770a" stroke-width="1.2"/><path d="M12.6 7v7H17zM11.4 8.6V14H7.6z" fill="#fff" stroke="#0f6f80" stroke-width=".9" stroke-linejoin="round"/><path d="M6.6 15h10.8l-1.6 2.2H8.2z" fill="#0f6f80"/></svg>剩余 <strong id="tokens"></strong></p>
-        <p>上传资料评估每次用 3 张船票，个人条件核对每次用 1 张。如需更多，请添加微信 RewayAU。</p>
+        <p class="points"><svg class="point-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd564" stroke="#b9770a" stroke-width="1.3"/><circle cx="12" cy="12" r="7.2" fill="#ffe594" stroke="#d99a1e" stroke-width="1"/><path d="M12 7.2l1.45 3 3.3.45-2.4 2.3.6 3.25L12 14.65 9.05 16.2l.6-3.25-2.4-2.3 3.3-.45z" fill="#b9770a"/></svg>剩余 <strong id="tokens"></strong></p>
+        <p>上传资料评估每次用 3 个代币，个人条件核对每次用 1 个。如需更多，请添加微信 RewayAU。</p>
         <div class="actions"><a class="button" href="/pr/#upload">开始 PR 评估</a><button type="button" id="logout" class="quiet">退出登录</button></div>
         <h2>历史报告</h2>
-        <p id="reports-note">重看不用船票。最多保留最近 50 份。</p>
+        <p id="reports-note">重看不用代币。最多保留最近 50 份。</p>
         <ul id="reports"></ul>
         <details><summary>删除账号</summary>
           <form id="delete">
-            <p>删除后，会员账号、历史报告、登录记录和剩余船票会立即移除，无法恢复。同一邮箱再次注册不会重复赠送船票。</p>
+            <p>删除后，会员账号、历史报告、登录记录和剩余代币会立即移除，无法恢复。同一邮箱再次注册不会重复赠送代币。</p>
             <label>输入密码确认<input name="password" type="password" autocomplete="current-password" maxlength="128" required /></label>
             <button type="submit">永久删除账号</button>
           </form>

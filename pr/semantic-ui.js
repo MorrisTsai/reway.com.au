@@ -40,7 +40,7 @@ export function flow({el,button,host,prepareAI,transfer,context,finish}){
      if(e.account)accountLink(host)
      const returned=e.refunded??await giveBack()
      refund=null
-     if(returned!==null)box.textContent+=returned?' 已退回 3 张船票。':' 本次船票未能自动退回，请添加微信 RewayAU 处理。'
+     if(returned!==null)box.textContent+=returned?' 已退回 3 个代币。':' 本次代币未能自动退回，请添加微信 RewayAU 处理。'
     }
     try{
      const paid=assessment()
