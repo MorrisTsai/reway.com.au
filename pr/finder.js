@@ -694,7 +694,7 @@ function showMatches(target,results,snapshot,keepNotice=false,prompt='',run=null
  const top=el(box,'div','','fit-top')
  const title=el(top,'div')
  el(title,'h2','职业匹配结果')
- el(title,'p','从 '+rows.length+' 个职业中匹配'+(run?'':' · 本机初筛'))
+ el(title,'p','从 '+rows.length+' 个职业中匹配'+(run?' · 智能版':' · 普通版'))
  button(top,'← 修改上传资料',()=>{explanation();$('#upload').scrollIntoView({block:'start'})})
  el(box,'p','先看每个职业和你经历的差异。选定职业后，打开完整报告查看评估要求和签证选择。')
  const info=el(box,'details','','fit-info')

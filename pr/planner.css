@@ -135,4 +135,12 @@ summary{font-size:17px;padding:16px 0}
 #localSubmit{display:none}
 .local-only #suggest{display:none}
 .local-only #localSubmit{display:inline-flex}
-@media(max-width:760px){#tokenBalance{width:auto;justify-self:stretch;align-self:stretch;margin:0;padding:4px 14px 12px;border:0;border-radius:0;background:#ffffffe0}.gate{padding:14px;gap:10px}.gate-actions .button,.gate-actions button{padding:10px 14px;font-size:14px}}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0 -48px}
+.tiers section{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 9px;align-content:start;padding:14px;border-radius:14px;background:#ffffffb8;border:1px solid #0f6f8026}
+.tiers section:first-child{border-color:#e7b13f}
+.tiers .point-icon{width:28px;height:28px}
+.tiers b{font-size:17px}
+.tiers p,.tiers .gate-actions{grid-column:1/-1}
+.tiers p{font-size:14px}
+.tiers .gate-actions{align-self:end}
+@media(max-width:760px){.tiers{grid-template-columns:1fr;margin-left:-44px}#tokenBalance{width:auto;justify-self:stretch;align-self:stretch;margin:0;padding:4px 14px 12px;border:0;border-radius:0;background:#ffffffe0}.gate{padding:14px;gap:10px}.gate-actions .button,.gate-actions button{padding:10px 14px;font-size:14px}}
