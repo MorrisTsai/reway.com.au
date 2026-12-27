@@ -1,0 +1,29 @@
+# Reway 留学移民 | Reway Education & Migration
+
+> Reway provides Chinese and English resources for Australian study, occupation research and skilled migration planning. Estimates are for planning only. Check the current official requirements before applying.
+
+## 中文资料
+
+- [澳洲技术移民常见问题](https://reway.com.au/faq/): EOI 更新、获邀、职业评估与工作经历，每题附官方出处。
+
+- [澳洲签证与大学申请](https://reway.com.au/): 学生签证、毕业生签证、大学申请和毕业后规划。
+- [澳洲技术移民 EOI 打分指南](https://reway.com.au/points/): 189、190、491 积分试算、工作经历整理和官方核对链接。
+- [ANZSCO 职业代码查询指南](https://reway.com.au/anzsco/): 用两位项目协调员的例子说明如何比较工作职责与职业分类。
+- [澳洲 PR 路径评估](https://reway.com.au/pr/): 交互式职业搜索及积分试算工具。
+- [澳洲移民法研讀室](https://reway.com.au/migration/): 英文法規與繁體中文翻譯對照，供研讀使用。
+
+## English resources
+
+- [Skilled migration FAQ](https://reway.com.au/en/faq/): Short answers with official sources.
+
+- [Australian visas and university applications](https://reway.com.au/en/): Study, graduation and migration planning.
+- [EOI points guide](https://reway.com.au/en/points/): Compare estimates for subclasses 189, 190 and 491.
+- [ANZSCO occupation guide](https://reway.com.au/en/anzsco/): Match job duties to occupation descriptions.
+- [Australian PR tools](https://reway.com.au/en/pr/): Interactive occupation search and points estimates.
+- [Migration law reading room](https://reway.com.au/en/migration/): Browse legislation by provision or visa subclass.
+
+## Official references
+
+- [Home Affairs skilled occupation list](https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list)
+- [Home Affairs points calculator](https://immi.homeaffairs.gov.au/help-support/tools/points-calculator)
+- [Federal Register of Legislation](https://www.legislation.gov.au/)
