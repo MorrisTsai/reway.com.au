@@ -7,7 +7,7 @@ import {languages,pages} from '../../i18n/languages.js'
 import {translator,spaced,inline,cjk} from '../../i18n/translate.js'
 import {site,attrs,htmlOptions} from './extract.mjs'
 const origin='https://reway.com.au'
-const catalogs={'/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
+const catalogs={'/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
 const file=page=>page.endsWith('/')?page.slice(1)+'index.html':page.slice(1)
 const load=code=>Object.assign({},...fs.readdirSync(path.join(site,'i18n',code)).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(site,'i18n',code,f),'utf8'))))
 const block=(name,body)=>`<!-- ${name}:start -->${body}<!-- ${name}:end -->`
@@ -35,7 +35,7 @@ function structured(html,page,l){
    name:root.querySelector('title').text,description:root.querySelector('meta[name="description"]').getAttribute('content'),
    inLanguage:locale(page,l),isPartOf:website,publisher:organization}
  ]
- if(page==='/anzsco/')graph.push({'@type':'Article',mainEntityOfPage:{'@id':url+'#page'},
+ if(['/anzsco/','/points/'].includes(page))graph.push({'@type':'Article',mainEntityOfPage:{'@id':url+'#page'},
   headline:root.querySelector('h1').text,inLanguage:locale(page,l),author:organization,publisher:organization})
  const data=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')
  return html.replace('</head>',()=>block('schema','<script type="application/ld+json">'+data+'</script>')+'\n</head>')
