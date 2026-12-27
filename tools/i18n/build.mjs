@@ -7,24 +7,45 @@ import {languages,pages} from '../../i18n/languages.js'
 import {translator,spaced,inline,cjk} from '../../i18n/translate.js'
 import {site,attrs,htmlOptions} from './extract.mjs'
 const origin='https://reway.com.au'
-const catalogs={'/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
+const catalogs={'/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
 const file=page=>page.endsWith('/')?page.slice(1)+'index.html':page.slice(1)
 const load=code=>Object.assign({},...fs.readdirSync(path.join(site,'i18n',code)).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(site,'i18n',code,f),'utf8'))))
 const block=(name,body)=>`<!-- ${name}:start -->${body}<!-- ${name}:end -->`
 const between=name=>new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`)
-const alternates=page=>block('languages-head',`<meta name="i18n" content="${catalogs[page]}">${page.includes('account')?'':languages.map(l=>`<link rel="alternate" hreflang="${l.code}" href="${origin+l.path+page}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${origin+page}">`}<script type="module" src="/i18n/i18n.js"></script>`)
-const switcher=(page,current)=>block('languages',languages.filter(l=>l!==current).map(l=>`<a class="language-link" data-language href="${l.path+page}" hreflang="${l.code}" lang="${l.code}">${l.name}</a>`).join(''))
+const locale=(page,l)=>page==='/migration/'&&l===languages[0]?'zh-Hant':l.code
+const alternates=page=>block('languages-head',`<meta name="i18n" content="${catalogs[page]}">${page.includes('account')?'':languages.map(l=>`<link rel="alternate" hreflang="${locale(page,l)}" href="${origin+l.path+page}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${origin+page}">`}<script type="module" src="/i18n/i18n.js"></script>`)
+const switcher=(page,current)=>block('languages',languages.filter(l=>l!==current).map(l=>`<a class="language-link" data-language href="${l.path+page}" hreflang="${locale(page,l)}" lang="${locale(page,l)}">${locale(page,l)==='zh-Hant'?'繁體中文':l.name}</a>`).join(''))
 const mark=(html,page,l)=>{
  for(const name of ['languages-head','languages'])if(!between(name).test(html))throw Error(page+' needs <!-- '+name+':start --><!-- '+name+':end -->')
  return html.replace(between('languages-head'),()=>alternates(page)).replace(between('languages'),()=>switcher(page,l))
 }
 const enc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
 const marks=/[、，。；：（）「」]/
+const open=pages.filter(p=>!p.includes('account')&&!/privacy|terms/.test(p))
+// Derive structured data from the finished translation so each URL describes itself.
+function structured(html,page,l){
+ if(!open.includes(page))return html
+ const root=parse(html,htmlOptions),url=origin+l.path+page
+ const organization={'@id':origin+'/#organization'}
+ const website={'@id':origin+'/#website'}
+ const graph=[
+  {...organization,'@type':'Organization',name:'Reway',alternateName:['Reway 留学移民','Reway Education & Migration'],url:origin+'/',logo:origin+'/assets/reway-logo.png'},
+  {...website,'@type':'WebSite',name:'Reway',url:origin+'/',publisher:organization},
+  {'@type':page==='/migration/'?'CollectionPage':'WebPage','@id':url+'#page',url,
+   name:root.querySelector('title').text,description:root.querySelector('meta[name="description"]').getAttribute('content'),
+   inLanguage:locale(page,l),isPartOf:website,publisher:organization}
+ ]
+ if(page==='/anzsco/')graph.push({'@type':'Article',mainEntityOfPage:{'@id':url+'#page'},
+  headline:root.querySelector('h1').text,inLanguage:locale(page,l),author:organization,publisher:organization})
+ const data=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')
+ return html.replace('</head>',()=>block('schema','<script type="application/ld+json">'+data+'</script>')+'\n</head>')
+}
 let missing=0
 for(const page of pages){
  const source=path.join(site,file(page)),before=fs.readFileSync(source,'utf8')
- const text=mark(before,page,languages[0])
- if(text!==before)fs.writeFileSync(source,text)
+ const text=mark(before.replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,''),page,languages[0])
+ const original=structured(text,page,languages[0])
+ if(original!==before)fs.writeFileSync(source,original)
  for(const l of languages.slice(1)){
   const entries=load(l.code),t=translator(entries,l.code),root=parse(mark(text,page,l),htmlOptions)
   const tr=s=>{const r=t(s);if(cjk.test(r)&&!entries[s.replace(/\s+/g,' ').trim()]){missing++;console.log(l.code+' '+page+' missing: '+s.trim().slice(0,90))}return r}
@@ -79,10 +100,34 @@ for(const page of pages){
   for(const [from,to,s] of edits.sort((a,b)=>b[0]-a[0]))output=output.slice(0,from)+s+output.slice(to)
   const target=path.join(site,l.path.slice(1),file(page))
   fs.mkdirSync(path.dirname(target),{recursive:true})
-  fs.writeFileSync(target,output)
+  fs.writeFileSync(target,structured(output,page,l))
  }
 }
-const open=pages.filter(p=>!p.includes('account')&&!/privacy|terms/.test(p))
+// Validate the actual output before advertising URLs in the sitemap.
+for(const l of languages)for(const page of pages){
+ const html=parse(fs.readFileSync(path.join(site,l.path.slice(1),file(page)),'utf8'),htmlOptions)
+ const url=origin+l.path+page
+ const meta=name=>html.querySelector('meta[name="'+name+'"]')?.getAttribute('content')
+ const blocked=/\b(noindex|none)\b/i.test(meta('robots')||'')
+ if(blocked===open.includes(page))throw Error(url+' robots directive conflicts with sitemap')
+ if(blocked)continue
+ const check=(selector,attr,value)=>{
+  const nodes=html.querySelectorAll(selector)
+  if(!value||nodes.length!==1||nodes[0].getAttribute(attr)!==value)throw Error(url+' invalid '+selector)
+ }
+ check('link[rel=canonical]','href',url)
+ check('html','lang',locale(page,l))
+ check('link[hreflang="x-default"]','href',origin+page)
+ if(html.querySelectorAll('h1').length!==1)throw Error(url+' needs one main heading')
+ for(const node of html.querySelectorAll('a[href],img[src],script[src],link[href],meta[property="og:image"]')){
+  const target=new URL(node.getAttribute('href')||node.getAttribute('src')||node.getAttribute('content'),url)
+  if(target.origin===origin&&!fs.existsSync(path.join(site,file(target.pathname))))throw Error(url+' missing '+target)
+ }
+ check('meta[property="og:url"]','content',url)
+ check('meta[property="og:title"]','content',html.querySelector('title')?.text)
+ check('meta[property="og:description"]','content',meta('description'))
+ for(const alt of languages)check('link[hreflang="'+locale(page,alt)+'"]','href',origin+alt.path+page)
+}
 fs.writeFileSync(path.join(site,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${languages.flatMap(l=>open.map(p=>`  <url><loc>${origin+l.path+p}</loc></url>`)).join('\n')}
