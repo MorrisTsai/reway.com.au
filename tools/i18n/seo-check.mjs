@@ -234,6 +234,32 @@ for(const {path:prefix} of languages)for(const p of pages){
         assert.equal(el.querySelector('a').getAttribute('href'),pdf+'#page='+grants[code][190].page)
       }
     }
+    if(!byState){
+      const combined=schema.find(x=>x['@id']===url+'#combined-data')
+      const path=html.querySelector('#compare-visas a[download]').getAttribute('href')
+      assert.equal(combined['@type'],'Dataset')
+      assert.equal(combined.distribution.contentUrl,origin+path)
+      assert.equal(combined.isBasedOn,pdf)
+      assert.equal(combined.url,url+'#compare-visas')
+      const data=JSON.parse(read('/pr/grants.json'))
+      const lines=load(path).trim().split('\n')
+      assert.equal(lines.length,1024)
+      assert.ok(data.years.every(y=>lines[0].includes('Primary_grants_'+y.replace('–','_'))))
+      const codes=new Set(),pairs=new Set()
+      for(const line of lines.slice(1)){
+        const fields=Array.from(line.matchAll(/"((?:[^"]|"")*)"(?=,|$)/g),m=>m[1])
+        assert.equal(fields.length,10)
+        const [code,en,zh,visa]=fields
+        assert.ok(en&&zh&&['189','190','491'].includes(visa))
+        assert.ok(!pairs.has(code+visa))
+        pairs.add(code+visa)
+        codes.add(code)
+        const row=visa==='491'?data.regional.grants[code]:data.grants[code][visa]
+        assert.deepEqual(fields.slice(4,9),row.values)
+        assert.equal(fields[9],pdf+'#page='+row.page)
+      }
+      assert.equal(codes.size,481)
+    }
     const dataset=schema.find(x=>x['@type']==='Dataset')
     assert.equal(dataset.isBasedOn,pdf)
     assert.equal(dataset.license.url,url+'#reuse')

@@ -57,6 +57,25 @@ function writeGrantsCsv(records,names,url,dimensions,download){
   if(!/^\d{6}$/.test(code)||values.some(n=>!/^(?:\d+|<5|-)$/.test(n)))throw Error('Unexpected 190 value '+code)
   return [code,...names.get(code),...values,url+'#page='+page]
  })
+ writeCsv(columns,rows,download)
+}
+const combinedDownload='/190-grants/primary-189-190-491-2020-2025.csv'
+function writeCombinedGrants(source,names){
+ const {grants,regional,years,url}=source
+ if(url!==regional.url||years.join()!==regional.years.join())throw Error('Incompatible release periods')
+ const rows=[]
+ const codes=new Set([...Object.keys(grants),...Object.keys(regional.grants)])
+ for(const code of [...codes].sort())for(const visa of [189,190,491]){
+  const record=visa===491?regional.grants[code]:grants[code]?.[visa]
+  if(!record)continue
+  if(!/^\d{6}$/.test(code)||record.values.length!==years.length||
+     record.values.some(n=>!/^(?:\d+|<5|-)$/.test(n)))throw Error('Invalid grants for '+code)
+  rows.push([code,...names.get(code),String(visa),...record.values,url+'#page='+record.page])
+ }
+ writeCsv(['ANZSCO','Occupation_EN','Occupation_ZH','Subclass',
+  ...years.map(y=>'Primary_grants_'+y.replace('–','_')),'Source_PDF'],rows,combinedDownload)
+}
+function writeCsv(columns,rows,download){
  function quote(value){
   if(value!=='-'&&/^\s*[=+@-]/.test(value))throw Error('Unsafe spreadsheet value')
   return '"'+value.replaceAll('"','""')+'"'
@@ -83,6 +102,7 @@ function grantsTable(l,byState){
  const expected=byState?'ACT,NSW,NT,QLD,SA,TAS,VIC,WA,Not specified':'2020–21,2021–22,2022–23,2023–24,2024–25'
  if(records.length!==(byState?329:386)||dimensions.join()!==expected)throw Error('Review subclass 190 source coverage')
  if(l===languages[0])writeGrantsCsv(records,csvNames,url,dimensions,byState?stateDownload:grantsDownload)
+ if(l===languages[0]&&!byState)writeCombinedGrants(source,csvNames)
  return block('directory',records.map(([code,v])=>{
   const {page,values}=v[190]
   if(!names.has(code)||values.length!==dimensions.length||(byState?page<6||page>15:page<24||page>30))throw Error('Check 190 record '+code)
@@ -169,6 +189,15 @@ function structured(html,page,l){
    citation:source.release+(byState?' pp. 6–15, 26':' pp. 22, 24–30'),temporalCoverage:byState?'2025-07-01/2026-06-30':'2020-07-01/2025-06-30',spatialCoverage:'Australia',
    distribution:{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:origin+(byState?stateDownload:grantsDownload)},
    variableMeasured:'Subclass 190 visa grants to primary applicants by ANZSCO code'+(byState?' and sponsoring state or territory':'')})
+ }
+ if(page==='/190-grants/'){
+  const section=root.querySelector('#compare-visas')
+  const {'@type':type,creator,isBasedOn,license,temporalCoverage,spatialCoverage}=graph.at(-1)
+  graph.push({'@type':type,'@id':url+'#combined-data',name:section.querySelector('h2').text,
+   description:section.querySelector('p').text,url:url+'#compare-visas',publisher:organization,
+   creator,isBasedOn,license,temporalCoverage,spatialCoverage,citation:'DA 25/10/00483 pp. 22–36, 125',
+   distribution:{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:origin+combinedDownload},
+   variableMeasured:'Primary visa grants by ANZSCO occupation and subclass (189, 190 and 491)'})
  }
  if(page==='/faq/'){
   const questions=root.querySelectorAll('main section[id]').map(section=>{
