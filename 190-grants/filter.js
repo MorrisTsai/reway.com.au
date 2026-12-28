@@ -1,9 +1,17 @@
+// Both languages ship fully rendered. Keep the link current even for open-in-new-tab.
+const languageLink=document.querySelector('a[data-language]')
+function syncLanguage(){
+ const hash=location.hash
+ const section=['#lookup','#top','#reuse','#compare-visas','#by-state','#grant-caption'].includes(hash)
+ languageLink.hash=(selection(hash)||section)?hash:''
+}
 const query=document.getElementById('query')
 const records=Array.from(document.querySelectorAll('#lookup tbody tr'),row=>{
  const cell=row.cells[0],name=cell.textContent.toLowerCase()
  return {row,name,aliases:row.dataset.alias.split('|').filter(Boolean)}
 })
 function filter(){
+ syncLanguage()
  const terms=query.value.toLowerCase().split(/[,，]/).map(s=>s.trim()).filter(Boolean)
  let count=0
  for(const record of records){
@@ -53,3 +61,4 @@ for(const [id,value] of [['example',groups.get('#compare')],['software-pair',gro
 document.getElementById('filters').hidden=false
 if(selection(location.hash))restoreComparison()
 else if(query.value)filter()
+else syncLanguage()

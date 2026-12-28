@@ -8,6 +8,14 @@
 .query-row button{cursor:pointer;background:#174e48;color:white}
 .query-row button:hover{background:#23695f}
 .scroll-table{overflow:auto;max-height:65vh;border:1px solid #b8ceca;border-radius:14px;background:white;color:#163835}
+@media screen {
+.scroll-table col.occupation{width:clamp(145px,34vw,255px)}
+.scroll-table col.source{width:5.5em}
+.scroll-table col.unspecified{width:9em}
+.scroll-table table.national{min-width:calc(clamp(145px,34vw,255px) + 36em)}
+.scroll-table table.state{min-width:calc(clamp(145px,34vw,255px) + 48em)}
+.scroll-table table{table-layout:fixed;width:100%}
+}
 .scroll-table table{border-spacing:0;min-width:100%;font-size:15px;font-variant-numeric:tabular-nums}
 .scroll-table caption{text-align:left;padding:14px;font-weight:600}
 .scroll-table th,.scroll-table td{padding:12px 10px;border-bottom:1px solid #d8e5e2;text-align:right;white-space:nowrap}

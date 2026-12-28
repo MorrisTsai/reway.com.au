@@ -13,16 +13,19 @@ for(const prefix of ['','en/'])for(const period of ['','2025-26/']){
    id:row.getAttribute('id'),dataset:{alias:row.getAttribute('data-alias')},
    cells:[{textContent:row.querySelector('th').text,append(){}}]
   }))
+  assert.ok(!html.querySelector('script[src="/i18n/i18n.js"]'))
+  const languageLink={}
   const ids={},events={},location={hash:'#software'}
   const history={replaceState(state,title,hash){location.hash=hash}}
   const document={
-   querySelectorAll:()=>rows,querySelector:()=>({}),createElement:()=>({}),
+   querySelectorAll:()=>rows,querySelector:selector=>selector==='a[data-language]'?languageLink:{},createElement:()=>({}),
    getElementById(id){
     assert.ok(html.querySelector('#'+id))
     return ids[id]??={value:'',scrollIntoView(){},focus(){},addEventListener(k,v){events[k]=v}}
    }
   }
   runInNewContext(read('190-grants/filter.js'),{document,location,history,window:{addEventListener(k,v){events[k]=v}}})
+  assert.equal(languageLink.hash,'#software')
   const visible=()=>rows.filter(row=>!row.hidden).map(row=>row.id)
   assert.deepEqual(visible(),['code-261312','code-261313'])
   for(const [term,code] of [['軟體工程師','261313'],['軟件工程師','261313'],['软件工程师','261313'],['開發程式員','261312']]){
@@ -34,6 +37,7 @@ for(const prefix of ['','en/'])for(const period of ['','2025-26/']){
   ids.query.value='261313'
   events.input()
   assert.equal(location.hash,'#code-261313')
+  assert.equal(languageLink.hash,'#code-261313')
   assert.deepEqual(visible(),['code-261313'])
   location.hash='#code-261312'
   events.hashchange()
@@ -47,5 +51,12 @@ for(const prefix of ['','en/'])for(const period of ['','2025-26/']){
   events.input()
   assert.equal(location.hash,'#lookup')
   assert.equal(visible().length,0)
+  assert.equal(languageLink.hash,'#lookup')
+  location.hash=period?'#by-state':'#compare-visas'
+  events.hashchange()
+  assert.equal(languageLink.hash,location.hash)
+  location.hash='#not-public'
+  events.hashchange()
+  assert.equal(languageLink.hash,'')
  })
 }
