@@ -76,7 +76,25 @@ function grantsTable(l){
   return '<tr data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+code+' <small>'+enc(names.get(code))+'</small></th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
  }).join('\n'))
 }
+// The regulations and their endnotes share one Federal Register URL.
+function sourceDocuments(){
+ const docs=JSON.parse(fs.readFileSync(path.join(site,'migration/data/catalog.json'),'utf8'))
+ const seen=new Set()
+ return docs.filter(({sourceUrl})=>{
+  if(!/^https:\/\/(?:www\.legislation|www\.mara|immi\.homeaffairs)\.gov\.au\//.test(sourceUrl))throw Error('Check library source '+sourceUrl)
+  if(seen.has(sourceUrl))return false
+  seen.add(sourceUrl)
+  return true
+ })
+}
 function structured(html,page,l){
+ if(page==='/migration/'){
+  const rows=sourceDocuments().map(({title,shortTitle,version,sourceUrl})=>{
+   const label=l===languages[0]?shortTitle+' · '+title:title
+   return '<li><a href="'+enc(sourceUrl).replaceAll('"','&quot;')+'"><span>'+enc(label)+'</span><time datetime="'+enc(version)+'">'+enc(version)+'</time></a></li>'
+  })
+  html=html.replace(between('directory'),()=>block('directory',rows.join('\n')))
+ }
  if(page==='/190-grants/')html=html.replace(between('directory'),()=>grantsTable(l))
  if(page==='/anzsco/')html=html.replace(between('directory'),()=>directory(l))
  if(!open.includes(page))return html
@@ -90,6 +108,9 @@ function structured(html,page,l){
    name:root.querySelector('title').text,description:root.querySelector('meta[name="description"]').getAttribute('content'),
    inLanguage:locale(page,l),isPartOf:website,publisher:organization}
  ]
+ if(page==='/migration/'){
+  graph[2].citation=sourceDocuments().map(({title,sourceUrl})=>({'@type':'CreativeWork',name:title,url:sourceUrl}))
+ }
  if(page.startsWith('/anzsco/')||page==='/points/')graph.push({'@type':'Article',mainEntityOfPage:{'@id':url+'#page'},
   ...(root.querySelector('article time')?{datePublished:root.querySelector('article time').getAttribute('datetime')}:{}),
   headline:root.querySelector('h1').text,inLanguage:locale(page,l),author:organization,publisher:organization})

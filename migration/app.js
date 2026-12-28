@@ -76,6 +76,8 @@ function renderCase(id){const record=caseRecords.find(c=>c.id===id);if(!record)t
 // Keep the server-rendered heading and description in place on first paint.
 // Reuse the same translated node when returning from a book or a search.
 const libraryIntro=document.querySelector('#main > .library-intro')
+const initialLoading=document.querySelector('#main > .loading')
+if(initialLoading)initialLoading.hidden=false
 function renderLibrary(){
  currentDoc=null
  $('#companion').innerHTML=companionHome()
@@ -280,4 +282,4 @@ document.addEventListener('click',event=>{
  }
 },true);
 window.addEventListener('hashchange',route);window.addEventListener('pagehide',captureNavigation);window.addEventListener('scroll',()=>{if(currentRoute.type==='book'){captureBookState();persistNavigationSoon();}else if(currentRoute.type==='cases'){state.navigation.cases.top=window.scrollY;persistNavigationSoon();}else if(currentRoute.type==='case'){(state.navigation.cases.reading ||= {})[currentRoute.doc]=window.scrollY;state.navigation.cases.lastCase=currentRoute.doc;persistNavigationSoon();}},{passive:true});applyPrefs();
-try{await initializeCloudAuth();const result=await Promise.all([fetchJson('data/catalog.json'),fetchJson('data/reference-index.json',true),...['reviewed-translations','heading-overrides','summaries-core','summaries-visas','summaries-supporting','summaries-transitions'].map(f=>fetchChinese('data/'+f+'.json')),fetchJson('data/cases.json')]);catalog=result[0];caseRecords=localize(result[8].cases||[]);setReferenceIndex(result[1]);chapterSummaries=mergeSummaries([...result.slice(5,8),result[4]]);reviewed=result[2];for(const [id,entry] of Object.entries(result[3]))reviewed[id]={...reviewed[id],items:{...entry.items,...reviewed[id]?.items}};renderNav();save();setupSearch();await route();}catch(e){$('#main').innerHTML=`<div class="error"><h2>書庫載入失敗</h2><p>${esc(e.message)}</p><button onclick="location.reload()">重新載入</button></div>`;}
+try{await initializeCloudAuth();const result=await Promise.all([fetchJson('data/catalog.json'),fetchJson('data/reference-index.json',true),...['reviewed-translations','heading-overrides','summaries-core','summaries-visas','summaries-supporting','summaries-transitions'].map(f=>fetchChinese('data/'+f+'.json')),fetchJson('data/cases.json')]);catalog=result[0];caseRecords=localize(result[8].cases||[]);setReferenceIndex(result[1]);chapterSummaries=mergeSummaries([...result.slice(5,8),result[4]]);reviewed=result[2];for(const [id,entry] of Object.entries(result[3]))reviewed[id]={...reviewed[id],items:{...entry.items,...reviewed[id]?.items}};renderNav();save();setupSearch();await route();}catch(e){$('#main').innerHTML=`<div class="error"><h2>書庫載入失敗</h2><p>${esc(e.message)}</p><button onclick="location.reload()">重新載入</button></div>`;if(libraryIntro){$('#main').prepend(libraryIntro);libraryIntro.querySelector('details').open=true}}

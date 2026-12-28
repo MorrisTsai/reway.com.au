@@ -42,6 +42,13 @@ for(const {path:prefix} of languages)for(const p of pages){
   const schema=JSON.parse(html.querySelector('script[type="application/ld+json"]').rawText)['@graph']
   const page=schema.find(x=>x['@id']===url+'#page')
   assert.equal(page.name,title);assert.equal(page.description,desc)
+  if(url.endsWith('/migration/')){
+    const docs=JSON.parse(read('/migration/data/catalog.json'))
+    const sources=html.querySelectorAll('.official-sources a').map(a=>a.getAttribute('href'))
+    assert.deepEqual(sources,[...new Set(docs.map(doc=>doc.sourceUrl))])
+    assert.deepEqual(page.citation.map(doc=>doc.url),sources)
+    for(const doc of docs)assert.ok(html.querySelector('.official-sources').text.includes(doc.version))
+  }
   if(url.endsWith('/190-grants/')){
     const {grants,url:pdf,years}=JSON.parse(read('/pr/grants.json'))
     const dataset=schema.find(x=>x['@type']==='Dataset')
