@@ -17,7 +17,11 @@
  },
  "https://reway.com.au/anzsco/": {
   "date": "2026-12-28",
-  "hash": "f9dd3fbfc6ee2020f4473de46a71a1a83b22c9f246ca9b2850954b7f50d87bcc"
+  "hash": "bfb7f33a76d8a7fe3ca340ae99bc32197c565726846f42a72743911983faca15"
+ },
+ "https://reway.com.au/anzsco/261312-vs-261313/": {
+  "date": "2026-12-28",
+  "hash": "393977a632c2863543e4014647d859d2ebe850a30cb765e4d63443225a92a288"
  },
  "https://reway.com.au/anzsco/511112/": {
   "date": "2026-12-28",
@@ -29,11 +33,11 @@
  },
  "https://reway.com.au/190-grants/": {
   "date": "2026-12-28",
-  "hash": "09e6651e5d86619012697dd4a9f8329528b344aeae9334df0a89958b89a344c3"
+  "hash": "f676f8ae6fe13ba7a5f79bb1e2021b92452e9935153fb2a4e4894cf466b6cde1"
  },
  "https://reway.com.au/190-grants/2025-26/": {
   "date": "2026-12-28",
-  "hash": "1fa5bf269aad66ccafb1041b714ba6d0d2298d4bc4a8889197e4450f7ce412da"
+  "hash": "a9fc91cc19e8123f7467f29ae8b1a1ddcbf00427488510535127b9bdfa0848ce"
  },
  "https://reway.com.au/points/": {
   "date": "2026-12-28",
@@ -65,7 +69,11 @@
  },
  "https://reway.com.au/en/anzsco/": {
   "date": "2026-12-28",
-  "hash": "0b699f5d4e0788bfa246e6fca21bbb754b8899b6028e660c8f4fe8d8cb7623b1"
+  "hash": "8ffd4f00c188557b31f40eb40bed9a919124f8292f793263ed7ae5fd5cdf24b9"
+ },
+ "https://reway.com.au/en/anzsco/261312-vs-261313/": {
+  "date": "2026-12-28",
+  "hash": "860b7453e82562fca4f6fe4c8235b380cb71b35065812d9a1556c48656c537fb"
  },
  "https://reway.com.au/en/anzsco/511112/": {
   "date": "2026-12-28",
@@ -77,11 +85,11 @@
  },
  "https://reway.com.au/en/190-grants/": {
   "date": "2026-12-28",
-  "hash": "d7ce71865364cf8354b207af413c3b4e93ebadd210870f294738fd167821aa0e"
+  "hash": "241240cb9fcd0eb3632e7d358ea7d260a2683d2aff6e0ca5b8ef5b95c31b36a3"
  },
  "https://reway.com.au/en/190-grants/2025-26/": {
   "date": "2026-12-28",
-  "hash": "e5bc67c7b5cc70d5ee4fd73ed77c59373fb2d567377440b5d74addba09bb8b00"
+  "hash": "a41fb20110f89150a96b809e25048514aeb8b074fe1904ead2cc6b9f629878db"
  },
  "https://reway.com.au/en/points/": {
   "date": "2026-12-28",

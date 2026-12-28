@@ -63,6 +63,24 @@ for(const {path:prefix} of languages)for(const p of pages){
   }
   const page=schema.find(x=>x['@id']===url+'#page')
   assert.equal(page.name,title);assert.equal(page.description,desc)
+  if(p==='/anzsco/261312-vs-261313/'){
+    const article=schema.find(x=>x['@type']==='Article')
+    const sources=['https://www.acs.org.au/msa/information-for-applicants/occupations-anzsco-codes/information-technology.html']
+    for(const [id,path] of [['state-grants','/tools/i18n/state-grants.json'],['national-grants','/pr/grants.json']]){
+      const data=JSON.parse(read(path)),table=html.querySelector('#'+id)
+      const pair=['261312','261313']
+      assert.deepEqual(table.querySelectorAll('thead th').slice(1).map(n=>n.text),pair)
+      const keys=data.years||data.states.slice(0,8)
+      const records=pair.map(code=>data.grants[code][190])
+      if(data.states)assert.ok(records.every(record=>record.values.at(-1)==='-'))
+      assert.equal(records[0].page,records[1].page)
+      sources.push(data.url+'#page='+records[0].page)
+      const rows=table.querySelectorAll('tbody tr').map(row=>row.querySelectorAll('th,td').map(n=>n.text))
+      assert.deepEqual(rows,keys.map((key,i)=>[key,...records.map(row=>row.values[i])]))
+    }
+    assert.deepEqual(article.citation,sources)
+    assert.ok(sources.every(source=>html.querySelector('article').querySelectorAll('a').some(a=>a.getAttribute('href')===source)))
+  }
   if(p==='/anzsco/'){
     const labels=JSON.parse(read('/pr/labels.json'))
     const rows=html.querySelectorAll('#occupation-list li')
