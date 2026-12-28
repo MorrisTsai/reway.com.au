@@ -139,6 +139,8 @@ for(const {path:prefix} of languages)for(const p of pages){
   if(p==='/anzsco/241111/'){
     const national=JSON.parse(read('/pr/grants.json'))
     const article=schema.find(x=>x['@type']==='Article')
+    assert.ok(html.querySelector('#teacher-or-carer'))
+    assert.ok(html.querySelector('article a[href="'+prefix+'/pr/#find/421111"]'))
     const rows=id=>html.querySelectorAll('#'+id+' tbody tr').map(row=>row.querySelectorAll('th,td').map(n=>n.text))
     const regions=['ACT','NSW','NT','QLD','SA','TAS','VIC','WA',prefix?'Unspecified':'未注明']
     const visas=[189,190,491]

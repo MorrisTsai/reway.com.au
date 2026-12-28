@@ -17,7 +17,7 @@ for(const prefix of ['','en/'])test('Directory titles and aliases in /'+prefix+'
   const document={querySelector:k=>nodes[k],createElement:()=>({})}
   runInNewContext(read('anzsco/directory.js'),{document,window:{addEventListener(k,v){events[k]=v}}})
   events.pageshow()
-  for(const [term,code] of [['项目管理员','511112'],['專案協調員','511112'],['Project Coordinator','511112'],
+  for(const [term,code] of [['幼师','241111'],['幼師','241111'],['幼稚園老師','241111'],['学前教师','241111'],['幼儿园老师','241111'],['项目管理员','511112'],['專案協調員','511112'],['Project Coordinator','511112'],
     ['合約管理員','511111'],['contract officer','511111'],['Software Architect','261313'],['261312','261312']]){
     filter.value=term
     events.input()

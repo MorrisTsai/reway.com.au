@@ -38,7 +38,8 @@ const open=pages.filter(p=>!p.includes('account')&&!/privacy|terms/.test(p))
 // The first term is the display label. Remaining terms are search synonyms.
 const occupationLabel=label=>label.text.split(' ')[0]
 function occupationAliases(label,entry,code){
- const alt=code==='511112'?'项目协调员 项目管理员 項目協調員 項目管理員 專案協調員 專案管理員':code==='511111'?'合約管理員 合约管理员':''
+ const alt=code==='241111'?'幼师 幼師 幼儿园老师 幼兒園老師 幼稚园老师 幼稚園老師 学前教师 學前教師 幼儿园教师 幼兒園教師 幼稚園教師 幼稚园教师':
+  code==='511112'?'项目协调员 项目管理员 項目協調員 項目管理員 專案協調員 專案管理員':code==='511111'?'合約管理員 合约管理员':''
  return [...new Set([...label.text.split(' '),...label.tw.split(' '),...alt.split(' '),...entry.aliases].filter(Boolean))].join('|')
 }
 const occupationGuides=new Map([
