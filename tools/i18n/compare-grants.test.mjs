@@ -19,10 +19,14 @@ for(const prefix of ['','en/'])test('Compare all occupations and source pages in
  ids['visa-term']=control()
  ids['not-listed']={textContent:page.querySelector('#not-listed').text}
  ids['visa-options']={...control(),replaceChildren(...items){this.items=items;this.value=items[0]?.value||''}}
+ const language={},location={hash:'#visas-121111'}
+ const history={replaceState(state,title,hash){location.hash=hash}}
+ ids['compare-visas']={scrollIntoView(){}}
+ ids['visa-picker']={hidden:true}
  const document={documentElement:{lang:prefix?'en':'zh-CN'},getElementById(id){
   if(id.startsWith('code-'))return null
   return ids[id]??={}
- },querySelector:s=>({href:page.querySelector(s).getAttribute('href')}),createElement:()=>({})}
+ },querySelector:s=>s==='a[data-language]'?language:({href:page.querySelector(s).getAttribute('href')}),createElement:()=>({})}
  const check=code=>{
   for(const [i,v] of [189,190,491].entries()){
    const data=v===491?source.regional.grants[code]:source.grants[code]?.[v]
@@ -33,18 +37,32 @@ for(const prefix of ['','en/'])test('Compare all occupations and source pages in
  for(const [i,a] of page.querySelectorAll('#visa-matrix tfoot a').entries())foot.cells[i+1].link={href:a.getAttribute('href')}
  check('261313')
  await runInNewContext(read('190-grants/compare.js'),{
-  window:{},document,Option:function(text,value){this.value=value},fetch:async path=>({ok:true,text:async()=>read(path.slice(1))})
+  window:{addEventListener(k,v){events[k]=v}},location,history,document,Option:function(text,value){this.value=value},fetch:async path=>({ok:true,text:async()=>read(path.slice(1))})
  })
  const select=ids['visa-options']
  assert.equal(select.items.length,481)
+ assert.equal(select.value,'121111')
+ assert.equal(language.hash,'#visas-121111')
+ check('121111')
  for(const option of select.items){
   select.value=option.value
   events.change()
+  assert.equal(language.hash,'#visas-'+option.value)
+  assert.equal(location.hash,language.hash)
   check(select.value)
  }
  ids['visa-term'].value='no such occupation'
  events.input()
  assert.ok(ids['visa-results'].hidden)
+ assert.equal(location.hash,'#compare-visas')
+ assert.equal(language.hash,'#compare-visas')
+ location.hash='#visas-261313'
+ events.hashchange()
+ check('261313')
+ location.hash='#visas-999999'
+ events.hashchange()
+ assert.ok(ids['visa-results'].hidden)
+ assert.equal(location.hash,'#compare-visas')
  ids['visa-term'].value='２６１３１２'
  events.input()
  assert.equal(select.value,'261312')

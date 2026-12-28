@@ -235,7 +235,7 @@ for(const {path:prefix} of languages)for(const p of pages){
       }
     }
     if(!byState){
-      assert.ok(html.querySelector('script[src="/190-grants/compare.js"]'))
+      assert.ok(html.querySelector('script[src="/190-grants/compare.js?v=share1"]'))
       assert.deepEqual(html.querySelectorAll('#visa-matrix thead th').slice(1).map(el=>el.text),['189','190','491'])
       assert.ok(html.querySelector('#visa-picker select'))
       const combined=schema.find(x=>x['@id']===url+'#combined-data')
@@ -264,6 +264,10 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(codes.size,481)
     }
     const dataset=schema.find(x=>x['@type']==='Dataset')
+    if(!byState){
+      assert.equal(dataset.name,html.querySelector('#grant-caption').text)
+      assert.ok(dataset.description.includes('386')&&!dataset.description.includes('481'))
+    }
     assert.equal(dataset.isBasedOn,pdf)
     assert.equal(dataset.license.url,url+'#reuse')
     const reuse=html.querySelector('#reuse')

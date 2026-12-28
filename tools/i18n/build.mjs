@@ -182,7 +182,9 @@ function structured(html,page,l){
   headline:root.querySelector('h1').text,inLanguage:locale(page,l),author:organization,publisher:organization})
  if(byState||page==='/190-grants/'){
   const source=byState?stateData:JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
-  graph.push({'@type':'Dataset','@id':url+'#data',name:graph[2].name,description:graph[2].description,
+  graph.push({'@type':'Dataset','@id':url+'#data',
+   name:byState?graph[2].name:root.querySelector('#grant-caption').text,
+   description:byState?graph[2].description:root.querySelector('.legal-hero h1 + p').text,
    url,mainEntityOfPage:{'@id':url+'#page'},inLanguage:locale(page,l),publisher:organization,
    creator:{'@type':'Organization',name:'Australian Government Department of Home Affairs'},isBasedOn:source.url,
    license:{'@type':'CreativeWork',name:root.querySelector('#reuse h2').text,url:url+'#reuse'},

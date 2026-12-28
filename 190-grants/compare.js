@@ -65,19 +65,71 @@ async function load(){
   occupations.get(code)[visa]={values:fields.slice(4,9),url}
  }
  if(!occupations.has('261313'))throw Error('Missing example')
- term.addEventListener('input',search)
- options.addEventListener('change',display)
- search()
+ term.addEventListener('input',()=>{
+  search()
+  share(options.value)
+ })
+ options.addEventListener('change',()=>{
+  display()
+  share(options.value)
+ })
  picker.hidden=false
+ restore()
 }
-// The server-rendered example and download remain available without JavaScript.
-function start(){return load().catch(()=>{picker.hidden=true})}
-if('IntersectionObserver' in window){
+
+const language=document.querySelector('a[data-language]')
+const section=get('compare-visas')
+const isComparison=()=>location.hash.startsWith('#visas-')
+function share(code){
+ // Only use codes in the published dataset. Never forward a visitor's raw query.
+ const hash=occupations.has(code)?'#visas-'+code:'#compare-visas'
+ if(location.hash!==hash)history.replaceState(history.state,'',hash)
+ language.hash=hash
+}
+function restore(){
+ const code=isComparison()?location.hash.slice(7):''
+ term.value=''
+ search()
+ if(!isComparison())return
+ if(occupations.has(code)){
+  options.value=code
+  display()
+  language.hash=location.hash
+ }else{
+  options.value=''
+  display()
+  share('')
+ }
+ section.scrollIntoView({block:'start'})
+}
+
+// A fragment can point below the fold before the observer is active.
+let pending
+function start(){
+ if(!pending){
+  if(isComparison())get('visa-results').hidden=true
+  pending=load().catch(()=>{
+   picker.hidden=true
+   get('visa-error').hidden=false
+   if(isComparison())section.scrollIntoView({block:'start'})
+  })
+ }
+ return pending
+}
+window.addEventListener('hashchange',()=>{
+ if(!isComparison())return
+ if(picker.hidden){
+  get('visa-results').hidden=true
+  start()
+ }
+ else restore()
+})
+if('IntersectionObserver' in window&&!isComparison()){
  const observer=new IntersectionObserver(entries=>{
   if(entries.some(entry=>entry.isIntersecting)){
    observer.disconnect()
    start()
   }
  },{rootMargin:'500px'})
- observer.observe(get('compare-visas'))
+ observer.observe(section)
 }else start()
