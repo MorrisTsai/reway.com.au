@@ -4,39 +4,41 @@
 
 ## 中文资料
 
-- [开发程序员与软件工程师](https://reway.com.au/anzsco/261312-vs-261313/): 用同一后端项目对比 261312 和 261313，附 ACS 与内政部原表。
-- [项目协调员 511112](https://reway.com.au/anzsco/511112/): 系统上线案例、职业评估和 190 核签数据。
-- [2025–26 财年各州 190 核签数](https://reway.com.au/190-grants/2025-26/): 按担保州或领地查询 329 个职业代码的主申请人获批数，附原表和 CSV。
-- [按职业查 190 签证核签数](https://reway.com.au/190-grants/): 386 个职业代码的主申请人获批数，2020–21 至 2024–25 财年，附内政部 PDF 页码。
-- [合同管理员 511111](https://reway.com.au/anzsco/511111/): 合同变更案例、职业评估和 190 核签数据。
-
-- [澳洲技术移民常见问题](https://reway.com.au/faq/): EOI 更新、获邀、职业评估与工作经历，每题附官方出处。
-
-- [澳洲签证与大学申请](https://reway.com.au/): 学生签证、毕业生签证、大学申请和毕业后规划。
-- [PTE 一对一培训](https://reway.com.au/pte/)
-- [PTE Academic 与 Core 答题指南](https://reway.com.au/pte/guide/)
-- [澳洲技术移民 EOI 打分指南](https://reway.com.au/points/): 189、190、491 积分试算、工作经历整理和官方核对链接。
-- [ANZSCO 职业代码查询指南](https://reway.com.au/anzsco/): 用两位项目协调员的例子说明如何比较工作职责与职业分类。
-- [澳洲 PR 路径评估](https://reway.com.au/pr/): 交互式职业搜索及积分试算工具。
-- [澳洲移民法研讀室](https://reway.com.au/migration/): 英文法規與繁體中文翻譯對照，供研讀使用。
+- [Reway 留学移民 | 澳洲签证、大学申请与 PTE 培训](https://reway.com.au/): Reway 留学移民提供澳洲大学申请、签证与毕业后规划咨询。按 ANZSCO 代码查询职业和 190 签证历年获批人数，查阅技术移民打分指南和 PTE 备考资料。
+- [PTE 一对一培训与备考规划](https://reway.com.au/pte/): 根据考试日期和目标分数安排 PTE 一对一课程，分析四科弱项，查看免费答题指南或预约咨询。
+- [PTE Academic 与 Core 四科答题指南](https://reway.com.au/pte/guide/): 按考试版本查阅 PTE 口语、写作、阅读和听力题型，学习答题步骤、例题与常见失分原因。
+- [澳洲技术移民 EOI 打分器与 ANZSCO 职业查询](https://reway.com.au/pr/): 按职位、工作职责或 ANZSCO 代码查找澳洲提名职业，比较职业评估机构与要求，再根据学历、英语和工作经验试算 189、190、491 技术移民积分。
+- [澳洲 ANZSCO 职业代码查询表与工作职责对照指南](https://reway.com.au/anzsco/): 用中英文职称或代码查找澳洲 ANZSCO 职业。以项目协调员为例，区分 511112 与 511111 的工作职责，比较五年 190、491 主申请人核签数并核对内政部原表。
+- [261312 和 261313 有什么区别？澳洲程序员与软件工程师](https://reway.com.au/anzsco/261312-vs-261313/): 用后端开发案例区分开发程序员 261312 与软件工程师 261313，比较五年全澳 189、190、491 主申请人核签数及 2025–26 财年 190 分州数据。
+- [项目协调员 ANZSCO 511112：职责、职业评估与 190 核签数据](https://reway.com.au/anzsco/511112/): 项目协调员适合 ANZSCO 511112 吗？用系统上线案例核对 VETASSESS 职责描述，比较五年 190 签证主申请递交和获批人数，了解为什么核签数可能高于递交数。
+- [合同管理员 ANZSCO 511111：合同变更、职业评估与 190 核签数](https://reway.com.au/anzsco/511111/): 合同管理员和项目协调员怎么区分？用施工延期案例核对 ANZSCO 511111 的职责和 VETASSESS 要求，查阅 2020–21 至 2024–25 财年澳洲 190 签证主申请递交与获批数。
+- [澳洲 190 签证核签数查询与 189、491 职业对比](https://reway.com.au/190-grants/): 按 ANZSCO 代码查澳洲 190 签证历年核签数，或从 481 个职业中选择一个，对比 189、190、491 主申请人获批数。覆盖 2020–21 至 2024–25 财年，附内政部原表和 CSV。
+- [澳洲 190 签证各州获批人数查询｜2025–26 财年](https://reway.com.au/190-grants/2025-26/): 查询 2025–26 财年澳洲 190 签证主申请人获批人数。按担保州或领地比较 329 个 ANZSCO 职业代码，下载中英文 CSV，逐行核对内政部原表。
+- [澳洲技术移民打分表怎么看？189、190、491 EOI 自测](https://reway.com.au/points/): 澳洲 EOI 65 分能获邀吗？用 2026 年算例比较 189、190 和 491，核对 2027 年 7 月新计分表的适用日期、州提名及亲属担保分值。
+- [澳洲技术移民常见问题：EOI、职业评估与获邀](https://reway.com.au/faq/): 提交 EOI 算递交签证吗？英语成绩更新后怎么办？在中国和澳洲有工作经历如何核对分数？Reway 按问题列出澳洲内政部原文和实用查询工具。
+- [澳洲移民法研讀室｜移民法與移民規例中英對照](https://reway.com.au/migration/): 澳洲移民法中英逐段對照閱讀。按法條、章節及簽證分類，附引用預覽、跳轉和瀏覽器書籤。
 
 ## English resources
 
-- [261312 vs 261313](https://reway.com.au/en/anzsco/261312-vs-261313/): Backend development case study with ACS sources and subclass 190 grants by state and year.
-- [Program or Project Administrator 511112](https://reway.com.au/en/anzsco/511112/): Project coordination example and historical subclass 190 grants.
-- [190 grants by state, 2025–26](https://reway.com.au/en/190-grants/2025-26/): Primary applicants by sponsoring jurisdiction and occupation, with PDF references and CSV.
-- [Subclass 190 grants by occupation](https://reway.com.au/en/190-grants/): Primary grants for 386 codes across five financial years, with Home Affairs source pages.
-- [Contract Administrator 511111](https://reway.com.au/en/anzsco/511111/): Contract variation example and historical subclass 190 grants.
+- [Reway Education & Migration | Australian visas, study and PTE](https://reway.com.au/en/): Reway Education & Migration offers Australian study and visa consultations. Look up ANZSCO codes and subclass 190 grants, explore skilled migration points or prepare for PTE.
+- [One-to-one PTE coaching](https://reway.com.au/en/pte/): Plan your PTE lessons around your test date and target scores. Explore our free guide or book a one-to-one consultation.
+- [PTE Academic and Core test guide](https://reway.com.au/en/pte/guide/): Explore question types, examples and strategies for speaking, writing, reading and listening in PTE Academic and Core.
+- [Australian EOI Points Calculator & ANZSCO Search](https://reway.com.au/en/pr/): Search Australian skilled occupations by job title, duties or ANZSCO code. Compare assessing authorities and estimate your points for 189, 190 and 491 visas.
+- [ANZSCO Occupation Code Directory and Job Duties Guide](https://reway.com.au/en/anzsco/): Search ANZSCO by title or code. Compare project and contract administration duties (511112 and 511111) and five years of 190 and 491 primary visa grants with Home Affairs sources.
+- [261312 vs 261313 in Australia | Developer Programmer or Software Engineer](https://reway.com.au/en/anzsco/261312-vs-261313/): Compare ACS duties for Developer Programmer 261312 and Software Engineer 261313, five years of 189, 190 and 491 grants and 2025–26 state totals for 190.
+- [Project Coordinator 511112: Duties and 190 Visa Grants](https://reway.com.au/en/anzsco/511112/): Check 511112 Project Coordinator duties against VETASSESS guidance. Compare five years of primary 190 lodgements and grants and see why grants can exceed lodgements.
+- [Contract Administrator 511111: Duties and 190 Grants](https://reway.com.au/en/anzsco/511111/): Compare 511111 contract duties with project coordination. Check VETASSESS guidance and primary 190 lodgements and grants from 2020–21 to 2024–25.
+- [Australia 190 visa grants by occupation and 189 vs 491 comparison](https://reway.com.au/en/190-grants/): Look up subclass 190 grants or choose from 481 occupations to compare 189, 190 and 491 primary visa grants from 2020–21 to 2024–25, with source links and CSV.
+- [Australia 190 visa grants by state and occupation, 2025–26](https://reway.com.au/en/190-grants/2025-26/): Look up 2025–26 Australian subclass 190 primary visa grants by sponsoring state or territory for 329 ANZSCO codes. Download the CSV and verify each row against Home Affairs data.
+- [Australian EOI Points Guide for 189, 190 and 491 Visas](https://reway.com.au/en/points/): Does an EOI score of 65 guarantee an invitation? Compare 189, 190 and 491 examples and check the July 2027 changes to nomination and sponsorship points.
+- [Australian Skilled Migration FAQ: EOIs and Invitations](https://reway.com.au/en/faq/): Check what submitting an EOI means, how to update English results and how to compare work records. Each answer links to Home Affairs guidance.
+- [Australian Migration Act and Regulations](https://reway.com.au/en/migration/): Read Australian migration law paragraph by paragraph. Organised by provision, chapter and visa, with citation previews, jump links and browser bookmarks.
 
-- [Skilled migration FAQ](https://reway.com.au/en/faq/): Short answers with official sources.
+## CSV · 公开数据 / Public data
 
-- [Australian visas and university applications](https://reway.com.au/en/): Study, graduation and migration planning.
-- [PTE coaching](https://reway.com.au/en/pte/)
-- [PTE Academic and Core test guide](https://reway.com.au/en/pte/guide/)
-- [EOI points guide](https://reway.com.au/en/points/): Compare estimates for subclasses 189, 190 and 491.
-- [ANZSCO occupation guide](https://reway.com.au/en/anzsco/): Match job duties to occupation descriptions.
-- [Australian PR tools](https://reway.com.au/en/pr/): Interactive occupation search and points estimates.
-- [Migration law reading room](https://reway.com.au/en/migration/): Browse legislation by provision or visa subclass.
+- [下载全部 386 个职业代码的核签数据（CSV，中英对照） / Download all 386 occupation codes and grant counts (CSV, English and Chinese)](https://reway.com.au/190-grants/primary-grants-2020-2025.csv)
+- [下载 189、190、491 五年核签数据（CSV） / Download five years of 189, 190 and 491 grants (CSV)](https://reway.com.au/190-grants/primary-189-190-491-2020-2025.csv)
+- [下载 329 个职业的各州核签数据（CSV，中英对照） / Download grants by state for all 329 codes (CSV, English and Chinese)](https://reway.com.au/190-grants/2025-26/primary-190-by-state-2025-26.csv)
 
 ## Official references
 

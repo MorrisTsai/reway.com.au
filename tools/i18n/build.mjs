@@ -291,6 +291,20 @@ for(const page of pages){
 }
 const historyFile=path.join(site,'tools/i18n/page-revisions.json')
 const previous=JSON.parse(fs.readFileSync(historyFile,'utf8')),revisions={}
+// Keep the optional text directory aligned with indexable pages and their downloads.
+const resources=new Map(languages.map(l=>[l.code,[]]))
+const downloads=new Map()
+function resourceDirectory(){
+ const sections=["# Reway 留学移民 | Reway Education & Migration\n\n> Reway provides Chinese and English resources for Australian study, occupation research and skilled migration planning. Estimates are for planning only. Check the current official requirements before applying."]
+ for(const language of languages){
+  const entries=resources.get(language.code)
+  const heading=language.code==='en'?'## English resources':'## 中文资料'
+  sections.push(heading+'\n\n'+entries.join('\n'))
+ }
+ sections.push('## CSV · 公开数据 / Public data\n\n'+[...downloads].map(([href,label])=>'- ['+label+']('+href+')').join('\n'))
+ sections.push("## Official references\n\n- [Home Affairs skilled occupation list](https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list)\n- [Home Affairs points calculator](https://immi.homeaffairs.gov.au/help-support/tools/points-calculator)\n- [Federal Register of Legislation](https://www.legislation.gov.au/)")
+ return sections.join('\n\n')+'\n'
+}
 // Validate the actual output before advertising URLs in the sitemap.
 for(const l of languages)for(const page of pages){
  const html=parse(fs.readFileSync(path.join(site,l.path.slice(1),file(page)),'utf8'))
@@ -300,6 +314,16 @@ for(const l of languages)for(const page of pages){
  if(blocked===open.includes(page))throw Error(url+' robots directive conflicts with sitemap')
  if(blocked)continue
  revisions[url]=revision(html,previous[url])
+ const title=html.querySelector('title').text.split(' | Reway')[0]
+ const description=meta('description').replaceAll('&amp;','&').trim()
+ resources.get(l.code).push('- ['+title+']('+url+'): '+description)
+ for(const link of html.querySelectorAll('a[download]')){
+  const href=new URL(link.getAttribute('href'),url)
+  if(href.origin===origin&&href.pathname.endsWith('.csv')){
+   const label=link.text.trim()
+   downloads.set(href.href,downloads.has(href.href)?downloads.get(href.href)+' / '+label:label)
+  }
+ }
  const check=(selector,attr,value)=>{
   const nodes=html.querySelectorAll(selector)
   if(!value||nodes.length!==1||nodes[0].getAttribute(attr)!==value)throw Error(url+' invalid '+selector)
@@ -318,6 +342,7 @@ for(const l of languages)for(const page of pages){
  for(const alt of languages)check('link[hreflang="'+locale(page,alt)+'"]','href',origin+alt.path+page)
 }
 if(missing===0){
+fs.writeFileSync(path.join(site,'llms.txt'),resourceDirectory())
 fs.writeFileSync(historyFile,JSON.stringify(revisions,null,1)+'\n')
 fs.writeFileSync(path.join(site,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

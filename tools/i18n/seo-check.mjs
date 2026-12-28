@@ -52,6 +52,11 @@ for(const {path:prefix} of languages)for(const p of pages){
   const title=html.querySelector('title').text,desc=content('description')
   assert.ok(title&&!titles.has(title),url+' missing or duplicate title')
   assert.ok(desc&&!descriptions.has(desc),url+' missing or duplicate description')
+  assert.ok(directory.includes('('+url+'): '+desc.replaceAll('&amp;','&').trim()),'Outdated directory description '+url)
+  for(const a of html.querySelectorAll('a[download]')){
+    const href=new URL(a.getAttribute('href'),url)
+    if(href.origin===origin&&href.pathname.endsWith('.csv'))assert.ok(directory.includes('('+href.href+')'))
+  }
   titles.add(title);descriptions.add(desc)
   assert.equal(html.querySelector('link[rel=canonical]').getAttribute('href'),url)
   for(const img of html.querySelectorAll('img'))assert.ok(img.hasAttribute('alt'),url+' missing image alternative')
@@ -147,6 +152,11 @@ for(const {path:prefix} of languages)for(const p of pages){
     const src='/assets/190-project-'+(prefix?'en':'zh')+'.svg'
     const table=html.querySelector('#project-grants'),data=JSON.parse(read('/pr/grants.json'))
     const pair=['511112','511111']
+    const regional=html.querySelector('#regional-grants')
+    assert.deepEqual(regional.querySelectorAll('thead th').slice(1).map(n=>n.text),pair)
+    assert.deepEqual(regional.querySelectorAll('tbody tr').map(tr=>tr.querySelectorAll('th,td').map(n=>n.text)),
+      data.regional.years.map((year,i)=>[year,...pair.map(code=>data.regional.grants[code].values[i])]))
+    assert.ok(schema.find(x=>x['@type']==='Article').citation.includes(data.regional.url+'#page=36'))
     assert.deepEqual(table.querySelectorAll('thead th').slice(1).map(n=>n.text),pair)
     assert.deepEqual(table.querySelectorAll('tbody tr').map(tr=>tr.querySelectorAll('th,td').map(n=>n.text)),data.years.map((year,i)=>[year,...pair.map(code=>data.grants[code][190].values[i])]))
     assert.equal(html.querySelector('img.grant-chart').getAttribute('src'),src)
@@ -308,6 +318,8 @@ for(const {path:prefix} of languages)for(const p of pages){
   links.set(url,html.querySelectorAll('a[href]').map(a=>new URL(a.getAttribute('href'),url)).filter(a=>a.origin===origin))
 }
 assert.deepEqual(new Set(urls),seen,'Sitemap differs from public pages')
+const sitePages=Array.from(directory.matchAll(/\]\((https:\/\/reway\.com\.au\/[^)]+|https:\/\/reway\.com\.au\/)\)/g),m=>m[1]).filter(link=>!link.endsWith('.csv'))
+assert.deepEqual(sitePages.sort(),[...seen].sort(),'Unexpected or duplicate text directory URL')
 const codes=new Set(JSON.parse(read('/pr/catalog.json')).occupations.flatMap(row=>Object.values(row.codes)))
 const listed=new Map()
 const reachable=new Set([origin+'/'])
