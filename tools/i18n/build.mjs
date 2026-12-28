@@ -156,6 +156,15 @@ function stateLeaders(names,zh,source,visa){
  })
  return block('leaders',lists.join('\n'))
 }
+// Keep intended residence separate from the two sponsored visa comparison columns.
+function regionalLinks(code,visa,language){
+ const zh=language===languages[0]
+ const other=(visa===189?[190,491]:[189]).filter(v=>stateReports[v].data.grants[code]?.[v])
+ if(!other.length)return ''
+ const label=visa===189?(zh?'担保州或领地':'Sponsoring state or territory'):(zh?'预计居住地':'Intended residence')
+ const links=other.map(v=>'<a class="region-link" href="'+language.path+'/'+v+'-grants/2025-26/#code-'+code+'" aria-label="'+code+' · '+v+' · '+label+'">'+v+'</a>')
+ return '<small>'+label+' · '+links.join(' / ')+'</small>'
+}
 function stateCounterpart(code,visa,language){
  const target=visa===190?491:190
  const source=target===190?stateData:regionalStateData
@@ -198,7 +207,7 @@ function grantsTable(l,byState,visa,part='directory'){
   if(!names.has(code)||values.length!==dimensions.length||(byState?page<stateReports[visa].start||page>stateReports[visa].end:page<24||page>30))throw Error('Check visa grant record '+code)
   const label=l===languages[0]?'只看职业代码 ':'Show occupation code '
   const permalink='<a href="#code-'+code+'" aria-label="'+label+code+'">'+code+'</a>'
-  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+guideTitle(l,code,names.get(code),byState?(visa===189?'#grants-2025-26':'#lodgements-2025-26'):'')+'</small>'+(byState&&visa!==189?stateCounterpart(code,visa,l):'')+'</th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
+  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+guideTitle(l,code,names.get(code),byState?(visa===189?'#grants-2025-26':'#lodgements-2025-26'):'')+'</small>'+(byState?(visa===189?'':stateCounterpart(code,visa,l))+regionalLinks(code,visa,l):'')+'</th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
  }).join('\n'))
 }
 // The regulations and their endnotes share one Federal Register URL.

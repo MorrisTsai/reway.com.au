@@ -356,6 +356,9 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(fields.at(-1),pdf+'#page='+record.page)
     }
     assert.deepEqual(html.querySelectorAll('#lookup .scroll-table thead th').slice(1,-1).map(n=>n.text),dimensions)
+    const related=byState?(visa===189?[190,491]:[189]).map(v=>({
+      v,rows:JSON.parse(read('/tools/i18n/state-'+(v===190?'grants':v)+'.json')).grants
+    })):[]
     const opposite=visa===491?190:491
     const pairs=byState&&visa!==189?JSON.parse(read(visa===491?'/tools/i18n/state-grants.json':'/tools/i18n/state-491.json')).grants:null
     if(pairs){
@@ -371,6 +374,13 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(row.getAttribute('id'),'code-'+code)
       assert.equal(row.querySelector('th a').getAttribute('href'),'#code-'+code)
       assert.equal(row.querySelector('td a').getAttribute('href'),pdf+'#page='+page)
+      const regions=row.querySelectorAll('a.region-link')
+      assert.deepEqual(regions.map(a=>a.getAttribute('href')),related.filter(({v,rows})=>rows[code]?.[v])
+        .map(({v})=>prefix+'/'+v+'-grants/2025-26/#code-'+code))
+      for(const a of regions){
+        const dimension=visa===189?(prefix?'Sponsoring state or territory':'担保州或领地'):(prefix?'Intended residence':'预计居住地')
+        assert.equal(a.getAttribute('aria-label'),code+' · '+a.text+' · '+dimension)
+      }
       if(pairs){
         const other=pairs[code]?.[opposite]
         const link=row.querySelector('a.counterpart')
