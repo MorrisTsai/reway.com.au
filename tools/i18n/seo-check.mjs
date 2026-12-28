@@ -63,6 +63,22 @@ for(const {path:prefix} of languages)for(const p of pages){
   }
   const page=schema.find(x=>x['@id']===url+'#page')
   assert.equal(page.name,title);assert.equal(page.description,desc)
+  if(/^\/(anzsco|190-grants|points|faq|pte\/guide)\//.test(p)){
+    const nav=html.querySelector('nav.breadcrumbs'),crumbs=nav.querySelectorAll('li')
+    const parent=p==='/pte/guide/'?'/pte/':p.startsWith('/190-grants/')||p.startsWith('/anzsco/')&&p!=='/anzsco/'?'/anzsco/':null
+    const expected=['/',...(parent?[parent]:[]),p].map(path=>origin+prefix+path)
+    assert.equal(crumbs.length,expected.length)
+    assert.equal(crumbs.at(-1).getAttribute('aria-current'),'page')
+    const trail=schema.find(item=>item['@type']==='BreadcrumbList')
+    assert.equal(page.breadcrumb['@id'],url+'#breadcrumb')
+    assert.equal(trail['@id'],page.breadcrumb['@id'])
+    assert.deepEqual(trail.itemListElement,crumbs.map((node,i)=>{
+      const name=node.text.trim()
+      assert.ok(name)
+      if(i<crumbs.length-1)assert.equal(new URL(node.querySelector('a').getAttribute('href'),url).href.split('#')[0],expected[i])
+      return {'@type':'ListItem',position:i+1,name,item:expected[i]}
+    }))
+  }
   // DA 25/10/00483 pp. 12–13 are scanned. Page 1 identifies the primary lodgement columns.
   if(p==='/anzsco/511111/'||p==='/anzsco/511112/'){
     const code=p.split('/')[2],contract=code==='511111'

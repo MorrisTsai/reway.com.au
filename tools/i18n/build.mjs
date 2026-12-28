@@ -120,6 +120,18 @@ function structured(html,page,l){
    name:root.querySelector('title').text,description:root.querySelector('meta[name="description"]').getAttribute('content'),
    inLanguage:locale(page,l),isPartOf:website,publisher:organization}
  ]
+ const crumbs=root.querySelectorAll('nav.breadcrumbs li')
+ if(crumbs.length){
+  const id=url+'#breadcrumb'
+  graph[2].breadcrumb={'@id':id}
+  const itemListElement=crumbs.map((node,i)=>{
+   const href=node.querySelector('a')?.getAttribute('href')
+   const item=new URL(href??url,url)
+   item.hash=''
+   return {'@type':'ListItem',position:i+1,name:node.text.trim(),item:item.href}
+  })
+  graph.push({'@type':'BreadcrumbList','@id':id,itemListElement})
+ }
  if(page==='/migration/'){
   graph[2].citation=sourceDocuments().map(({title,sourceUrl})=>({'@type':'CreativeWork',name:title,url:sourceUrl}))
  }

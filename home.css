@@ -188,3 +188,7 @@ textarea{resize:vertical}
  html:not(:lang(zh)) .site-nav.is-open{display:grid;gap:0}
  html:not(:lang(zh)) .site-nav a{font-size:15px;padding:11px 0}
 }
+.breadcrumbs ol{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .6rem;list-style:none;padding:0;margin:0 0 1rem;font-size:.925rem;color:var(--muted)}
+.breadcrumbs li{display:flex;align-items:baseline;gap:.6rem;min-width:0;overflow-wrap:anywhere}
+.breadcrumbs li+li:before{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:1px 1px 0 0;transform:translateY(-.1rem) rotate(45deg);flex:none}
+.breadcrumbs a{color:var(--teal);text-decoration:underline;text-underline-offset:.18em}
