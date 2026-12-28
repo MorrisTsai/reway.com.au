@@ -5,6 +5,7 @@
 ## 中文资料
 
 - [项目协调员 511112](https://reway.com.au/anzsco/511112/): 系统上线案例、职业评估和 190 核签数据。
+- [2025–26 财年各州 190 核签数](https://reway.com.au/190-grants/2025-26/): 按担保州或领地查询 329 个职业代码的主申请人获批数，附原表和 CSV。
 - [按职业查 190 签证核签数](https://reway.com.au/190-grants/): 386 个职业代码的主申请人获批数，2020–21 至 2024–25 财年，附内政部 PDF 页码。
 - [合同管理员 511111](https://reway.com.au/anzsco/511111/): 合同变更案例、职业评估和 190 核签数据。
 
@@ -21,6 +22,7 @@
 ## English resources
 
 - [Program or Project Administrator 511112](https://reway.com.au/en/anzsco/511112/): Project coordination example and historical subclass 190 grants.
+- [190 grants by state, 2025–26](https://reway.com.au/en/190-grants/2025-26/): Primary applicants by sponsoring jurisdiction and occupation, with PDF references and CSV.
 - [Subclass 190 grants by occupation](https://reway.com.au/en/190-grants/): Primary grants for 386 codes across five financial years, with Home Affairs source pages.
 - [Contract Administrator 511111](https://reway.com.au/en/anzsco/511111/): Contract variation example and historical subclass 190 grants.
 

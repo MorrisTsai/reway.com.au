@@ -64,27 +64,29 @@ for(const {path:prefix} of languages)for(const p of pages){
     assert.deepEqual(page.citation.map(doc=>doc.url),sources)
     for(const doc of docs)assert.ok(html.querySelector('.official-sources').text.includes(doc.version))
   }
-  if(url.endsWith('/190-grants/')){
-    const {grants,url:pdf,years}=JSON.parse(read('/pr/grants.json'))
+  const byState=url.endsWith('/190-grants/2025-26/')
+  if(byState||url.endsWith('/190-grants/')){
+    const data=JSON.parse(read(byState?'/tools/i18n/state-grants.json':'/pr/grants.json'))
+    const {grants,url:pdf}=data,dimensions=byState?data.states:data.years
     const dataset=schema.find(x=>x['@type']==='Dataset')
     assert.equal(dataset.isBasedOn,pdf)
     const download=html.querySelector('a[download]').getAttribute('href')
     assert.equal(dataset.distribution.contentUrl,origin+download)
     assert.equal(dataset.distribution.encodingFormat,'text/csv')
     const csv=load(download).replace(/^\uFEFF/,'').trimEnd().split('\n')
-    assert.equal(csv.length,387)
-    assert.ok(years.every(year=>csv[0].includes('Primary_190_'+year.replace('–','_'))))
+    assert.equal(csv.length,byState?330:387)
+    assert.ok(dimensions.every(year=>csv[0].includes('Primary_190_'+year.replace('–','_'))))
     const exported=new Set()
     for(const line of csv.slice(1)){
       const fields=Array.from(line.matchAll(/"((?:[^"]|"")*)"(?=,|$)/g),m=>m[1])
-      assert.equal(fields.length,9)
+      assert.equal(fields.length,dimensions.length+4)
       const [code,en,zh]=fields,record=grants[code][190]
       assert.ok(en&&zh&&!exported.has(code))
       exported.add(code)
-      assert.deepEqual(fields.slice(3,8),record.values)
-      assert.equal(fields[8],pdf+'#page='+record.page)
+      assert.deepEqual(fields.slice(3,-1),record.values)
+      assert.equal(fields.at(-1),pdf+'#page='+record.page)
     }
-    assert.deepEqual(html.querySelectorAll('thead th').slice(1,-1).map(n=>n.text),years)
+    assert.deepEqual(html.querySelectorAll('thead th').slice(1,-1).map(n=>n.text),dimensions)
     const expected=new Set(Object.keys(grants).filter(code=>grants[code][190]))
     for(const row of html.querySelectorAll('tbody tr')){
       const code=row.querySelector('th').text.slice(0,6)

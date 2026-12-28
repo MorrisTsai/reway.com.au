@@ -7,7 +7,7 @@ import {languages,pages} from '../../i18n/languages.js'
 import {translator,spaced,inline,cjk} from '../../i18n/translate.js'
 import {site,attrs,htmlOptions} from './extract.mjs'
 const origin='https://reway.com.au'
-const catalogs={'/anzsco/511112/':'site','/anzsco/511111/':'site','/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/190-grants/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
+const catalogs={'/anzsco/511112/':'site','/anzsco/511111/':'site','/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/190-grants/':'site','/190-grants/2025-26/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
 const file=page=>page.endsWith('/')?page.slice(1)+'index.html':page.slice(1)
 const load=code=>Object.assign({},...fs.readdirSync(path.join(site,'i18n',code)).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(site,'i18n',code,f),'utf8'))))
 const block=(name,body)=>`<!-- ${name}:start -->${body}<!-- ${name}:end -->`
@@ -39,8 +39,10 @@ function directory(l){
  return block('directory',`<p>Reway · ${date} · ${rows.length}</p><ul id="occupation-list">\n${rows.join('\n')}\n</ul>`)
 }
 const grantsDownload='/190-grants/primary-grants-2020-2025.csv'
-function writeGrantsCsv(records,names,url,years){
- const columns=['ANZSCO','Occupation_EN','Occupation_ZH',...years.map(y=>'Primary_190_'+y.replace('–','_')),'Source_PDF']
+const stateDownload='/190-grants/2025-26/primary-190-by-state-2025-26.csv'
+const stateData=JSON.parse(fs.readFileSync(path.join(site,'tools/i18n/state-grants.json'),'utf8'))
+function writeGrantsCsv(records,names,url,dimensions,download){
+ const columns=['ANZSCO','Occupation_EN','Occupation_ZH',...dimensions.map(y=>'Primary_190_'+y.replace('–','_')),'Source_PDF']
  const rows=records.map(([code,v])=>{
   const {page,values}=v[190]
   if(!/^\d{6}$/.test(code)||values.some(n=>!/^(?:\d+|<5|-)$/.test(n)))throw Error('Unexpected 190 value '+code)
@@ -52,11 +54,13 @@ function writeGrantsCsv(records,names,url,years){
  }
  // UTF-8 BOM keeps Chinese labels readable when opened directly in Excel.
  const body=[columns,...rows].map(row=>row.map(quote).join(',')).join('\r\n')
- fs.writeFileSync(path.join(site,grantsDownload),'\ufeff'+body+'\r\n')
+ fs.writeFileSync(path.join(site,download),'\ufeff'+body+'\r\n')
 }
-function grantsTable(l){
+function grantsTable(l,byState){
  const read=name=>JSON.parse(fs.readFileSync(path.join(site,'pr',name+'.json'),'utf8'))
- const {grants,url,years}=read('grants'),csvNames=new Map()
+ const source=byState?stateData:read('grants')
+ const {grants,url}=source,csvNames=new Map()
+ const dimensions=byState?source.states:source.years
  const labels=read('labels'),names=new Map(),aliases=new Map(),index=read('search-index')
  read('catalog').occupations.forEach(({codes,name},i)=>{
   if(labels[i].name!==name)throw Error('Catalog mismatch '+name)
@@ -68,11 +72,12 @@ function grantsTable(l){
   }
  })
  const records=Object.entries(grants).filter(([,v])=>v[190])
- if(records.length!==386||years.join()!=='2020–21,2021–22,2022–23,2023–24,2024–25')throw Error('Review subclass 190 source coverage')
- if(l===languages[0])writeGrantsCsv(records,csvNames,url,years)
+ const expected=byState?'ACT,NSW,NT,QLD,SA,TAS,VIC,WA,Not specified':'2020–21,2021–22,2022–23,2023–24,2024–25'
+ if(records.length!==(byState?329:386)||dimensions.join()!==expected)throw Error('Review subclass 190 source coverage')
+ if(l===languages[0])writeGrantsCsv(records,csvNames,url,dimensions,byState?stateDownload:grantsDownload)
  return block('directory',records.map(([code,v])=>{
   const {page,values}=v[190]
-  if(!names.has(code)||values.length!==5||page<24||page>30)throw Error('Check 190 record '+code)
+  if(!names.has(code)||values.length!==dimensions.length||(byState?page<6||page>15:page<24||page>30))throw Error('Check 190 record '+code)
   return '<tr data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+code+' <small>'+enc(names.get(code))+'</small></th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
  }).join('\n'))
 }
@@ -95,7 +100,8 @@ function structured(html,page,l){
   })
   html=html.replace(between('directory'),()=>block('directory',rows.join('\n')))
  }
- if(page==='/190-grants/')html=html.replace(between('directory'),()=>grantsTable(l))
+ const byState=page==='/190-grants/2025-26/'
+ if(byState||page==='/190-grants/')html=html.replace(between('directory'),()=>grantsTable(l,byState))
  if(page==='/anzsco/')html=html.replace(between('directory'),()=>directory(l))
  if(!open.includes(page))return html
  const root=parse(html,htmlOptions),url=origin+l.path+page
@@ -115,14 +121,14 @@ function structured(html,page,l){
  if(page.startsWith('/anzsco/')||page==='/points/')graph.push({'@type':'Article',mainEntityOfPage:{'@id':url+'#page'},
   ...(root.querySelector('article time')?{datePublished:root.querySelector('article time').getAttribute('datetime')}:{}),
   headline:root.querySelector('h1').text,inLanguage:locale(page,l),author:organization,publisher:organization})
- if(page==='/190-grants/'){
-  const source=JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
+ if(byState||page==='/190-grants/'){
+  const source=byState?stateData:JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
   graph.push({'@type':'Dataset','@id':url+'#data',name:graph[2].name,description:graph[2].description,
    url,mainEntityOfPage:{'@id':url+'#page'},inLanguage:locale(page,l),publisher:organization,
    creator:{'@type':'Organization',name:'Australian Department of Home Affairs'},isBasedOn:source.url,
-   citation:source.release+' pp. 22, 24–30',temporalCoverage:'2020-07-01/2025-06-30',spatialCoverage:'Australia',
-   distribution:{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:origin+grantsDownload},
-   variableMeasured:'Subclass 190 visa grants to primary applicants by ANZSCO code'})
+   citation:source.release+(byState?' pp. 6–15, 26':' pp. 22, 24–30'),temporalCoverage:byState?'2025-07-01/2026-06-30':'2020-07-01/2025-06-30',spatialCoverage:'Australia',
+   distribution:{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:origin+(byState?stateDownload:grantsDownload)},
+   variableMeasured:'Subclass 190 visa grants to primary applicants by ANZSCO code'+(byState?' and sponsoring state or territory':'')})
  }
  if(page==='/faq/'){
   const questions=root.querySelectorAll('main section[id]').map(section=>{

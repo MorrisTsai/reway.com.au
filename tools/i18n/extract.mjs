@@ -11,7 +11,7 @@ const ATTR='aria-label|title|placeholder|alt|data-drop-label'
 export const attrs=ATTR.split('|')
 // Which language file each part of the site goes to.
 export const groups={
- site:{html:['index.html','anzsco/index.html','anzsco/511112/index.html','anzsco/511111/index.html','190-grants/index.html','points/index.html','faq/index.html','404.html','privacy.html','terms.html'],js:['script.js']},
+ site:{html:['index.html','anzsco/index.html','anzsco/511112/index.html','anzsco/511111/index.html','190-grants/index.html','190-grants/2025-26/index.html','points/index.html','faq/index.html','404.html','privacy.html','terms.html'],js:['script.js']},
  pte:{html:['pte/index.html','pte/guide/index.html'],js:['pte/guide.js']},
  account:{html:['account/index.html','account/report.html'],js:['account/account.js','account/client.js','account/report.js']},
  pr:{html:['pr/index.html'],dir:'pr'},
