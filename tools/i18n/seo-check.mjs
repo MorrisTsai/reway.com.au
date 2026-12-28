@@ -104,12 +104,18 @@ for(const {path:prefix} of languages)for(const p of pages){
   if(p==='/anzsco/261312-vs-261313/'){
     const article=schema.find(x=>x['@type']==='Article')
     const sources=['https://www.acs.org.au/msa/information-for-applicants/occupations-anzsco-codes/information-technology.html']
-    for(const [id,path] of [['state-grants','/tools/i18n/state-grants.json'],['national-grants','/pr/grants.json']]){
-      const data=JSON.parse(read(path)),table=html.querySelector('#'+id)
+    const national=JSON.parse(read('/pr/grants.json'))
+    for(const [id,data,visa] of [
+      ['state-grants',JSON.parse(read('/tools/i18n/state-grants.json')),190],
+      ['national-grants',national,190],
+      ['grants-189',national,189],
+      ['grants-491',national.regional,491]
+    ]){
+      const table=html.querySelector('#'+id)
       const pair=['261312','261313']
       assert.deepEqual(table.querySelectorAll('thead th').slice(1).map(n=>n.text),pair)
       const keys=data.years||data.states.slice(0,8)
-      const records=pair.map(code=>data.grants[code][190])
+      const records=pair.map(code=>visa===491?data.grants[code]:data.grants[code][visa])
       if(data.states)assert.ok(records.every(record=>record.values.at(-1)==='-'))
       assert.equal(records[0].page,records[1].page)
       sources.push(data.url+'#page='+records[0].page)

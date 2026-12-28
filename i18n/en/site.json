@@ -47,7 +47,6 @@
  "在分州表中并排核对 261312 和 261313": "Check 261312 and 261313 together in the state table",
  "在历年表中对比 261312 和 261313": "Compare 261312 and 261313 in the annual table",
  "261312 和 261313 有什么区别？澳洲程序员与软件工程师 | Reway": "261312 vs 261313 in Australia | Developer Programmer or Software Engineer | Reway",
- "用后端开发案例对照 ACS 对开发程序员和软件工程师的职责描述，比较两个 ANZSCO 代码的五年全澳 190 核签数和 2025–26 财年各州数据。": "Compare ACS duties for Developer Programmer and Software Engineer using a backend project, five years of national subclass 190 grants and 2025–26 state data.",
  "后端开发做职业评估，261312 和 261313 怎么区分？": "Backend development for an ACS assessment: 261312 or 261313?",
  "两个职业都可能写代码、测试和排查故障。按澳大利亚计算机协会（ACS）的描述，261312 开发程序员强调把业务需求和技术规格落实到应用代码，261313 软件工程师还涵盖应用和系统的设计、部署与支持。只看职位名称、编程语言或工作年限，很难区分。": "Both roles can involve coding, testing and debugging. The Australian Computer Society (ACS) describes 261312 Developer Programmer in terms of translating business requirements and specifications into application code. Its description of 261313 Software Engineer also covers designing, deploying and supporting applications and systems. A job title, programming language or number of years in work gives little indication on its own.",
  "查看 ACS 职业描述，页内搜索 261312 或 261313": "Read the ACS descriptions and search the page for 261312 or 261313",
@@ -450,5 +449,12 @@
  "511112 · 190 签证历年核签数": "511112 · Subclass 190 visa grants by financial year",
  "澳洲内政部核签数据原表 · DA 25/10/00483 · p. 30": "Home Affairs grant data · DA 25/10/00483 · p. 30",
  "在职业库中查看 511111": "View in occupation finder 511111",
- "在职业库中查看 511112": "View in occupation finder 511112"
+ "在职业库中查看 511112": "View in occupation finder 511112",
+ "用后端开发案例区分开发程序员 261312 与软件工程师 261313，比较五年全澳 189、190、491 主申请人核签数及 2025–26 财年 190 分州数据。": "Compare ACS duties for Developer Programmer 261312 and Software Engineer 261313, five years of 189, 190 and 491 grants and 2025–26 state totals for 190.",
+ "261312 和 261313 的 189、190、491 核签数怎么比？": "How do 189, 190 and 491 grants compare for 261312 and 261313?",
+ "2024–25 财年，开发程序员（261312）的 189、190、491 主申请人获批数分别为 83、453、146 人，软件工程师（261313）分别为 132、882、341 人。两个职业都是 190 核签人数最多。": "In 2024–25, Developer Programmer (261312) recorded 83 primary grants for subclass 189, 453 for 190 and 146 for 491. Software Engineer (261313) recorded 132, 882 and 341 respectively. Subclass 190 had the most grants for both occupations.",
+ "以软件工程师为例，从 2023–24 到 2024–25 财年，189 核签数从 532 降至 132，491 则从 220 升至 341。这些数据按获批财年统计，无法判断是否有申请人转向其他签证，也不能用来推算个人获邀或获批机会。": "For Software Engineers, 189 grants fell from 532 to 132 between 2023–24 and 2024–25, while 491 grants rose from 220 to 341. These figures track the year of grant. They cannot tell us whether applicants switched visas or predict an individual’s chances of an invitation or grant.",
+ "比较 189、190 和 491 的五年核签数": "Compare five years of 189, 190 and 491 grants",
+ "全澳 189 主申请人核签数": "Subclass 189 primary grants across Australia",
+ "全澳 491 主申请人核签数": "Subclass 491 primary grants across Australia"
 }
