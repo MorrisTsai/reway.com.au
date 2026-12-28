@@ -41,6 +41,9 @@ for(const {path:prefix} of languages)for(const p of pages){
   const content=key=>html.querySelector('meta[name="'+key+'"]')?.getAttribute('content')
   const hidden=excluded.includes(p)
   checkIndexPolicy(html,responseHeaders.get(route)||'',url,hidden)
+  for(const link of html.querySelectorAll('a[href]')){
+    assert.ok(!new URL(link.getAttribute('href'),url).pathname.endsWith('/index.html'),'Link to canonical directory on '+url)
+  }
   if(hidden)continue
   seen.add(url)
   assert.deepEqual(revision(html,revisions[url]),revisions[url],'Outdated revision for '+url)
@@ -59,6 +62,11 @@ for(const {path:prefix} of languages)for(const p of pages){
   assert.equal(site.publisher['@id'],organization['@id'])
   assert.deepEqual(site.alternateName,organization.alternateName)
   if(p==='/'){
+    const wechat=html.querySelector('#contact .wechat-id').text.trim()
+    assert.ok(wechat && html.querySelector('#contact form'))
+    assert.equal(organization.description,desc.replaceAll('&amp;','&'))
+    assert.equal(organization.contactPoint.url,url+'#contact')
+    assert.equal(organization.contactPoint.name,'Reway · WeChat '+wechat)
     const brand=html.querySelector('meta[property="og:site_name"]').getAttribute('content').replaceAll('&amp;','&')
     assert.ok(site.alternateName.includes(brand)&&title.startsWith(brand)&&desc.startsWith(brand),'Homepage brand mismatch '+url)
   }
@@ -285,4 +293,20 @@ for(const l of languages){
  }
 }
 assert.deepEqual(reachable,seen,'Public URLs missing navigation from the homepage')
+const missing=load('/404.html')
+const recovery=parse(missing)
+assert.match(recovery.querySelector('meta[name="robots"]').getAttribute('content'),/noindex/)
+for(const {path:prefix} of languages){
+  for(const destination of ['/','/anzsco/#directory','/points/','/pte/guide/','/migration/']){
+    const target=new URL(prefix+destination,origin)
+    assert.ok(recovery.querySelector('main a[href="'+prefix+destination+'"]'))
+    assert.ok(seen.has(origin+target.pathname))
+    if(target.hash)assert.ok(anchors.get(origin+target.pathname).has(target.hash.slice(1)))
+  }
+  if(live){
+    const response=await fetch(origin+prefix+'/missing-page-seo-check',{redirect:'manual',signal:AbortSignal.timeout(15000)})
+    assert.equal(response.status,404)
+    assert.ok((await response.text()).replaceAll('\r','')===missing,'Wrong recovery page for '+prefix)
+  }
+}
 console.log(live?'Production':'Local',urls.length,'unique reachable public pages,',languages.length*excluded.length,'excluded pages')

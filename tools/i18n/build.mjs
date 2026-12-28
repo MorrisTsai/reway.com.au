@@ -132,6 +132,14 @@ function structured(html,page,l){
    name:root.querySelector('title').text,description:root.querySelector('meta[name="description"]').getAttribute('content'),
    inLanguage:locale(page,l),isPartOf:website,publisher:organization}
  ]
+ if(page==='/'){
+  const wechat=root.querySelector('#contact .wechat-id').text.trim()
+  graph[0].description=graph[2].description
+  graph[0].contactPoint={
+   '@type':'ContactPoint',contactType:'Enquiries',url:url+'#contact',
+   name:'Reway · WeChat '+wechat
+  }
+ }
  const crumbs=root.querySelectorAll('nav.breadcrumbs li')
  if(crumbs.length){
   const id=url+'#breadcrumb'
