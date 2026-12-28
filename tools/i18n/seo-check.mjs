@@ -217,6 +217,7 @@ for(const {path:prefix} of languages)for(const p of pages){
   if(p==='/pte/guide/'||p==='/faq/'){
     const container=p==='/faq/'?html.querySelector('#english'):html
     assert.ok(container.querySelector('a[href="'+prefix+'/points/#pte-academic"]'))
+    if(p==='/faq/')assert.ok(html.querySelector('#invitation a[href="'+prefix+'/points/#rounds"]'))
   }
   if(p==='/points/'){
     const links=html.querySelectorAll('#grants-and-invitations a')
@@ -242,6 +243,9 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.ok(english.querySelector('a[href="'+source+'"]'))
     }
     assert.ok(english.querySelector('a[href="'+prefix+'/pte/guide/"]'))
+    for(const skill of ['listening','reading','writing','speaking']){
+      assert.ok(english.querySelector('a[href="'+prefix+'/pte/guide/#'+skill+'"]')?.text.trim(),skill)
+    }
   }
   if(p==='/points/'||p==='/faq/'){
     const reform=html.querySelector('#reform-2027')
