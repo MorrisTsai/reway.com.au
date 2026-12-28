@@ -1,5 +1,6 @@
 // Run after build.mjs. Pass --live to compare each public URL with its built page.
 import fs from 'node:fs'
+import {grantChart} from './grant-chart.mjs'
 import {revision} from './page-revision.mjs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -63,6 +64,17 @@ for(const {path:prefix} of languages)for(const p of pages){
   }
   const page=schema.find(x=>x['@id']===url+'#page')
   assert.equal(page.name,title);assert.equal(page.description,desc)
+  if(p.startsWith('/anzsco/')&&p!=='/anzsco/'){
+    const article=schema.find(x=>x['@type']==='Article')
+    const label=p.includes('-vs-')?'software':p.split('/')[2]
+    const src='/assets/190-'+label+(prefix?'-en':'-zh')+'.svg'
+    assert.equal(html.querySelector('img.grant-chart').getAttribute('src'),src)
+    assert.equal(article.image,origin+src)
+    assert.match(article.datePublished,/T\d\d:\d\d:\d\d[+-]\d\d:\d\d$/)
+    assert.ok(Number.isFinite(Date.parse(article.datePublished)))
+    const table=html.querySelector(label==='software'?'#national-grants':'article table')
+    assert.equal(load(src),grantChart(table,label,!!prefix))
+  }
   if(/^\/(anzsco|190-grants|points|faq|pte\/guide)\//.test(p)){
     const nav=html.querySelector('nav.breadcrumbs'),crumbs=nav.querySelectorAll('li')
     const parent=p==='/pte/guide/'?'/pte/':p.startsWith('/190-grants/')||p.startsWith('/anzsco/')&&p!=='/anzsco/'?'/anzsco/':null

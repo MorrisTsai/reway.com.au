@@ -1,6 +1,7 @@
 // Writes /<language>/… pages from the source pages and the files in i18n/<language>/.
 //   node tools/i18n/build.mjs
 import fs from 'node:fs'
+import {grantChart} from './grant-chart.mjs'
 import {revision} from './page-revision.mjs'
 import path from 'node:path'
 import {parse} from 'node-html-parser'
@@ -110,6 +111,13 @@ function structured(html,page,l){
  if(page==='/anzsco/')html=html.replace(between('directory'),()=>directory(l))
  if(!open.includes(page))return html
  const root=parse(html,htmlOptions),url=origin+l.path+page
+ const chart=root.querySelector('img.grant-chart')
+ if(chart){
+  const src=chart.getAttribute('src'),id=src.match(/^\/assets\/190-(511111|511112|software)-(?:zh|en)\.svg$/)?.[1]
+  if(!id)throw Error('Unexpected chart path '+src)
+  const table=root.querySelector(id==='software'?'#national-grants':'article table')
+  fs.writeFileSync(path.join(site,src),grantChart(table,id,l.code==='en'))
+ }
  const organization={'@id':origin+'/#organization'}
  const website={'@id':origin+'/#website'}
  const brandNames=['Reway 留学移民','Reway Education & Migration']
@@ -138,6 +146,7 @@ function structured(html,page,l){
  if(page.startsWith('/anzsco/')||page==='/points/')graph.push({'@type':'Article',mainEntityOfPage:{'@id':url+'#page'},
   ...(root.querySelector('article time')?{datePublished:root.querySelector('article time').getAttribute('datetime')}:{}),
   ...(page.startsWith('/anzsco/')?{citation:root.querySelectorAll('article a[href]').map(n=>n.getAttribute('href')).filter(href=>href.startsWith('https://'))}:{}),
+  ...(chart?{image:origin+chart.getAttribute('src')}:{}),
   headline:root.querySelector('h1').text,inLanguage:locale(page,l),author:organization,publisher:organization})
  if(byState||page==='/190-grants/'){
   const source=byState?stateData:JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
@@ -217,6 +226,9 @@ for(const page of pages){
     else if(!node.hasAttribute('value')&&cjk.test(node.text))set.value=node.text.trim()
    }
    if(get('rel')!=='alternate')for(const a of ['href','src','action'])if(node.hasAttribute(a)&&url(get(a))!==get(a))set[a]=url(get(a))
+   if(l.code==='en')for(const attr of ['src','content']){
+    if(/\/assets\/190-[\w-]+-zh\.svg$/.test(get(attr)))set[attr]=get(attr).replace('-zh.svg','-en.svg')
+   }
    if(node.tagName==='HTML')set.lang=l.code
    if(get('rel')==='canonical')set.href=origin+l.path+page
    if(get('property')==='og:url')set.content=origin+l.path+page
