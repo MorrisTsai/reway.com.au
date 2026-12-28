@@ -143,6 +143,26 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(row.getAttribute('data-alias'),text+' '+tw)
     })
   }
+  if(p==='/pte/guide/'||p==='/faq/'){
+    const container=p==='/faq/'?html.querySelector('#english'):html
+    assert.ok(container.querySelector('a[href="'+prefix+'/points/#pte-academic"]'))
+  }
+  if(p==='/points/'){
+    const english=html.querySelector('#pte-academic')
+    const scores=english.querySelectorAll('tbody tr').map(row=>row.querySelectorAll('th,td').map(n=>n.text))
+    assert.deepEqual(scores,[
+      ['Competent','47','48','51','54','0'],
+      ['Proficient','58','59','69','76','10'],
+      ['Superior','69','70','85','88','20']
+    ])
+    const article=schema.find(item=>item['@type']==='Article')
+    for(const [level] of scores){
+      const source='https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/english-language/'+level.toLowerCase()+'-english'
+      assert.ok(article.citation.includes(source))
+      assert.ok(english.querySelector('a[href="'+source+'"]'))
+    }
+    assert.ok(english.querySelector('a[href="'+prefix+'/pte/guide/"]'))
+  }
   if(p==='/points/'||p==='/faq/'){
     const reform=html.querySelector('#reform-2027')
     const law='https://www.legislation.gov.au/F2026L01742/asmade/2026-12-15/text/original/epub/OEBPS/document_1/document_1.html'
