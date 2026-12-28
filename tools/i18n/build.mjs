@@ -34,6 +34,7 @@ function occupationAliases(label,entry,code){
 function directory(l){
  const read=name=>JSON.parse(fs.readFileSync(path.join(site,'pr',name+'.json'),'utf8'))
  const {date,occupations}=read('catalog'),labels=read('labels'),index=read('search-index')
+ const {grants,regional}=read('grants')
  const rows=occupations.map(({name,codes},i)=>{
   if(labels[i]?.name!==name||!labels[i].text)throw Error('Missing occupation label: '+name)
   if(!Object.values(codes).includes(index[i].code))throw Error('Occupation index mismatch: '+name)
@@ -41,7 +42,12 @@ function directory(l){
   const links=[...new Set(Object.values(codes))].map(code=>{
    if(!/^\d{6}$/.test(code))throw Error('Invalid occupation code: '+code)
    const years=Object.keys(codes).filter(y=>codes[y]===code).join(' / ')
-   return `<a href="${l.path}/pr/#find/${code}">${code}</a> <small>(${years})</small>`
+   const detail=`<a href="${l.path}/pr/#find/${code}">${code}</a> <small>(${years})</small>`
+   const national=grants[code]?.[190]
+   if(!national&&!grants[code]?.[189]&&!regional.grants[code])return detail
+   const target=(national?'code-':'other-')+code
+   const label=l===languages[0]?'核签数据':'Grants'
+   return detail+` · <a href="${l.path}/190-grants/#${target}" aria-label="${code} ${label}">${label}</a>`
   })
   return `<li data-alias="${enc(occupationAliases(labels[i],index[i],index[i].code)).replaceAll('"','&quot;')}"><span>${enc(title)}</span><span>${links.join('<br>')}</span></li>`
  })
@@ -114,9 +120,15 @@ function grantsTable(l,byState,other=false){
  read('catalog').occupations.forEach(({codes,name},i)=>{
   if(labels[i].name!==name)throw Error('Catalog mismatch '+name)
   for(const code of Object.values(codes)){
+   const namesBefore=csvNames.get(code)?.[0]
    names.set(code,l===languages[0]?occupationLabel(labels[i])+' · '+name:name)
    csvNames.set(code,[name,occupationLabel(labels[i])])
-   aliases.set(code,occupationAliases(labels[i],index[i],code))
+   const terms=occupationAliases(labels[i],index[i],code)
+   // Some ANZSCO codes have different names across classification years.
+   const previous=aliases.get(code)
+   if(previous&&namesBefore!==name){
+    aliases.set(code,[...new Set([...previous.split('|'),namesBefore,...terms.split('|')])].join('|'))
+   }else if(!previous)aliases.set(code,terms)
   }
  })
  if(other)return otherGrants(source,names,aliases,l===languages[0])

@@ -3,11 +3,11 @@ const list = document.querySelector('#occupation-list')
 const counter = document.querySelector('#occupation-count')
 const entries = Array.from(list.children, row => ({
   row,
-  text: row.textContent.toLowerCase(),
+  text: row.textContent.replace(/ · (?:核签数据|Grants)/g, ' ').toLowerCase(),
   aliases: row.dataset.alias.split('|').map(label => ({label, key:label.toLowerCase()}))
 }))
 function filterOccupations() {
-  const terms = filter.value.trim().toLowerCase().split(/\s+/)
+  const terms = filter.value.normalize('NFKC').trim().toLowerCase().split(/\s+/)
   let matches = 0
   for (const entry of entries) {
     const {row, text, aliases} = entry

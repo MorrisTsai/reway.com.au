@@ -24,10 +24,39 @@ for(const prefix of ['','en/'])test('Directory titles and aliases in /'+prefix+'
     assert.equal(row.hidden,false,term)
     if(!row.textContent.toLowerCase().includes(term.toLowerCase()))assert.ok(row.hint.textContent.toLowerCase().includes(term.toLowerCase()))
   }
+  filter.value='２６１３１３'
+  events.input()
+  assert.equal(children.filter(r=>!r.hidden).length,1)
+  assert.ok(children.find(r=>!r.hidden).textContent.includes('261313'))
   filter.value='no-such-job-000000'
   events.input()
   assert.ok(children.every(row=>row.hidden))
   filter.value=''
   events.input()
   assert.ok(children.every(row=>!row.hidden&&!row.hint?.textContent))
+})
+
+for(const prefix of ['','en/'])test('Direct grant links by code and classification year in /'+prefix+'anzsco/',()=>{
+  const directory=parse(read(prefix+'anzsco/index.html'))
+  const report=parse(read(prefix+'190-grants/index.html'))
+  const targets=new Map(report.querySelectorAll('tr[data-alias]').map(row=>[row.id.slice(-6),row]))
+  assert.equal(targets.size,481)
+  const linked=new Set()
+  for(const item of directory.querySelectorAll('#occupation-list li')){
+    const expected=[]
+    for(const link of item.querySelectorAll('a')){
+      const href=link.getAttribute('href')
+      if(!href.includes('/pr/#find/'))continue
+      const code=href.slice(-6)
+      const row=targets.get(code)
+      if(!row)continue
+      expected.push('/'+prefix+'190-grants/#'+row.id)
+      linked.add(code)
+      const terms=new Set(row.getAttribute('data-alias').split('|'))
+      for(const label of item.getAttribute('data-alias').split('|'))assert.ok(terms.has(label),code+' '+label)
+    }
+    const actual=item.querySelectorAll('a').map(a=>a.getAttribute('href')).filter(h=>h.includes('/190-grants/'))
+    assert.deepEqual(actual,expected)
+  }
+  assert.equal(linked.size,targets.size)
 })

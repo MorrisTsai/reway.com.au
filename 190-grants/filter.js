@@ -1,9 +1,14 @@
 // Both languages ship fully rendered. Keep the link current even for open-in-new-tab.
 const languageLink=document.querySelector('a[data-language]')
+function otherRow(){
+ const id=location.hash.slice(1)
+ if(!/^other-[0-9]{6}$/.test(id))return
+ return document.querySelector('#compare-visas #'+id)
+}
 function syncLanguage(){
  const hash=location.hash
  const section=['#lookup','#top','#reuse','#compare-visas','#by-state','#grant-caption'].includes(hash)
- languageLink.hash=(selection(hash)||section)?hash:''
+ languageLink.hash=(selection(hash)||section||otherRow())?hash:''
 }
 const query=document.getElementById('query')
 // Keep the static table usable without indexing hundreds of names on page load.
@@ -62,6 +67,13 @@ function applyQuery(){
  filter()
 }
 function restoreComparison(){
+ const extra=otherRow()
+ if(extra){
+  extra.closest('details').open=true
+  extra.scrollIntoView({block:'center'})
+  syncLanguage()
+  return
+ }
  const value=selection(location.hash)
  if(value||location.hash==='#lookup'||location.hash===''||location.hash==='#top')query.value=value
  filter()
@@ -73,6 +85,6 @@ for(const [id,value] of [['example',groups.get('#compare')],['software-pair',gro
  document.getElementById(id).onclick=()=>{query.value=value;applyQuery();query.focus()}
 }
 document.getElementById('filters').hidden=false
-if(selection(location.hash))restoreComparison()
+if(selection(location.hash)||otherRow())restoreComparison()
 else if(query.value)filter()
 else syncLanguage()
