@@ -185,6 +185,10 @@ for(const {path:prefix} of languages)for(const p of pages){
       const rows=table.querySelectorAll('tbody tr').map(row=>row.querySelectorAll('th,td').map(n=>n.text))
       assert.deepEqual(rows,keys.map((key,i)=>[key,...records.map(row=>row.values[i])]))
     }
+    const totals=[1,2].map(col=>html.querySelectorAll('#state-grants tbody tr').reduce((n,row)=>n+Number(row.querySelectorAll('th,td')[col].text),0))
+    assert.deepEqual(html.querySelectorAll('#state-grants tfoot td').map(cell=>Number(cell.text)),totals)
+    assert.ok(html.querySelector('#unit-group-2613').text.includes('3,498'))
+    for(const page of [38,39,7])sources.push('https://www.homeaffairs.gov.au/research-and-stats/files/report-migration-program-2025-26.pdf#page='+page)
     const summary=html.querySelectorAll('#primary-2024-25 tbody tr')
     assert.equal(summary.length,3)
     const pdf=visa=>national.url+'#page='+({'189':24,'190':28,'491':34})[visa]
