@@ -421,6 +421,9 @@ for(const l of languages){
 assert.deepEqual(reachable,seen,'Public URLs missing navigation from the homepage')
 const missing=load('/404.html')
 const recovery=parse(missing)
+assert.equal(recovery.querySelector('h1 [lang=en]').text,'Page not found')
+assert.ok(recovery.querySelector('h1').text.includes('找不到此页面'))
+assert.ok(recovery.querySelector('div[lang=en] p').text.includes('out of date'))
 assert.match(recovery.querySelector('meta[name="robots"]').getAttribute('content'),/noindex/)
 for(const {path:prefix} of languages){
   for(const destination of ['/','/anzsco/#directory','/points/','/pte/guide/','/migration/']){

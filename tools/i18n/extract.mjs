@@ -11,7 +11,7 @@ const ATTR='aria-label|title|placeholder|alt|data-drop-label'
 export const attrs=ATTR.split('|')
 // Which language file each part of the site goes to.
 export const groups={
- site:{html:['index.html','anzsco/index.html','anzsco/261312-vs-261313/index.html','anzsco/511112/index.html','anzsco/511111/index.html','190-grants/index.html','190-grants/2025-26/index.html','491-grants/2025-26/index.html','189-grants/2025-26/index.html','points/index.html','faq/index.html','404.html','privacy.html','terms.html'],js:['script.js']},
+ site:{html:['index.html','anzsco/index.html','anzsco/261312-vs-261313/index.html','anzsco/511112/index.html','anzsco/511111/index.html','190-grants/index.html','190-grants/2025-26/index.html','491-grants/2025-26/index.html','189-grants/2025-26/index.html','points/index.html','faq/index.html','privacy.html','terms.html'],js:['script.js']},
  pte:{html:['pte/index.html','pte/guide/index.html'],js:['pte/guide.js']},
  account:{html:['account/index.html','account/report.html'],js:['account/account.js','account/client.js','account/report.js']},
  pr:{html:['pr/index.html'],dir:'pr'},
@@ -74,11 +74,18 @@ export function units(root,visit){
  walk(root)
 }
 export const htmlOptions={comment:true,blockTextElements:{script:true,style:true}}
+// Build-time bilingual sections have their own data sources, not dictionary keys.
+export function sourceTemplate(html){
+ return html.replace(/<!-- (directory|leaders|occupation-grants|other-grants):start -->[\s\S]*?<!-- \1:end -->/g,'<!-- $1:start --><!-- $1:end -->')
+  .replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,'')
+  .replace(/^[ \t]*<meta (?:property="og:image:(?:type|width|height|alt)"|name="twitter:(?:card|image|image:alt)")[^>]*>\r?\n/gm,'')
+}
+// 404.html is a single hand-authored bilingual document, verified in seo-check.mjs.
 export function fromHtml(file){
  // Question explanations have separate language-specific versions in build.mjs.
- const source=fs.readFileSync(path.join(site,file),'utf8').replace(/<!-- directory:start -->[\s\S]*?<!-- directory:end -->/g,'')
+ const source=sourceTemplate(fs.readFileSync(path.join(site,file),'utf8'))
  const root=html(file==='pte/guide/index.html'?source.replace(/<!-- tip:[\w-]+ -->[\s\S]*?<!-- endtip -->/g,''):source,htmlOptions),out=[]
- units(root,(kind,node,a)=>{const own=kind==='text'&&node.parentNode.closest?.('[data-text]');out.push((own?own.getAttribute('data-text')+':':'')+tidy(kind==='attr'?node.getAttribute(a):node.text))})
+ units(root,(kind,node,a)=>{const own=kind==='text'&&node.parentNode.closest?.('[data-text]');out.push((own?own.getAttribute('data-text')+':':'')+tidy(kind==='attr'?node.getAttribute(a):node.text).replace(/^· (?=\d{4}–\d{2} 财年)/,''))})
  for(const m of root.querySelectorAll('meta[content]'))if(cjk.test(m.getAttribute('content')))out.push(tidy(m.getAttribute('content')))
  for(const o of root.querySelectorAll('datalist option[value]'))if(cjk.test(o.getAttribute('value')))out.push(o.getAttribute('value'))
  return out

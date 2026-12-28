@@ -1,3 +1,4 @@
+import {previewTags} from './preview.mjs'
 import {lodgementTables} from './lodgements.mjs'
 // Writes /<language>/… pages from the source pages and the files in i18n/<language>/.
 //   node tools/i18n/build.mjs
@@ -8,7 +9,7 @@ import path from 'node:path'
 import {parse} from 'node-html-parser'
 import {languages,pages} from '../../i18n/languages.js'
 import {translator,spaced,inline,cjk} from '../../i18n/translate.js'
-import {site,attrs,htmlOptions} from './extract.mjs'
+import {site,attrs,htmlOptions,sourceTemplate} from './extract.mjs'
 const origin='https://reway.com.au'
 const catalogs={'/anzsco/261312-vs-261313/':'site','/anzsco/511112/':'site','/anzsco/511111/':'site','/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/190-grants/':'site','/190-grants/2025-26/':'site','/491-grants/2025-26/':'site','/189-grants/2025-26/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
 const file=page=>page.endsWith('/')?page.slice(1)+'index.html':page.slice(1)
@@ -263,6 +264,7 @@ function structured(html,page,l){
   const table=root.querySelector(id==='project'?'#project-grants':id==='software'?'#national-grants':'article table')
   fs.writeFileSync(path.join(site,src),grantChart(table,id,l.code==='en'))
  }
+ html=html.replace(/<meta property="og:image"[^>]*>/,()=>previewTags(root,site,origin,l.code==='en'))
  const organization={'@id':origin+'/#organization'}
  const website={'@id':origin+'/#website'}
  const brandNames=['Reway 留学移民','Reway Education & Migration']
@@ -338,7 +340,7 @@ function structured(html,page,l){
 let missing=0
 for(const page of pages){
  const source=path.join(site,file(page)),before=fs.readFileSync(source,'utf8')
- const text=mark(before.replace(between('occupation-grants'),block('occupation-grants','')).replace(between('leaders'),block('leaders','')).replace(between('other-grants'),block('other-grants','')).replace(between('directory'),block('directory','')).replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,''),page,languages[0])
+ const text=mark(sourceTemplate(before),page,languages[0])
  const original=structured(text,page,languages[0])
  if(original!==before)fs.writeFileSync(source,original)
  for(const l of languages.slice(1)){
