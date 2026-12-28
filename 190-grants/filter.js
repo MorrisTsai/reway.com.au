@@ -7,7 +7,7 @@ function otherRow(){
 }
 function syncLanguage(){
  const hash=location.hash
- const section=['#lookup','#top','#reuse','#compare-visas','#by-state','#grant-caption'].includes(hash)
+ const section=['#lookup','#top','#reuse','#compare-visas','#by-state','#grant-caption','#painter'].includes(hash)
  languageLink.hash=(selection(hash)||section||otherRow())?hash:''
 }
 const query=document.getElementById('query')
