@@ -254,6 +254,16 @@ function structured(html,page,l){
  if(byState)html=html.replace(between('leaders'),()=>grantsTable(l,true,visa,'leaders'))
  if(byState||page==='/190-grants/')html=html.replace(between('directory'),()=>grantsTable(l,byState,visa))
  if(page==='/190-grants/')html=html.replace(between('other-grants'),()=>grantsTable(l,false,visa,'other'))
+ if(page==='/pr/'){
+  const zh=l===languages[0]
+  const reports=Object.entries(stateReports).map(([visa,{data}])=>{
+   const codes=Object.keys(data.grants).filter(code=>data.grants[code][visa])
+   const label=visa==='189'?(zh?'预计居住地':'intended residence'):(zh?'担保州或领地':'sponsoring state or territory')
+   return '<a class="textlink" data-report="'+visa+'" data-codes="'+codes.join(' ')+'" href="'+l.path+'/'+visa+'-grants/2025-26/">'+visa+' · '+label+'</a>'
+  })
+  const heading=zh?'2025–26 财年主申请人核签数':'2025–26 primary visa grants'
+  html=html.replace(between('directory'),()=>block('directory','<details id="grant-reports"><summary>'+heading+'</summary>'+reports.join('')+'</details>'))
+ }
  if(page==='/anzsco/')html=html.replace(between('directory'),()=>directory(l))
  if(!open.includes(page))return html
  const root=parse(html,htmlOptions),url=origin+l.path+page

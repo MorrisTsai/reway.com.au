@@ -109,7 +109,7 @@ const interimLabel=()=>stats.interim.start+' 至 '+stats.interim.end
 const interimVisa=v=>v==='491'?'491 临时签证':v+' PR'
 function grantSummary(x){
  const records=grantRows(x,stats)
- if(!records.length)return '目前没有这个职业的完整财年永居获批数据。'
+ if(!records.length)return '2020–21 至 2024–25 财年的全澳永居核签表未匹配到此职业。'
  const shared=Object.values(x.codes).some(c=>rows.some(o=>o!==x&&Object.values(o.codes).includes(c)))
  const values=records.map(r=>{
   const n=r.values.at(-1)
@@ -117,11 +117,39 @@ function grantSummary(x){
  })
  return stats.years.at(-1)+' 财年，获批永居的主申请人中，'+values.join('，')+'。'+(shared?'多个职业共用代码，人数无法分开统计。':'')
 }
+// Link only to codes published in the corresponding table. No eligibility inference.
+const reports=Array.from(document.querySelectorAll('#grant-reports a[data-report]'),a=>({
+ visa:a.dataset.report,codes:new Set(a.dataset.codes.split(' ')),url:a.getAttribute('href'),label:a.textContent
+}))
+function matchingCodes(row,report){
+ return row.conflict?[]:[...new Set(Object.values(row.codes))].filter(code=>report.codes.has(code))
+}
+function reportLinks(parent,row){
+ for(const code of new Set(Object.values(row.codes))){
+  const matches=reports.filter(r=>matchingCodes(row,r).includes(code))
+  if(!matches.length)continue
+  const line=el(parent,'div','','fy-grants')
+  el(line,'strong',$('#grant-reports summary').textContent+' · '+code)
+  for(const r of matches){
+   const a=el(line,'a',r.label)
+   a.href=r.url+'#code-'+code
+  }
+ }
+}
+function matchesHistory(x,value){
+ if(!value)return true
+ const report=reports.find(r=>value==='fy26-'+r.visa)
+ if(report)return matchingCodes(x,report).length>0
+ if(value==='annual491')return regionalRows(x,stats).length>0
+ if(value==='partial'||value==='regional')return interimRows(x,stats).some(r=>(r.visa==='491')===(value==='regional'))
+ return (grantRows(x,stats).length>0)===(value==='yes')
+}
 function grantTable(p,x){
+ reportLinks(p,x)
  invitationTable(p,x)
  const partial=interimRows(x,stats)
  if(partial.length){
-  el(p,'h3','最近公布的获批人数')
+  el(p,'h3','2025 年 7 月至 2026 年 5 月的核签记录')
   el(p,'small',interimLabel()+'，仅统计主申请人。这段时间不足一个财年，不能直接和全年比较。491 是临时签证。')
   const t=el(el(p,'div','','tablewrap'),'table')
   const head=t.insertRow()
@@ -300,7 +328,7 @@ function initFilters(){
  dropdown('invitation','历史邀请分',[...all,...terms('invitation')])
  dropdown('degree','VETASSESS 学历门槛',[...all,'Bachelor','Diploma','Certificate IV','Certificate III','Certificate II'])
  dropdown('years','VETASSESS 分支年资',[...all,...[1,2,3,4,5,6].map(n=>[n,n+' 年'])])
- dropdown('history','核签数据',[...all,['yes','有完整财年 PR 记录'],['no','未匹配完整财年 PR'],['partial','有当期 189 或 190 记录'],['regional','有当期 491 临时签证记录'],['annual491','有完整财年 491 临时签证记录']])
+ dropdown('history','核签数据',[...all,...reports.map(r=>['fy26-'+r.visa,'2025–26 · '+r.label]),['yes','2020–25 有全澳 PR 记录'],['no','2020–25 未匹配全澳 PR'],['partial','2025.07–2026.05 有 189 或 190 记录'],['regional','2025.07–2026.05 有 491 记录'],['annual491','2020–25 有全澳 491 记录']])
  dropdown('sort','排序',[['rank','相关性'],['name','英文 A–Z'],['reverse','英文 Z–A'],['code','职业代码'],['count','清单分支数 ↓'],['years','VET 最短分支年资 ↑'],...['189','190','491'].map(v=>[v+'-partial',interimVisa(v)+' 核签数 ↓ '+interimLabel()]),['491','491 临时签证核签数 ↓ '+stats.regional.years.at(-1)],...['189','190','186'].map(v=>[v,v+' 核签数 ↓ '+stats.years.at(-1)])])
 }
 // The example buttons are translated; searching one gives the same result in every language.
@@ -313,7 +341,7 @@ function render(){
  const items=search(examples.get($('#lookup').value)||$('#lookup').value).filter(({row:x})=>
   ['groups','visas','authorities','lists','kind','coverage','invitation'].every(k=>k==='visas'&&f[k]==='407'?training(x):!f[k]||x[k].includes(f[k]))&&
   ((!f.degree&&!f.years)||(!x.conflict&&paths(x).length))&&
-  (!f.history||(f.history==='annual491'?regionalRows(x,stats).length>0:f.history==='partial'||f.history==='regional'?interimRows(x,stats).some(r=>(r.visa==='491')===(f.history==='regional')):(grantRows(x,stats).length>0)===(f.history==='yes'))))
+  matchesHistory(x,f.history))
  const value=x=>{
   if(f.sort==='name')return x.i
   if(f.sort==='reverse')return -x.i
@@ -331,6 +359,7 @@ function render(){
  if(!items.length)el($('#cards'),'p','无匹配结果。尝试缩短搜索词或清除筛选。')
  for(const {row,hits,reason,examples} of items.slice(page*12,page*12+12)){
   const c=card($('#cards'),row,hits,true)
+  reportLinks(c,row)
   if(reason)el(c,'small','主要依据 · '+reason+(examples?.length&&!translated?'　相关词：'+examples.join('、'):''))
   if(/^\d/.test(f.sort))el(c,'small','核签记录 '+(grantNumbers(row,stats,f.sort).join(' / ')||'未列'))
  }
@@ -698,6 +727,7 @@ function resultCard(card,match,preview,run,profile){
  const record=el(card,'div','','grant-summary')
  el(record,'strong','4　过去有多少人获批？')
  el(record,'p',grantSummary(row))
+ reportLinks(record,row)
  actions.firstChild.textContent='查看职业要求'
  actions.lastChild.textContent='查看完整报告 →'
  actions.lastChild.className=''

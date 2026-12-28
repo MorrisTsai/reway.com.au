@@ -285,3 +285,8 @@ dialog.scan-modal[open]{display:flex;flex-direction:column}
 #restartFind:not([hidden]){display:inline-flex;align-items:center;gap:8px;position:absolute;bottom:36px;right:3%;min-height:44px;padding:10px 18px;color:#104359;background:#fffffff0;backdrop-filter:blur(16px);box-shadow:0 4px 16px #18365130;border:1px solid white;font-weight:650}
 #restartFind:not([hidden]):is(:hover,:focus-visible){background:#075e72;color:white}
 @media(max-width:780px){#restartFind:not([hidden]){top:14px;right:14px;bottom:auto}}
+
+#grant-reports summary{font-size:1rem;padding:.45rem 0;color:var(--teal)}
+#grant-reports a{padding:.3rem 0}
+.fy-grants{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .85rem;margin:.5rem 0;font-size:.9rem}
+.fy-grants a{color:var(--teal);text-decoration:underline;text-underline-offset:.2em;padding:.3rem 0}
