@@ -7,6 +7,9 @@ import assert from 'node:assert/strict'
 import {parse} from 'node-html-parser'
 import {languages,pages} from '../../i18n/languages.js'
 
+import {checkCrawlPolicy,checkIndexPolicy,splitResponse} from './index-policy.mjs'
+
+const responseHeaders=new Map()
 const root=fileURLToPath(new URL('../../',import.meta.url))
 const origin='https://reway.com.au'
 const live=process.argv.includes('--live')
@@ -14,12 +17,15 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8').replaceAll('\r',''
 const load=name=>{
   const body=read(name.endsWith('/')?name+'index.html':name)
   if(live){
-    const remote=execFileSync('curl',['--compressed','--max-time','30','--fail','--silent','--show-error',origin+name],{encoding:'utf8',maxBuffer:4*1024*1024}).replaceAll('\r','')
+    const raw=execFileSync('curl',['--include','--compressed','--max-time','30','--fail','--silent','--show-error',origin+name],{encoding:'utf8',maxBuffer:4*1024*1024}).replaceAll('\r','')
+    const {body:remote,headers}=splitResponse(raw,name)
+    responseHeaders.set(name,headers)
     assert.ok(remote===body,'Published file differs: '+name)
   }
   return body
 }
 const map=load('/sitemap.xml'),robots=load('/robots.txt'),directory=load('/llms.txt')
+checkCrawlPolicy(robots)
 assert.ok(robots.includes('Sitemap: '+origin+'/sitemap.xml'))
 const urls=[...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
 assert.equal(new Set(urls).size,urls.length,'Repeated sitemap URL')
@@ -29,7 +35,7 @@ for(const {path:prefix} of languages)for(const p of pages){
   const route=prefix+p,url=origin+route,source=load(route),html=parse(source)
   const content=key=>html.querySelector('meta[name="'+key+'"]')?.getAttribute('content')
   const hidden=excluded.includes(p)
-  assert.equal(/\b(noindex|none)\b/i.test(content('robots')||''),hidden,url+' unexpected robots directive')
+  checkIndexPolicy(html,responseHeaders.get(route)||'',url,hidden)
   if(hidden)continue
   seen.add(url)
   assert.ok(directory.includes('('+url+')'),url+' missing in llms.txt')
