@@ -9,6 +9,22 @@ const source=JSON.parse(read('pr/grants.json'))
 for(const prefix of ['','en/'])test('Compare all occupations and source pages in '+prefix+'190-grants/',async()=>{
  const page=parse(read(prefix+'190-grants/index.html'))
  const ids={},events={}
+ const aliases=new Map(page.querySelectorAll('tr[data-alias]').map(row=>[row.id,{dataset:{alias:row.getAttribute('data-alias')}}]))
+ assert.equal(aliases.size,481)
+ const extra=page.querySelectorAll('#compare-visas details tbody tr')
+ assert.equal(extra.length,100)
+ const seen=new Set()
+ for(const tr of extra){
+  const [code,visa]=tr.querySelector('th').text.match(/[0-9]+/g)
+  assert.ok(!source.grants[code]?.[190])
+  assert.ok(aliases.has('other-'+code))
+  const key=code+'-'+visa
+  assert.ok(!seen.has(key))
+  seen.add(key)
+  const data=visa==='491'?source.regional.grants[code]:source.grants[code][visa]
+  assert.deepEqual(tr.querySelectorAll('td').slice(0,5).map(n=>n.text),data.values)
+  assert.equal(tr.querySelector('a').getAttribute('href'),source.url+'#page='+data.page)
+ }
  function control(){return {value:'',addEventListener(name,fn){events[name]=fn}}}
  const cell=()=>({toggleAttribute(){},replaceChildren(){delete this.link},append(link){this.link=link}})
  const rows=page.querySelectorAll('#visa-matrix tbody tr').map(tr=>({
@@ -24,7 +40,7 @@ for(const prefix of ['','en/'])test('Compare all occupations and source pages in
  ids['compare-visas']={scrollIntoView(){}}
  ids['visa-picker']={hidden:true}
  const document={documentElement:{lang:prefix?'en':'zh-CN'},getElementById(id){
-  if(id.startsWith('code-'))return null
+  if(/^(code|other)-/.test(id))return aliases.get(id)??null
   return ids[id]??={}
  },querySelector:s=>s==='a[data-language]'?language:({href:page.querySelector(s).getAttribute('href')}),createElement:()=>({})}
  const check=code=>{
@@ -50,6 +66,12 @@ for(const prefix of ['','en/'])test('Compare all occupations and source pages in
   assert.equal(language.hash,'#visas-'+option.value)
   assert.equal(location.hash,language.hash)
   check(select.value)
+ }
+ for(const term of ['水产养殖户','水產養殖戶','Oyster Farmer']){
+  ids['visa-term'].value=term
+  events.input()
+  assert.equal(select.value,'121111')
+  check('121111')
  }
  ids['visa-term'].value='no such occupation'
  events.input()

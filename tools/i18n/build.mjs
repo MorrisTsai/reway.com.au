@@ -84,7 +84,28 @@ function writeCsv(columns,rows,download){
  const body=[columns,...rows].map(row=>row.map(quote).join(',')).join('\r\n')
  fs.writeFileSync(path.join(site,download),'\ufeff'+body+'\r\n')
 }
-function grantsTable(l,byState){
+function otherGrants(source,names,aliases,zh){
+ const {grants,regional,years,url}=source
+ const codes=[...new Set([...Object.keys(grants),...Object.keys(regional.grants)])].filter(code=>!grants[code]?.[190]).sort()
+ const rows=[]
+ for(const code of codes){
+  let first=true
+  for(const [visa,data] of [[189,grants[code]?.[189]],[491,regional.grants[code]]]){
+   if(!data)continue
+   const attrs=first?' id="other-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"':''
+   first=false
+   rows.push('<tr'+attrs+'><th scope="row">'+code+' · '+visa+' <small>'+enc(names.get(code))+'</small></th>'+
+    data.values.map(value=>'<td>'+enc(value)+'</td>').join('')+
+    '<td><a href="'+url+'#page='+data.page+'">p. '+data.page+'</a></td></tr>')
+  }
+ }
+ const title=zh?'190 表中查不到职业代码？查看另外 '+codes.length+' 个职业的 189 或 491 核签记录':'Missing a code in the 190 table? Check 189 or 491 grants for '+codes.length+' more occupations'
+ const caption=zh?'189 和 491 签证主申请人核签数（仅列 190 表未列出的职业）':'Primary 189 and 491 grants for occupations absent from the 190 table'
+ return block('other-grants','<details><summary>'+title+'</summary><div class="scroll-table" tabindex="0" role="region" aria-labelledby="other-caption">'+
+  '<table class="national"><caption id="other-caption">'+caption+'</caption><colgroup><col class="occupation"><col span="5"><col class="source"></colgroup><thead><tr><th scope="col">ANZSCO · '+(zh?'签证':'Visa')+'</th>'+
+  years.map(year=>'<th scope="col">'+year+'</th>').join('')+'<th scope="col">PDF</th></tr></thead><tbody>\n'+rows.join('\n')+'\n</tbody></table></div></details>')
+}
+function grantsTable(l,byState,other=false){
  const read=name=>JSON.parse(fs.readFileSync(path.join(site,'pr',name+'.json'),'utf8'))
  const source=byState?stateData:read('grants')
  const {grants,url}=source,csvNames=new Map()
@@ -98,6 +119,7 @@ function grantsTable(l,byState){
    aliases.set(code,occupationAliases(labels[i],index[i],code))
   }
  })
+ if(other)return otherGrants(source,names,aliases,l===languages[0])
  const records=Object.entries(grants).filter(([,v])=>v[190])
  const expected=byState?'ACT,NSW,NT,QLD,SA,TAS,VIC,WA,Not specified':'2020–21,2021–22,2022–23,2023–24,2024–25'
  if(records.length!==(byState?329:386)||dimensions.join()!==expected)throw Error('Review subclass 190 source coverage')
@@ -132,6 +154,7 @@ function structured(html,page,l){
  }
  const byState=page==='/190-grants/2025-26/'
  if(byState||page==='/190-grants/')html=html.replace(between('directory'),()=>grantsTable(l,byState))
+ if(page==='/190-grants/')html=html.replace(between('other-grants'),()=>grantsTable(l,false,true))
  if(page==='/anzsco/')html=html.replace(between('directory'),()=>directory(l))
  if(!open.includes(page))return html
  const root=parse(html,htmlOptions),url=origin+l.path+page
@@ -217,7 +240,7 @@ function structured(html,page,l){
 let missing=0
 for(const page of pages){
  const source=path.join(site,file(page)),before=fs.readFileSync(source,'utf8')
- const text=mark(before.replace(between('directory'),block('directory','')).replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,''),page,languages[0])
+ const text=mark(before.replace(between('other-grants'),block('other-grants','')).replace(between('directory'),block('directory','')).replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,''),page,languages[0])
  const original=structured(text,page,languages[0])
  if(original!==before)fs.writeFileSync(source,original)
  for(const l of languages.slice(1)){

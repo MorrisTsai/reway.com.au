@@ -248,7 +248,7 @@ for(const {path:prefix} of languages)for(const p of pages){
       }
     }
     if(!byState){
-      assert.ok(html.querySelector('script[src="/190-grants/compare.js?v=share1"]'))
+      assert.ok(html.querySelector('script[src="/190-grants/compare.js?v=aliases2"]'))
       assert.deepEqual(html.querySelectorAll('#visa-matrix thead th').slice(1).map(el=>el.text),['189','190','491'])
       assert.ok(html.querySelector('#visa-picker select'))
       const combined=schema.find(x=>x['@id']===url+'#combined-data')

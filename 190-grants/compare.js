@@ -58,7 +58,7 @@ async function load(){
   if(fields.length!==10||!/^\d{6}$/.test(code)||!visas.includes(visa)||
     !/^https:\/\/www\.homeaffairs\.gov\.au\/foi\/[^?#]+#page=\d+$/.test(url))throw Error('Unexpected grant row')
   if(!occupations.has(code)){
-   const aliases=get('code-'+code)?.dataset.alias||''
+   const aliases=(get('code-'+code)||get('other-'+code))?.dataset.alias||''
    const title=english?code+' · '+en:code+' · '+zh+' · '+en
    occupations.set(code,{title,key:normalize([code,en,zh,aliases].join(' '))})
   }
