@@ -108,6 +108,7 @@ function assess(x,authority){
 const interimLabel=()=>stats.interim.start+' 至 '+stats.interim.end
 const interimVisa=v=>v==='491'?'491 临时签证':v+' PR'
 function grantSummary(x){
+ if(!stats)return $('#grant-load-error').textContent
  const records=grantRows(x,stats)
  if(!records.length)return '2020–21 至 2024–25 财年的全澳永居核签表未匹配到此职业。'
  const shared=Object.values(x.codes).some(c=>rows.some(o=>o!==x&&Object.values(o.codes).includes(c)))
@@ -147,6 +148,7 @@ function matchesHistory(x,value){
 function grantTable(p,x){
  reportLinks(p,x)
  invitationTable(p,x)
+ if(!stats)return
  const partial=interimRows(x,stats)
  if(partial.length){
   el(p,'h3','2025 年 7 月至 2026 年 5 月的核签记录')
@@ -328,8 +330,8 @@ function initFilters(){
  dropdown('invitation','历史邀请分',[...all,...terms('invitation')])
  dropdown('degree','VETASSESS 学历门槛',[...all,'Bachelor','Diploma','Certificate IV','Certificate III','Certificate II'])
  dropdown('years','VETASSESS 分支年资',[...all,...[1,2,3,4,5,6].map(n=>[n,n+' 年'])])
- dropdown('history','核签数据',[...all,...reports.map(r=>['fy26-'+r.visa,'2025–26 · '+r.label]),['yes','2020–25 有全澳 PR 记录'],['no','2020–25 未匹配全澳 PR'],['partial','2025.07–2026.05 有 189 或 190 记录'],['regional','2025.07–2026.05 有 491 记录'],['annual491','2020–25 有全澳 491 记录']])
- dropdown('sort','排序',[['rank','相关性'],['name','英文 A–Z'],['reverse','英文 Z–A'],['code','职业代码'],['count','清单分支数 ↓'],['years','VET 最短分支年资 ↑'],...['189','190','491'].map(v=>[v+'-partial',interimVisa(v)+' 核签数 ↓ '+interimLabel()]),['491','491 临时签证核签数 ↓ '+stats.regional.years.at(-1)],...['189','190','186'].map(v=>[v,v+' 核签数 ↓ '+stats.years.at(-1)])])
+ dropdown('history','核签数据',[...all,...reports.map(r=>['fy26-'+r.visa,'2025–26 · '+r.label]),...(stats?[['yes','2020–25 有全澳 PR 记录'],['no','2020–25 未匹配全澳 PR'],['partial','2025.07–2026.05 有 189 或 190 记录'],['regional','2025.07–2026.05 有 491 记录'],['annual491','2020–25 有全澳 491 记录']]:[])])
+ dropdown('sort','排序',[['rank','相关性'],['name','英文 A–Z'],['reverse','英文 Z–A'],['code','职业代码'],['count','清单分支数 ↓'],['years','VET 最短分支年资 ↑'],...(stats?[...['189','190','491'].map(v=>[v+'-partial',interimVisa(v)+' 核签数 ↓ '+interimLabel()]),['491','491 临时签证核签数 ↓ '+stats.regional.years.at(-1)],...['189','190','186'].map(v=>[v,v+' 核签数 ↓ '+stats.years.at(-1)])]:[])])
 }
 // The example buttons are translated; searching one gives the same result in every language.
 const examples=new Map()
@@ -868,9 +870,14 @@ $('#clearDocs').onclick=()=>{
 try{
  await ready
  const get=async file=>(await fetch(new URL(file+'.json',import.meta.url),{cache:'no-cache'})).json()
- const [[catalog,labels,index],history]=await Promise.all([occupationData(),get('grants')])
- if(!await verifyCatalog(catalog)||!/^https:\/\/www\.homeaffairs\.gov\.au\/foi\/files\/data-request-\d{4}\/da-\d+-document-released\.pdf$/i.test(history.interim?.url)||!/^https:\/\/www\.homeaffairs\.gov\.au\/foi\/files\//.test(history.url)||catalog.occupations.some((x,i)=>x.name!==labels[i]?.name))throw Error()
+ const [[catalog,labels,index],history]=await Promise.all([occupationData(),get('grants').catch(()=>null)])
+ if(!await verifyCatalog(catalog)||catalog.occupations.some((x,i)=>x.name!==labels[i]?.name))throw Error()
+ if(history&&(!/^https:\/\/www\.homeaffairs\.gov\.au\/foi\/files\/data-request-\d{4}\/da-\d+-document-released\.pdf$/i.test(history.interim?.url)||!/^https:\/\/www\.homeaffairs\.gov\.au\/foi\/files\//.test(history.url)))throw Error()
  stats=history
+ if(!stats){
+  $('#grant-load-error').hidden=false
+  $('#grant-reports').open=true
+ }
  rows=catalog.occupations.map((x,i)=>enrich(x,labels[i],i))
  for(const r of rows){r.coverage=coverage(r);if(r.kind==='人工核对')r.kind=r.authorities.length?'其他机构':'未列机构';r.invitation=hasInvitation(r)?'有收录':'未匹配'}
  await yieldForInput()
@@ -929,5 +936,8 @@ try{
  $('#restartFind').disabled=false
  intake.refresh()
 }catch{
- $('#finder').textContent='职业库或统计资料未通过加载校验，请刷新后重试。'
+ // Keep server-rendered guides and grant tables available even if a snapshot fails.
+ document.documentElement.setAttribute('data-finder-error','')
+ $('#grant-load-error').hidden=true
+ $('#grant-reports').open=true
 }

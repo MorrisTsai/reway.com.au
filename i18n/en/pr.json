@@ -4185,7 +4185,7 @@
  "逐项查看课程与工作经历的匹配依据": "View the basis for course and work experience matches item by item",
  "← 返回匹配结果": "← Back to match results",
  "补充或修改条件": "Add or change details",
- "职业库或统计资料未通过加载校验，请刷新后重试。": "The occupation library or statistics did not pass the loading check; refresh and try again.",
+ "职业查询暂时无法加载。请刷新重试，或使用下方的职业目录、核签表和打分指南。": "Occupation search could not load. Refresh to try again, or use the occupation directory, visa grant tables and points guide below.",
  "受理公告": "Acceptance notice",
  "海外申请表": "Overseas application form",
  "海外常见问题": "Overseas FAQ",
@@ -10967,5 +10967,6 @@
  "（无则填 0）": "(enter 0 if none)",
  "无薪 {0}": "Unpaid {0}",
  "澳洲技术移民 EOI 打分器与 ANZSCO 职业查询 | Reway": "Australian EOI Points Calculator & ANZSCO Search | Reway",
- "项目协调员案例：比较 511112 与 511111": "Project coordinator example comparing 511112 and 511111"
+ "项目协调员案例：比较 511112 与 511111": "Project coordinator example comparing 511112 and 511111",
+ "历年核签数据暂时无法加载。仍可查找职业和查看下方的 2025–26 财年报表。": "Historical grant data could not load. You can still search occupations and open the 2025–26 tables below."
 }
