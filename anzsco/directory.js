@@ -3,13 +3,24 @@ const list = document.querySelector('#occupation-list')
 const counter = document.querySelector('#occupation-count')
 const entries = Array.from(list.children, row => ({
   row,
-  text: (row.textContent+' '+(row.dataset.alias||'')).toLowerCase()
+  text: row.textContent.toLowerCase(),
+  aliases: row.dataset.alias.split('|').map(label => ({label, key:label.toLowerCase()}))
 }))
 function filterOccupations() {
   const terms = filter.value.trim().toLowerCase().split(/\s+/)
   let matches = 0
-  for (const {row, text} of entries) {
-    row.hidden = !terms.every(term => text.includes(term))
+  for (const entry of entries) {
+    const {row, text, aliases} = entry
+    const missing = terms.filter(term => !text.includes(term))
+    const match = missing.length && aliases.find(({key}) => missing.every(term => key.includes(term)))
+    const show = match || missing.every(term => aliases.some(({key}) => key.includes(term)))
+    row.hidden = !show
+    if (match && !entry.hint) {
+      entry.hint = document.createElement('small')
+      row.querySelector('span').append(entry.hint)
+    }
+    const hint = match ? ' · '+match.label : ''
+    if (entry.hint && entry.hint.textContent !== hint) entry.hint.textContent = hint
     if (!row.hidden) matches++
   }
   list.scrollTop = 0

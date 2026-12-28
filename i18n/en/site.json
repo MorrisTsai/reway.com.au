@@ -117,7 +117,6 @@
  "查看完整职业代码目录": "Browse the full occupation directory",
  "学员戴着耳麦，在老师指导下练习 PTE 口语": "A student wearing a headset practises PTE speaking with a teacher",
  "澳洲职业代码速查表": "Australian occupation code directory",
- "输入中文、英文或六位代码筛选，点击代码查看职业详情。年份标示 Reway 资料库收录的 ANZSCO 版本。中文名称供搜索参考，收录不代表符合签证要求。": "Filter by English name or six-digit code. Select a code to view occupation details. Years indicate ANZSCO editions in the Reway dataset. Inclusion does not establish visa eligibility.",
  "筛选职业": "Filter occupations",
  "留学移民": "Education & Migration",
  "导航菜单": "Navigation menu",
@@ -470,5 +469,6 @@
  "说": "Speak",
  "加分": "Points",
  "内政部 189 积分表": "Home Affairs subclass 189 points table",
- "按科目查看 PTE Academic 答题指南": "Explore the PTE Academic guide by skill"
+ "按科目查看 PTE Academic 答题指南": "Explore the PTE Academic guide by skill",
+ "输入六位代码、中文或英文职称，例如“项目协调员”“專案協調員”或 Project Coordinator。点击代码查看职业详情。年份表示 ANZSCO 版本。搜索结果是核对职责的起点，不能单凭职称判断签证资格。": "Search by six-digit code or job title in English or Chinese, such as Project Coordinator or Contract Officer. Select a code to read the occupation details. Years indicate ANZSCO editions. Compare the duties before drawing conclusions about visa eligibility."
 }

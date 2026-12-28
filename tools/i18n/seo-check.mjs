@@ -135,12 +135,17 @@ for(const {path:prefix} of languages)for(const p of pages){
     assert.equal(schema.find(x=>x['@type']==='Article').image,origin+src)
     assert.equal(load(src),grantChart(table,'project',!!prefix))
     const labels=JSON.parse(read('/pr/labels.json'))
+    const index=JSON.parse(read('/pr/search-index.json'))
     const rows=html.querySelectorAll('#occupation-list li')
     assert.equal(rows.length,labels.length)
     rows.forEach((row,i)=>{
       const {text,tw,name}=labels[i]
       assert.equal(row.querySelector('span').text,prefix?name:text.split(' ')[0]+' · '+name)
-      assert.equal(row.getAttribute('data-alias'),text+' '+tw)
+      const aliases=new Set(row.getAttribute('data-alias').split('|'))
+      for(const term of [...text.split(' '),...tw.split(' '),...index[i].aliases]){
+        if(term)assert.ok(aliases.has(term),name+' missing '+term)
+      }
+      assert.ok(row.querySelector('a[href="'+prefix+'/pr/#find/'+index[i].code+'"]'))
     })
   }
   if(p==='/pte/guide/'||p==='/faq/'){
