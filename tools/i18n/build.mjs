@@ -78,6 +78,9 @@ const stateReports={
  190:{data:stateData,download:stateDownload,count:329,start:6,end:15,pages:'6–15, 26'},
  491:{data:regionalStateData,download:regionalStateDownload,count:346,start:16,end:25,pages:'6, 16–26'}
 }
+function bilingualDownload(path){
+ return {'@type':'DataDownload',contentUrl:origin+path,encodingFormat:'text/csv',inLanguage:['zh-CN','en']}
+}
 function writeGrantsCsv(records,names,url,dimensions,download,visa){
  const columns=['ANZSCO','Occupation_EN','Occupation_ZH',...dimensions.map(y=>'Primary_'+visa+(visa===189?'_Intended_residence_':'_')+y.replace('–','_')),'Source_PDF']
  const rows=records.map(([code,v])=>{
@@ -341,14 +344,16 @@ function structured(html,page,l){
  if(byState||page==='/190-grants/'){
   const source=byState?stateReports[visa].data:JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
   graph.push({'@type':'Dataset','@id':url+'#data',
-   name:byState?graph[2].name:root.querySelector('#grant-caption').text,
+   name:byState?graph[2].name.replace(/ \| Reway$/,''):root.querySelector('#grant-caption').text,
    description:byState?graph[2].description:root.querySelector('.legal-hero h1 + p').text,
    url,mainEntityOfPage:{'@id':url+'#page'},inLanguage:locale(page,l),publisher:organization,
    creator:{'@type':'Organization',name:'Australian Government Department of Home Affairs'},isBasedOn:source.url,
    license:{'@type':'CreativeWork',name:root.querySelector('#reuse h2').text,url:url+'#reuse'},
    citation:source.release+(byState?' pp. '+stateReports[visa].pages:' pp. 22, 24–30'),temporalCoverage:byState?'2025-07-01/2026-06-30':'2020-07-01/2025-06-30',spatialCoverage:'Australia',
-   distribution:{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:origin+(byState?stateReports[visa].download:grantsDownload)},
-   variableMeasured:'Subclass '+visa+' visa grants to primary applicants by ANZSCO code'+(visa===189?' and intended state or territory of residence':byState?' and sponsoring state or territory':'')})
+   distribution:bilingualDownload(byState?stateReports[visa].download:grantsDownload),
+   variableMeasured:l===languages[0]
+    ? visa+' 签证主申请人获批人数，按 ANZSCO 职业代码和'+(visa===189?'预计居住州或领地':byState?'担保州或领地':'澳洲财年')+'统计'
+    : 'Subclass '+visa+' visa grants to primary applicants by ANZSCO code'+(visa===189?' and intended state or territory of residence':byState?' and sponsoring state or territory':' and Australian financial year')})
  }
  if(page==='/190-grants/'){
   const section=root.querySelector('#compare-visas')
@@ -356,8 +361,8 @@ function structured(html,page,l){
   graph.push({'@type':type,'@id':url+'#combined-data',name:section.querySelector('h2').text,
    description:section.querySelector('p').text,url:url+'#compare-visas',publisher:organization,
    creator,isBasedOn,license,temporalCoverage,spatialCoverage,citation:'DA 25/10/00483 pp. 22–36, 125',
-   distribution:{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:origin+combinedDownload},
-   variableMeasured:'Primary visa grants by ANZSCO occupation and subclass (189, 190 and 491)'})
+   inLanguage:locale(page,l),distribution:bilingualDownload(combinedDownload),
+   variableMeasured:l===languages[0]?'按 ANZSCO 职业代码、签证类别（189、190、491）和澳洲财年统计的主申请人获批人数':'Primary visa grants by ANZSCO occupation, subclass (189, 190 and 491) and Australian financial year'})
  }
  if(page==='/faq/'){
   const questions=root.querySelectorAll('main section[id]').map(section=>{

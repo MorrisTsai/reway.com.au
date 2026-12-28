@@ -313,9 +313,19 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(dataset.name,html.querySelector('#grant-caption').text)
       assert.ok(dataset.description.includes('386')&&!dataset.description.includes('481'))
     }
-    assert.ok(dataset.variableMeasured.includes('Subclass '+visa+' '))
+    const datasets=schema.filter(x=>x['@type']==='Dataset')
+    assert.equal(datasets.length,byState?1:2)
+    for(const item of datasets){
+      assert.ok(item.description.length>=50&&item.description.length<=5000)
+      assert.ok(!item.name.endsWith(' | Reway'))
+      assert.equal(item.inLanguage,page.inLanguage)
+      assert.deepEqual(item.distribution.inLanguage,['zh-CN','en'])
+      assert.ok(load(new URL(item.distribution.contentUrl).pathname).split('\n')[0].includes('"Occupation_EN","Occupation_ZH"'))
+      assert.ok(item.variableMeasured.includes('ANZSCO')&&item.variableMeasured.includes(String(visa)))
+      const dimension=byState?(visa===189?['预计居住州或领地','intended state']:['担保州或领地','sponsoring state']):['澳洲财年','Australian financial year']
+      assert.ok(item.variableMeasured.includes(dimension[prefix?1:0]))
+    }
     if(visa===189){
-      assert.ok(dataset.variableMeasured.includes('intended state'))
       assert.ok(dataset.description.includes('189')&&dataset.description.includes('167'))
       assert.ok(!html.querySelector('#state-comparison,a[data-peer],a.counterpart'))
       assert.equal(html.querySelectorAll('#state-TAS li').length,1)
