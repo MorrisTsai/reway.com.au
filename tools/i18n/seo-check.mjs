@@ -419,7 +419,25 @@ for(const l of languages){
  }
 }
 assert.deepEqual(reachable,seen,'Public URLs missing navigation from the homepage')
-const missing=load('/404.html')
+// The production server issues HTTP redirects. Keep static-host fallbacks in sync.
+for(const [alias,target] of [['/pte.html','/pte/'],['/pte-guide.html','/pte/guide/']]){
+  const fallback=parse(read(alias))
+  assert.equal(fallback.querySelector('link[rel=canonical]').getAttribute('href'),origin+target)
+  assert.equal(fallback.querySelector('meta[http-equiv=refresh]').getAttribute('content'),'0;url='+target)
+  assert.equal(fallback.querySelector('a').getAttribute('href'),target)
+  assert.ok(seen.has(origin+target))
+  assert.ok(!seen.has(origin+alias))
+  if(live){
+    const suffix='?example=a%2Fb&language=zh'
+    for(const path of [alias,alias.slice(0,-5)]){
+      const response=await fetch(origin+path+suffix,{redirect:'manual',signal:AbortSignal.timeout(15000)})
+      assert.equal(response.status,308,path)
+      assert.equal(response.headers.get('location'),origin+target+suffix,path)
+      await response.body?.cancel()
+    }
+  }
+}
+const missing=read('/404.html')
 const recovery=parse(missing)
 assert.equal(recovery.querySelector('h1 [lang=en]').text,'Page not found')
 assert.ok(recovery.querySelector('h1').text.includes('找不到此页面'))
@@ -432,10 +450,10 @@ for(const {path:prefix} of languages){
     assert.ok(seen.has(origin+target.pathname))
     if(target.hash)assert.ok(anchors.get(origin+target.pathname).has(target.hash.slice(1)))
   }
-  if(live){
-    const response=await fetch(origin+prefix+'/missing-page-seo-check',{redirect:'manual',signal:AbortSignal.timeout(15000)})
+  if(live)for(const path of ['/404','/404.html','/missing-page-seo-check']){
+    const response=await fetch(origin+prefix+path,{redirect:'manual',signal:AbortSignal.timeout(15000)})
     assert.equal(response.status,404)
-    assert.ok((await response.text()).replaceAll('\r','')===missing,'Wrong recovery page for '+prefix)
+    assert.ok((await response.text()).replaceAll('\r','')===missing,'Wrong recovery page for '+prefix+path)
   }
 }
 console.log(live?'Production':'Local',urls.length,'unique reachable public pages,',languages.length*excluded.length,'excluded pages')
