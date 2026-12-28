@@ -38,20 +38,38 @@ function directory(l){
  })
  return block('directory',`<p>Reway · ${date} · ${rows.length}</p><ul id="occupation-list">\n${rows.join('\n')}\n</ul>`)
 }
+const grantsDownload='/190-grants/primary-grants-2020-2025.csv'
+function writeGrantsCsv(records,names,url,years){
+ const columns=['ANZSCO','Occupation_EN','Occupation_ZH',...years.map(y=>'Primary_190_'+y.replace('–','_')),'Source_PDF']
+ const rows=records.map(([code,v])=>{
+  const {page,values}=v[190]
+  if(!/^\d{6}$/.test(code)||values.some(n=>!/^(?:\d+|<5|-)$/.test(n)))throw Error('Unexpected 190 value '+code)
+  return [code,...names.get(code),...values,url+'#page='+page]
+ })
+ function quote(value){
+  if(value!=='-'&&/^\s*[=+@-]/.test(value))throw Error('Unsafe spreadsheet value')
+  return '"'+value.replaceAll('"','""')+'"'
+ }
+ // UTF-8 BOM keeps Chinese labels readable when opened directly in Excel.
+ const body=[columns,...rows].map(row=>row.map(quote).join(',')).join('\r\n')
+ fs.writeFileSync(path.join(site,grantsDownload),'\ufeff'+body+'\r\n')
+}
 function grantsTable(l){
  const read=name=>JSON.parse(fs.readFileSync(path.join(site,'pr',name+'.json'),'utf8'))
- const {grants,url,years}=read('grants')
+ const {grants,url,years}=read('grants'),csvNames=new Map()
  const labels=read('labels'),names=new Map(),aliases=new Map(),index=read('search-index')
  read('catalog').occupations.forEach(({codes,name},i)=>{
   if(labels[i].name!==name)throw Error('Catalog mismatch '+name)
   for(const code of Object.values(codes)){
    const alt=code==='511112'?'项目协调员 项目管理员 項目協調員 項目管理員 專案協調員 專案管理員':code==='511111'?'合約管理員 合约管理员':''
    names.set(code,l===languages[0]?labels[i].text+' · '+name:name)
+   csvNames.set(code,[name,labels[i].text])
    aliases.set(code,[labels[i].text,labels[i].tw,...alt.split(' '),...index[i].aliases].join('|'))
   }
  })
  const records=Object.entries(grants).filter(([,v])=>v[190])
  if(records.length!==386||years.join()!=='2020–21,2021–22,2022–23,2023–24,2024–25')throw Error('Review subclass 190 source coverage')
+ if(l===languages[0])writeGrantsCsv(records,csvNames,url,years)
  return block('directory',records.map(([code,v])=>{
   const {page,values}=v[190]
   if(!names.has(code)||values.length!==5||page<24||page>30)throw Error('Check 190 record '+code)
@@ -81,6 +99,7 @@ function structured(html,page,l){
    url,mainEntityOfPage:{'@id':url+'#page'},inLanguage:locale(page,l),publisher:organization,
    creator:{'@type':'Organization',name:'Australian Department of Home Affairs'},isBasedOn:source.url,
    citation:source.release+' pp. 22, 24–30',temporalCoverage:'2020-07-01/2025-06-30',spatialCoverage:'Australia',
+   distribution:{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:origin+grantsDownload},
    variableMeasured:'Subclass 190 visa grants to primary applicants by ANZSCO code'})
  }
  if(page==='/faq/'){
