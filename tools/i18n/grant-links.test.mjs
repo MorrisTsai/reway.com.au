@@ -5,8 +5,9 @@ import {runInNewContext} from 'node:vm'
 import {parse} from 'node-html-parser'
 
 const read=path=>readFileSync(new URL('../../'+path,import.meta.url),'utf8')
-for(const prefix of ['','en/'])for(const period of ['','2025-26/']){
- const path=prefix+'190-grants/'+period
+for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/2025-26/','491-grants/2025-26/']){
+ const period=report.endsWith('2025-26/')
+ const path=prefix+report
  test('Shareable selections and private free text in '+path,()=>{
   const html=parse(read(path+'index.html'))
   const rows=html.querySelectorAll('#lookup tbody tr').map(row=>({

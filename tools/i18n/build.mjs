@@ -9,13 +9,13 @@ import {languages,pages} from '../../i18n/languages.js'
 import {translator,spaced,inline,cjk} from '../../i18n/translate.js'
 import {site,attrs,htmlOptions} from './extract.mjs'
 const origin='https://reway.com.au'
-const catalogs={'/anzsco/261312-vs-261313/':'site','/anzsco/511112/':'site','/anzsco/511111/':'site','/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/190-grants/':'site','/190-grants/2025-26/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
+const catalogs={'/anzsco/261312-vs-261313/':'site','/anzsco/511112/':'site','/anzsco/511111/':'site','/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/190-grants/':'site','/190-grants/2025-26/':'site','/491-grants/2025-26/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
 const file=page=>page.endsWith('/')?page.slice(1)+'index.html':page.slice(1)
 const load=code=>Object.assign({},...fs.readdirSync(path.join(site,'i18n',code)).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(site,'i18n',code,f),'utf8'))))
 const block=(name,body)=>`<!-- ${name}:start -->${body}<!-- ${name}:end -->`
 const between=name=>new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`)
 const locale=(page,l)=>page==='/migration/'&&l===languages[0]?'zh-Hant':l.code
-const alternates=page=>block('languages-head',`<meta name="i18n" content="${catalogs[page]}">${page.includes('account')?'':languages.map(l=>`<link rel="alternate" hreflang="${locale(page,l)}" href="${origin+l.path+page}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${origin+page}">`}${page.startsWith('/190-grants/')?'':'<script type="module" src="/i18n/i18n.js"></script>'}`)
+const alternates=page=>block('languages-head',`<meta name="i18n" content="${catalogs[page]}">${page.includes('account')?'':languages.map(l=>`<link rel="alternate" hreflang="${locale(page,l)}" href="${origin+l.path+page}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${origin+page}">`}${(page.startsWith('/190-grants/')||page.startsWith('/491-grants/'))?'':'<script type="module" src="/i18n/i18n.js"></script>'}`)
 const switcher=(page,current)=>block('languages',languages.filter(l=>l!==current).map(l=>`<a class="language-link" data-language href="${l.path+page}" hreflang="${locale(page,l)}" lang="${locale(page,l)}">${locale(page,l)==='zh-Hant'?'繁體中文':l.name}</a>`).join(''))
 const mark=(html,page,l)=>{
  for(const name of ['languages-head','languages'])if(!between(name).test(html))throw Error(page+' needs <!-- '+name+':start --><!-- '+name+':end -->')
@@ -56,10 +56,12 @@ function directory(l){
 const grantsDownload='/190-grants/primary-grants-2020-2025.csv'
 const stateDownload='/190-grants/2025-26/primary-190-by-state-2025-26.csv'
 const stateData=JSON.parse(fs.readFileSync(path.join(site,'tools/i18n/state-grants.json'),'utf8'))
-function writeGrantsCsv(records,names,url,dimensions,download){
- const columns=['ANZSCO','Occupation_EN','Occupation_ZH',...dimensions.map(y=>'Primary_190_'+y.replace('–','_')),'Source_PDF']
+const regionalStateData=JSON.parse(fs.readFileSync(path.join(site,'tools/i18n/state-491.json'),'utf8'))
+const regionalStateDownload='/491-grants/2025-26/primary-491-by-state-2025-26.csv'
+function writeGrantsCsv(records,names,url,dimensions,download,visa){
+ const columns=['ANZSCO','Occupation_EN','Occupation_ZH',...dimensions.map(y=>'Primary_'+visa+'_'+y.replace('–','_')),'Source_PDF']
  const rows=records.map(([code,v])=>{
-  const {page,values}=v[190]
+  const {page,values}=v[visa]
   if(!/^\d{6}$/.test(code)||values.some(n=>!/^(?:\d+|<5|-)$/.test(n)))throw Error('Unexpected 190 value '+code)
   return [code,...names.get(code),...values,url+'#page='+page]
  })
@@ -111,11 +113,11 @@ function otherGrants(source,names,aliases,zh){
   '<table class="national"><caption id="other-caption">'+caption+'</caption><colgroup><col class="occupation"><col span="5"><col class="source"></colgroup><thead><tr><th scope="col">ANZSCO · '+(zh?'签证':'Visa')+'</th>'+
   years.map(year=>'<th scope="col">'+year+'</th>').join('')+'<th scope="col">PDF</th></tr></thead><tbody>\n'+rows.join('\n')+'\n</tbody></table></div></details>')
 }
-function stateLeaders(names,zh){
- const {states,grants,url}=stateData
+function stateLeaders(names,zh,source,visa){
+ const {states,grants,url}=source
  const regions=zh?['澳大利亚首都领地','新南威尔士州','北领地','昆士兰州','南澳大利亚州','塔斯马尼亚州','维多利亚州','西澳大利亚州']:['Australian Capital Territory','New South Wales','Northern Territory','Queensland','South Australia','Tasmania','Victoria','Western Australia']
  const lists=states.slice(0,8).map((state,i)=>{
-  const rows=Object.entries(grants).map(([code,data])=>({code,count:Number(data[190].values[i]),page:data[190].page}))
+  const rows=Object.entries(grants).map(([code,data])=>({code,count:Number(data[visa].values[i]),page:data[visa].page}))
    .filter(row=>row.count>=5).sort((a,b)=>b.count-a.count||a.code.localeCompare(b.code))
   if(rows.length<5)throw Error('Insufficient published counts for '+state)
   const selected=rows.filter(row=>row.count>=rows[4].count)
@@ -128,13 +130,15 @@ function stateLeaders(names,zh){
    return '<li><strong>'+position+'</strong> · <a href="#code-'+code+'">'+enc(title)+' ('+code+')</a> · '+count+(zh?' 人':' grants')+' · <a href="'+url+'#page='+page+'">PDF p. '+page+'</a></li>'
   })
   const leader=selected[0]
-  return '<details id="state-'+state+'" data-state="'+state+'"><summary><strong>'+label+'</strong> · '+enc(names.get(leader.code)[zh?1:0])+' · '+leader.count+(zh?' 人':' grants')+'</summary><ul>'+items.join('\n')+'</ul><p><a href="#state-'+state+'">'+state+(zh?' 排名链接':' ranking link')+'</a></p></details>'
+  const joint=selected.filter(r=>r.count===leader.count).length
+  const first=joint>1?(zh?joint+' 个职业并列第一':joint+' occupations tied for first'):enc(names.get(leader.code)[zh?1:0])
+  return '<details id="state-'+state+'" data-state="'+state+'"><summary><strong>'+label+'</strong> · '+first+' · '+leader.count+(zh?' 人':' grants')+'</summary><ul>'+items.join('\n')+'</ul><p><a href="#state-'+state+'">'+state+(zh?' 排名链接':' ranking link')+'</a></p></details>'
  })
  return block('leaders',lists.join('\n'))
 }
-function grantsTable(l,byState,part='directory'){
+function grantsTable(l,byState,visa,part='directory'){
  const read=name=>JSON.parse(fs.readFileSync(path.join(site,'pr',name+'.json'),'utf8'))
- const source=byState?stateData:read('grants')
+ const source=visa===491?regionalStateData:byState?stateData:read('grants')
  const {grants,url}=source,csvNames=new Map()
  const dimensions=byState?source.states:source.years
  const labels=read('labels'),names=new Map(),aliases=new Map(),index=read('search-index')
@@ -152,16 +156,16 @@ function grantsTable(l,byState,part='directory'){
    }else if(!previous)aliases.set(code,terms)
   }
  })
- if(part==='leaders')return stateLeaders(csvNames,l===languages[0])
+ if(part==='leaders')return stateLeaders(csvNames,l===languages[0],source,visa)
  if(part==='other')return otherGrants(source,names,aliases,l===languages[0])
- const records=Object.entries(grants).filter(([,v])=>v[190])
+ const records=Object.entries(grants).filter(([,v])=>v[visa])
  const expected=byState?'ACT,NSW,NT,QLD,SA,TAS,VIC,WA,Not specified':'2020–21,2021–22,2022–23,2023–24,2024–25'
- if(records.length!==(byState?329:386)||dimensions.join()!==expected)throw Error('Review subclass 190 source coverage')
- if(l===languages[0])writeGrantsCsv(records,csvNames,url,dimensions,byState?stateDownload:grantsDownload)
+ if(records.length!==(visa===491?346:byState?329:386)||dimensions.join()!==expected)throw Error('Review subclass '+visa+' source coverage')
+ if(l===languages[0])writeGrantsCsv(records,csvNames,url,dimensions,visa===491?regionalStateDownload:byState?stateDownload:grantsDownload,visa)
  if(l===languages[0]&&!byState)writeCombinedGrants(source,csvNames)
  return block('directory',records.map(([code,v])=>{
-  const {page,values}=v[190]
-  if(!names.has(code)||values.length!==dimensions.length||(byState?page<6||page>15:page<24||page>30))throw Error('Check 190 record '+code)
+  const {page,values}=v[visa]
+  if(!names.has(code)||values.length!==dimensions.length||(visa===491?page<16||page>25:byState?page<6||page>15:page<24||page>30))throw Error('Check visa grant record '+code)
   const label=l===languages[0]?'只看职业代码 ':'Show occupation code '
   const permalink='<a href="#code-'+code+'" aria-label="'+label+code+'">'+code+'</a>'
   return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+enc(names.get(code))+'</small></th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
@@ -186,10 +190,11 @@ function structured(html,page,l){
   })
   html=html.replace(between('directory'),()=>block('directory',rows.join('\n')))
  }
- const byState=page==='/190-grants/2025-26/'
- if(byState)html=html.replace(between('leaders'),()=>grantsTable(l,true,'leaders'))
- if(byState||page==='/190-grants/')html=html.replace(between('directory'),()=>grantsTable(l,byState))
- if(page==='/190-grants/')html=html.replace(between('other-grants'),()=>grantsTable(l,false,'other'))
+ const visa=page==='/491-grants/2025-26/'?491:190
+ const byState=visa===491||page==='/190-grants/2025-26/'
+ if(byState)html=html.replace(between('leaders'),()=>grantsTable(l,true,visa,'leaders'))
+ if(byState||page==='/190-grants/')html=html.replace(between('directory'),()=>grantsTable(l,byState,visa))
+ if(page==='/190-grants/')html=html.replace(between('other-grants'),()=>grantsTable(l,false,visa,'other'))
  if(page==='/anzsco/')html=html.replace(between('directory'),()=>directory(l))
  if(!open.includes(page))return html
  const root=parse(html,htmlOptions),url=origin+l.path+page
@@ -239,16 +244,16 @@ function structured(html,page,l){
   image:origin+root.querySelector('img.grant-chart,img.points-chart').getAttribute('src'),
   headline:root.querySelector('h1').text,inLanguage:locale(page,l),author:organization,publisher:organization})
  if(byState||page==='/190-grants/'){
-  const source=byState?stateData:JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
+  const source=visa===491?regionalStateData:byState?stateData:JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
   graph.push({'@type':'Dataset','@id':url+'#data',
    name:byState?graph[2].name:root.querySelector('#grant-caption').text,
    description:byState?graph[2].description:root.querySelector('.legal-hero h1 + p').text,
    url,mainEntityOfPage:{'@id':url+'#page'},inLanguage:locale(page,l),publisher:organization,
    creator:{'@type':'Organization',name:'Australian Government Department of Home Affairs'},isBasedOn:source.url,
    license:{'@type':'CreativeWork',name:root.querySelector('#reuse h2').text,url:url+'#reuse'},
-   citation:source.release+(byState?' pp. 6–15, 26':' pp. 22, 24–30'),temporalCoverage:byState?'2025-07-01/2026-06-30':'2020-07-01/2025-06-30',spatialCoverage:'Australia',
-   distribution:{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:origin+(byState?stateDownload:grantsDownload)},
-   variableMeasured:'Subclass 190 visa grants to primary applicants by ANZSCO code'+(byState?' and sponsoring state or territory':'')})
+   citation:source.release+(visa===491?' pp. 6, 16–26':byState?' pp. 6–15, 26':' pp. 22, 24–30'),temporalCoverage:byState?'2025-07-01/2026-06-30':'2020-07-01/2025-06-30',spatialCoverage:'Australia',
+   distribution:{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:origin+(visa===491?regionalStateDownload:byState?stateDownload:grantsDownload)},
+   variableMeasured:'Subclass '+visa+' visa grants to primary applicants by ANZSCO code'+(byState?' and sponsoring state or territory':'')})
  }
  if(page==='/190-grants/'){
   const section=root.querySelector('#compare-visas')

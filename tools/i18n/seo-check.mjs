@@ -88,9 +88,9 @@ for(const {path:prefix} of languages)for(const p of pages){
     const table=html.querySelector(label==='software'?'#national-grants':'article table')
     assert.equal(load(src),grantChart(table,label,!!prefix))
   }
-  if(/^\/(anzsco|190-grants|points|faq|pte\/guide)\//.test(p)){
+  if(/^\/(anzsco|190-grants|491-grants|points|faq|pte\/guide)\//.test(p)){
     const nav=html.querySelector('nav.breadcrumbs'),crumbs=nav.querySelectorAll('li')
-    const parent=p==='/pte/guide/'?'/pte/':p.startsWith('/190-grants/')||p.startsWith('/anzsco/')&&p!=='/anzsco/'?'/anzsco/':null
+    const parent=p==='/pte/guide/'?'/pte/':p.startsWith('/190-grants/')||p.startsWith('/491-grants/')||p.startsWith('/anzsco/')&&p!=='/anzsco/'?'/anzsco/':null
     const expected=['/',...(parent?[parent]:[]),p].map(path=>origin+prefix+path)
     assert.equal(crumbs.length,expected.length)
     assert.equal(crumbs.at(-1).getAttribute('aria-current'),'page')
@@ -228,15 +228,16 @@ for(const {path:prefix} of languages)for(const p of pages){
     assert.deepEqual(page.citation.map(doc=>doc.url),sources)
     for(const doc of docs)assert.ok(html.querySelector('.official-sources').text.includes(doc.version))
   }
-  const byState=url.endsWith('/190-grants/2025-26/')
+  const visa=url.endsWith('/491-grants/2025-26/')?491:190
+  const byState=visa===491||url.endsWith('/190-grants/2025-26/')
   if(byState||url.endsWith('/190-grants/')){
-    const data=JSON.parse(read(byState?'/tools/i18n/state-grants.json':'/pr/grants.json'))
+    const data=JSON.parse(read(visa===491?'/tools/i18n/state-491.json':byState?'/tools/i18n/state-grants.json':'/pr/grants.json'))
     const {grants,url:pdf}=data,dimensions=byState?data.states:data.years
     if(byState){
       const leaders=html.querySelectorAll('#by-state details')
       assert.deepEqual(leaders.map(el=>el.getAttribute('data-state')),dimensions.slice(0,8))
       for(const [i,el] of leaders.entries()){
-        const entries=Object.keys(grants).map(code=>[code,Number(grants[code][190].values[i])]).filter(([,v])=>v>=5)
+        const entries=Object.keys(grants).map(code=>[code,Number(grants[code][visa].values[i])]).filter(([,v])=>v>=5)
         const values=entries.map(([,v])=>v).sort((a,b)=>b-a)
         const top=entries.filter(([,v])=>v>=values[4]).sort((a,b)=>b[1]-a[1])
         assert.ok(el.querySelector('summary').text.includes(dimensions[i]))
@@ -245,7 +246,7 @@ for(const {path:prefix} of languages)for(const p of pages){
         const items=el.querySelectorAll('li')
         assert.equal(items.length,top.length)
         for(const [j,item] of items.entries()){
-          const [code,count]=top[j],page=grants[code][190].page
+          const [code,count]=top[j],page=grants[code][visa].page
           const rank=values.indexOf(count)+1
           assert.equal(/Joint|并列/.test(item.text),values.lastIndexOf(count)!==rank-1)
           const [occupation,original]=item.querySelectorAll('a')
@@ -289,6 +290,16 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(dataset.name,html.querySelector('#grant-caption').text)
       assert.ok(dataset.description.includes('386')&&!dataset.description.includes('481'))
     }
+    assert.ok(dataset.variableMeasured.includes('Subclass '+visa+' '))
+    if(visa===491){
+      assert.ok(dataset.citation.includes('16–26'))
+      assert.ok(html.querySelector('article').text.includes(prefix?'pages 16–25':'第 16 至 25 页'))
+      assert.ok(html.querySelector('#state-ACT summary').text.includes(prefix?'3 occupations tied':'3 个职业并列'))
+      assert.deepEqual(grants['342413'][491].values,['-','-','-','<5','-','-','-','-','-'])
+      assert.deepEqual(grants['351311'][491].values,['24','263','61','85','123','99','169','113','-'])
+      assert.deepEqual(grants['221111'][491].values,['29','66','133','58','105','254','105','53','-'])
+      assert.deepEqual(grants['132211'][491].values,['14','<5','-','7','9','5','<5','24','-'])
+    }
     assert.equal(dataset.isBasedOn,pdf)
     assert.equal(dataset.license.url,url+'#reuse')
     const reuse=html.querySelector('#reuse')
@@ -298,13 +309,13 @@ for(const {path:prefix} of languages)for(const p of pages){
     assert.equal(dataset.distribution.contentUrl,origin+download)
     assert.equal(dataset.distribution.encodingFormat,'text/csv')
     const csv=load(download).replace(/^\uFEFF/,'').trimEnd().split('\n')
-    assert.equal(csv.length,byState?330:387)
-    assert.ok(dimensions.every(year=>csv[0].includes('Primary_190_'+year.replace('–','_'))))
+    assert.equal(csv.length,visa===491?347:byState?330:387)
+    assert.ok(dimensions.every(year=>csv[0].includes('Primary_'+visa+'_'+year.replace('–','_'))))
     const exported=new Set()
     for(const line of csv.slice(1)){
       const fields=Array.from(line.matchAll(/"((?:[^"]|"")*)"(?=,|$)/g),m=>m[1])
       assert.equal(fields.length,dimensions.length+4)
-      const [code,en,zh]=fields,record=grants[code][190]
+      const [code,en,zh]=fields,record=grants[code][visa]
       assert.ok(en&&zh&&!exported.has(code))
       assert.ok(!/\s/.test(zh),'Unexpected search terms in CSV label '+code)
       exported.add(code)
@@ -312,11 +323,11 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(fields.at(-1),pdf+'#page='+record.page)
     }
     assert.deepEqual(html.querySelectorAll('#lookup thead th').slice(1,-1).map(n=>n.text),dimensions)
-    const expected=new Set(Object.keys(grants).filter(code=>grants[code][190]))
+    const expected=new Set(Object.keys(grants).filter(code=>grants[code][visa]))
     for(const row of html.querySelectorAll('#lookup tbody tr')){
       const code=row.querySelector('th').text.slice(0,6)
       assert.ok(expected.delete(code),'Unknown or repeated code '+code)
-      const {values,page}=grants[code][190]
+      const {values,page}=grants[code][visa]
       assert.deepEqual(row.querySelectorAll('td').slice(0,-1).map(n=>n.text),values)
       assert.equal(row.getAttribute('id'),'code-'+code)
       assert.equal(row.querySelector('th a').getAttribute('href'),'#code-'+code)
