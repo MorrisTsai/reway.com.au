@@ -9,7 +9,8 @@ for(const prefix of ['','en/'])test('Directory titles and aliases in /'+prefix+'
   const html=parse(read(prefix+'anzsco/index.html'))
   const children=html.querySelectorAll('#occupation-list li').map(el=>({
     textContent:el.text,dataset:{alias:el.getAttribute('data-alias')},
-    querySelector(){return {append:node=>{this.hint=node}}}
+    querySelector(){return {textContent:el.querySelector('span').text,append:node=>{this.hint=node}}},
+    querySelectorAll:s=>el.querySelectorAll(s)
   }))
   const events={},filter={value:'',addEventListener(k,v){events[k]=v}}
   const nodes={'#occupation-filter':filter,'#occupation-list':{children},'#occupation-count':{}}
@@ -55,8 +56,26 @@ for(const prefix of ['','en/'])test('Direct grant links by code and classificati
       const terms=new Set(row.getAttribute('data-alias').split('|'))
       for(const label of item.getAttribute('data-alias').split('|'))assert.ok(terms.has(label),code+' '+label)
     }
-    const actual=item.querySelectorAll('a').map(a=>a.getAttribute('href')).filter(h=>h.includes('/190-grants/'))
+    const actual=item.querySelectorAll('a').map(a=>a.getAttribute('href')).filter(h=>h.includes('/190-grants/#'))
     assert.deepEqual(actual,expected)
   }
   assert.equal(linked.size,targets.size)
+})
+
+for(const prefix of ['','en/'])test('Each current grant link resolves to the correct code in /'+prefix+'anzsco/',()=>{
+  const directory=parse(read(prefix+'anzsco/index.html'))
+  for(const [visa,count] of [[189,167],[190,329],[491,346]]){
+    const path=prefix+visa+'-grants/2025-26/'
+    const report=parse(read(path+'index.html'))
+    const codes=new Set(report.querySelectorAll('tr[data-alias]').map(row=>row.id.slice(-6)))
+    assert.equal(codes.size,count)
+    const linked=new Set()
+    for(const item of directory.querySelectorAll('#occupation-list li')){
+      const links=item.querySelectorAll('a').map(a=>a.getAttribute('href'))
+      const expected=links.filter(h=>h.includes('/pr/#find/')).map(h=>h.slice(-6)).filter(code=>codes.has(code))
+      assert.deepEqual(links.filter(h=>h.startsWith('/'+path)),expected.map(code=>'/'+path+'#code-'+code))
+      for(const code of expected)linked.add(code)
+    }
+    assert.deepEqual(linked,codes)
+  }
 })

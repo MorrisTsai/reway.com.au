@@ -3,7 +3,7 @@ const list = document.querySelector('#occupation-list')
 const counter = document.querySelector('#occupation-count')
 const entries = Array.from(list.children, row => ({
   row,
-  text: row.textContent.replace(/ · (?:核签数据|Grants)/g, ' ').toLowerCase(),
+  text: [row.querySelector('span').textContent,...Array.from(row.querySelectorAll('a[href*="/pr/#find/"], small'),a=>a.textContent)].join(' ').toLowerCase(),
   aliases: row.dataset.alias.split('|').map(label => ({label, key:label.toLowerCase()}))
 }))
 function filterOccupations() {

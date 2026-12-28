@@ -9,3 +9,6 @@
 @media screen {
   #occupation-list {content-visibility:auto;contain-intrinsic-block-size:auto 55vh}
 }
+
+#occupation-list .grant-years {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;font-size:.92rem}
+#occupation-list .grant-years a {padding:.25rem .15rem;text-decoration:underline;text-underline-offset:.18em}

@@ -44,14 +44,19 @@ function directory(l){
    const years=Object.keys(codes).filter(y=>codes[y]===code).join(' / ')
    const detail=`<a href="${l.path}/pr/#find/${code}">${code}</a> <small>(${years})</small>`
    const national=grants[code]?.[190]
-   if(!national&&!grants[code]?.[189]&&!regional.grants[code])return detail
+   const zh=l===languages[0]
    const target=(national?'code-':'other-')+code
-   const label=l===languages[0]?'核签数据':'Grants'
-   return detail+` · <a href="${l.path}/190-grants/#${target}" aria-label="${code} ${label}">${label}</a>`
+   const history=national||grants[code]?.[189]||regional.grants[code]
+    ? ' · <a href="'+l.path+'/190-grants/#'+target+'" aria-label="'+code+(zh?' 2020–25 历年核签':' 2020–25 historical grants')+'">2020–25</a>' : ''
+   const current=Object.entries(stateReports).filter(([visa,report])=>report.data.grants[code]?.[visa]).map(([visa])=>{
+    const dimension=visa==='189'?(zh?'预计居住地':'intended residence'):(zh?'担保州或领地':'sponsoring state or territory')
+    return '<a href="'+l.path+'/'+visa+'-grants/2025-26/#code-'+code+'" aria-label="'+code+' 2025–26 '+visa+' '+dimension+'">'+visa+'</a>'
+   })
+   return detail+history+(current.length?'<span class="grant-years">2025–26 '+current.join(' ')+'</span>':'')
   })
   return `<li data-alias="${enc(occupationAliases(labels[i],index[i],index[i].code)).replaceAll('"','&quot;')}"><span>${enc(title)}</span><span>${links.join('<br>')}</span></li>`
  })
- return block('directory',`<p>Reway · ${date} · ${rows.length}</p><ul id="occupation-list">\n${rows.join('\n')}\n</ul>`)
+ return block('directory',`<p>Reway · ${date} · ${rows.length}</p><p>${l===languages[0]?"点击 2020–25 查看全澳各财年的主申请人核签数。2025–26 按签证类别查看，189 按预计居住地统计，190 和 491 按担保州或领地统计。没有链接表示该表未列出此代码。":"Follow 2020–25 for annual national primary grants. For 2025–26, choose 189 for intended residence or 190 and 491 for the sponsoring state or territory. A missing link means the table does not list that code."}</p><ul id="occupation-list">\n${rows.join('\n')}\n</ul>`)
 }
 const grantsDownload='/190-grants/primary-grants-2020-2025.csv'
 const stateDownload='/190-grants/2025-26/primary-190-by-state-2025-26.csv'
