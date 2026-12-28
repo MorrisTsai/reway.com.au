@@ -359,6 +359,11 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.ok(!item.name.endsWith(' | Reway'))
       assert.equal(item.inLanguage,page.inLanguage)
       assert.deepEqual(item.distribution.inLanguage,['zh-CN','en'])
+      const {name,contentUrl}=item.distribution
+      assert.equal(name,html.querySelector('a[download][href="'+new URL(contentUrl).pathname+'"]')?.text.trim())
+      assert.ok(name.includes(item.temporalCoverage.startsWith('2025')?'2025–26':'2020–21'))
+      assert.ok(directory.split('\n').some(line=>line.includes(name)&&line.includes(contentUrl)))
+      for(const id of ['189','190','491'])if(item.variableMeasured.includes(id))assert.ok(name.includes(id))
       assert.ok(load(new URL(item.distribution.contentUrl).pathname).split('\n')[0].includes('"Occupation_EN","Occupation_ZH"'))
       assert.ok(item.variableMeasured.includes('ANZSCO')&&item.variableMeasured.includes(String(visa)))
       const dimension=byState?(visa===189?['预计居住州或领地','intended state']:['担保州或领地','sponsoring state']):['澳洲财年','Australian financial year']

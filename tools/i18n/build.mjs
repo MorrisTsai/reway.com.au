@@ -87,8 +87,10 @@ const stateReports={
  190:{data:stateData,download:stateDownload,count:329,start:6,end:15,pages:'6–15, 26'},
  491:{data:regionalStateData,download:regionalStateDownload,count:346,start:16,end:25,pages:'6, 16–26'}
 }
-function bilingualDownload(path){
- return {'@type':'DataDownload',contentUrl:origin+path,encodingFormat:'text/csv',inLanguage:['zh-CN','en']}
+function bilingualDownload(root,path){
+ const name=root.querySelector('a[download][href="'+path+'"]')?.text.trim()
+ if(!name)throw Error('Missing download label '+path)
+ return {'@type':'DataDownload',name,contentUrl:origin+path,encodingFormat:'text/csv',inLanguage:['zh-CN','en']}
 }
 function writeGrantsCsv(records,names,url,dimensions,download,visa){
  const columns=['ANZSCO','Occupation_EN','Occupation_ZH',...dimensions.map(y=>'Primary_'+visa+(visa===189?'_Intended_residence_':'_')+y.replace('–','_')),'Source_PDF']
@@ -359,7 +361,7 @@ function structured(html,page,l){
    creator:{'@type':'Organization',name:'Australian Government Department of Home Affairs'},isBasedOn:source.url,
    license:{'@type':'CreativeWork',name:root.querySelector('#reuse h2').text,url:url+'#reuse'},
    citation:source.release+(byState?' pp. '+stateReports[visa].pages:' pp. 22, 24–30'),temporalCoverage:byState?'2025-07-01/2026-06-30':'2020-07-01/2025-06-30',spatialCoverage:'Australia',
-   distribution:bilingualDownload(byState?stateReports[visa].download:grantsDownload),
+   distribution:bilingualDownload(root,byState?stateReports[visa].download:grantsDownload),
    variableMeasured:l===languages[0]
     ? visa+' 签证主申请人获批人数，按 ANZSCO 职业代码和'+(visa===189?'预计居住州或领地':byState?'担保州或领地':'澳洲财年')+'统计'
     : 'Subclass '+visa+' visa grants to primary applicants by ANZSCO code'+(visa===189?' and intended state or territory of residence':byState?' and sponsoring state or territory':' and Australian financial year')})
@@ -370,7 +372,7 @@ function structured(html,page,l){
   graph.push({'@type':type,'@id':url+'#combined-data',name:section.querySelector('h2').text,
    description:section.querySelector('p').text,url:url+'#compare-visas',publisher:organization,
    creator,isBasedOn,license,temporalCoverage,spatialCoverage,citation:'DA 25/10/00483 pp. 22–36, 125',
-   inLanguage:locale(page,l),distribution:bilingualDownload(combinedDownload),
+   inLanguage:locale(page,l),distribution:bilingualDownload(root,combinedDownload),
    variableMeasured:l===languages[0]?'按 ANZSCO 职业代码、签证类别（189、190、491）和澳洲财年统计的主申请人获批人数':'Primary visa grants by ANZSCO occupation, subclass (189, 190 and 491) and Australian financial year'})
  }
  if(page==='/faq/'){
@@ -474,7 +476,7 @@ function resourceDirectory(){
   const heading=language.code==='en'?'## English resources':'## 中文资料'
   sections.push(heading+'\n\n'+entries.join('\n'))
  }
- sections.push('## CSV · 公开数据 / Public data\n\n'+[...downloads].map(([href,label])=>'- ['+label+']('+href+')').join('\n'))
+ sections.push('## CSV · 公开数据 / Public data\n\n主申请人核签数。每行的 Source_PDF 指向内政部原表页码。保留少于五人（<5）和横线（-）的标记，不将它们换算成零。\n\nThese counts cover grants to primary applicants. Source_PDF links each row to the original Home Affairs page. Preserve <5 (fewer than five) and the dash (-) as published. Do not treat either as zero.\n\n'+[...downloads].map(([href,label])=>'- ['+label+']('+href+')').join('\n'))
  sections.push("## Official references\n\n- [Home Affairs skilled occupation list](https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list)\n- [Home Affairs points calculator](https://immi.homeaffairs.gov.au/help-support/tools/points-calculator)\n- [Federal Register of Legislation](https://www.legislation.gov.au/)")
  return sections.join('\n\n')+'\n'
 }

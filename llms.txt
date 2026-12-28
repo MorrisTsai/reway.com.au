@@ -42,11 +42,15 @@
 
 ## CSV · 公开数据 / Public data
 
-- [下载全部 386 个职业代码的核签数据（CSV，中英对照） / Download all 386 occupation codes and grant counts (CSV, English and Chinese)](https://reway.com.au/190-grants/primary-grants-2020-2025.csv)
-- [下载 189、190、491 五年核签数据（CSV） / Download five years of 189, 190 and 491 grants (CSV)](https://reway.com.au/190-grants/primary-189-190-491-2020-2025.csv)
-- [下载 329 个职业的各州核签数据（CSV，中英对照） / Download grants by state for all 329 codes (CSV, English and Chinese)](https://reway.com.au/190-grants/2025-26/primary-190-by-state-2025-26.csv)
-- [下载 346 个职业的各州核签数据（CSV，中英对照） / Download grants by state for all 346 codes (CSV, English and Chinese)](https://reway.com.au/491-grants/2025-26/primary-491-by-state-2025-26.csv)
-- [下载 167 个职业的预计居住地数据（CSV，中英对照） / Download intended residence data for 167 occupations (bilingual CSV)](https://reway.com.au/189-grants/2025-26/primary-189-intended-residence-2025-26.csv)
+主申请人核签数。每行的 Source_PDF 指向内政部原表页码。保留少于五人（<5）和横线（-）的标记，不将它们换算成零。
+
+These counts cover grants to primary applicants. Source_PDF links each row to the original Home Affairs page. Preserve <5 (fewer than five) and the dash (-) as published. Do not treat either as zero.
+
+- [下载 190 历年核签数 · 2020–21 至 2024–25 · 386 个职业（双语 CSV） / Download 190 grants for 386 occupations, 2020–21 to 2024–25 (bilingual CSV)](https://reway.com.au/190-grants/primary-grants-2020-2025.csv)
+- [下载 189、190、491 核签对照表 · 2020–21 至 2024–25（双语 CSV） / Download 189, 190 and 491 grants by occupation, 2020–21 to 2024–25 (bilingual CSV)](https://reway.com.au/190-grants/primary-189-190-491-2020-2025.csv)
+- [下载 2025–26 财年 190 核签数 · 按担保州或领地 · 329 个职业（双语 CSV） / Download 2025–26 subclass 190 grants by sponsoring state or territory for 329 occupations (bilingual CSV)](https://reway.com.au/190-grants/2025-26/primary-190-by-state-2025-26.csv)
+- [下载 2025–26 财年 491 核签数 · 按担保州或领地 · 346 个职业（双语 CSV） / Download 2025–26 subclass 491 grants by sponsoring state or territory for 346 occupations (bilingual CSV)](https://reway.com.au/491-grants/2025-26/primary-491-by-state-2025-26.csv)
+- [下载 2025–26 财年 189 核签数 · 按预计居住地 · 167 个职业（双语 CSV） / Download 2025–26 subclass 189 grants by intended residence for 167 occupations (bilingual CSV)](https://reway.com.au/189-grants/2025-26/primary-189-intended-residence-2025-26.csv)
 
 ## Official references
 
