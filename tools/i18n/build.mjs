@@ -32,6 +32,14 @@ function occupationAliases(label,entry,code){
  const alt=code==='511112'?'项目协调员 项目管理员 項目協調員 項目管理員 專案協調員 專案管理員':code==='511111'?'合約管理員 合约管理员':''
  return [...new Set([...label.text.split(' '),...label.tw.split(' '),...alt.split(' '),...entry.aliases].filter(Boolean))].join('|')
 }
+const occupationGuides=new Map([
+ ['261312','261312-vs-261313'],['261313','261312-vs-261313'],
+ ['511111','511111'],['511112','511112']
+])
+function guideTitle(l,code,title,section=''){
+ const slug=occupationGuides.get(code)
+ return slug?'<a href="'+l.path+'/anzsco/'+slug+'/'+section+'">'+enc(title)+'</a>':enc(title)
+}
 function directory(l){
  const read=name=>JSON.parse(fs.readFileSync(path.join(site,'pr',name+'.json'),'utf8'))
  const {date,occupations}=read('catalog'),labels=read('labels'),index=read('search-index')
@@ -55,7 +63,7 @@ function directory(l){
    })
    return detail+history+(current.length?'<span class="grant-years">2025–26 '+current.join(' ')+'</span>':'')
   })
-  return `<li data-alias="${enc(occupationAliases(labels[i],index[i],index[i].code)).replaceAll('"','&quot;')}"><span>${enc(title)}</span><span>${links.join('<br>')}</span></li>`
+  return `<li data-alias="${enc(occupationAliases(labels[i],index[i],index[i].code)).replaceAll('"','&quot;')}"><span>${guideTitle(l,index[i].code,title)}</span><span>${links.join('<br>')}</span></li>`
  })
  return block('directory',`<p>Reway · ${date} · ${rows.length}</p><p>${l===languages[0]?"点击 2020–25 查看全澳各财年的主申请人核签数。2025–26 按签证类别查看，189 按预计居住地统计，190 和 491 按担保州或领地统计。没有链接表示该表未列出此代码。":"Follow 2020–25 for annual national primary grants. For 2025–26, choose 189 for intended residence or 190 and 491 for the sponsoring state or territory. A missing link means the table does not list that code."}</p><ul id="occupation-list">\n${rows.join('\n')}\n</ul>`)
 }
@@ -189,7 +197,7 @@ function grantsTable(l,byState,visa,part='directory'){
   if(!names.has(code)||values.length!==dimensions.length||(byState?page<stateReports[visa].start||page>stateReports[visa].end:page<24||page>30))throw Error('Check visa grant record '+code)
   const label=l===languages[0]?'只看职业代码 ':'Show occupation code '
   const permalink='<a href="#code-'+code+'" aria-label="'+label+code+'">'+code+'</a>'
-  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+enc(names.get(code))+'</small>'+(byState&&visa!==189?stateCounterpart(code,visa,l):'')+'</th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
+  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+guideTitle(l,code,names.get(code),byState?(visa===189?'#grants-2025-26':'#lodgements-2025-26'):'')+'</small>'+(byState&&visa!==189?stateCounterpart(code,visa,l):'')+'</th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
  }).join('\n'))
 }
 // The regulations and their endnotes share one Federal Register URL.

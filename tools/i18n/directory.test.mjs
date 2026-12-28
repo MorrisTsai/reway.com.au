@@ -79,3 +79,27 @@ for(const prefix of ['','en/'])test('Each current grant link resolves to the cor
     assert.deepEqual(linked,codes)
   }
 })
+
+for(const prefix of ['','en/'])test('Guide links on home, directory and grant rows in /'+prefix,()=>{
+  const destinations=['511111','511112','261312-vs-261313'].map(slug=>'/'+prefix+'anzsco/'+slug+'/')
+  const href=a=>a.getAttribute('href')
+  const home=parse(read(prefix+'index.html'))
+  assert.deepEqual(home.querySelectorAll('#occupation-guides a').map(href).sort(),destinations.slice().sort())
+  const directory=parse(read(prefix+'anzsco/index.html'))
+  const rows=directory.querySelectorAll('#occupation-list li')
+  const guides=[['511111',0],['511112',1],['261312',2],['261313',2]]
+  for(const [code,i] of guides){
+    const matches=rows.filter(row=>row.querySelector('a[href="/'+prefix+'pr/#find/'+code+'"]'))
+    assert.equal(matches.length,1)
+    assert.equal(href(matches[0].querySelector('span a')),destinations[i])
+  }
+  for(const [path,fragment] of [['190-grants/',''],['189-grants/2025-26/','#grants-2025-26'],['190-grants/2025-26/','#lodgements-2025-26'],['491-grants/2025-26/','#lodgements-2025-26']]){
+    const report=parse(read(prefix+path+'index.html'))
+    for(const [code,i] of guides){
+      if(path.startsWith('189')&&i<2)continue
+      const row=report.querySelector('#code-'+code)
+      assert.equal(href(row.querySelector('th a')),'#code-'+code)
+      assert.equal(href(row.querySelector('th small a')),destinations[i]+fragment)
+    }
+  }
+})
