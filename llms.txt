@@ -4,7 +4,7 @@
 
 ## 中文资料
 
-- [Reway 留学移民 | 澳洲签证、大学申请与 PTE 培训](https://reway.com.au/): Reway 留学移民提供澳洲大学申请、签证与毕业后规划咨询。按 ANZSCO 代码查询职业和 190 签证历年获批人数，查阅技术移民打分指南和 PTE 备考资料。
+- [Reway 留学移民 | 澳洲签证、大学申请与 PTE 培训](https://reway.com.au/): Reway 留学移民提供澳洲留学与签证咨询。按 ANZSCO 职业代码比较 189、190、491 签证获批人数，试算技术移民 EOI 分数，查阅 PTE 备考指南。
 - [PTE 一对一培训与备考规划](https://reway.com.au/pte/): 根据考试日期和目标分数安排 PTE 一对一课程，分析四科弱项，查看免费答题指南或预约咨询。
 - [PTE Academic 与 Core 四科答题指南](https://reway.com.au/pte/guide/): 按考试版本查阅 PTE 口语、写作、阅读和听力题型，学习答题步骤、例题与常见失分原因。
 - [澳洲技术移民 EOI 打分器与 ANZSCO 职业查询](https://reway.com.au/pr/): 按职位、工作职责或 ANZSCO 代码查找澳洲提名职业，比较职业评估机构与要求，再根据学历、英语和工作经验试算 189、190、491 技术移民积分。
@@ -22,7 +22,7 @@
 
 ## English resources
 
-- [Reway Education & Migration | Australian visas, study and PTE](https://reway.com.au/en/): Reway Education & Migration offers Australian visa and study consultations. Check ANZSCO codes, visa grants and migration points or prepare for PTE.
+- [Reway Education & Migration | Australian visas, study and PTE](https://reway.com.au/en/): Reway Education & Migration offers Australian visa and study consultations. Compare 189, 190 and 491 grants by occupation, check EOI points and study for PTE.
 - [One-to-one PTE coaching](https://reway.com.au/en/pte/): Plan your PTE lessons around your test date and target scores. Explore our free guide or book a one-to-one consultation.
 - [PTE Academic and Core test guide](https://reway.com.au/en/pte/guide/): Explore question types, examples and strategies for speaking, writing, reading and listening in PTE Academic and Core.
 - [Australian EOI Points Calculator & ANZSCO Search](https://reway.com.au/en/pr/): Search Australian skilled occupations by job title, duties or ANZSCO code. Compare assessing authorities and estimate your points for 189, 190 and 491 visas.
