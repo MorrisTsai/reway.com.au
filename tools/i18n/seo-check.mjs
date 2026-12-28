@@ -241,6 +241,9 @@ for(const {path:prefix} of languages)for(const p of pages){
     }
     assert.equal(links[3].getAttribute('href'),prefix+'/anzsco/241111/')
     const english=html.querySelector('#pte-academic')
+    assert.ok(english.querySelector('#pte-check')&&html.querySelector('script[src="/points/pte.js"]'))
+    assert.equal(english.querySelectorAll('#pte-calculator label input').length,4)
+    assert.ok(english.querySelector('#pte-result[data-nosnippet]'))
     const scores=english.querySelectorAll('tbody tr').map(row=>row.querySelectorAll('th,td').map(n=>n.text))
     assert.deepEqual(scores,[
       ['Competent','47','48','51','54','0'],
