@@ -5,8 +5,9 @@ import {runInNewContext} from 'node:vm'
 import {parse} from 'node-html-parser'
 
 const read=path=>readFileSync(new URL('../../'+path,import.meta.url),'utf8')
-for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/2025-26/','491-grants/2025-26/']){
- const period=report.endsWith('2025-26/')
+for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/2025-26/','491-grants/2025-26/','189-grants/2025-26/']){
+ const independent=report.startsWith('189-')
+ const period=!independent&&report.endsWith('2025-26/')
  const path=prefix+report
  test('Shareable selections and private free text in '+path,()=>{
   const html=parse(read(path+'index.html'))
@@ -24,7 +25,7 @@ for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/20
    getElementById(id){
     if(id.startsWith('code-'))return html.querySelector('#'+id)
     assert.ok(html.querySelector('#'+id))
-    return ids[id]??={value:'',scrollIntoView(){},focus(){},addEventListener(k,v){events[k]=v}}
+    return ids[id]??={dataset:{pair:html.querySelector('#'+id).getAttribute('data-pair')},value:'',scrollIntoView(){},focus(){},addEventListener(k,v){events[k]=v}}
    }
   }
   location.hash=''
@@ -68,7 +69,7 @@ for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/20
   assert.deepEqual(visible(),['code-261312'])
   ids.example.onclick()
   assert.equal(location.hash,'#compare')
-  assert.deepEqual(visible(),['code-511111','code-511112'])
+  assert.deepEqual(visible(),independent?['code-241111','code-254499']:['code-511111','code-511112'])
   ids.clear.onclick()
   assert.equal(visible().length,rows.length)
   ids.query.value='999999'
@@ -76,7 +77,7 @@ for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/20
   assert.equal(location.hash,'#lookup')
   assert.equal(visible().length,0)
   assert.equal(languageLink.hash,'#lookup')
-  location.hash=period?'#by-state':'#compare-visas'
+  location.hash=period||independent?'#by-state':'#compare-visas'
   events.hashchange()
   assert.equal(languageLink.hash,location.hash)
   location.hash='#not-public'

@@ -88,9 +88,9 @@ for(const {path:prefix} of languages)for(const p of pages){
     const table=html.querySelector(label==='software'?'#national-grants':'article table')
     assert.equal(load(src),grantChart(table,label,!!prefix))
   }
-  if(/^\/(anzsco|190-grants|491-grants|points|faq|pte\/guide)\//.test(p)){
+  if(/^\/(anzsco|189-grants|190-grants|491-grants|points|faq|pte\/guide)\//.test(p)){
     const nav=html.querySelector('nav.breadcrumbs'),crumbs=nav.querySelectorAll('li')
-    const parent=p==='/pte/guide/'?'/pte/':p.startsWith('/190-grants/')||p.startsWith('/491-grants/')||p.startsWith('/anzsco/')&&p!=='/anzsco/'?'/anzsco/':null
+    const parent=p==='/pte/guide/'?'/pte/':p.includes('-grants/')||p.startsWith('/anzsco/')&&p!=='/anzsco/'?'/anzsco/':null
     const expected=['/',...(parent?[parent]:[]),p].map(path=>origin+prefix+path)
     assert.equal(crumbs.length,expected.length)
     assert.equal(crumbs.at(-1).getAttribute('aria-current'),'page')
@@ -228,10 +228,10 @@ for(const {path:prefix} of languages)for(const p of pages){
     assert.deepEqual(page.citation.map(doc=>doc.url),sources)
     for(const doc of docs)assert.ok(html.querySelector('.official-sources').text.includes(doc.version))
   }
-  const visa=url.endsWith('/491-grants/2025-26/')?491:190
-  const byState=visa===491||url.endsWith('/190-grants/2025-26/')
+  const visa=url.endsWith('/189-grants/2025-26/')?189:url.endsWith('/491-grants/2025-26/')?491:190
+  const byState=visa!==190||url.endsWith('/190-grants/2025-26/')
   if(byState||url.endsWith('/190-grants/')){
-    const data=JSON.parse(read(visa===491?'/tools/i18n/state-491.json':byState?'/tools/i18n/state-grants.json':'/pr/grants.json'))
+    const data=JSON.parse(read(visa===189?'/tools/i18n/state-189.json':visa===491?'/tools/i18n/state-491.json':byState?'/tools/i18n/state-grants.json':'/pr/grants.json'))
     const {grants,url:pdf}=data,dimensions=byState?data.states:data.years
     if(byState){
       const leaders=html.querySelectorAll('#by-state details')
@@ -239,7 +239,7 @@ for(const {path:prefix} of languages)for(const p of pages){
       for(const [i,el] of leaders.entries()){
         const entries=Object.keys(grants).map(code=>[code,Number(grants[code][visa].values[i])]).filter(([,v])=>v>=5)
         const values=entries.map(([,v])=>v).sort((a,b)=>b-a)
-        const top=entries.filter(([,v])=>v>=values[4]).sort((a,b)=>b[1]-a[1])
+        const top=entries.filter(([,v])=>v>=(values[4]??5)).sort((a,b)=>b[1]-a[1])
         assert.ok(el.querySelector('summary').text.includes(dimensions[i]))
         assert.equal(Number(el.querySelector('summary').text.match(/\d+/g).at(-1)),values[0])
         assert.equal(el.id,'state-'+dimensions[i])
@@ -291,6 +291,16 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.ok(dataset.description.includes('386')&&!dataset.description.includes('481'))
     }
     assert.ok(dataset.variableMeasured.includes('Subclass '+visa+' '))
+    if(visa===189){
+      assert.ok(dataset.variableMeasured.includes('intended state'))
+      assert.ok(dataset.description.includes('189')&&dataset.description.includes('167'))
+      assert.ok(!html.querySelector('#state-comparison,a[data-peer],a.counterpart'))
+      assert.equal(html.querySelectorAll('#state-TAS li').length,1)
+      assert.equal(html.querySelectorAll('#state-NT li').length,4)
+      assert.deepEqual(grants['241111'][189].values,['7','204','7','42','33','<5','437','23','16'])
+      assert.deepEqual(grants['221214'][189].values,['-','<5','-','-','-','-','<5','-','<5'])
+      assert.equal(html.querySelector('#example').getAttribute('data-pair'),'241111, 254499')
+    }
     if(visa===491){
       assert.ok(dataset.citation.includes('16–26'))
       assert.ok(html.querySelector('article').text.includes(prefix?'pages 16–25':'第 16 至 25 页'))
@@ -309,8 +319,8 @@ for(const {path:prefix} of languages)for(const p of pages){
     assert.equal(dataset.distribution.contentUrl,origin+download)
     assert.equal(dataset.distribution.encodingFormat,'text/csv')
     const csv=load(download).replace(/^\uFEFF/,'').trimEnd().split('\n')
-    assert.equal(csv.length,visa===491?347:byState?330:387)
-    assert.ok(dimensions.every(year=>csv[0].includes('Primary_'+visa+'_'+year.replace('–','_'))))
+    assert.equal(csv.length,visa===189?168:visa===491?347:byState?330:387)
+    assert.ok(dimensions.every(year=>csv[0].includes('Primary_'+visa+(visa===189?'_Intended_residence_':'_')+year.replace('–','_'))))
     const exported=new Set()
     for(const line of csv.slice(1)){
       const fields=Array.from(line.matchAll(/"((?:[^"]|"")*)"(?=,|$)/g),m=>m[1])
@@ -324,8 +334,8 @@ for(const {path:prefix} of languages)for(const p of pages){
     }
     assert.deepEqual(html.querySelectorAll('#lookup .scroll-table thead th').slice(1,-1).map(n=>n.text),dimensions)
     const opposite=visa===491?190:491
-    const pairs=byState?JSON.parse(read(visa===491?'/tools/i18n/state-grants.json':'/tools/i18n/state-491.json')).grants:null
-    if(byState){
+    const pairs=byState&&visa!==189?JSON.parse(read(visa===491?'/tools/i18n/state-grants.json':'/tools/i18n/state-491.json')).grants:null
+    if(pairs){
       assert.equal(html.querySelectorAll('a.counterpart').length,277)
       assert.deepEqual(html.querySelectorAll('#state-comparison thead th').slice(1).map(n=>n.text),['190','491'])
     }
@@ -338,7 +348,7 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(row.getAttribute('id'),'code-'+code)
       assert.equal(row.querySelector('th a').getAttribute('href'),'#code-'+code)
       assert.equal(row.querySelector('td a').getAttribute('href'),pdf+'#page='+page)
-      if(byState){
+      if(pairs){
         const other=pairs[code]?.[opposite]
         const link=row.querySelector('a.counterpart')
         if(other){

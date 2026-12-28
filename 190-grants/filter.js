@@ -90,7 +90,7 @@ function filter(){
  document.querySelector('.scroll-table').scrollTop=0
 }
 // Only share known public occupation codes. Never serialize free text.
-const groups=new Map([['#compare','511111, 511112'],['#software','261312, 261313']])
+const groups=new Map([['#compare',document.getElementById('example').dataset?.pair||'511111, 511112'],['#software','261312, 261313']])
 
 function selection(hash){
  if(groups.has(hash))return groups.get(hash)
