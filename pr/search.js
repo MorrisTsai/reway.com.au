@@ -70,11 +70,20 @@ export const phrases={
 const generic=new Set('first last payslip payslips employment employer registration verification assessment assessments practice company real total hours hour weekly paid unpaid chief per shift shifts duties salary employment contract month months years full time part week weeks day days year working position held annual grade grades transcript credits student study current present promotion implementation development execution experience high quality technical detail environment environments teams manager functional creative art designer lead supervise leadership requirements ensure coordinate management product project organisation business activities operations products services planning analysis design system professional direction activities support strategic resources communication'.split(' '))
 const english=/^[a-z0-9 ]+$/
 
-export function buildFinder(rows,index,evidence){
+export function buildFinder(rows,index,evidence,run) {
+ const steps=buildFinderSteps(rows,index,evidence)
+ if(run)return run(steps)
+ let step
+ do { step=steps.next() } while(!step.done)
+ return step.value
+}
+function* buildFinderSteps(rows,index,evidence){
  const majors=majorIndex(rows,evidence)
  if(rows.length!==index.length)throw Error('Index size mismatch')
  const frequency=new Map()
- const profiles=rows.map((row,i)=>{
+ const profiles=[]
+ for(const [i,row] of rows.entries()){
+  if(i && i%16===0)yield
   const entry=index[i]
   if(row.codes[entry.year]!==entry.code&&!Object.values(row.codes).includes(entry.code))throw Error('Index mismatch '+row.name)
   const terms=new Map()
@@ -110,8 +119,8 @@ export function buildFinder(rows,index,evidence){
   if(root.length>=2)add(root,30,titles)
   for(const word of terms.keys())frequency.set(word,(frequency.get(word)||0)+1)
   const context=[...(imlDuties[entry.code]||[]),...(phrases[entry.code]||[]),...(professionalStudies[entry.code]||[])].map(word=>({word,weight:68,source:hint,latin:english.test(word)}))
-  return {row,terms:[...terms.values()],context}
- })
+  profiles.push({row,terms:[...terms.values()],context})
+ }
  return (query,documentMode=false,submitted=false,includeMajors=true)=>{
   const fieldSearch=includeMajors&&!documentMode&&majors.get(fieldKey(query.slice(0,512),true))
   const majorResult=(row,{term,exploratory})=>({row,score:exploratory?1400:1200,hits:[term],reason:exploratory?'专业方向探索 · 仅供找职业，未判定资格或工作经历':'VETASSESS 专业示例 · 另核学历及工作要求'})

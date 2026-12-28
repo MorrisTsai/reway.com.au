@@ -1,4 +1,4 @@
-import {occupationData,yieldForInput} from './occupation-data.js'
+import {occupationData,yieldForInput,runSteps} from './occupation-data.js?v=3'
 import {t,translated} from '../i18n/i18n.js'
 import {issueText} from './report-copy.js'
 import {suggestionPrompt} from './recommendation-signals.js'
@@ -820,9 +820,9 @@ try{
  rows=catalog.occupations.map((x,i)=>enrich(x,labels[i],i))
  for(const r of rows){r.coverage=coverage(r);if(r.kind==='人工核对')r.kind=r.authorities.length?'其他机构':'未列机构';r.invitation=hasInvitation(r)?'有收录':'未匹配'}
  await yieldForInput()
- initialiseProfiles(rows,index)
+ await initialiseProfiles(rows,index,runSteps)
  await yieldForInput()
- search=buildFinder(rows,index,assessmentEvidence)
+ search=await buildFinder(rows,index,assessmentEvidence,runSteps)
  await yieldForInput()
  document.addEventListener('report-ready',e=>{
   const x=rows[e.detail]

@@ -10,6 +10,20 @@ export async function occupationData() {
   return (await snapshots).map(value => JSON.parse(value))
 }
 
+// Drain small batches within one frame budget. Non-browser callers can
+// consume the same generator synchronously for offline checks.
+export async function runSteps(steps) {
+  let start = performance.now()
+  for (;;) {
+    const step = steps.next()
+    if (step.done) return step.value
+    if (performance.now() - start >= 8) {
+      await yieldForInput()
+      start = performance.now()
+    }
+  }
+}
+
 // Let the browser handle input and paint between CPU-heavy setup steps.
 export function yieldForInput() {
   return globalThis.scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve, 0))

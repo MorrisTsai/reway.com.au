@@ -1,4 +1,4 @@
-import {occupationData,yieldForInput} from './occupation-data.js'
+import {occupationData,yieldForInput,runSteps} from './occupation-data.js?v=3'
 import {visaNames,visaSummary,issueText} from './report-copy.js'
 import {specialLabel} from './special-routes.js'
 import {updateLedger,currentLedger,appendLedger,clearRecord} from './record-ui.js'
@@ -222,9 +222,9 @@ try{
  if(version!=='1.4.2'||!await verifyCatalog(data))throw Error('Version mismatch')
  const enriched=data.occupations.map((x,i)=>enrich(x,labels[i],i))
  await yieldForInput()
- initialiseProfiles(enriched,index)
+ await initialiseProfiles(enriched,index,runSteps)
  await yieldForInput()
- search=buildFinder(enriched,index,evidence)
+ search=await buildFinder(enriched,index,evidence,runSteps)
  await yieldForInput()
  stale=expired(data.date,Date.now())
  $('#snapshot').textContent=data.date+' 快照 · '+data.occupations.length+' 条职业记录 · 文件在本机读取，提交匹配时才发送遮蔽后的文字'

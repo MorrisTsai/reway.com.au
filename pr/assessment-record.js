@@ -59,7 +59,7 @@ import {indexJobTitles,parseJobs,ledger,monthLabel,asMonth} from './work-ledger.
 import {vetReferences,studyEvidence,dutyAlignment,supplementEvidence} from './vet-study.js'
 import {vetDegreeIssue,vetTimeline,vetSupplement} from './vet-policy.js'
 let pool,catalog,sources
-export function initialise(rows,index,evidence){indexJobTitles(rows);sources=evidence;catalog=rows;pool=profiles(rows,index,evidence)}
+export function initialise(rows,index,evidence,prepared){indexJobTitles(rows);sources=evidence;catalog=rows;pool=prepared??profiles(rows,index,evidence)}
 export function lastClosed(now=new Date()){
  return monthLabel(now.getFullYear()*12+now.getMonth()-1)
 }

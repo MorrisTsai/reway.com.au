@@ -28,6 +28,7 @@ import {aceSources,listSearch} from './childcare.js'
 import {socialSources} from './social.js'
 import {specialLabel,specialRoutes,specialChecks,training} from './special-routes.js'
 import {initialise} from './assessment-record.js'
+import {profiles} from './relevance.js'
 import {offerFacts} from './confirmed.js'
 import {nextActions} from './actions.js'
 import {stateLookup,stateFields as stateInputs,stateChecks} from './nominations.js'
@@ -62,8 +63,12 @@ async function load(){
  ;[history,regionData]=await Promise.all([get('invitations'),get('states')])
 }
 export const ready=load()
-let profilesReady=false
-export function initialiseProfiles(rows,index){if(!profilesReady){initialise(rows,index,evidence);profilesReady=true}}
+let profileSetup
+export function initialiseProfiles(rows,index,run){
+ // The planner and finder start together. Both wait for one complete map.
+ return profileSetup??=Promise.resolve(profiles(rows,index,evidence,run))
+  .then(map=>initialise(rows,index,evidence,map))
+}
 const query=s=>document.querySelector(s)
 let last=null
 function stateFields(form){

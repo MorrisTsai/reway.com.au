@@ -42,7 +42,14 @@ const canonical=s=>clean(s).replace(/\s+/g,' ').trim()
 const words=new Map(Object.entries(computing).map(([k,v])=>[k,v.split('|').map(canonical)]))
 const hit=(s,w)=>w&&(/[\u3400-\u9fff]/.test(w)?s.includes(w):(' '+s+' ').includes(' '+w+' '))
 const weak=new Set('functional technical implementation execution experienced quality professional industry promotion services design management administration business project industry team teams client clients training production developer development work health software systems information data marketing report reporting support analysis manager professional technical products quality research plans operations planning experience materials practice processes communication role performance safety required general staff providing customer management equipment people standards'.split(' '))
-export function profiles(rows,index,evidence){
+export function profiles(rows,index,evidence,run) {
+ const steps=profilesSteps(rows,index,evidence)
+ if(run)return run(steps)
+ let step
+ do { step=steps.next() } while(!step.done)
+ return step.value
+}
+function* profilesSteps(rows,index,evidence){
  const tradeTitles=new Map()
  for(const x of rows)if(x.authorities?.some(a=>a.startsWith('TRA')))for(const title of [x.name,x.cn].filter(Boolean)){
   const k=canonical(title)
@@ -53,6 +60,7 @@ export function profiles(rows,index,evidence){
  for(const e of index)for(const v of new Set([...e.abs,...e.vet]))freq.set(v,(freq.get(v)||0)+1)
  const map=new Map()
  for(const [i,x] of rows.entries()){
+  if(i && i%16===0)yield
   const entry=index[i],c=x.codes['2022']||x.codes['2013']
   if(!topics[c.slice(0,4)]||!entry||!Object.values(x.codes).includes(entry.code))throw Error('Missing subject family '+x.name)
   const sources=x.pages.map(p=>evidence?.pages?.[p.slug]).filter(Boolean)
