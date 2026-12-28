@@ -37,6 +37,37 @@ function knownCode(code){
  return codes.has(code)
 }
 const comparison=document.querySelector('#state-comparison')
+const visaJump=document.querySelector('#lookup a[href="#compare-visas"]')
+const visaIntro=document.querySelector('.legal-hero a[href="#compare-visas"]')
+const lookupTable=document.querySelector('#lookup .scroll-table table')
+let compact
+function showSingle(row){
+ // Link the published code only. A typed name can match several occupations.
+ const hash=row?'#visas-'+row.id.slice(5):'#compare-visas'
+ if(visaJump)visaJump.hash=hash
+ if(visaIntro)visaIntro.hash=hash
+ if(comparison||!lookupTable)return
+ compact?.remove()
+ if(!row)return
+ // Transpose the original cells so suppression markers and PDF links survive unchanged.
+ compact=document.createElement('table')
+ compact.className='single-grant'
+ const caption=compact.createCaption()
+ const title=document.createElement('div')
+ for(const child of row.cells[0].childNodes)title.append(child.cloneNode(true))
+ caption.append(lookupTable.caption.textContent,title)
+ const body=compact.createTBody()
+ const labels=lookupTable.tHead.rows[0].cells
+ for(let i=1;i<row.cells.length;i++){
+  const tr=body.insertRow()
+  const label=document.createElement('th')
+  label.scope='row'
+  label.textContent=labels[i].textContent
+  tr.append(label,row.cells[i].cloneNode(true))
+ }
+ lookupTable.parentElement.before(compact)
+}
+
 function compareStates(row){
  if(!comparison)return
  comparison.hidden=!row
@@ -89,6 +120,7 @@ function filter(){
   if(row.hidden!==hide)row.hidden=hide
   if(!hide){count++;single=row}
  }
+ showSingle(count===1?single:null)
  compareStates(count===1?single:null)
  document.getElementById('count').textContent=count
  document.getElementById('empty').hidden=count>0

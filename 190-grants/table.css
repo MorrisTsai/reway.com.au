@@ -51,3 +51,16 @@
 #state-comparison th:first-child {width:38%;text-align:left}
 #state-comparison thead {color:white;background:#174e48}
 #state-comparison tbody tr:nth-child(odd) {background:#eef6f4}
+
+.single-grant{display:none}
+@media screen and (max-width:760px){
+ .single-grant{display:table;width:100%;border-spacing:0;color:#163835;background:white;font-variant-numeric:tabular-nums}
+ .single-grant+.scroll-table{display:none}
+ .single-grant caption{padding:.9rem;text-align:left;background:#174e48;color:white;border-radius:14px 14px 0 0}
+ .single-grant caption div{margin-top:.55rem;font-weight:600;overflow-wrap:anywhere}
+ .single-grant caption a{color:inherit}
+ .single-grant small{display:block;font-size:.9rem}
+ .single-grant th,.single-grant td{padding:.55rem .85rem;border-bottom:1px solid #d8e5e2;text-align:left}
+ .single-grant td{text-align:right}
+ .single-grant tr:nth-child(odd){background:#eef6f4}
+}

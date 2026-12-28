@@ -16,13 +16,16 @@ for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/20
    cells:[{querySelector:()=>({textContent:row.querySelector('th small').text}),append(){}}]
   }))
   assert.ok(!html.querySelector('script[src="/i18n/i18n.js"]'))
-  const languageLink={},peer={},periodLink={}
+  const languageLink={},peer={},periodLink={},visaJump={},visaIntro={}
   const is190=report.startsWith('190-')
   const ids={},events={},location={hash:'#software'}
   const history={replaceState(state,title,hash){location.hash=hash}}
   let scans=0
   const document={
-   querySelectorAll:()=>{scans++;return rows},querySelector:selector=>selector==='a[data-language]'?languageLink:selector==='a[data-peer]'&&period?peer:selector==='a[data-period]'&&is190?periodLink:selector==='.scroll-table'?{}:null,createElement:()=>({}),
+   querySelectorAll:()=>{scans++;return rows},querySelector:selector=>
+    report==='190-grants/'&&selector==='#lookup a[href="#compare-visas"]'?visaJump:
+    report==='190-grants/'&&selector==='.legal-hero a[href="#compare-visas"]'?visaIntro:
+    selector==='a[data-language]'?languageLink:selector==='a[data-peer]'&&period?peer:selector==='a[data-period]'&&is190?periodLink:selector==='.scroll-table'?{}:null,createElement:()=>({}),
    getElementById(id){
     if(id.startsWith('code-'))return html.querySelector('#'+id)
     assert.ok(html.querySelector('#'+id))
@@ -57,6 +60,21 @@ for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/20
   events.input()
   assert.equal(location.hash,'#code-261313')
   assert.equal(languageLink.hash,'#code-261313')
+  if(report==='190-grants/'){
+   assert.equal(visaJump.hash,'#visas-261313')
+   ids.query.value='351311'
+   events.input()
+   assert.equal(visaJump.hash,'#visas-351311')
+   assert.equal(visaIntro.hash,visaJump.hash)
+   ids.query.value='351311,261313'
+   events.input()
+   assert.equal(visaJump.hash,'#compare-visas')
+   ids.query.value='no match here'
+   events.input()
+   assert.equal(visaIntro.hash,'#compare-visas')
+   ids.query.value='261313'
+   events.input()
+  }
   if(is190){
    assert.equal(periodLink.hash,'#code-261313')
    ids.query.value=rows.find(r=>!html.querySelector('#'+r.id+' .period-link')).id.slice(5)
