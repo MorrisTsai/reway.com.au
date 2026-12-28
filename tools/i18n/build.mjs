@@ -264,7 +264,8 @@ function structured(html,page,l){
   const table=root.querySelector(id==='project'?'#project-grants':id==='software'?'#national-grants':'article table')
   fs.writeFileSync(path.join(site,src),grantChart(table,id,l.code==='en'))
  }
- html=html.replace(/<meta property="og:image"[^>]*>/,()=>previewTags(root,site,origin,l.code==='en'))
+ const preview=previewTags(root,site,origin,l.code==='en')
+ html=html.replace(/<meta property="og:image"[^>]*>/,()=>preview.tags)
  const organization={'@id':origin+'/#organization'}
  const website={'@id':origin+'/#website'}
  const brandNames=['Reway 留学移民','Reway Education & Migration']
@@ -275,6 +276,21 @@ function structured(html,page,l){
    name:root.querySelector('title').text,description:root.querySelector('meta[name="description"]').getAttribute('content'),
    inLanguage:locale(page,l),isPartOf:website,publisher:organization}
  ]
+ const primary=root.querySelector('main img.grant-chart,main img.points-chart,main img.vista,main img.panel-art')
+ if(primary){
+  const contentUrl=new URL(primary.getAttribute('src'),url).href
+  const vector=contentUrl.endsWith('.svg')
+  if(!vector&&contentUrl!==preview.url)throw Error('Primary image differs from preview '+url)
+  graph[2].primaryImageOfPage={'@type':'ImageObject',contentUrl,
+   encodingFormat:vector?'image/svg+xml':'image/webp',description:preview.alt,
+   width:Number(primary.getAttribute('width')),height:Number(primary.getAttribute('height')),
+   ...(vector?{thumbnailUrl:preview.url,inLanguage:locale(page,l)}:{})}
+  if(vector){
+   const label=l.code==='en'?'Download chart (PNG)':'下载图表（PNG）'
+   const link='<p><a download href="'+new URL(preview.url).pathname+'">'+label+'</a></p>'
+   html=html.replace(between('chart-download'),()=>block('chart-download',link))
+  }
+ }
  if(page==='/'){
   const wechat=root.querySelector('#contact .wechat-id').text.trim()
   graph[0].description=graph[2].description
@@ -415,6 +431,7 @@ for(const page of pages){
 const historyFile=path.join(site,'tools/i18n/page-revisions.json')
 const previous=JSON.parse(fs.readFileSync(historyFile,'utf8')),revisions={}
 // Keep the optional text directory aligned with indexable pages and their downloads.
+const sitemapImages=new Map()
 const resources=new Map(languages.map(l=>[l.code,[]]))
 const downloads=new Map()
 function resourceDirectory(){
@@ -437,6 +454,13 @@ for(const l of languages)for(const page of pages){
  if(blocked===open.includes(page))throw Error(url+' robots directive conflicts with sitemap')
  if(blocked)continue
  revisions[url]=revision(html,previous[url])
+ const images=new Set()
+ for(const img of html.querySelectorAll('main img[src]')){
+  if(!img.getAttribute('alt')?.trim()||img.getAttribute('aria-hidden')==='true'||img.closest('#contact'))continue
+  const asset=new URL(img.getAttribute('src'),url)
+  if(asset.origin===origin&&asset.pathname.startsWith('/assets/'))images.add(asset.href)
+ }
+ sitemapImages.set(url,[...images].map(src=>'<image:image><image:loc>'+enc(src)+'</image:loc></image:image>').join(''))
  const title=html.querySelector('title').text.split(' | Reway')[0]
  const description=meta('description').replaceAll('&amp;','&').trim()
  resources.get(l.code).push('- ['+title+']('+url+'): '+description)
@@ -468,8 +492,8 @@ if(missing===0){
 fs.writeFileSync(path.join(site,'llms.txt'),resourceDirectory())
 fs.writeFileSync(historyFile,JSON.stringify(revisions,null,1)+'\n')
 fs.writeFileSync(path.join(site,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${languages.flatMap(l=>open.map(p=>`  <url><loc>${origin+l.path+p}</loc><lastmod>${revisions[origin+l.path+p].date}</lastmod></url>`)).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${languages.flatMap(l=>open.map(p=>`  <url><loc>${origin+l.path+p}</loc><lastmod>${revisions[origin+l.path+p].date}</lastmod>${sitemapImages.get(origin+l.path+p)}</url>`)).join('\n')}
 </urlset>
 `)
 }

@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://reway.com.au/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/pte/</loc><lastmod>2026-12-28</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://reway.com.au/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/sydney-harbour.webp</image:loc></image:image><image:image><image:loc>https://reway.com.au/assets/melbourne.webp</image:loc></image:image><image:image><image:loc>https://reway.com.au/assets/pte-hero-coaching.webp</image:loc></image:image><image:image><image:loc>https://reway.com.au/assets/campus.webp</image:loc></image:image><image:image><image:loc>https://reway.com.au/assets/migration-law-reading-room.jpg</image:loc></image:image></url>
+  <url><loc>https://reway.com.au/pte/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/pte-hero-coaching.webp</image:loc></image:image><image:image><image:loc>https://reway.com.au/assets/service-pte-full-exam.webp</image:loc></image:image></url>
   <url><loc>https://reway.com.au/pte/guide/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://reway.com.au/pr/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/anzsco/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/anzsco/261312-vs-261313/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/anzsco/511112/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/anzsco/511111/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://reway.com.au/anzsco/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/190-project-zh.svg</image:loc></image:image></url>
+  <url><loc>https://reway.com.au/anzsco/261312-vs-261313/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/190-software-zh.svg</image:loc></image:image></url>
+  <url><loc>https://reway.com.au/anzsco/511112/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/190-511112-zh.svg</image:loc></image:image></url>
+  <url><loc>https://reway.com.au/anzsco/511111/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/190-511111-zh.svg</image:loc></image:image></url>
   <url><loc>https://reway.com.au/190-grants/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://reway.com.au/190-grants/2025-26/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://reway.com.au/491-grants/2025-26/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://reway.com.au/189-grants/2025-26/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/points/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://reway.com.au/points/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/points-2027-zh.svg</image:loc></image:image></url>
   <url><loc>https://reway.com.au/faq/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://reway.com.au/migration/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/en/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/en/pte/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://reway.com.au/en/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/sydney-harbour.webp</image:loc></image:image><image:image><image:loc>https://reway.com.au/assets/melbourne.webp</image:loc></image:image><image:image><image:loc>https://reway.com.au/assets/pte-hero-coaching.webp</image:loc></image:image><image:image><image:loc>https://reway.com.au/assets/campus.webp</image:loc></image:image><image:image><image:loc>https://reway.com.au/assets/migration-law-reading-room.jpg</image:loc></image:image></url>
+  <url><loc>https://reway.com.au/en/pte/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/pte-hero-coaching.webp</image:loc></image:image><image:image><image:loc>https://reway.com.au/assets/service-pte-full-exam.webp</image:loc></image:image></url>
   <url><loc>https://reway.com.au/en/pte/guide/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://reway.com.au/en/pr/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/en/anzsco/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/en/anzsco/261312-vs-261313/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/en/anzsco/511112/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/en/anzsco/511111/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://reway.com.au/en/anzsco/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/190-project-en.svg</image:loc></image:image></url>
+  <url><loc>https://reway.com.au/en/anzsco/261312-vs-261313/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/190-software-en.svg</image:loc></image:image></url>
+  <url><loc>https://reway.com.au/en/anzsco/511112/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/190-511112-en.svg</image:loc></image:image></url>
+  <url><loc>https://reway.com.au/en/anzsco/511111/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/190-511111-en.svg</image:loc></image:image></url>
   <url><loc>https://reway.com.au/en/190-grants/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://reway.com.au/en/190-grants/2025-26/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://reway.com.au/en/491-grants/2025-26/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://reway.com.au/en/189-grants/2025-26/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://reway.com.au/en/points/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://reway.com.au/en/points/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://reway.com.au/assets/points-2027-en.svg</image:loc></image:image></url>
   <url><loc>https://reway.com.au/en/faq/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://reway.com.au/en/migration/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>

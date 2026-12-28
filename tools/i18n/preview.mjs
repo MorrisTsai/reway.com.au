@@ -7,7 +7,7 @@ const photos={
  'sydney-harbour.webp':[1536,1024,'悉尼歌剧院与海港大桥','Sydney Opera House and Harbour Bridge'],
  'melbourne.webp':[1536,1024,'墨尔本街头的专业工作者','Professionals on a Melbourne street'],
  'pte-hero-coaching.webp':[1200,569,'学员戴着耳麦，在老师指导下练习 PTE 口语','A student wearing a headset practises PTE speaking with a teacher'],
- 'migration-law-reading-room.jpg':[1536,1024,'澳洲移民法研读室','Australian migration law reading room']
+ 'migration-law-reading-room.jpg':[1536,1024,'法典与放大镜','A law code and a magnifying glass']
 }
 
 // Committed chart previews are reusable without fonts on other build machines.
@@ -46,5 +46,6 @@ export function previewTags(root,site,origin,en){
  const mime={webp:'image/webp',jpg:'image/jpeg',png:'image/png'}[path.extname(url).slice(1)]
  const fields={'og:image':url,'og:image:type':mime,'og:image:width':width,'og:image:height':height,'og:image:alt':alt,
   'twitter:card':'summary_large_image','twitter:image':url,'twitter:image:alt':alt}
- return Object.entries(fields).map(([key,value])=>'<meta '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+String(value).replaceAll('&','&amp;').replaceAll('"','&quot;')+'">').join('\n    ')
+ const tags=Object.entries(fields).map(([key,value])=>'<meta '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+String(value).replaceAll('&','&amp;').replaceAll('"','&quot;')+'">').join('\n    ')
+ return {tags,url,alt}
 }
