@@ -7,7 +7,7 @@ import {languages,pages} from '../../i18n/languages.js'
 import {translator,spaced,inline,cjk} from '../../i18n/translate.js'
 import {site,attrs,htmlOptions} from './extract.mjs'
 const origin='https://reway.com.au'
-const catalogs={'/anzsco/511112/':'site','/anzsco/511111/':'site','/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
+const catalogs={'/anzsco/511112/':'site','/anzsco/511111/':'site','/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/190-grants/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
 const file=page=>page.endsWith('/')?page.slice(1)+'index.html':page.slice(1)
 const load=code=>Object.assign({},...fs.readdirSync(path.join(site,'i18n',code)).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(site,'i18n',code,f),'utf8'))))
 const block=(name,body)=>`<!-- ${name}:start -->${body}<!-- ${name}:end -->`
@@ -38,7 +38,28 @@ function directory(l){
  })
  return block('directory',`<p>Reway · ${date} · ${rows.length}</p><ul id="occupation-list">\n${rows.join('\n')}\n</ul>`)
 }
+function grantsTable(l){
+ const read=name=>JSON.parse(fs.readFileSync(path.join(site,'pr',name+'.json'),'utf8'))
+ const {grants,url,years}=read('grants')
+ const labels=read('labels'),names=new Map(),aliases=new Map(),index=read('search-index')
+ read('catalog').occupations.forEach(({codes,name},i)=>{
+  if(labels[i].name!==name)throw Error('Catalog mismatch '+name)
+  for(const code of Object.values(codes)){
+   const alt=code==='511112'?'项目协调员 项目管理员 項目協調員 項目管理員 專案協調員 專案管理員':code==='511111'?'合約管理員 合约管理员':''
+   names.set(code,l===languages[0]?labels[i].text+' · '+name:name)
+   aliases.set(code,[labels[i].text,labels[i].tw,...alt.split(' '),...index[i].aliases].join('|'))
+  }
+ })
+ const records=Object.entries(grants).filter(([,v])=>v[190])
+ if(records.length!==386||years.join()!=='2020–21,2021–22,2022–23,2023–24,2024–25')throw Error('Review subclass 190 source coverage')
+ return block('directory',records.map(([code,v])=>{
+  const {page,values}=v[190]
+  if(!names.has(code)||values.length!==5||page<24||page>30)throw Error('Check 190 record '+code)
+  return '<tr data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+code+' <small>'+enc(names.get(code))+'</small></th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
+ }).join('\n'))
+}
 function structured(html,page,l){
+ if(page==='/190-grants/')html=html.replace(between('directory'),()=>grantsTable(l))
  if(page==='/anzsco/')html=html.replace(between('directory'),()=>directory(l))
  if(!open.includes(page))return html
  const root=parse(html,htmlOptions),url=origin+l.path+page
@@ -54,6 +75,14 @@ function structured(html,page,l){
  if(page.startsWith('/anzsco/')||page==='/points/')graph.push({'@type':'Article',mainEntityOfPage:{'@id':url+'#page'},
   ...(root.querySelector('article time')?{datePublished:root.querySelector('article time').getAttribute('datetime')}:{}),
   headline:root.querySelector('h1').text,inLanguage:locale(page,l),author:organization,publisher:organization})
+ if(page==='/190-grants/'){
+  const source=JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
+  graph.push({'@type':'Dataset','@id':url+'#data',name:graph[2].name,description:graph[2].description,
+   url,mainEntityOfPage:{'@id':url+'#page'},inLanguage:locale(page,l),publisher:organization,
+   creator:{'@type':'Organization',name:'Australian Department of Home Affairs'},isBasedOn:source.url,
+   citation:source.release+' pp. 22, 24–30',temporalCoverage:'2020-07-01/2025-06-30',spatialCoverage:'Australia',
+   variableMeasured:'Subclass 190 visa grants to primary applicants by ANZSCO code'})
+ }
  if(page==='/faq/'){
   const questions=root.querySelectorAll('main section[id]').map(section=>{
    const id=section.getAttribute('id'),name=section.querySelector('h2').text

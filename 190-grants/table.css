@@ -1,0 +1,21 @@
+.legal-page{width:min(1100px,94%);padding:clamp(18px,4vw,54px)}
+.legal-page section{margin-top:2rem}
+.legal-page h2{margin-bottom:1rem}
+.legal-page a:not(.textlink){text-decoration:underline;text-underline-offset:3px}
+.query-row{display:flex;flex-wrap:wrap;gap:8px;margin:.7rem 0}
+.query-row input,.query-row button{font:inherit;border:1px solid #478179;border-radius:12px;min-height:44px;padding:.55em .8em;background:white;color:#153e3b}
+.query-row input{flex:1 1 240px;min-width:0}
+.query-row button{cursor:pointer;background:#174e48;color:white}
+.query-row button:hover{background:#23695f}
+.scroll-table{overflow:auto;max-height:65vh;border:1px solid #b8ceca;border-radius:14px;background:white;color:#163835}
+.scroll-table table{border-spacing:0;min-width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.scroll-table caption{text-align:left;padding:14px;font-weight:600}
+.scroll-table th,.scroll-table td{padding:12px 10px;border-bottom:1px solid #d8e5e2;text-align:right;white-space:nowrap}
+.scroll-table tbody th,.scroll-table thead th:first-child{position:sticky;left:0;text-align:left;white-space:normal;min-width:clamp(135px,34vw,240px);max-width:260px;overflow-wrap:anywhere;background:white}
+.scroll-table tbody tr:nth-child(odd)>*{background:#eef6f4}
+.scroll-table thead th,.scroll-table thead th:first-child{position:sticky;top:0;background:#174e48;color:white;z-index:1}
+.scroll-table thead th:first-child{z-index:2}
+.scroll-table a{color:#005d54;display:inline-block;padding:5px}
+.scroll-table small{display:block;font-weight:400;font-size:14px}
+@media(max-width:600px){.scroll-table th,.scroll-table td{padding:9px 6px}.query-row button{font-size:14px}}
+@media print{.scroll-table{max-height:none;overflow:visible}#filters{display:none}}

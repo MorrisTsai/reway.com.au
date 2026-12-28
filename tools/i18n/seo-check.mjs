@@ -42,6 +42,21 @@ for(const {path:prefix} of languages)for(const p of pages){
   const schema=JSON.parse(html.querySelector('script[type="application/ld+json"]').rawText)['@graph']
   const page=schema.find(x=>x['@id']===url+'#page')
   assert.equal(page.name,title);assert.equal(page.description,desc)
+  if(url.endsWith('/190-grants/')){
+    const {grants,url:pdf,years}=JSON.parse(read('/pr/grants.json'))
+    const dataset=schema.find(x=>x['@type']==='Dataset')
+    assert.equal(dataset.isBasedOn,pdf)
+    assert.deepEqual(html.querySelectorAll('thead th').slice(1,-1).map(n=>n.text),years)
+    const expected=new Set(Object.keys(grants).filter(code=>grants[code][190]))
+    for(const row of html.querySelectorAll('tbody tr')){
+      const code=row.querySelector('th').text.slice(0,6)
+      assert.ok(expected.delete(code),'Unknown or repeated code '+code)
+      const {values,page}=grants[code][190]
+      assert.deepEqual(row.querySelectorAll('td').slice(0,-1).map(n=>n.text),values)
+      assert.equal(row.querySelector('a').getAttribute('href'),pdf+'#page='+page)
+    }
+    assert.equal(expected.size,0,'Missing grant records')
+  }
   // Include wrappers the lightweight parser can discard around form controls.
   anchors.set(url,new Set(Array.from(source.matchAll(/<[a-z][^>]*?\sid=["']([^"']+)["']/ig),m=>m[1])))
   links.set(url,html.querySelectorAll('a[href]').map(a=>new URL(a.getAttribute('href'),url)).filter(a=>a.origin===origin))
