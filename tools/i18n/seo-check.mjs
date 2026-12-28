@@ -281,6 +281,17 @@ for(const {path:prefix} of languages)for(const p of pages){
       const answer=page.mainEntity.find(x=>x['@id']===url+'#reform-2027').acceptedAnswer
       assert.equal(answer.text,reform.querySelector('p').text)
       assert.equal(answer.citation,law)
+      const regional=html.querySelector('#state-grants')
+      const faq=page.mainEntity.find(x=>x['@id']===url+'#state-grants')
+      assert.equal(faq.name,regional.querySelector('h2').text)
+      assert.equal(faq.acceptedAnswer.text,regional.querySelector('p').text)
+      const reports=['state-189','state-grants','state-491'].map(name=>JSON.parse(read('/tools/i18n/'+name+'.json')))
+      const visas=[189,190,491]
+      const entries=reports.map((r,i)=>r.grants['351311'][visas[i]])
+      const values=entries.map((entry,i)=>Number(entry.values[reports[i].states.indexOf('QLD')]))
+      assert.deepEqual(faq.acceptedAnswer.citation,[26,...entries.map(e=>e.page)].map(n=>reports[0].url+'#page='+n))
+      assert.deepEqual(regional.querySelectorAll('.actions a').map(a=>a.getAttribute('href')),visas.map(v=>prefix+'/'+v+'-grants/2025-26/#code-351311'))
+      assert.deepEqual(faq.acceptedAnswer.text.match(/[0-9]+/g).sort(),['2025','26','351311',...visas.map(String),...values.map(String),String(values[1]+values[2]),'189'].sort())
     }else{
       const article=schema.find(item=>item['@type']==='Article')
       const src='/assets/points-2027-'+(prefix?'en':'zh')+'.svg'

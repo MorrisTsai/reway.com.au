@@ -396,8 +396,11 @@ function structured(html,page,l){
  if(page==='/faq/'){
   const questions=root.querySelectorAll('main section[id]').map(section=>{
    const id=section.getAttribute('id'),name=section.querySelector('h2').text
-   const text=section.querySelector('p').text,citation=section.querySelector('a').getAttribute('href')
-   if(!text||!name||!['https://immi.homeaffairs.gov.au/','https://www.legislation.gov.au/'].some(prefix=>citation.startsWith(prefix)))throw Error(url+' invalid FAQ '+id)
+   const text=section.querySelector('p').text
+   const official=['https://immi.homeaffairs.gov.au/','https://www.legislation.gov.au/','https://www.homeaffairs.gov.au/foi/']
+   const sources=section.querySelectorAll('a').map(a=>a.getAttribute('href')).filter(href=>official.some(prefix=>href.startsWith(prefix)))
+   if(!text||!name||!sources.length)throw Error(url+' invalid FAQ '+id)
+   const citation=sources.length===1?sources[0]:sources
    return {'@type':'Question','@id':url+'#'+id,name,acceptedAnswer:{'@type':'Answer',text,citation}}
   })
   if(!questions.length)throw Error(url+' missing answers')
