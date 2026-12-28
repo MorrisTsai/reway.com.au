@@ -97,5 +97,12 @@ for(const url of reachable)for(const link of links.get(url)||[]){
     throw Error('Missing anchor on '+url+' linking to '+link.href)
 }
 for(const l of languages)assert.deepEqual(listed.get(origin+l.path+'/anzsco/'),codes,'Incomplete occupation directory: '+l.path)
+for(const l of languages){
+ const base=origin+l.path
+ assert.ok(links.get(base+'/').some(link=>link.href===base+'/190-grants/'),'Missing homepage dataset link')
+ for(const code of ['511111','511112']){
+  assert.ok(links.get(base+'/anzsco/'+code+'/').some(link=>link.href===base+'/190-grants/#compare'),'Missing comparison for '+code)
+ }
+}
 assert.deepEqual(reachable,seen,'Public URLs missing navigation from the homepage')
 console.log(live?'Production':'Local',urls.length,'unique reachable public pages,',languages.length*excluded.length,'excluded pages')

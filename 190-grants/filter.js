@@ -19,9 +19,23 @@ function filter(){
  document.getElementById('empty').hidden=count>0
  document.querySelector('.scroll-table').scrollTop=0
 }
-query.addEventListener('input',filter)
-for(const [id,value] of [['example','511111, 511112'],['clear','']]){
- document.getElementById(id).onclick=()=>{query.value=value;filter();query.focus()}
+// The two example occupations have a public comparison link. Free text stays local.
+const example='511111, 511112'
+function applyQuery(){
+ const pair=query.value.replace(/\s+/g,'').replace('，',',')==='511111,511112'
+ if(pair&&location.hash!=='#compare')history.replaceState(history.state,'','#compare')
+ if(!pair&&location.hash==='#compare')history.replaceState(history.state,'','#lookup')
+ filter()
+}
+function restoreComparison(){
+ if(location.hash==='#compare')query.value=example
+ else if(query.value===example)query.value=''
+ filter()
+}
+window.addEventListener('hashchange',restoreComparison)
+query.addEventListener('input',applyQuery)
+for(const [id,value] of [['example',example],['clear','']]){
+ document.getElementById(id).onclick=()=>{query.value=value;applyQuery();query.focus()}
 }
 document.getElementById('filters').hidden=false
-filter()
+restoreComparison()
