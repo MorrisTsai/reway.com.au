@@ -202,7 +202,36 @@ function sourceDocuments(){
   return true
  })
 }
+function occupationGrants(page,l){
+ const zh=l===languages[0],code=page.split('/')[2],software=code==='261312-vs-261313'
+ const heading=software
+  ? (zh?'261312 和 261313 的 491 与 189 核签数如何分布？':'Where were 491 and 189 grants recorded for 261312 and 261313?')
+  : (zh?code+' 各州担保的 190 和 491 签证获批人数':'190 and 491 grants by sponsoring jurisdiction for '+code)
+ const detail=software
+  ? (zh?'新州担保的 491 签证中，开发程序员有 73 人获批，软件工程师有 132 人获批。189 签证按预计居住地统计，计划住在新州的两类职业分别有 21 人和 41 人获批。':'NSW sponsored 73 Developer Programmers and 132 Software Engineers granted subclass 491 visas. For subclass 189, 21 Developer Programmers and 41 Software Engineers listed NSW as their intended residence.')
+  : code==='511111'
+  ? (zh?'昆州担保的合同管理员中，13 人获批 190，9 人获批 491。新州的 190 栏只公布了少于五人，无法据此算出两类签证的确切合计。':'Queensland sponsored 13 Contract Administrators granted a 190 visa and 9 granted a 491 visa. NSW reported fewer than five for subclass 190, so the exact NSW total across both visas is unavailable.')
+  : (zh?'首都领地担保的项目管理员中，16 人获批 190，9 人获批 491。新州担保的 491 有 28 人获批，190 则少于五人。':'The ACT sponsored 16 Program or Project Administrators granted a 190 visa and 9 granted a 491 visa. NSW recorded 28 grants for subclass 491 and fewer than five for subclass 190.')
+ const tables=(software?[491,189]:[null]).map(visa=>{
+  const cols=(software?['261312','261313'].map(c=>[c,visa]):[[code,190],[code,491]]).map(([c,v])=>{
+   const data=stateReports[v].data,record=data.grants[c][v]
+   return {label:software?c:v,href:l.path+'/'+v+'-grants/2025-26/#code-'+c,record,data}
+  })
+  const dimension=visa===189?(zh?'预计居住地':'Intended residence'):(zh?'担保地区':'Sponsor')
+  const caption=(visa||code)+(zh?' · 2025–26 财年主申请人核签数':' · 2025–26 primary visa grants')
+  const head=cols.map(c=>'<th scope="col"><a href="'+c.href+'">'+c.label+'</a></th>').join('')
+  const rows=cols[0].data.states.map((s,i)=>{
+   if(cols.some(c=>c.data.states[i]!==s))throw Error('Mismatched grant jurisdictions')
+   return '<tr><th scope="row">'+(zh&&s==='Not specified'?'未注明':s)+'</th>'+cols.map(c=>'<td>'+enc(c.record.values[i])+'</td>').join('')+'</tr>'
+  })
+  const refs=cols.map(c=>'<a href="'+c.data.url+'#page='+c.record.page+'">'+c.label+' · PDF p. '+c.record.page+'</a>')
+  return '<table id="fy26-'+(visa||code)+'" style="width:100%;text-align:left;font-variant-numeric:tabular-nums"><caption>'+caption+'</caption><thead><tr><th scope="col">'+dimension+'</th>'+head+'</tr></thead><tbody>'+rows.join('\n')+'</tbody></table><p>'+cols[0].data.release+' · '+refs.join(' · ')+'</p>'
+ })
+ const note=zh?'仅统计主申请人。&lt;5 表示少于五人，横线沿用原表标记，不按零计算。核签人数不能用来推算获邀概率。':'Primary applicants only. &lt;5 means fewer than five. Dashes are reproduced as published and are not counted as zero. Grant counts do not predict invitation chances.'
+ return block('occupation-grants','<h2 id="grants-2025-26">2025–26 · '+heading+'</h2><p>'+detail+'</p>'+tables.join('\n')+'<p>'+note+' <a href="'+stateData.url+'#page=26">Department of Home Affairs · PDF p. 26</a></p>')
+}
 function structured(html,page,l){
+ if(html.includes('<!-- occupation-grants:start -->'))html=html.replace(between('occupation-grants'),()=>occupationGrants(page,l))
  if(page==='/migration/'){
   const rows=sourceDocuments().map(({title,shortTitle,version,sourceUrl})=>{
    const label=l===languages[0]?shortTitle+' · '+title:title
@@ -300,7 +329,7 @@ function structured(html,page,l){
 let missing=0
 for(const page of pages){
  const source=path.join(site,file(page)),before=fs.readFileSync(source,'utf8')
- const text=mark(before.replace(between('leaders'),block('leaders','')).replace(between('other-grants'),block('other-grants','')).replace(between('directory'),block('directory','')).replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,''),page,languages[0])
+ const text=mark(before.replace(between('occupation-grants'),block('occupation-grants','')).replace(between('leaders'),block('leaders','')).replace(between('other-grants'),block('other-grants','')).replace(between('directory'),block('directory','')).replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,''),page,languages[0])
  const original=structured(text,page,languages[0])
  if(original!==before)fs.writeFileSync(source,original)
  for(const l of languages.slice(1)){

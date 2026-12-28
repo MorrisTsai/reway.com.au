@@ -105,11 +105,31 @@ for(const {path:prefix} of languages)for(const p of pages){
     }))
   }
   // DA 25/10/00483 pp. 12–13 are scanned. Page 1 identifies the primary lodgement columns.
+  // Independent transcription of DA 26/07/00368 pp. 4–5, 15, 21, 25.
+  const occupationTables={
+    '/anzsco/511111/':[['511111','8 <5 7 13 5 <5 <5 - -','6 10 10 9 10 <5 <5 - -']],
+    '/anzsco/511112/':[['511112','16 <5 12 10 8 <5 6 - -','9 28 <5 6 10 - <5 - -']],
+    '/anzsco/261312-vs-261313/':[
+      ['491','<5 73 8 9 9 11 15 18 -','14 132 39 25 10 15 26 21 -'],
+      ['189','<5 21 - - <5 - 15 <5 <5','<5 41 - <5 <5 - 28 - -']
+    ]
+  }
+  for(const [id,left,right] of occupationTables[p]||[]){
+    const table=html.querySelector('#fy26-'+id)
+    const regions=['ACT','NSW','NT','QLD','SA','TAS','VIC','WA',prefix?'Not specified':'未注明']
+    const columns=id.length===6?[[190,id],[491,id]]:[[id,261312],[id,261313]]
+    assert.deepEqual(table.querySelectorAll('thead a').map(a=>a.getAttribute('href')),
+      columns.map(([visa,code])=>prefix+'/'+visa+'-grants/2025-26/#code-'+code))
+    assert.deepEqual(table.querySelectorAll('tbody tr').map(tr=>tr.querySelectorAll('th,td').map(n=>n.text)),
+      regions.map((region,i)=>[region,left.split(' ')[i],right.split(' ')[i]]))
+    const citations=schema.find(x=>x['@type']==='Article').citation
+    for(const n of id.length===6?[15,25,26]:[4,5,21,26])assert.ok(citations.includes('https://www.homeaffairs.gov.au/foi/files/data-request-2026/da-260700368-document-released.PDF#page='+n))
+  }
   if(p==='/anzsco/511111/'||p==='/anzsco/511112/'){
     const code=p.split('/')[2],contract=code==='511111'
     const lodged=contract?['6','28','94','29','38']:['25','51','224','41','46']
     const data=JSON.parse(read('/pr/grants.json')),record=data.grants[code][190]
-    const rows=html.querySelectorAll('article tbody tr').map(tr=>tr.querySelectorAll('th,td').map(n=>n.text))
+    const rows=html.querySelector('article table').querySelectorAll('tbody tr').map(tr=>tr.querySelectorAll('th,td').map(n=>n.text))
     assert.deepEqual(rows,data.years.map((year,i)=>[year,lodged[i],record.values[i]]))
     const citations=schema.find(x=>x['@type']==='Article').citation
     for(const number of [contract?12:13,record.page])assert.ok(citations.includes(data.url+'#page='+number))
@@ -144,7 +164,7 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(summary[i].querySelector('a').getAttribute('href'),pdf(visa))
     }
     const report='https://www.homeaffairs.gov.au/research-and-stats/files/report-migration-program-2024-25.pdf#page=7'
-    sources.push(report)
+    sources.push(report,...[4,5,21,26].map(n=>'https://www.homeaffairs.gov.au/foi/files/data-request-2026/da-260700368-document-released.PDF#page='+n))
     assert.deepEqual([...article.citation].sort(),[...sources].sort())
     assert.ok(sources.every(source=>html.querySelector('article').querySelectorAll('a').some(a=>a.getAttribute('href')===source)))
   }
