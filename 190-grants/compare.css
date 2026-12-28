@@ -12,3 +12,12 @@
 #visa-matrix [data-missing]{font-size:.82em;color:#495f62}
 #visa-results{margin-bottom:1rem}
 @media(max-width:480px){#visa-matrix{font-size:14px}}
+
+#outcome-check{width:100%;border-spacing:0;table-layout:fixed;font-variant-numeric:tabular-nums;margin:1rem 0}
+#outcome-check caption{text-align:left;font-weight:600;padding-bottom:.7rem}
+#outcome-check th,#outcome-check td{padding:.55rem .35rem;text-align:right;border-bottom:1px solid #d8e5e2;overflow-wrap:anywhere}
+#outcome-check th:first-child{width:38%;text-align:left}
+#outcome-check thead{background:#174e48;color:white}
+#outcome-check th[scope=rowgroup]{background:#e1f2ef}
+#outcome-check a{color:#005d54}
+@media(max-width:480px){#outcome-check{font-size:14px}}

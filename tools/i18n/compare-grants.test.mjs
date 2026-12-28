@@ -8,6 +8,22 @@ const read=name=>readFileSync(new URL('../../'+name,import.meta.url),'utf8')
 const source=JSON.parse(read('pr/grants.json'))
 for(const prefix of ['','en/'])test('Compare all occupations and source pages in '+prefix+'190-grants/',async()=>{
  const page=parse(read(prefix+'190-grants/index.html'))
+ const bp=JSON.parse(read('tools/i18n/bp0068-2025.json'))
+ const groups=page.querySelectorAll('#outcome-check tbody')
+ assert.equal(groups.length,4)
+ assert.deepEqual(page.querySelectorAll('#outcome-check thead th').slice(1).map(n=>Number(n.text)),bp.subclasses)
+ const checkedCodes=new Set()
+ for(const body of groups){
+  const [title,grants,outcomes]=body.querySelectorAll('tr')
+  const code=title.text.slice(0,6)
+  checkedCodes.add(code)
+  assert.equal(title.querySelector('a').getAttribute('href'),'#code-'+code)
+  const entries=bp.subclasses.map(visa=>visa===491?source.regional.grants[code]:source.grants[code][visa])
+  assert.deepEqual(grants.querySelectorAll('td').map(n=>n.text),entries.map(e=>e.values.at(-1)))
+  assert.deepEqual(grants.querySelectorAll('a').map(n=>n.getAttribute('href')),entries.map(e=>source.url+'#page='+e.page))
+  assert.deepEqual(outcomes.querySelectorAll('td').map(n=>Number(n.text)),bp.primaryOutcomes[code])
+ }
+ assert.deepEqual([...checkedCodes].sort(),Object.keys(bp.primaryOutcomes).sort())
  const chef=page.querySelector('#chef')
  const chefRows=[source.grants['351311'][189],source.grants['351311'][190],source.regional.grants['351311']]
  assert.deepEqual(chef.querySelectorAll('a').map(a=>a.getAttribute('href')),[...chefRows.map(r=>source.url+'#page='+r.page),'#code-351311','#other-351311'])

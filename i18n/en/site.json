@@ -620,5 +620,21 @@
  "按澳洲内政部 DA 25/10/00483 的核签表，2024–25 财年主厨（ANZSCO 351311）主申请人获批 189 签证 341 人、190 签证 650 人、491 签证 504 人。": "Home Affairs release DA 25/10/00483 records 341 subclass 189 grants, 650 subclass 190 grants and 504 subclass 491 grants for primary applicants nominated as Chef (ANZSCO 351311) in 2024–25.",
  "复核时，在每张表中找 351311 Chef 这一行，读 2024–25 列。遇到不同数字，先检查文件编号、财年、六位职业代码以及是否只统计主申请人。不要用四位职业组 3513 的总人数代替这一行。": "Find the row for 351311 Chef in each table and read the 2024–25 column. If figures differ, check the release number, financial year, six-digit occupation code and whether the count covers primary applicants only. The four-digit group 3513 is a different level of aggregation.",
  "主厨 190 历年核签数": "Chef grants by year for subclass 190",
- "主厨 189 和 491 历年核签数": "Chef grants by year for subclasses 189 and 491"
+ "主厨 189 和 491 历年核签数": "Chef grants by year for subclasses 189 and 491",
+ "核签数": "Visa grants",
+ "计划人数": "Program outcomes",
+ "261312 · 开发程序员": "261312 · Developer Programmer",
+ "261313 · 软件工程师": "261313 · Software Engineer",
+ "332211 · 油漆工": "332211 · Painting Trades Worker",
+ "351311 · 主厨": "351311 · Chef",
+ "为什么 190 签证主厨核签数是 650，另一张表却是 636？": "Why does one table show 650 subclass 190 grants for chefs and another show 636?",
+ "2024–25 财年，内政部 DA 25/10/00483 记录了 650 名获批 190 签证的主厨主申请人。按 BP0068 工作簿公开存档副本汇总，同一职业、签证和年度计入移民计划的是 636 人。查签证获批人数看“核签数”，查移民计划计入人数看“计划人数”。": "For chefs in 2024–25, Home Affairs release DA 25/10/00483 records 650 primary applicants granted subclass 190 visas. The public archive copy of BP0068 counts 636 primary applicants towards the Migration Program for the same occupation, subclass and year. Use the grants row for visas granted and the outcomes row for places counted towards the program.",
+ "内政部说明，已经计入移民计划的人通常不会再次计入。同一计划年度内获批又被取消的签证也不计入。两张汇总表没有逐案资料，无法判断这 14 人的差额有多少来自每项规则。": "Home Affairs generally counts each person towards the program only once. It also excludes visas granted and cancelled in the same program year. The aggregate tables cannot tell us how much of the difference of 14 comes from each rule.",
+ "核签数可点击核对原表页码。计划人数由 Reway 使用 BP0068 存档副本计算，尚未与政府网站原档逐字节核对。筛选 2024–25 财年、Migration Program 和 Primary，按六位职业代码和签证类别对 Outcome 求和，不能直接数行。": "Select a grant figure to open its source page. Reway calculated program outcomes from an archived copy of BP0068. We have yet to compare the file with the government download. Filter for 2024–25, Migration Program and Primary, then sum Outcome by six-digit occupation code and visa subclass. Counting rows gives a different measure.",
+ "2024–25 财年 · 全澳主申请人 · 按职业和签证类别对照": "2024–25 · Primary applicants across Australia by occupation and subclass",
+ "统计口径": "Measure",
+ "内政部对 BP0068 的说明 · 第 6 页": "Home Affairs note on BP0068 · p. 6",
+ "移民计划计数规则 · 第 7 页": "Program counting rules · p. 7",
+ "BP0068 存档来源 · Oscar Leo": "BP0068 archive · Oscar Leo",
+ "查看 261312 和 261313 的核签数与计划人数对照": "Compare grants and program outcomes for 261312 and 261313"
 }

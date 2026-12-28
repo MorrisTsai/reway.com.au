@@ -1,0 +1,33 @@
+{
+  "source": "https://data.gov.au/data/dataset/096fd157-807c-4ba0-8c63-0754cae4ba35/resource/832fe752-f672-4ce7-a5bc-bada2270496c/download/bp0068-migration-and-child-outcome-since-2015-16-to-2025-06-30-masked-v100.xlsx",
+  "copy": "https://raw.githubusercontent.com/oscarleoo/data/710d0e932fd421e158abc49eedde511733830915/topics/cbi/raw/aus-dha-bp0068-2025.xlsx",
+  "sha256": "ddb3e8eef1e14679c4a02e8f5ff36aa11d3b92620de728c82b96ed46f13ff16b",
+  "year": "2024-25",
+  "subclasses": [
+    189,
+    190,
+    491
+  ],
+  "primaryOutcomes": {
+    "261312": [
+      81,
+      451,
+      146
+    ],
+    "261313": [
+      128,
+      877,
+      340
+    ],
+    "332211": [
+      472,
+      115,
+      55
+    ],
+    "351311": [
+      329,
+      636,
+      502
+    ]
+  }
+}

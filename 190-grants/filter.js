@@ -13,7 +13,7 @@ function otherRow(){
 }
 function syncLanguage(){
  const hash=location.hash
- const section=['#lookup','#top','#reuse','#compare-visas','#by-state','#grant-caption','#painter','#chef'].includes(hash)
+ const section=['#lookup','#top','#reuse','#compare-visas','#by-state','#grant-caption','#painter','#chef','#grants-vs-outcomes'].includes(hash)
  languageLink.hash=(selection(hash)||section||stateRanking()||otherRow())?hash:''
  if(periodLink){
   const shared=groups.has(hash)||selection(hash)&&document.getElementById(hash.slice(1))?.querySelector('.period-link')
