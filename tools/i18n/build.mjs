@@ -7,7 +7,7 @@ import {languages,pages} from '../../i18n/languages.js'
 import {translator,spaced,inline,cjk} from '../../i18n/translate.js'
 import {site,attrs,htmlOptions} from './extract.mjs'
 const origin='https://reway.com.au'
-const catalogs={'/faq/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
+const catalogs={'/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
 const file=page=>page.endsWith('/')?page.slice(1)+'index.html':page.slice(1)
 const load=code=>Object.assign({},...fs.readdirSync(path.join(site,'i18n',code)).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(site,'i18n',code,f),'utf8'))))
 const block=(name,body)=>`<!-- ${name}:start -->${body}<!-- ${name}:end -->`
@@ -57,9 +57,18 @@ for(const page of pages){
  const original=structured(text,page,languages[0])
  if(original!==before)fs.writeFileSync(source,original)
  for(const l of languages.slice(1)){
-  const entries=load(l.code),t=translator(entries,l.code),root=parse(mark(text,page,l),htmlOptions)
+  const entries=load(l.code),t=translator(entries,l.code)
+  let input=mark(text,page,l)
+  if(page==='/pte/guide/'){
+   const tips=JSON.parse(fs.readFileSync(path.join(site,'tools/i18n',l.code+'-pte-tips.json'),'utf8'))
+   input=input.replace(/<!-- tip:([\w-]+) -->[\s\S]*?<!-- endtip -->/g,(_,id)=>{
+    if(!tips[id])throw Error('Missing PTE tip '+id)
+    return '<p>'+enc(tips[id])+'</p>'
+   })
+  }
+  const root=parse(input,htmlOptions)
   const tr=s=>{const r=t(s);if(cjk.test(r)&&!entries[s.replace(/\s+/g,' ').trim()]){missing++;console.log(l.code+' '+page+' missing: '+s.trim().slice(0,90))}return r}
-  const input=mark(text,page,l),edits=[]
+  const edits=[]
   const near=n=>n&&(n.nodeType===3?n.text:n.tagName==='BR'?'x':n.nodeType===1&&inline.has(n.tagName)?n.text||'x':'')
   const side=(n,by)=>n.parentNode.childNodes[n.parentNode.childNodes.indexOf(n)+by]
   const url=v=>{

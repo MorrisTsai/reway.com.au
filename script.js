@@ -111,6 +111,9 @@ if (menuToggle && siteNav) {
 
 
 if (contactForm) {
+  if (new URLSearchParams(location.search).get("service") === "pte") {
+    contactForm.elements.service.value = "PTE 一对一培训";
+  }
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const note = contactForm.querySelector(".form-note");

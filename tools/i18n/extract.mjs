@@ -12,6 +12,7 @@ export const attrs=ATTR.split('|')
 // Which language file each part of the site goes to.
 export const groups={
  site:{html:['index.html','anzsco/index.html','points/index.html','faq/index.html','404.html','privacy.html','terms.html'],js:['script.js']},
+ pte:{html:['pte/index.html','pte/guide/index.html'],js:['pte/guide.js']},
  account:{html:['account/index.html','account/report.html'],js:['account/account.js','account/client.js','account/report.js']},
  pr:{html:['pr/index.html'],dir:'pr'},
  library:{html:['migration/index.html'],dir:'migration'}
@@ -74,7 +75,9 @@ export function units(root,visit){
 }
 export const htmlOptions={comment:true,blockTextElements:{script:true,style:true}}
 export function fromHtml(file){
- const root=html(fs.readFileSync(path.join(site,file),'utf8'),htmlOptions),out=[]
+ // Question explanations have separate language-specific versions in build.mjs.
+ const source=fs.readFileSync(path.join(site,file),'utf8')
+ const root=html(file==='pte/guide/index.html'?source.replace(/<!-- tip:[\w-]+ -->[\s\S]*?<!-- endtip -->/g,''):source,htmlOptions),out=[]
  units(root,(kind,node,a)=>{const own=kind==='text'&&node.parentNode.closest?.('[data-text]');out.push((own?own.getAttribute('data-text')+':':'')+tidy(kind==='attr'?node.getAttribute(a):node.text))})
  for(const m of root.querySelectorAll('meta[content]'))if(cjk.test(m.getAttribute('content')))out.push(tidy(m.getAttribute('content')))
  for(const o of root.querySelectorAll('datalist option[value]'))if(cjk.test(o.getAttribute('value')))out.push(o.getAttribute('value'))

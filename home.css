@@ -78,6 +78,18 @@ summary i{font:italic 20px Georgia;color:var(--teal);margin-right:16px}
 .split{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,51fr);gap:8%;align-items:center}
 .pathways>.wrap,#study,#migration{padding:clamp(28px,4vw,58px)}
 #study{margin-top:32px}
+.pte-feature p:not(.label){margin:18px 0 24px}
+.pte-feature .panel-art{margin:0}
+@media(max-width:760px){.pte-feature .panel-art{margin-top:24px}}
+@media(min-width:961px) and (max-width:1080px){
+ .bar:has(a[href="/pte/"]) .site-nav{gap:7px;font-size:12px}
+ .bar:has(a[href="/pte/"]) .button{padding-inline:11px}
+}
+.pte-feature .actions .textlink{margin:0}
+@media(min-width:961px){
+ .site-nav{gap:clamp(10px,1.35vw,22px);white-space:nowrap}
+ html:not(:lang(zh)) .site-nav{gap:12px;font-size:13px}
+}
 .split h3{margin-bottom:9px}
 .split details p{margin:0 0 18px 38px}
 .tools a{padding:17px 0;gap:14px;font-size:18px;border-bottom:1px solid var(--line)}
@@ -169,7 +181,7 @@ textarea{resize:vertical}
 #contact .wechat-card{flex-wrap:wrap}
 #graduate .section>p{width:fit-content;background:#ffffff5c;backdrop-filter:blur(12px);padding:8px 16px;border-radius:15px;color:var(--ink)}
 @media(max-width:760px){#contact .split>div{padding:20px}.pass{margin-bottom:12px}}
-@media(min-width:961px) and (max-width:1240px){
+@media(min-width:961px) and (max-width:1300px){
  html:not(:lang(zh)) .menu-toggle{display:grid;gap:5px;background:transparent;border:0;padding:12px;box-shadow:none}
  html:not(:lang(zh)) .menu-toggle span{width:21px;height:2px;background:var(--ink)}
  html:not(:lang(zh)) .site-nav{display:none;position:absolute;top:calc(100% + 8px);width:100%;left:0;padding:14px 5% 20px;background:#f8fffff7;box-shadow:0 16px 40px #0005;max-height:76vh;overflow:auto;border:var(--edge);border-radius:22px}

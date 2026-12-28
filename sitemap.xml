@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://reway.com.au/</loc></url>
+  <url><loc>https://reway.com.au/pte/</loc></url>
+  <url><loc>https://reway.com.au/pte/guide/</loc></url>
   <url><loc>https://reway.com.au/pr/</loc></url>
   <url><loc>https://reway.com.au/anzsco/</loc></url>
   <url><loc>https://reway.com.au/points/</loc></url>
   <url><loc>https://reway.com.au/faq/</loc></url>
   <url><loc>https://reway.com.au/migration/</loc></url>
   <url><loc>https://reway.com.au/en/</loc></url>
+  <url><loc>https://reway.com.au/en/pte/</loc></url>
+  <url><loc>https://reway.com.au/en/pte/guide/</loc></url>
   <url><loc>https://reway.com.au/en/pr/</loc></url>
   <url><loc>https://reway.com.au/en/anzsco/</loc></url>
   <url><loc>https://reway.com.au/en/points/</loc></url>

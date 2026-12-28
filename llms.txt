@@ -7,6 +7,8 @@
 - [澳洲技术移民常见问题](https://reway.com.au/faq/): EOI 更新、获邀、职业评估与工作经历，每题附官方出处。
 
 - [澳洲签证与大学申请](https://reway.com.au/): 学生签证、毕业生签证、大学申请和毕业后规划。
+- [PTE 一对一培训](https://reway.com.au/pte/)
+- [PTE Academic 与 Core 答题指南](https://reway.com.au/pte/guide/)
 - [澳洲技术移民 EOI 打分指南](https://reway.com.au/points/): 189、190、491 积分试算、工作经历整理和官方核对链接。
 - [ANZSCO 职业代码查询指南](https://reway.com.au/anzsco/): 用两位项目协调员的例子说明如何比较工作职责与职业分类。
 - [澳洲 PR 路径评估](https://reway.com.au/pr/): 交互式职业搜索及积分试算工具。
@@ -17,6 +19,8 @@
 - [Skilled migration FAQ](https://reway.com.au/en/faq/): Short answers with official sources.
 
 - [Australian visas and university applications](https://reway.com.au/en/): Study, graduation and migration planning.
+- [PTE coaching](https://reway.com.au/en/pte/)
+- [PTE Academic and Core test guide](https://reway.com.au/en/pte/guide/)
 - [EOI points guide](https://reway.com.au/en/points/): Compare estimates for subclasses 189, 190 and 491.
 - [ANZSCO occupation guide](https://reway.com.au/en/anzsco/): Match job duties to occupation descriptions.
 - [Australian PR tools](https://reway.com.au/en/pr/): Interactive occupation search and points estimates.
