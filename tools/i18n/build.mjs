@@ -399,9 +399,17 @@ for(const page of pages){
   let input=mark(text,page,l)
   if(page==='/pte/guide/'){
    const tips=JSON.parse(fs.readFileSync(path.join(site,'tools/i18n',l.code+'-pte-tips.json'),'utf8'))
-   input=input.replace(/<!-- tip:([\w-]+) -->[\s\S]*?<!-- endtip -->/g,(_,id)=>{
+   const examples=JSON.parse(fs.readFileSync(path.join(site,'tools/i18n',l.code+'-pte-examples.json'),'utf8'))
+   input=input.replace(/<!-- tip:([\w-]+) -->[\s\S]*?<!-- endtip -->/g,(section,id)=>{
     if(!tips[id])throw Error('Missing PTE tip '+id)
-    return '<p>'+enc(tips[id])+'</p>'
+    const example=parse(section,htmlOptions).querySelector('.worked-example')
+    if(!example)throw Error('Missing PTE example '+id)
+    for(const p of example.querySelectorAll('p')){
+     if(!cjk.test(p.text))continue
+     if(!examples[p.text])throw Error('Missing PTE translation '+id+' '+p.text)
+     p.set_content(enc(examples[p.text]))
+    }
+    return '<p>'+enc(tips[id])+'</p><h4>Worked example</h4>'+example.outerHTML
    })
   }
   const root=parse(input,htmlOptions)
