@@ -6,3 +6,6 @@
 #occupation-list li[hidden] {display:none}
 #occupation-list a {font-weight:700;font-variant-numeric:tabular-nums}
 @media(max-width:640px){#occupation-list li:not([hidden]){grid-template-columns:1fr;gap:.3rem}}
+@media screen {
+  #occupation-list {content-visibility:auto;contain-intrinsic-block-size:auto 55vh}
+}

@@ -19,3 +19,6 @@
 .scroll-table small{display:block;font-weight:400;font-size:14px}
 @media(max-width:600px){.scroll-table th,.scroll-table td{padding:9px 6px}.query-row button{font-size:14px}}
 @media print{.scroll-table{max-height:none;overflow:visible}#filters{display:none}}
+@media screen {
+  .scroll-table {content-visibility:auto;contain-intrinsic-block-size:auto 65vh}
+}

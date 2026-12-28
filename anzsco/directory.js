@@ -16,4 +16,7 @@ function filterOccupations() {
   counter.textContent = matches + ' / ' + entries.length
 }
 filter.addEventListener('input', filterOccupations)
-window.addEventListener('pageshow', filterOccupations)
+window.addEventListener('pageshow', () => {
+  if (filter.value || entries.some(({row}) => row.hidden)) filterOccupations()
+  else counter.textContent = entries.length + ' / ' + entries.length
+})

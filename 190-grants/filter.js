@@ -1,17 +1,20 @@
 const query=document.getElementById('query')
 const records=Array.from(document.querySelectorAll('#lookup tbody tr'),row=>{
  const cell=row.cells[0],name=cell.textContent.toLowerCase()
- const match=document.createElement('small')
- cell.append(match)
- return [row,name,row.dataset.alias.split('|').filter(Boolean),match]
+ return {row,name,aliases:row.dataset.alias.split('|').filter(Boolean)}
 })
 function filter(){
  const terms=query.value.toLowerCase().split(/[,，]/).map(s=>s.trim()).filter(Boolean)
  let count=0
- for(const [row,name,aliases,match] of records){
+ for(const record of records){
+  const {row,name,aliases}=record
   const byName=!terms.length||terms.some(term=>name.includes(term))
   const alias=byName?'':aliases.find(a=>terms.some(term=>a.toLowerCase().includes(term)))
-  if(match.textContent!==(alias||''))match.textContent=alias||''
+  if(alias&&!record.match){
+   record.match=document.createElement('small')
+   row.cells[0].append(record.match)
+  }
+  if(record.match&&record.match.textContent!==(alias||''))record.match.textContent=alias||''
   row.hidden=!byName&&!alias
   if(!row.hidden)count++
  }
@@ -38,4 +41,4 @@ for(const [id,value] of [['example',example],['clear','']]){
  document.getElementById(id).onclick=()=>{query.value=value;applyQuery();query.focus()}
 }
 document.getElementById('filters').hidden=false
-restoreComparison()
+if(location.hash==='#compare'||query.value)restoreComparison()
