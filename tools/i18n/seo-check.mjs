@@ -57,6 +57,16 @@ for(const {path:prefix} of languages)for(const p of pages){
   }
   const page=schema.find(x=>x['@id']===url+'#page')
   assert.equal(page.name,title);assert.equal(page.description,desc)
+  if(p==='/anzsco/'){
+    const labels=JSON.parse(read('/pr/labels.json'))
+    const rows=html.querySelectorAll('#occupation-list li')
+    assert.equal(rows.length,labels.length)
+    rows.forEach((row,i)=>{
+      const {text,tw,name}=labels[i]
+      assert.equal(row.querySelector('span').text,prefix?name:text.split(' ')[0]+' · '+name)
+      assert.equal(row.getAttribute('data-alias'),text+' '+tw)
+    })
+  }
   if(url.endsWith('/migration/')){
     const docs=JSON.parse(read('/migration/data/catalog.json'))
     const sources=html.querySelectorAll('.official-sources a').map(a=>a.getAttribute('href'))
@@ -68,6 +78,21 @@ for(const {path:prefix} of languages)for(const p of pages){
   if(byState||url.endsWith('/190-grants/')){
     const data=JSON.parse(read(byState?'/tools/i18n/state-grants.json':'/pr/grants.json'))
     const {grants,url:pdf}=data,dimensions=byState?data.states:data.years
+    if(byState){
+      const leaders=html.querySelectorAll('#by-state li')
+      assert.deepEqual(leaders.map(el=>el.getAttribute('data-state')),dimensions.slice(0,8))
+      for(const [i,el] of leaders.entries()){
+        const number=v=>Number(v[190].values[i])||0
+        const highest=Math.max(...Object.values(grants).map(number))
+        assert.ok(highest>=5)
+        const winners=Object.keys(grants).filter(code=>number(grants[code])===highest)
+        assert.equal(winners.length,1,'Review ties for '+dimensions[i])
+        const [code]=winners
+        assert.ok(el.text.includes(dimensions[i]))
+        assert.deepEqual(el.text.match(/\d+/g),[code,String(highest),String(grants[code][190].page)])
+        assert.equal(el.querySelector('a').getAttribute('href'),pdf+'#page='+grants[code][190].page)
+      }
+    }
     const dataset=schema.find(x=>x['@type']==='Dataset')
     assert.equal(dataset.isBasedOn,pdf)
     const download=html.querySelector('a[download]').getAttribute('href')
@@ -82,6 +107,7 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(fields.length,dimensions.length+4)
       const [code,en,zh]=fields,record=grants[code][190]
       assert.ok(en&&zh&&!exported.has(code))
+      assert.ok(!/\s/.test(zh),'Unexpected search terms in CSV label '+code)
       exported.add(code)
       assert.deepEqual(fields.slice(3,-1),record.values)
       assert.equal(fields.at(-1),pdf+'#page='+record.page)
@@ -123,6 +149,7 @@ for(const url of reachable)for(const link of links.get(url)||[]){
 for(const l of languages)assert.deepEqual(listed.get(origin+l.path+'/anzsco/'),codes,'Incomplete occupation directory: '+l.path)
 for(const l of languages){
  const base=origin+l.path
+ assert.ok(links.get(base+'/').some(link=>link.href===base+'/190-grants/2025-26/'),'Missing homepage state dataset link')
  assert.ok(links.get(base+'/').some(link=>link.href===base+'/190-grants/'),'Missing homepage dataset link')
  for(const code of ['511111','511112']){
   assert.ok(links.get(base+'/anzsco/'+code+'/').some(link=>link.href===base+'/190-grants/#compare'),'Missing comparison for '+code)

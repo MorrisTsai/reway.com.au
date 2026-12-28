@@ -3,7 +3,7 @@ const list = document.querySelector('#occupation-list')
 const counter = document.querySelector('#occupation-count')
 const entries = Array.from(list.children, row => ({
   row,
-  text: row.textContent.toLowerCase()
+  text: (row.textContent+' '+(row.dataset.alias||'')).toLowerCase()
 }))
 function filterOccupations() {
   const terms = filter.value.trim().toLowerCase().split(/\s+/)

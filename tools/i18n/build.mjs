@@ -23,18 +23,20 @@ const enc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
 const marks=/[、，。；：（）「」]/
 const open=pages.filter(p=>!p.includes('account')&&!/privacy|terms/.test(p))
 // Derive structured data from the finished translation so each URL describes itself.
+// The first term is the display label. Remaining terms are search synonyms.
+const occupationLabel=label=>label.text.split(' ')[0]
 function directory(l){
  const read=name=>JSON.parse(fs.readFileSync(path.join(site,'pr',name+'.json'),'utf8'))
  const {date,occupations}=read('catalog'),labels=read('labels')
  const rows=occupations.map(({name,codes},i)=>{
   if(labels[i]?.name!==name||!labels[i].text)throw Error('Missing occupation label: '+name)
-  const title=l===languages[0]?labels[i].text+' · '+name:name
+  const title=l===languages[0]?occupationLabel(labels[i])+' · '+name:name
   const links=[...new Set(Object.values(codes))].map(code=>{
    if(!/^\d{6}$/.test(code))throw Error('Invalid occupation code: '+code)
    const years=Object.keys(codes).filter(y=>codes[y]===code).join(' / ')
    return `<a href="${l.path}/pr/#find/${code}">${code}</a> <small>(${years})</small>`
   })
-  return `<li><span>${enc(title)}</span><span>${links.join('<br>')}</span></li>`
+  return `<li data-alias="${enc(labels[i].text+' '+labels[i].tw).replaceAll('"','&quot;')}"><span>${enc(title)}</span><span>${links.join('<br>')}</span></li>`
  })
  return block('directory',`<p>Reway · ${date} · ${rows.length}</p><ul id="occupation-list">\n${rows.join('\n')}\n</ul>`)
 }
@@ -66,9 +68,9 @@ function grantsTable(l,byState){
   if(labels[i].name!==name)throw Error('Catalog mismatch '+name)
   for(const code of Object.values(codes)){
    const alt=code==='511112'?'项目协调员 项目管理员 項目協調員 項目管理員 專案協調員 專案管理員':code==='511111'?'合約管理員 合约管理员':''
-   names.set(code,l===languages[0]?labels[i].text+' · '+name:name)
-   csvNames.set(code,[name,labels[i].text])
-   aliases.set(code,[labels[i].text,labels[i].tw,...alt.split(' '),...index[i].aliases].join('|'))
+   names.set(code,l===languages[0]?occupationLabel(labels[i])+' · '+name:name)
+   csvNames.set(code,[name,occupationLabel(labels[i])])
+   aliases.set(code,[...new Set([...labels[i].text.split(' '),...labels[i].tw.split(' '),...alt.split(' '),...index[i].aliases].filter(Boolean))].join('|'))
   }
  })
  const records=Object.entries(grants).filter(([,v])=>v[190])
