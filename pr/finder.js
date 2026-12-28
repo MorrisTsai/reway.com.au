@@ -1,3 +1,4 @@
+import {occupationData,yieldForInput} from './occupation-data.js'
 import {t,translated} from '../i18n/i18n.js'
 import {issueText} from './report-copy.js'
 import {suggestionPrompt} from './recommendation-signals.js'
@@ -813,13 +814,16 @@ $('#clearDocs').onclick=()=>{
 try{
  await ready
  const get=async file=>(await fetch(new URL(file+'.json',import.meta.url),{cache:'no-cache'})).json()
- const [catalog,labels,history,index]=await Promise.all(['catalog','labels','grants','search-index'].map(get))
+ const [[catalog,labels,index],history]=await Promise.all([occupationData(),get('grants')])
  if(!await verifyCatalog(catalog)||!/^https:\/\/www\.homeaffairs\.gov\.au\/foi\/files\/data-request-\d{4}\/da-\d+-document-released\.pdf$/i.test(history.interim?.url)||!/^https:\/\/www\.homeaffairs\.gov\.au\/foi\/files\//.test(history.url)||catalog.occupations.some((x,i)=>x.name!==labels[i]?.name))throw Error()
  stats=history
  rows=catalog.occupations.map((x,i)=>enrich(x,labels[i],i))
  for(const r of rows){r.coverage=coverage(r);if(r.kind==='人工核对')r.kind=r.authorities.length?'其他机构':'未列机构';r.invitation=hasInvitation(r)?'有收录':'未匹配'}
+ await yieldForInput()
  initialiseProfiles(rows,index)
+ await yieldForInput()
  search=buildFinder(rows,index,assessmentEvidence)
+ await yieldForInput()
  document.addEventListener('report-ready',e=>{
   const x=rows[e.detail]
   const history=$('#result .report-history')

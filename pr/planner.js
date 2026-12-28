@@ -1,3 +1,4 @@
+import {occupationData,yieldForInput} from './occupation-data.js'
 import {visaNames,visaSummary,issueText} from './report-copy.js'
 import {specialLabel} from './special-routes.js'
 import {updateLedger,currentLedger,appendLedger,clearRecord} from './record-ui.js'
@@ -215,15 +216,16 @@ form.onsubmit=async e=>{
 }
 try{
  await ready
- const res=await fetch(new URL('./catalog.json',import.meta.url),{cache:'no-cache'})
- if(!res.ok)throw Error()
- data=await res.json()
+ const [catalog,labels,index]=await occupationData()
+ data=catalog
  if(!(data.occupations?.length>=700)||!Number.isFinite(Date.parse(data.date)))throw Error()
  if(version!=='1.4.2'||!await verifyCatalog(data))throw Error('Version mismatch')
- const [labels,index]=await Promise.all(['labels','search-index'].map(async f=>(await fetch(new URL(f+'.json',import.meta.url),{cache:'no-cache'})).json()))
  const enriched=data.occupations.map((x,i)=>enrich(x,labels[i],i))
+ await yieldForInput()
  initialiseProfiles(enriched,index)
+ await yieldForInput()
  search=buildFinder(enriched,index,evidence)
+ await yieldForInput()
  stale=expired(data.date,Date.now())
  $('#snapshot').textContent=data.date+' 快照 · '+data.occupations.length+' 条职业记录 · 文件在本机读取，提交匹配时才发送遮蔽后的文字'
  select.disabled=$('#query').disabled=$('button[type=submit]').disabled=false
