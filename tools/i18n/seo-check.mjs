@@ -235,6 +235,9 @@ for(const {path:prefix} of languages)for(const p of pages){
       }
     }
     if(!byState){
+      assert.ok(html.querySelector('script[src="/190-grants/compare.js"]'))
+      assert.deepEqual(html.querySelectorAll('#visa-matrix thead th').slice(1).map(el=>el.text),['189','190','491'])
+      assert.ok(html.querySelector('#visa-picker select'))
       const combined=schema.find(x=>x['@id']===url+'#combined-data')
       const path=html.querySelector('#compare-visas a[download]').getAttribute('href')
       assert.equal(combined['@type'],'Dataset')
@@ -283,9 +286,9 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.deepEqual(fields.slice(3,-1),record.values)
       assert.equal(fields.at(-1),pdf+'#page='+record.page)
     }
-    assert.deepEqual(html.querySelectorAll('thead th').slice(1,-1).map(n=>n.text),dimensions)
+    assert.deepEqual(html.querySelectorAll('#lookup thead th').slice(1,-1).map(n=>n.text),dimensions)
     const expected=new Set(Object.keys(grants).filter(code=>grants[code][190]))
-    for(const row of html.querySelectorAll('tbody tr')){
+    for(const row of html.querySelectorAll('#lookup tbody tr')){
       const code=row.querySelector('th').text.slice(0,6)
       assert.ok(expected.delete(code),'Unknown or repeated code '+code)
       const {values,page}=grants[code][190]

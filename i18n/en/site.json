@@ -483,5 +483,13 @@
  "下载 189、190、491 五年核签数据（CSV）": "Download five years of 189, 190 and 491 grants (CSV)",
  "比较同一职业的 189、190、491 核签数": "Compare 189, 190 and 491 grants for one occupation",
  "数据来源与使用说明": "Data attribution and reuse",
- "核签数字来源于 Australian Government Department of Home Affairs。Reway 从原表提取 189、190 和 491 的主申请人记录，按职业代码匹配中英文名称，并保留原表的小数值标记。": "The Australian Government Department of Home Affairs is the source of the grant figures. Reway extracted primary applicant records for subclasses 189, 190 and 491, matched occupation codes to English and Chinese labels and preserved the original masking."
+ "核签数字来源于 Australian Government Department of Home Affairs。Reway 从原表提取 189、190 和 491 的主申请人记录，按职业代码匹配中英文名称，并保留原表的小数值标记。": "The Australian Government Department of Home Affairs is the source of the grant figures. Reway extracted primary applicant records for subclasses 189, 190 and 491, matched occupation codes to English and Chinese labels and preserved the original masking.",
+ "输入职业名称或六位 ANZSCO 代码": "Enter an occupation title or six-digit ANZSCO code",
+ "选择匹配的职业": "Select a matching occupation",
+ "原表未列": "Not listed",
+ "未找到匹配职业，请尝试英文名或六位代码。": "No matching occupation. Try an English title or a six-digit code.",
+ "261313 · 软件工程师 · Software Engineer": "261313 · Software Engineer",
+ "财年": "Year",
+ "“原表未列”表示该职业在对应签证表中没有单独一行。不能据此判断职业是否符合签证要求。": "“Not listed” means the source table has no separate row for that occupation and subclass. It does not determine visa eligibility.",
+ "按职业比较 189、190、491 五年核签数": "Compare five years of 189, 190 and 491 grants by occupation"
 }

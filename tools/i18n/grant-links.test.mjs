@@ -9,7 +9,7 @@ for(const prefix of ['','en/'])for(const period of ['','2025-26/']){
  const path=prefix+'190-grants/'+period
  test('Shareable selections and private free text in '+path,()=>{
   const html=parse(read(path+'index.html'))
-  const rows=html.querySelectorAll('tbody tr').map(row=>({
+  const rows=html.querySelectorAll('#lookup tbody tr').map(row=>({
    id:row.getAttribute('id'),dataset:{alias:row.getAttribute('data-alias')},
    cells:[{textContent:row.querySelector('th').text,append(){}}]
   }))
