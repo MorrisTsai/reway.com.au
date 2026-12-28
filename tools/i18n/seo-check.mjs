@@ -219,6 +219,15 @@ for(const {path:prefix} of languages)for(const p of pages){
     assert.ok(container.querySelector('a[href="'+prefix+'/points/#pte-academic"]'))
   }
   if(p==='/points/'){
+    const links=html.querySelectorAll('#grants-and-invitations a')
+    assert.equal(links.length,4)
+    for(const [i,v] of [189,190,491].entries()){
+      const source=JSON.parse(read('/tools/i18n/state-'+(v===190?'grants':v)+'.json'))
+      const vic=source.grants['241111'][v].values[source.states.indexOf('VIC')]
+      assert.equal(links[i].getAttribute('href'),prefix+'/'+v+'-grants/2025-26/#code-241111')
+      assert.ok(links[i].text.includes(vic+' '))
+    }
+    assert.equal(links[3].getAttribute('href'),prefix+'/anzsco/241111/')
     const english=html.querySelector('#pte-academic')
     const scores=english.querySelectorAll('tbody tr').map(row=>row.querySelectorAll('th,td').map(n=>n.text))
     assert.deepEqual(scores,[

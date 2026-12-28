@@ -572,5 +572,11 @@
  "全澳主申请人核签数 · 241111": "National primary grants · 241111",
  "财年": "Year",
  "下载五年全澳职业对照表": "Download the five-year national occupation dataset",
- "查看幼儿教师 241111 的职业资料": "Look up early childhood teacher 241111"
+ "查看幼儿教师 241111 的职业资料": "Look up early childhood teacher 241111",
+ "能从核签人数看出获邀分数吗？": "Can grant numbers tell me the invitation score?",
+ "不能。核签表列出获批人数，没有列出获邀分数。以 2025–26 财年的幼儿教师（241111）为例，维州的三组数字分别代表：": "No. Grant tables count successful applicants and do not report their invitation scores. For early childhood teachers (241111) in 2025–26, the Victoria figures measure different things.",
+ "189 签证 · 437 名主申请人计划住在维州": "189 visa · 437 primary applicants intended to live in Victoria",
+ "190 签证 · 212 名主申请人由维州担保": "190 visa · Victoria sponsored 212 primary applicants",
+ "491 签证 · 151 名主申请人由维州担保": "491 visa · Victoria sponsored 151 primary applicants",
+ "查看幼儿教师各州核签数和内政部原表页码": "Check the state figures for early childhood teachers and the Home Affairs source pages"
 }
