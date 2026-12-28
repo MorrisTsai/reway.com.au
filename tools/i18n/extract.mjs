@@ -76,7 +76,7 @@ export function units(root,visit){
 export const htmlOptions={comment:true,blockTextElements:{script:true,style:true}}
 export function fromHtml(file){
  // Question explanations have separate language-specific versions in build.mjs.
- const source=fs.readFileSync(path.join(site,file),'utf8')
+ const source=fs.readFileSync(path.join(site,file),'utf8').replace(/<!-- directory:start -->[\s\S]*?<!-- directory:end -->/g,'')
  const root=html(file==='pte/guide/index.html'?source.replace(/<!-- tip:[\w-]+ -->[\s\S]*?<!-- endtip -->/g,''):source,htmlOptions),out=[]
  units(root,(kind,node,a)=>{const own=kind==='text'&&node.parentNode.closest?.('[data-text]');out.push((own?own.getAttribute('data-text')+':':'')+tidy(kind==='attr'?node.getAttribute(a):node.text))})
  for(const m of root.querySelectorAll('meta[content]'))if(cjk.test(m.getAttribute('content')))out.push(tidy(m.getAttribute('content')))

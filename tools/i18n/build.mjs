@@ -23,7 +23,23 @@ const enc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
 const marks=/[、，。；：（）「」]/
 const open=pages.filter(p=>!p.includes('account')&&!/privacy|terms/.test(p))
 // Derive structured data from the finished translation so each URL describes itself.
+function directory(l){
+ const read=name=>JSON.parse(fs.readFileSync(path.join(site,'pr',name+'.json'),'utf8'))
+ const {date,occupations}=read('catalog'),labels=read('labels')
+ const rows=occupations.map(({name,codes},i)=>{
+  if(labels[i]?.name!==name||!labels[i].text)throw Error('Missing occupation label: '+name)
+  const title=l===languages[0]?labels[i].text+' · '+name:name
+  const links=[...new Set(Object.values(codes))].map(code=>{
+   if(!/^\d{6}$/.test(code))throw Error('Invalid occupation code: '+code)
+   const years=Object.keys(codes).filter(y=>codes[y]===code).join(' / ')
+   return `<a href="${l.path}/pr/?occupation=${code}#find">${code}</a> <small>(${years})</small>`
+  })
+  return `<li><span>${enc(title)}</span><span>${links.join('<br>')}</span></li>`
+ })
+ return block('directory',`<p>Reway · ${date} · ${rows.length}</p><ul id="occupation-list">\n${rows.join('\n')}\n</ul>`)
+}
 function structured(html,page,l){
+ if(page==='/anzsco/')html=html.replace(between('directory'),()=>directory(l))
  if(!open.includes(page))return html
  const root=parse(html,htmlOptions),url=origin+l.path+page
  const organization={'@id':origin+'/#organization'}
@@ -53,7 +69,7 @@ function structured(html,page,l){
 let missing=0
 for(const page of pages){
  const source=path.join(site,file(page)),before=fs.readFileSync(source,'utf8')
- const text=mark(before.replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,''),page,languages[0])
+ const text=mark(before.replace(between('directory'),block('directory','')).replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,''),page,languages[0])
  const original=structured(text,page,languages[0])
  if(original!==before)fs.writeFileSync(source,original)
  for(const l of languages.slice(1)){
