@@ -252,7 +252,7 @@
  {
   "name": "Analyst Programmer",
   "text": "分析程序员 需求分析 写代码 软件开发 程式设计",
-  "tw": "分析程序員 需求分析 寫代碼 軟件開發 程式設計",
+  "tw": "分析程序員 需求分析 寫代碼 軟件開發 程式設計 分析程式設計師 寫程式 軟體開發",
   "urls": [
    "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613",
    "https://www.abs.gov.au/ausstats/abs%40.nsf/Product+Lookup/E7A170C39D4FDA99CA257B950013114B?opendocument"
@@ -1397,7 +1397,7 @@
  {
   "name": "Developer Programmer",
   "text": "开发程序员 写代码 软件开发 程序设计 前端 后端 全栈 Java Python 手机应用",
-  "tw": "開發程序員 寫代碼 軟件開發 程序設計 前端 後端 全棧 Java Python 手機應用",
+  "tw": "開發程序員 寫代碼 軟件開發 程序設計 前端 後端 全棧 Java Python 手機應用 開發程式設計師 寫程式 軟體開發 程式設計 全端 開發程式員 程式設計師 程式開發人員",
   "urls": [
    "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613",
    "https://www.abs.gov.au/ausstats/abs%40.nsf/Product+Lookup/E7A170C39D4FDA99CA257B950013114B?opendocument"
@@ -2658,7 +2658,7 @@
  {
   "name": "ICT Project Manager",
   "text": "信息技术项目经理 IT项目 软件项目管理",
-  "tw": "信息技術項目經理 IT項目 軟件項目管理",
+  "tw": "信息技術項目經理 IT項目 軟件項目管理 軟體專案管理",
   "urls": [
    "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/1/13/135/1351",
    "https://www.abs.gov.au/ausstats/abs%40.nsf/Product+Lookup/7F69EDFAC48B7D3DCA257B960020A809?opendocument"
@@ -2667,7 +2667,7 @@
  {
   "name": "ICT Quality Assurance Engineer",
   "text": "信息技术质量保证工程师 软件质量 QA",
-  "tw": "信息技術質量保證工程師 軟件質量 QA",
+  "tw": "信息技術質量保證工程師 軟件質量 QA 軟體品質",
   "urls": [
    "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2632",
    "https://www.abs.gov.au/ausstats/abs%40.nsf/Product+Lookup/910AD59EA0503603CA257B9500131096?opendocument"
@@ -2719,7 +2719,7 @@
  {
   "name": "ICT Systems Test Engineer",
   "text": "信息系统测试工程师 软件测试 自动化测试 QA",
-  "tw": "信息系統測試工程師 軟件測試 自動化測試 QA",
+  "tw": "信息系統測試工程師 軟件測試 自動化測試 QA 軟體測試",
   "urls": [
    "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2632",
    "https://www.abs.gov.au/ausstats/abs%40.nsf/Product+Lookup/910AD59EA0503603CA257B9500131096?opendocument"
@@ -5203,7 +5203,7 @@
  {
   "name": "Software and Applications Programmers nec",
   "text": "其他软件与应用程序员 写代码 软件开发",
-  "tw": "其他軟件與應用程序員 寫代碼 軟件開發",
+  "tw": "其他軟件與應用程序員 寫代碼 軟件開發 其他軟體與應用程式設計師 寫程式 軟體開發",
   "urls": [
    "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613",
    "https://www.abs.gov.au/ausstats/abs%40.nsf/Product+Lookup/E7A170C39D4FDA99CA257B950013114B?opendocument"
@@ -5212,7 +5212,7 @@
  {
   "name": "Software Engineer",
   "text": "软件工程师 写代码 软件开发 软件设计 系统架构 前端 后端 全栈 Java Python app开发",
-  "tw": "軟件工程師 寫代碼 軟件開發 軟件設計 系統架構 前端 後端 全棧 Java Python app開發",
+  "tw": "軟件工程師 寫代碼 軟件開發 軟件設計 系統架構 前端 後端 全棧 Java Python app開發 軟體工程師 寫程式 軟體開發 軟體設計 全端 軟體開發工程師",
   "urls": [
    "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613",
    "https://www.abs.gov.au/ausstats/abs%40.nsf/Product+Lookup/E7A170C39D4FDA99CA257B950013114B?opendocument"
@@ -5221,7 +5221,7 @@
  {
   "name": "Software Tester",
   "text": "软件测试员 测试用例 自动化测试 QA",
-  "tw": "軟件測試員 測試用例 自動化測試 QA",
+  "tw": "軟件測試員 測試用例 自動化測試 QA 軟體測試員",
   "urls": [
    "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613",
    "https://www.abs.gov.au/ausstats/abs%40.nsf/Product+Lookup/E7A170C39D4FDA99CA257B950013114B?opendocument"
@@ -6001,7 +6001,7 @@
  {
   "name": "Web Developer",
   "text": "网页开发人员 前端 后端 写代码 网站开发 JavaScript React",
-  "tw": "網頁開發人員 前端 後端 寫代碼 網站開發 JavaScript React",
+  "tw": "網頁開發人員 前端 後端 寫代碼 網站開發 JavaScript React 寫程式",
   "urls": [
    "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2612",
    "https://www.abs.gov.au/ausstats/abs%40.nsf/Product+Lookup/417C595C9CF02602CA257B9500131179?opendocument"

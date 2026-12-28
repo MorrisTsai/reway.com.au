@@ -22,23 +22,34 @@ function filter(){
  document.getElementById('empty').hidden=count>0
  document.querySelector('.scroll-table').scrollTop=0
 }
-// The two example occupations have a public comparison link. Free text stays local.
-const example='511111, 511112'
+// Only share known public occupation codes. Never serialize free text.
+const groups=new Map([['#compare','511111, 511112'],['#software','261312, 261313']])
+const codes=new Set(records.map(({row})=>row.id.slice(5)))
+function selection(hash){
+ if(groups.has(hash))return groups.get(hash)
+ const code=hash.slice(6)
+ return hash.startsWith('#code-')&&codes.has(code)?code:''
+}
 function applyQuery(){
- const pair=query.value.replace(/\s+/g,'').replace('，',',')==='511111,511112'
- if(pair&&location.hash!=='#compare')history.replaceState(history.state,'','#compare')
- if(!pair&&location.hash==='#compare')history.replaceState(history.state,'','#lookup')
+ const term=query.value.trim()
+ const key=term.replace(/\s+/g,'').replace('，',',')
+ let target=codes.has(term)?'#code-'+term:''
+ for(const [hash,pair] of groups)if(pair.replace(' ','')===key)target=hash
+ if(!target&&selection(location.hash))target='#lookup'
+ if(target&&target!==location.hash)history.replaceState(history.state,'',target)
  filter()
 }
 function restoreComparison(){
- if(location.hash==='#compare')query.value=example
- else if(query.value===example)query.value=''
+ const value=selection(location.hash)
+ if(value||location.hash==='#lookup'||location.hash===''||location.hash==='#top')query.value=value
  filter()
+ if(value)document.getElementById('lookup').scrollIntoView({block:'start'})
 }
 window.addEventListener('hashchange',restoreComparison)
 query.addEventListener('input',applyQuery)
-for(const [id,value] of [['example',example],['clear','']]){
+for(const [id,value] of [['example',groups.get('#compare')],['software-pair',groups.get('#software')],['clear','']]){
  document.getElementById(id).onclick=()=>{query.value=value;applyQuery();query.focus()}
 }
 document.getElementById('filters').hidden=false
-if(location.hash==='#compare'||query.value)restoreComparison()
+if(selection(location.hash))restoreComparison()
+else if(query.value)filter()

@@ -81,7 +81,9 @@ function grantsTable(l,byState){
  return block('directory',records.map(([code,v])=>{
   const {page,values}=v[190]
   if(!names.has(code)||values.length!==dimensions.length||(byState?page<6||page>15:page<24||page>30))throw Error('Check 190 record '+code)
-  return '<tr data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+code+' <small>'+enc(names.get(code))+'</small></th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
+  const label=l===languages[0]?'只看职业代码 ':'Show occupation code '
+  const permalink='<a href="#code-'+code+'" aria-label="'+label+code+'">'+code+'</a>'
+  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+enc(names.get(code))+'</small></th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
  }).join('\n'))
 }
 // The regulations and their endnotes share one Federal Register URL.

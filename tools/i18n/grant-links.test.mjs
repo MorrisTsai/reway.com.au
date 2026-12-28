@@ -1,0 +1,51 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+import {parse} from 'node-html-parser'
+
+const read=path=>readFileSync(new URL('../../'+path,import.meta.url),'utf8')
+for(const prefix of ['','en/'])for(const period of ['','2025-26/']){
+ const path=prefix+'190-grants/'+period
+ test('Shareable selections and private free text in '+path,()=>{
+  const html=parse(read(path+'index.html'))
+  const rows=html.querySelectorAll('tbody tr').map(row=>({
+   id:row.getAttribute('id'),dataset:{alias:row.getAttribute('data-alias')},
+   cells:[{textContent:row.querySelector('th').text,append(){}}]
+  }))
+  const ids={},events={},location={hash:'#software'}
+  const history={replaceState(state,title,hash){location.hash=hash}}
+  const document={
+   querySelectorAll:()=>rows,querySelector:()=>({}),createElement:()=>({}),
+   getElementById(id){
+    assert.ok(html.querySelector('#'+id))
+    return ids[id]??={value:'',scrollIntoView(){},focus(){},addEventListener(k,v){events[k]=v}}
+   }
+  }
+  runInNewContext(read('190-grants/filter.js'),{document,location,history,window:{addEventListener(k,v){events[k]=v}}})
+  const visible=()=>rows.filter(row=>!row.hidden).map(row=>row.id)
+  assert.deepEqual(visible(),['code-261312','code-261313'])
+  for(const [term,code] of [['軟體工程師','261313'],['軟件工程師','261313'],['软件工程师','261313'],['開發程式員','261312']]){
+   ids.query.value=term
+   events.input()
+   assert.ok(visible().includes('code-'+code))
+   assert.equal(location.hash,'#lookup')
+  }
+  ids.query.value='261313'
+  events.input()
+  assert.equal(location.hash,'#code-261313')
+  assert.deepEqual(visible(),['code-261313'])
+  location.hash='#code-261312'
+  events.hashchange()
+  assert.deepEqual(visible(),['code-261312'])
+  ids.example.onclick()
+  assert.equal(location.hash,'#compare')
+  assert.deepEqual(visible(),['code-511111','code-511112'])
+  ids.clear.onclick()
+  assert.equal(visible().length,rows.length)
+  ids.query.value='999999'
+  events.input()
+  assert.equal(location.hash,'#lookup')
+  assert.equal(visible().length,0)
+ })
+}

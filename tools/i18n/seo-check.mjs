@@ -143,7 +143,9 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.ok(expected.delete(code),'Unknown or repeated code '+code)
       const {values,page}=grants[code][190]
       assert.deepEqual(row.querySelectorAll('td').slice(0,-1).map(n=>n.text),values)
-      assert.equal(row.querySelector('a').getAttribute('href'),pdf+'#page='+page)
+      assert.equal(row.getAttribute('id'),'code-'+code)
+      assert.equal(row.querySelector('th a').getAttribute('href'),'#code-'+code)
+      assert.equal(row.querySelector('td a').getAttribute('href'),pdf+'#page='+page)
     }
     assert.equal(expected.size,0,'Missing grant records')
   }

@@ -22,3 +22,7 @@
 @media screen {
   .scroll-table {content-visibility:auto;contain-intrinsic-block-size:auto 65vh}
 }
+#lookup,#compare,#software {scroll-margin-top:7rem}
+.scroll-table tr[id] {scroll-margin-top:4rem}
+.scroll-table tr:target th {box-shadow:inset 4px 0 #087061}
+.scroll-table th a {padding:0 0 4px}
