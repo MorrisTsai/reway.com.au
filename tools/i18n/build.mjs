@@ -101,9 +101,10 @@ function structured(html,page,l){
  const root=parse(html,htmlOptions),url=origin+l.path+page
  const organization={'@id':origin+'/#organization'}
  const website={'@id':origin+'/#website'}
+ const brandNames=['Reway 留学移民','Reway Education & Migration']
  const graph=[
-  {...organization,'@type':'Organization',name:'Reway',alternateName:['Reway 留学移民','Reway Education & Migration'],url:origin+'/',logo:origin+'/assets/reway-logo.png'},
-  {...website,'@type':'WebSite',name:'Reway',url:origin+'/',publisher:organization},
+  {...organization,'@type':'Organization',name:'Reway',alternateName:brandNames,url:origin+'/',logo:origin+'/assets/reway-logo.png'},
+  {...website,'@type':'WebSite',name:'Reway',alternateName:brandNames,url:origin+'/',publisher:organization},
   {'@type':page==='/migration/'?'CollectionPage':'WebPage','@id':url+'#page',url,
    name:root.querySelector('title').text,description:root.querySelector('meta[name="description"]').getAttribute('content'),
    inLanguage:locale(page,l),isPartOf:website,publisher:organization}

@@ -40,6 +40,15 @@ for(const {path:prefix} of languages)for(const p of pages){
   assert.equal(html.querySelector('link[rel=canonical]').getAttribute('href'),url)
   for(const img of html.querySelectorAll('img'))assert.ok(img.hasAttribute('alt'),url+' missing image alternative')
   const schema=JSON.parse(html.querySelector('script[type="application/ld+json"]').rawText)['@graph']
+  const site=schema.find(x=>x['@type']==='WebSite')
+  const organization=schema.find(x=>x['@type']==='Organization')
+  assert.equal(site.name,'Reway')
+  assert.equal(site.publisher['@id'],organization['@id'])
+  assert.deepEqual(site.alternateName,organization.alternateName)
+  if(p==='/'){
+    const brand=html.querySelector('meta[property="og:site_name"]').getAttribute('content').replaceAll('&amp;','&')
+    assert.ok(site.alternateName.includes(brand)&&title.startsWith(brand)&&desc.startsWith(brand),'Homepage brand mismatch '+url)
+  }
   const page=schema.find(x=>x['@id']===url+'#page')
   assert.equal(page.name,title);assert.equal(page.description,desc)
   if(url.endsWith('/migration/')){
