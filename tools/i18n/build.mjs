@@ -1,6 +1,7 @@
 // Writes /<language>/… pages from the source pages and the files in i18n/<language>/.
 //   node tools/i18n/build.mjs
 import fs from 'node:fs'
+import {revision} from './page-revision.mjs'
 import path from 'node:path'
 import {parse} from 'node-html-parser'
 import {languages,pages} from '../../i18n/languages.js'
@@ -217,14 +218,17 @@ for(const page of pages){
   fs.writeFileSync(target,structured(output,page,l))
  }
 }
+const historyFile=path.join(site,'tools/i18n/page-revisions.json')
+const previous=JSON.parse(fs.readFileSync(historyFile,'utf8')),revisions={}
 // Validate the actual output before advertising URLs in the sitemap.
 for(const l of languages)for(const page of pages){
- const html=parse(fs.readFileSync(path.join(site,l.path.slice(1),file(page)),'utf8'),htmlOptions)
+ const html=parse(fs.readFileSync(path.join(site,l.path.slice(1),file(page)),'utf8'))
  const url=origin+l.path+page
  const meta=name=>html.querySelector('meta[name="'+name+'"]')?.getAttribute('content')
  const blocked=/\b(noindex|none)\b/i.test(meta('robots')||'')
  if(blocked===open.includes(page))throw Error(url+' robots directive conflicts with sitemap')
  if(blocked)continue
+ revisions[url]=revision(html,previous[url])
  const check=(selector,attr,value)=>{
   const nodes=html.querySelectorAll(selector)
   if(!value||nodes.length!==1||nodes[0].getAttribute(attr)!==value)throw Error(url+' invalid '+selector)
@@ -242,10 +246,13 @@ for(const l of languages)for(const page of pages){
  check('meta[property="og:description"]','content',meta('description'))
  for(const alt of languages)check('link[hreflang="'+locale(page,alt)+'"]','href',origin+alt.path+page)
 }
+if(missing===0){
+fs.writeFileSync(historyFile,JSON.stringify(revisions,null,1)+'\n')
 fs.writeFileSync(path.join(site,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${languages.flatMap(l=>open.map(p=>`  <url><loc>${origin+l.path+p}</loc></url>`)).join('\n')}
+${languages.flatMap(l=>open.map(p=>`  <url><loc>${origin+l.path+p}</loc><lastmod>${revisions[origin+l.path+p].date}</lastmod></url>`)).join('\n')}
 </urlset>
 `)
+}
 console.log(`${pages.length} pages × ${languages.length-1} language(s), ${missing} missing`)
 if(missing)process.exitCode=1

@@ -54,3 +54,7 @@ Phrases that only exist once code joins several pieces go in `tools/i18n/phrases
 
 The rules that decide an assessment always run on the Chinese text, so a translation cannot change a result.
 The law library shows the official English law in every language except Chinese.
+
+### Sitemap revision dates
+
+Commit `tools/i18n/page-revisions.json` together with `sitemap.xml` after a successful build. The initial 24 pages were checked against the content and structured data updates in 6d4e246, c5beb3c and 0c03628 on 2026-12-28. The builder keeps each page’s UTC date until its text, links, images or structured data change. Keep the revision file across builds. When migrating an existing page with older content, verify its actual revision date before publishing. Run `node tools/i18n/seo-check.mjs` to catch stale entries.

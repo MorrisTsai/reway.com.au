@@ -1,5 +1,6 @@
 // Run after build.mjs. Pass --live to compare each public URL with its built page.
 import fs from 'node:fs'
+import {revision} from './page-revision.mjs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
@@ -29,6 +30,9 @@ checkCrawlPolicy(robots)
 assert.ok(robots.includes('Sitemap: '+origin+'/sitemap.xml'))
 const urls=[...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
 assert.equal(new Set(urls).size,urls.length,'Repeated sitemap URL')
+const revisions=JSON.parse(read('/tools/i18n/page-revisions.json'))
+assert.deepEqual(new Set(Object.keys(revisions)),new Set(urls))
+assert.equal(map.match(/<lastmod>/g)?.length,urls.length)
 const seen=new Set(),titles=new Set(),descriptions=new Set(),links=new Map(),anchors=new Map()
 const excluded=['/account/','/account/report.html','/privacy.html','/terms.html']
 for(const {path:prefix} of languages)for(const p of pages){
@@ -38,6 +42,8 @@ for(const {path:prefix} of languages)for(const p of pages){
   checkIndexPolicy(html,responseHeaders.get(route)||'',url,hidden)
   if(hidden)continue
   seen.add(url)
+  assert.deepEqual(revision(html,revisions[url]),revisions[url],'Outdated revision for '+url)
+  assert.ok(map.includes('<loc>'+url+'</loc><lastmod>'+revisions[url].date+'</lastmod>'),'Wrong lastmod for '+url)
   assert.ok(directory.includes('('+url+')'),url+' missing in llms.txt')
   const title=html.querySelector('title').text,desc=content('description')
   assert.ok(title&&!titles.has(title),url+' missing or duplicate title')
