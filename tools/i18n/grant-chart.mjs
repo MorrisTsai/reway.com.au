@@ -4,8 +4,8 @@ export function grantChart(table,label,english){
  if(rows.length!==5||rows.some(row=>row.length!==3||!/^20\d\d–\d\d$/.test(row[0])||row.slice(1).some(v=>!/^(?:\d+|<5)$/.test(v))))throw Error('Unexpected chart data')
  const max=Math.max(...rows.flatMap(row=>row.slice(1).map(v=>Number(v)||0)))
  const colors=['#176366','#c2572b']
- const series=label==='software'?['261312','261313']:english?['Lodgements','Grants']:['递交','获批']
- const heading=label==='software'?(english?'190 grants by occupation':'190 主申请人获批数'):(english?'Primary 190 applications':'190 主申请记录')+' · '+label
+ const series=label==='project'?['511112','511111']:label==='software'?['261312','261313']:english?['Lodgements','Grants']:['递交','获批']
+ const heading=label==='software'||label==='project'?(english?'190 grants by occupation':'190 主申请人获批数'):(english?'Primary 190 applications':'190 主申请记录')+' · '+label
  const svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Arial, sans-serif" fill="#142d46">',
  '<title>'+heading+'</title><rect width="1200" height="720" rx="26" fill="#f4f9fa"/>',
  '<text x="48" y="72" font-size="46" font-weight="700">'+heading+'</text>',

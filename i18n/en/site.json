@@ -1,4 +1,11 @@
 {
+ "怎样标注来源和使用数据？": "How can I credit and reuse the data?",
+ "核签数字来源于 Australian Government Department of Home Affairs。Reway 从原表提取 190 主申请人记录，按职业代码匹配中英文名称，并保留原表的小数值标记。": "Source of grant figures: Australian Government Department of Home Affairs. Reway extracted subclass 190 primary applicant records, matched occupation codes to English and Chinese labels and retained the original suppression markers.",
+ "内政部网站材料一般采用 CC BY 3.0 AU 授权，另有声明的材料、第三方内容、徽章及标志等除外。引用时请注明上述来源、原表编号及页码，说明所做改动。Reway 的中文名称、说明文字及排版适用本站使用条款。": "Home Affairs generally licenses its website material under CC BY 3.0 AU, with exceptions for material marked otherwise, third-party content, the Coat of Arms and logos. Credit the source above, identify the release and page, and describe any changes. Reway’s Chinese labels, commentary and layout are subject to the site terms.",
+ "内政部版权说明": "Home Affairs copyright notice",
+ "Reway 使用条款": "Reway terms of use",
+ "511112 与 511111 五年 190 主申请获批数，详见下表": "Five years of primary 190 grants for 511112 and 511111. Values follow in the table.",
+ "190 主申请人获批数（少于 5 人的记录不绘制柱高）": "Primary 190 grants (no bar is drawn for counts below five)",
  "511111 五年 190 主申请递交与核签数，详见下表": "Primary 190 lodgements and grants for 511111 over five years. Values follow in the table.",
  "511112 五年 190 主申请递交与核签数，详见下表": "Primary 190 lodgements and grants for 511112 over five years. Values follow in the table.",
  "261312 与 261313 五年 190 主申请获批数，详见下表": "Five years of primary 190 grants for 261312 and 261313. Values follow in the table.",

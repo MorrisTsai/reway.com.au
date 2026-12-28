@@ -120,6 +120,14 @@ for(const {path:prefix} of languages)for(const p of pages){
     assert.ok(sources.every(source=>html.querySelector('article').querySelectorAll('a').some(a=>a.getAttribute('href')===source)))
   }
   if(p==='/anzsco/'){
+    const src='/assets/190-project-'+(prefix?'en':'zh')+'.svg'
+    const table=html.querySelector('#project-grants'),data=JSON.parse(read('/pr/grants.json'))
+    const pair=['511112','511111']
+    assert.deepEqual(table.querySelectorAll('thead th').slice(1).map(n=>n.text),pair)
+    assert.deepEqual(table.querySelectorAll('tbody tr').map(tr=>tr.querySelectorAll('th,td').map(n=>n.text)),data.years.map((year,i)=>[year,...pair.map(code=>data.grants[code][190].values[i])]))
+    assert.equal(html.querySelector('img.grant-chart').getAttribute('src'),src)
+    assert.equal(schema.find(x=>x['@type']==='Article').image,origin+src)
+    assert.equal(load(src),grantChart(table,'project',!!prefix))
     const labels=JSON.parse(read('/pr/labels.json'))
     const rows=html.querySelectorAll('#occupation-list li')
     assert.equal(rows.length,labels.length)
@@ -157,6 +165,10 @@ for(const {path:prefix} of languages)for(const p of pages){
     }
     const dataset=schema.find(x=>x['@type']==='Dataset')
     assert.equal(dataset.isBasedOn,pdf)
+    assert.equal(dataset.license.url,url+'#reuse')
+    const reuse=html.querySelector('#reuse')
+    assert.ok(reuse.text.includes(dataset.creator.name))
+    assert.deepEqual(reuse.querySelectorAll('a').map(a=>a.getAttribute('href')),['https://www.homeaffairs.gov.au/access-and-accountability/using-our-website/copyright-and-disclaimer','https://creativecommons.org/licenses/by/3.0/au/',prefix+'/terms.html'])
     const download=html.querySelector('a[download]').getAttribute('href')
     assert.equal(dataset.distribution.contentUrl,origin+download)
     assert.equal(dataset.distribution.encodingFormat,'text/csv')

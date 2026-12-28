@@ -113,9 +113,9 @@ function structured(html,page,l){
  const root=parse(html,htmlOptions),url=origin+l.path+page
  const chart=root.querySelector('img.grant-chart')
  if(chart){
-  const src=chart.getAttribute('src'),id=src.match(/^\/assets\/190-(511111|511112|software)-(?:zh|en)\.svg$/)?.[1]
+  const src=chart.getAttribute('src'),id=src.match(/^\/assets\/190-(511111|511112|software|project)-(?:zh|en)\.svg$/)?.[1]
   if(!id)throw Error('Unexpected chart path '+src)
-  const table=root.querySelector(id==='software'?'#national-grants':'article table')
+  const table=root.querySelector(id==='project'?'#project-grants':id==='software'?'#national-grants':'article table')
   fs.writeFileSync(path.join(site,src),grantChart(table,id,l.code==='en'))
  }
  const organization={'@id':origin+'/#organization'}
@@ -152,7 +152,8 @@ function structured(html,page,l){
   const source=byState?stateData:JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
   graph.push({'@type':'Dataset','@id':url+'#data',name:graph[2].name,description:graph[2].description,
    url,mainEntityOfPage:{'@id':url+'#page'},inLanguage:locale(page,l),publisher:organization,
-   creator:{'@type':'Organization',name:'Australian Department of Home Affairs'},isBasedOn:source.url,
+   creator:{'@type':'Organization',name:'Australian Government Department of Home Affairs'},isBasedOn:source.url,
+   license:{'@type':'CreativeWork',name:root.querySelector('#reuse h2').text,url:url+'#reuse'},
    citation:source.release+(byState?' pp. 6–15, 26':' pp. 22, 24–30'),temporalCoverage:byState?'2025-07-01/2026-06-30':'2020-07-01/2025-06-30',spatialCoverage:'Australia',
    distribution:{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:origin+(byState?stateDownload:grantsDownload)},
    variableMeasured:'Subclass 190 visa grants to primary applicants by ANZSCO code'+(byState?' and sponsoring state or territory':'')})
