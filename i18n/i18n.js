@@ -9,13 +9,27 @@ export const lang=language.code
 export const translated=language!==source
 export const locale=lang==='en'?'en-AU':lang
 // Sync before translation requests so opening a language link in a new tab keeps the section.
+function readingRoomHash(hash){
+ const [path,query]=hash.split('?')
+ if(/^#\/(?:library|about|bookmarks|find|ask|cases|guide|textbook)$/.test(path))return path
+ if(/^#\/(?:guide|textbook|case|book)\/[\w.-]+$/.test(path))return path
+ if(!/^#\/(?:read|chapter|lookup|visa)\/[\w.-]+\/[\w.-]+$/.test(path))return ''
+ // Only carry section navigation, never search text or callback parameters.
+ const params=new URLSearchParams()
+ for(const [key,value] of new URLSearchParams(query)){
+  if((key==='mode'&&value==='chapter')||(key==='focus'&&value==='section')||
+    (['block','sub'].includes(key)&&/^[\w.()-]+$/.test(value)))params.set(key,value)
+ }
+ return params.size?path+'?'+params:path
+}
 function syncLanguageSection(){
+ const hash=pagePath==='/migration/'?readingRoomHash(location.hash):location.hash
  for(const a of document.querySelectorAll('a[data-language]')){
-  if(a.hash!==location.hash)a.hash=location.hash
+  if(a.hash!==hash)a.hash=hash
  }
 }
 const pagePath=location.pathname.slice(language.path.length)
-if(translated && pages.includes(pagePath) && /^\/(?:$|pte\/|faq\/|points\/|anzsco\/)/.test(pagePath)){
+if(pagePath==='/migration/' || translated && pages.includes(pagePath) && /^\/(?:$|pte\/|faq\/|points\/|anzsco\/)/.test(pagePath)){
  syncLanguageSection()
  window.addEventListener('hashchange',syncLanguageSection)
  window.addEventListener('pageshow',syncLanguageSection)
