@@ -16,12 +16,13 @@ for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/20
    cells:[{querySelector:()=>({textContent:row.querySelector('th small').text}),append(){}}]
   }))
   assert.ok(!html.querySelector('script[src="/i18n/i18n.js"]'))
-  const languageLink={},peer={}
+  const languageLink={},peer={},periodLink={}
+  const is190=report.startsWith('190-')
   const ids={},events={},location={hash:'#software'}
   const history={replaceState(state,title,hash){location.hash=hash}}
   let scans=0
   const document={
-   querySelectorAll:()=>{scans++;return rows},querySelector:selector=>selector==='a[data-language]'?languageLink:selector==='a[data-peer]'&&period?peer:selector==='.scroll-table'?{}:null,createElement:()=>({}),
+   querySelectorAll:()=>{scans++;return rows},querySelector:selector=>selector==='a[data-language]'?languageLink:selector==='a[data-peer]'&&period?peer:selector==='a[data-period]'&&is190?periodLink:selector==='.scroll-table'?{}:null,createElement:()=>({}),
    getElementById(id){
     if(id.startsWith('code-'))return html.querySelector('#'+id)
     assert.ok(html.querySelector('#'+id))
@@ -35,6 +36,7 @@ for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/20
   runInNewContext(read('190-grants/filter.js'),{document,location,history,window:{addEventListener(k,v){events[k]=v}}})
   assert.equal(languageLink.hash,'#software')
   if(period)assert.equal(peer.hash,'#software')
+  if(is190)assert.equal(periodLink.hash,'#software')
   const visible=()=>rows.filter(row=>!row.hidden).map(row=>row.id)
   assert.deepEqual(visible(),['code-261312','code-261313'])
   for(const [term,code] of [['軟體工程師','261313'],['軟件工程師','261313'],['软件工程师','261313'],['開發程式員','261312']]){
@@ -55,6 +57,14 @@ for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/20
   events.input()
   assert.equal(location.hash,'#code-261313')
   assert.equal(languageLink.hash,'#code-261313')
+  if(is190){
+   assert.equal(periodLink.hash,'#code-261313')
+   ids.query.value=rows.find(r=>!html.querySelector('#'+r.id+' .period-link')).id.slice(5)
+   events.input()
+   assert.equal(periodLink.hash,'')
+   ids.query.value='261313'
+   events.input()
+  }
   if(period){
    assert.equal(peer.hash,'#code-261313')
    ids.query.value=report.startsWith('491')?'121111':'121212'
@@ -86,3 +96,20 @@ for(const prefix of ['','en/'])for(const report of ['190-grants/','190-grants/20
   assert.equal(scans,1)
  })
 }
+
+for(const prefix of ['/','/en/'])test('190 links join only rows present in both reports '+prefix,()=>{
+ const base=prefix+'190-grants/'
+ const reports=[base,base+'2025-26/'].map(path=>{
+  const page=parse(read(path.slice(1)+'index.html'))
+  const rows=page.querySelectorAll('#lookup .scroll-table tbody tr')
+  return {path,page,rows:new Map(rows.map(row=>[row.id,row]))}
+ })
+ for(const report of reports){
+  const other=reports.find(r=>r!==report)
+  assert.equal(report.page.querySelector('a[data-period]').getAttribute('href'),other.path)
+  for(const [id,row] of report.rows){
+   const links=row.querySelectorAll('a.period-link')
+   assert.deepEqual(links.map(a=>a.getAttribute('href')),other.rows.has(id)?[other.path+'#'+id]:[],id)
+  }
+ }
+})

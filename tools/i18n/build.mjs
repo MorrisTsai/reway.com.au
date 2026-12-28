@@ -211,6 +211,11 @@ function grantsTable(l,byState,visa,part='directory'){
  })
  if(part==='leaders')return stateLeaders(csvNames,l===languages[0],source,visa)
  if(part==='other')return otherGrants(source,names,aliases,l===languages[0])
+ const alternate190=visa===190?(byState?read('grants'):stateData).grants:null
+ const periodPath=l.path+'/190-grants/'+(byState?'':'2025-26/')
+ const periodLabel=l===languages[0]
+  ?(byState?'全澳 · 2020–21 至 2024–25':'分州 · 2025–26')
+  :(byState?'National · 2020–21 to 2024–25':'By state · 2025–26')
  const records=Object.entries(grants).filter(([,v])=>v[visa])
  const expected=byState?'ACT,NSW,NT,QLD,SA,TAS,VIC,WA,Not specified':'2020–21,2021–22,2022–23,2023–24,2024–25'
  if(records.length!==(byState?stateReports[visa].count:386)||dimensions.join()!==expected)throw Error('Review subclass '+visa+' source coverage')
@@ -220,8 +225,10 @@ function grantsTable(l,byState,visa,part='directory'){
   const {page,values}=v[visa]
   if(!names.has(code)||values.length!==dimensions.length||(byState?page<stateReports[visa].start||page>stateReports[visa].end:page<24||page>30))throw Error('Check visa grant record '+code)
   const label=l===languages[0]?'只看职业代码 ':'Show occupation code '
+  const period=alternate190?.[code]?.[190]
+   ? '<small><a class="period-link" href="'+periodPath+'#code-'+code+'" aria-label="'+code+' · 190 · '+periodLabel+'">'+periodLabel+'</a></small>':''
   const permalink='<a href="#code-'+code+'" aria-label="'+label+code+'">'+code+'</a>'
-  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+guideTitle(l,code,names.get(code),byState?(visa===189||code==='241111'?'#grants-2025-26':'#lodgements-2025-26'):'')+'</small>'+(byState?(visa===189?'':stateCounterpart(code,visa,l))+regionalLinks(code,visa,l):'')+'</th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
+  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+guideTitle(l,code,names.get(code),byState?(visa===189||code==='241111'?'#grants-2025-26':'#lodgements-2025-26'):'')+'</small>'+(byState?(visa===189?'':stateCounterpart(code,visa,l))+regionalLinks(code,visa,l):'')+period+'</th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
  }).join('\n'))
 }
 // The regulations and their endnotes share one Federal Register URL.

@@ -1,6 +1,7 @@
 // Both languages ship fully rendered. Keep the link current even for open-in-new-tab.
 const languageLink=document.querySelector('a[data-language]')
 const peer=document.querySelector('a[data-peer]')
+const periodLink=document.querySelector('a[data-period]')
 function stateRanking(){
  const id=location.hash.slice(1)
  if(/^state-[A-Z]{2,3}$/.test(id))return document.querySelector('#by-state details#'+id)
@@ -14,6 +15,10 @@ function syncLanguage(){
  const hash=location.hash
  const section=['#lookup','#top','#reuse','#compare-visas','#by-state','#grant-caption','#painter'].includes(hash)
  languageLink.hash=(selection(hash)||section||stateRanking()||otherRow())?hash:''
+ if(periodLink){
+  const shared=groups.has(hash)||selection(hash)&&document.getElementById(hash.slice(1))?.querySelector('.period-link')
+  periodLink.hash=shared?hash:''
+ }
  if(peer){
   const match=selection(hash)
   const shared=groups.has(hash)||stateRanking()||match&&document.getElementById(hash.slice(1))?.querySelector('.counterpart')
