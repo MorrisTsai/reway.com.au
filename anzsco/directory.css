@@ -1,5 +1,5 @@
 #directory {scroll-margin-top:7rem;margin-bottom:2rem}
-#occupation-filter {width:100%;padding:.8rem 1rem;border:1px solid #789a9c;border-radius:12px;background:white;font:inherit}
+#occupation-filter {width:100%;padding:.8rem 1rem;border:1px solid var(--field);border-radius:12px;background:white;font:inherit}
 #occupation-count {margin-top:.5rem;color:var(--teal)}
 #occupation-list {padding:0;max-height:55vh;overflow:auto;overscroll-behavior:contain}
 #occupation-list li:not([hidden]) {display:grid;grid-template-columns:1fr auto;gap:.8rem;padding:1rem .4rem;border-bottom:1px solid var(--line)}

@@ -9,17 +9,17 @@
 .guide-nav nav{gap:20px}
 .guide-nav a,.sources a{color:var(--teal);text-decoration:underline;text-underline-offset:5px}
 .versions button{padding:9px 16px;font-size:15px}
-.versions [aria-pressed=false]:not(:hover){background:#fff8;color:var(--teal);border:1px solid var(--line);box-shadow:none}
+.versions [aria-pressed=false]:not(:hover){background:#fff;color:var(--teal);border:1px solid var(--line);box-shadow:none}
 .topics{padding:clamp(20px,4vw,50px);margin-top:26px}
 .topics h2,.sources h2{margin-bottom:20px}
 .topics summary{gap:12px}
-.topics small{display:inline-block;font-size:12px;padding:2px 10px;border-radius:14px;background:#d6eeee;color:var(--teal);vertical-align:middle}
+.topics small{display:inline-block;font-size:12px;padding:2px 10px;border-radius:10px;background:var(--wash);color:var(--teal);vertical-align:middle}
 .tip{max-width:80ch;padding:0 0 26px;overflow-wrap:anywhere}
 .tip h4,.tip h5{font-size:17px;margin:18px 0 6px;color:var(--teal)}
 .tip p+p,.example-row+.example-row{margin-top:10px}
 .tip ul,.tip ol{padding-left:24px;margin:8px 0}
 .tip li+li{margin-top:6px}
-.worked-example{padding:20px;border-radius:16px;background:#fff9}
+.worked-example{padding:20px;border-radius:10px;background:var(--ground);border:var(--edge)}
 .example-label{font-weight:650;color:var(--teal)}
 .example-row .example-text{margin-top:3px}
 .sources{margin:42px 0}
@@ -30,3 +30,8 @@
  .versions button{font-size:14px;padding:8px 12px}
  .topics summary{font-size:17px}
 }
+.pte>.split:first-child{padding-block:clamp(40px,4.5vw,68px)}
+.pte .choices{margin-bottom:12px}
+.pte .choices .label{font-size:15px;font-variant-numeric:tabular-nums}
+.pte .actions{margin-top:22px}
+.topics .label{text-transform:capitalize}

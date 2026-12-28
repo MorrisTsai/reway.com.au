@@ -1,23 +1,23 @@
 #compare-visas{scroll-margin-top:7rem}
 #visa-picker label{display:block;font-weight:600;margin-top:.8rem}
-#visa-picker input,#visa-picker select{display:block;width:100%;min-width:0;padding:.65rem;border:1px solid #478179;border-radius:10px;font:inherit;color:#153e3b;background:white}
+#visa-picker input,#visa-picker select{display:block;width:100%;min-width:0;padding:.65rem;border:1px solid var(--field);border-radius:10px;font:inherit;color:var(--ink);background:white}
 #visa-title{margin:1rem 0}
 #visa-matrix{width:100%;border-spacing:0;table-layout:fixed;font-variant-numeric:tabular-nums}
-#visa-matrix th,#visa-matrix td{padding:.6rem .2rem;text-align:center;border-bottom:1px solid #d8e5e2;overflow-wrap:anywhere}
+#visa-matrix th,#visa-matrix td{padding:.6rem .2rem;text-align:center;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 #visa-matrix th:first-child{width:29%;text-align:left}
-#visa-matrix thead{background:#174e48;color:white}
+#visa-matrix thead{background:var(--ink);color:white}
 #visa-matrix thead th:first-child{padding-left:.4rem}
-#visa-matrix tbody tr:nth-child(odd){background:#eef6f4}
-#visa-matrix tfoot a{display:block;color:#005d54}
+#visa-matrix tbody tr:nth-child(odd){background:#f6f8f6}
+#visa-matrix tfoot a{display:block;color:var(--teal)}
 #visa-matrix [data-missing]{font-size:.82em;color:#495f62}
 #visa-results{margin-bottom:1rem}
 @media(max-width:480px){#visa-matrix{font-size:14px}}
 
 #outcome-check{width:100%;border-spacing:0;table-layout:fixed;font-variant-numeric:tabular-nums;margin:1rem 0}
 #outcome-check caption{text-align:left;font-weight:600;padding-bottom:.7rem}
-#outcome-check th,#outcome-check td{padding:.55rem .35rem;text-align:right;border-bottom:1px solid #d8e5e2;overflow-wrap:anywhere}
+#outcome-check th,#outcome-check td{padding:.55rem .35rem;text-align:right;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 #outcome-check th:first-child{width:38%;text-align:left}
-#outcome-check thead{background:#174e48;color:white}
-#outcome-check th[scope=rowgroup]{background:#e1f2ef}
-#outcome-check a{color:#005d54}
+#outcome-check thead{background:var(--ink);color:white}
+#outcome-check th[scope=rowgroup]{background:var(--wash)}
+#outcome-check a{color:var(--teal)}
 @media(max-width:480px){#outcome-check{font-size:14px}}
