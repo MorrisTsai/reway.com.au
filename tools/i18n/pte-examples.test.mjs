@@ -23,3 +23,19 @@ test('PTE examples remain readable without JS and share prompts and answers acro
   }
  }
 })
+
+test('PTE coaching links resolve to the intended Academic examples in the same language',()=>{
+ for(const prefix of ['/','/en/']){
+  const page=path=>parse(readFileSync(new URL('../..'+prefix+'pte/'+path+'index.html',import.meta.url),'utf8'))
+  const course=page(''),guide=page('guide/')
+  const targets=course.querySelectorAll('.choices a.textlink').map(a=>{
+   const url=new URL(a.getAttribute('href'),'https://reway.com.au')
+   assert.equal(url.origin+url.pathname,'https://reway.com.au'+prefix+'pte/guide/')
+   const topic=guide.querySelector(url.hash)
+   assert.ok(topic.querySelector('.worked-example'))
+   assert.ok(['both','academic'].includes(topic.getAttribute('data-exam')))
+   return topic.querySelector('summary').text.trim()
+  })
+  assert.deepEqual(targets,['Write from Dictation','Repeat Sentence','Write Essay Academic'])
+ }
+})
