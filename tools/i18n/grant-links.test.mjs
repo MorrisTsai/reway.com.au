@@ -17,13 +17,18 @@ for(const prefix of ['','en/'])for(const period of ['','2025-26/']){
   const languageLink={}
   const ids={},events={},location={hash:'#software'}
   const history={replaceState(state,title,hash){location.hash=hash}}
+  let scans=0
   const document={
-   querySelectorAll:()=>rows,querySelector:selector=>selector==='a[data-language]'?languageLink:{},createElement:()=>({}),
+   querySelectorAll:()=>{scans++;return rows},querySelector:selector=>selector==='a[data-language]'?languageLink:{},createElement:()=>({}),
    getElementById(id){
     assert.ok(html.querySelector('#'+id))
     return ids[id]??={value:'',scrollIntoView(){},focus(){},addEventListener(k,v){events[k]=v}}
    }
   }
+  location.hash=''
+  runInNewContext(read('190-grants/filter.js'),{document,location,history,window:{addEventListener(){}}})
+  assert.equal(scans,0)
+  location.hash='#software'
   runInNewContext(read('190-grants/filter.js'),{document,location,history,window:{addEventListener(k,v){events[k]=v}}})
   assert.equal(languageLink.hash,'#software')
   const visible=()=>rows.filter(row=>!row.hidden).map(row=>row.id)
@@ -34,6 +39,14 @@ for(const prefix of ['','en/'])for(const period of ['','2025-26/']){
    assert.ok(visible().includes('code-'+code))
    assert.equal(location.hash,'#lookup')
   }
+  ids.query.value='２６１３１２，２６１３１３'
+  events.input()
+  assert.equal(location.hash,'#software')
+  assert.deepEqual(visible(),['code-261312','code-261313'])
+  ids.query.value='２６１３１３'
+  events.input()
+  assert.equal(location.hash,'#code-261313')
+  assert.deepEqual(visible(),['code-261313'])
   ids.query.value='261313'
   events.input()
   assert.equal(location.hash,'#code-261313')
@@ -58,5 +71,6 @@ for(const prefix of ['','en/'])for(const period of ['','2025-26/']){
   location.hash='#not-public'
   events.hashchange()
   assert.equal(languageLink.hash,'')
+  assert.equal(scans,1)
  })
 }
