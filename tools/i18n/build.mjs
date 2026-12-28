@@ -32,7 +32,7 @@ function directory(l){
   const links=[...new Set(Object.values(codes))].map(code=>{
    if(!/^\d{6}$/.test(code))throw Error('Invalid occupation code: '+code)
    const years=Object.keys(codes).filter(y=>codes[y]===code).join(' / ')
-   return `<a href="${l.path}/pr/?occupation=${code}#find">${code}</a> <small>(${years})</small>`
+   return `<a href="${l.path}/pr/#find/${code}">${code}</a> <small>(${years})</small>`
   })
   return `<li><span>${enc(title)}</span><span>${links.join('<br>')}</span></li>`
  })

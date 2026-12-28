@@ -21,7 +21,7 @@
 <script>
   // Pick the initial tab image before deferred modules start. Reuse it for the banner.
   const bannerImages = {'#find':'melbourne', '#assess':'campus'}
-  const bannerName = bannerImages[location.hash] || 'sydney-harbour'
+  const bannerName = bannerImages[location.hash.split('/')[0]] || 'sydney-harbour'
   const preload = document.createElement('link')
   preload.rel = 'preload'
   preload.as = 'image'
@@ -34,7 +34,7 @@
 <script type="importmap">{"imports":{"/pr/tokens.js":"/pr/tokens.js?v=lang1","/pr/intake.js":"/pr/intake.js?v=coin1","/pr/semantic-ui.js":"/pr/semantic-ui.js?v=coin1"}}</script>
 <script type="module" src="planner.js?v=load3"></script>
 <link rel="stylesheet" href="finder.css?v=lang1">
-<script type="module" src="finder.js?v=load3"></script>
+<script type="module" src="finder.js?v=load4"></script>
 <!-- languages-head:start --><meta name="i18n" content="site pr data services"><link rel="alternate" hreflang="zh-CN" href="https://reway.com.au/pr/"><link rel="alternate" hreflang="en" href="https://reway.com.au/en/pr/"><link rel="alternate" hreflang="x-default" href="https://reway.com.au/pr/"><script type="module" src="/i18n/i18n.js"></script><!-- languages-head:end -->
 <!-- schema:start --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://reway.com.au/#organization","@type":"Organization","name":"Reway","alternateName":["Reway 留学移民","Reway Education & Migration"],"url":"https://reway.com.au/","logo":"https://reway.com.au/assets/reway-logo.png"},{"@id":"https://reway.com.au/#website","@type":"WebSite","name":"Reway","url":"https://reway.com.au/","publisher":{"@id":"https://reway.com.au/#organization"}},{"@type":"WebPage","@id":"https://reway.com.au/pr/#page","url":"https://reway.com.au/pr/","name":"澳洲技术移民 EOI 打分器与 ANZSCO 职业查询 | Reway","description":"按职位、工作职责或 ANZSCO 代码查找澳洲提名职业，比较职业评估机构与要求，再根据学历、英语和工作经验试算 189、190、491 技术移民积分。","inLanguage":"zh-CN","isPartOf":{"@id":"https://reway.com.au/#website"},"publisher":{"@id":"https://reway.com.au/#organization"}}]}</script><!-- schema:end -->
 </head>

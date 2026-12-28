@@ -40,8 +40,24 @@ const reportMatches=new Map()
 const {reset:resetDraft,transfer,prepareAI,reviewed}=setupDraft(()=>intake.state().usable.map(v=>v.text),()=>intake.state().usable.map(v=>v.part),clearMatches,intake.background)
 const rankingInputs=()=>intake.state().usable.filter(v=>v.part!=='proof')
 const chosen=new Set(),filters={}
+// Keep directory lookups on a single crawlable URL per language.
+// Old links with ?occupation=...#find still open the same search.
+function openOccupation(){
+ if(!search)return
+ const url=new URL(location.href)
+ const code=url.hash==='#find'?url.searchParams.get('occupation'):/^#find\/(\d{6})$/.exec(url.hash)?.[1]
+ if(!/^\d{6}$/.test(code)||!rows.some(row=>Object.values(row.codes).includes(code)))return
+ if(url.searchParams.has('occupation')){
+  url.searchParams.delete('occupation')
+  url.hash='find/'+code
+  history.replaceState(history.state,'',url)
+ }
+ $('#lookup').value=code
+ page=0
+ render()
+}
 function switchTab(){
- const tab=['#find','#assess'].includes(location.hash)?location.hash:'#upload'
+ const tab=location.hash.startsWith('#find/')?'#find':['#find','#assess'].includes(location.hash)?location.hash:'#upload'
  for(const a of document.querySelectorAll('.tabs a')){
   const active=a.hash===tab
   $(a.hash).hidden=!active
@@ -53,7 +69,7 @@ function switchTab(){
  else if(tab==='#upload'&&$('#upload').classList.contains('results-open'))$('#suggestions').scrollIntoView({block:'start'})
  else window.scrollTo(0,0)
 }
-window.addEventListener('hashchange',switchTab)
+window.addEventListener('hashchange',()=>{switchTab();openOccupation()})
 switchTab()
 window.addEventListener('load',()=>requestAnimationFrame(switchTab),{once:true})
 const toggle=$('.menu-toggle')
@@ -330,14 +346,22 @@ function reset(){
  for(const s of Object.values(filters))s.selectedIndex=0
  page=0;render()
 }
-$('#lookup').oninput=()=>{page=0;render()}
+// Keep only public catalog codes in shareable links, never free-form queries.
+function syncLookupLink(){
+ if(!/^#find(?:\/|$)/.test(location.hash))return
+ const code=$('#lookup').value.trim()
+ const known=/^\d{6}$/.test(code)&&rows?.some(row=>Object.values(row.codes).includes(code))
+ const hash=known?'#find/'+code:'#find'
+ if(location.hash!==hash)history.replaceState(history.state,'',hash)
+}
+$('#lookup').oninput=()=>{syncLookupLink();page=0;render()}
 $('#compare').onclick=()=>show([...chosen])
 $('#resetList').onclick=$('#restartFind').onclick=()=>{
- chosen.clear();reset()
+ chosen.clear();reset();syncLookupLink()
  $('#lookup').focus({preventScroll:true})
 }
 for(const text of ['写代码','做账','广告投放','护理','烘焙','土木工程','幼教','数据分析']){
- button($('#popular'),text,()=>{reset();examples.set(t(text),text);$('#lookup').value=t(text);render()})
+ button($('#popular'),text,()=>{reset();syncLookupLink();examples.set(t(text),text);$('#lookup').value=t(text);render()})
 }
 function explanation(){
  const box=$('#suggestions')
@@ -871,11 +895,7 @@ try{
  compact.addEventListener('change',adapt)
  adapt()
  initFilters();reset();explanation()
- const code=new URLSearchParams(location.search).get('occupation')
- if(location.hash==='#find'&&/^\d{6}$/.test(code)&&rows.some(row=>Object.values(row.codes).includes(code))){
-  $('#lookup').value=code
-  render()
- }
+ openOccupation()
  $('#restartFind').disabled=false
  intake.refresh()
 }catch{

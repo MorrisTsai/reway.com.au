@@ -47,13 +47,24 @@ for(const {path:prefix} of languages)for(const p of pages){
   links.set(url,html.querySelectorAll('a[href]').map(a=>new URL(a.getAttribute('href'),url)).filter(a=>a.origin===origin))
 }
 assert.deepEqual(new Set(urls),seen,'Sitemap differs from public pages')
+const codes=new Set(JSON.parse(read('/pr/catalog.json')).occupations.flatMap(row=>Object.values(row.codes)))
+const listed=new Map()
 const reachable=new Set([origin+'/'])
 for(const url of reachable)for(const link of links.get(url)||[]){
   const base=link.origin+link.pathname
   if(!seen.has(base))continue
   reachable.add(base)
+  assert.ok(!link.searchParams.has('occupation'),'Use a finder fragment instead: '+link.href)
+  if(link.hash.startsWith('#find/')){
+    const code=link.hash.slice(6)
+    assert.ok(base===origin+(url.startsWith(origin+'/en/')?'/en':'')+'/pr/'&&anchors.get(base).has('find')&&codes.has(code),'Invalid occupation link: '+link.href)
+    if(!listed.has(url))listed.set(url,new Set())
+    listed.get(url).add(code)
+    continue
+  }
   if(link.hash&&!link.hash.startsWith('#/')&&!anchors.get(base).has(decodeURIComponent(link.hash.slice(1))))
     throw Error('Missing anchor on '+url+' linking to '+link.href)
 }
+for(const l of languages)assert.deepEqual(listed.get(origin+l.path+'/anzsco/'),codes,'Incomplete occupation directory: '+l.path)
 assert.deepEqual(reachable,seen,'Public URLs missing navigation from the homepage')
 console.log(live?'Production':'Local',urls.length,'unique reachable public pages,',languages.length*excluded.length,'excluded pages')
