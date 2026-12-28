@@ -17,11 +17,19 @@ const load=code=>Object.assign({},...fs.readdirSync(path.join(site,'i18n',code))
 const block=(name,body)=>`<!-- ${name}:start -->${body}<!-- ${name}:end -->`
 const between=name=>new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`)
 const locale=(page,l)=>page==='/migration/'&&l===languages[0]?'zh-Hant':l.code
-const alternates=page=>block('languages-head',`<meta name="i18n" content="${catalogs[page]}">${page.includes('account')?'':languages.map(l=>`<link rel="alternate" hreflang="${locale(page,l)}" href="${origin+l.path+page}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${origin+page}">`}${page.includes('-grants/')?'':'<script type="module" src="/i18n/i18n.js"></script>'}`)
+// Static source pages only need the language link to follow the current section.
+function languageRuntime(page,current){
+ if(page.includes('-grants/'))return ''
+ if(current===languages[0]&&open.includes(page)&&page!=='/pr/'&&page!=='/migration/'){
+  return `<script>(()=>{const sync=()=>{for(const link of document.querySelectorAll('a[data-language]'))link.hash=location.hash};document.addEventListener('DOMContentLoaded',sync);window.addEventListener('hashchange',sync);document.addEventListener('click',e=>{if(e.target.closest?.('a[data-language]'))sync()})})()</script>`
+ }
+ return '<script type="module" src="/i18n/i18n.js"></script>'
+}
+const alternates=(page,current)=>block('languages-head',`<meta name="i18n" content="${catalogs[page]}">${page.includes('account')?'':languages.map(l=>`<link rel="alternate" hreflang="${locale(page,l)}" href="${origin+l.path+page}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${origin+page}">`}${languageRuntime(page,current)}`)
 const switcher=(page,current)=>block('languages',languages.filter(l=>l!==current).map(l=>`<a class="language-link" data-language href="${l.path+page}" hreflang="${locale(page,l)}" lang="${locale(page,l)}">${locale(page,l)==='zh-Hant'?'繁體中文':l.name}</a>`).join(''))
 const mark=(html,page,l)=>{
  for(const name of ['languages-head','languages'])if(!between(name).test(html))throw Error(page+' needs <!-- '+name+':start --><!-- '+name+':end -->')
- return html.replace(between('languages-head'),()=>alternates(page)).replace(between('languages'),()=>switcher(page,l))
+ return html.replace(between('languages-head'),()=>alternates(page,l)).replace(between('languages'),()=>switcher(page,l))
 }
 const enc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
 const marks=/[、，。；：（）「」]/
