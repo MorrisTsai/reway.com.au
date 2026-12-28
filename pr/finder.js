@@ -867,6 +867,11 @@ try{
  compact.addEventListener('change',adapt)
  adapt()
  initFilters();reset();explanation()
+ const code=new URLSearchParams(location.search).get('occupation')
+ if(location.hash==='#find'&&/^\d{6}$/.test(code)&&rows.some(row=>Object.values(row.codes).includes(code))){
+  $('#lookup').value=code
+  render()
+ }
  $('#restartFind').disabled=false
  intake.refresh()
 }catch{
