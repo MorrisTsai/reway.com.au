@@ -225,6 +225,10 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.ok(row.querySelector('a[href="'+prefix+'/pr/#find/'+index[i].code+'"]'))
     })
   }
+  if(['/', '/pte/', '/pte/guide/', '/faq/'].includes(p)){
+    const area=p==='/'||p==='/pte/'?'.pte-feature ':p==='/faq/'?'#english ':''
+    assert.ok(html.querySelector(area+'a[href="'+prefix+'/points/#pte-check"]')?.text.includes('189'),url)
+  }
   if(p==='/pte/guide/'||p==='/faq/'){
     const container=p==='/faq/'?html.querySelector('#english'):html
     assert.ok(container.querySelector('a[href="'+prefix+'/points/#pte-academic"]'))

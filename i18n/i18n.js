@@ -8,6 +8,21 @@ const language=languages.find(l=>l.path&&(location.pathname+'/').startsWith(l.pa
 export const lang=language.code
 export const translated=language!==source
 export const locale=lang==='en'?'en-AU':lang
+// Sync before translation requests so opening a language link in a new tab keeps the section.
+function syncLanguageSection(){
+ for(const a of document.querySelectorAll('a[data-language]')){
+  if(a.hash!==location.hash)a.hash=location.hash
+ }
+}
+const pagePath=location.pathname.slice(language.path.length)
+if(translated && pages.includes(pagePath) && /^\/(?:$|pte\/|faq\/|points\/|anzsco\/)/.test(pagePath)){
+ syncLanguageSection()
+ window.addEventListener('hashchange',syncLanguageSection)
+ window.addEventListener('pageshow',syncLanguageSection)
+ document.addEventListener('click',e=>{if(e.target.closest?.('a[data-language]'))syncLanguageSection()})
+}else{
+ document.addEventListener('click',e=>{const a=e.target.closest?.('a[data-language]');if(a&&location.hash)a.hash=location.hash})
+}
 const attributes=['aria-label','title','placeholder','alt','data-drop-label','label']
 let run=s=>s
 if(translated){
@@ -75,5 +90,3 @@ if(translated){
  const ask=window.confirm.bind(window),tell=window.alert.bind(window)
  window.confirm=s=>ask(run(String(s)));window.alert=s=>tell(run(String(s)))
 }
-// Changing language keeps the current section of the page.
-document.addEventListener('click',e=>{const a=e.target.closest?.('a[data-language]');if(a&&location.hash)a.hash=location.hash})

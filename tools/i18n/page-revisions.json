@@ -1,15 +1,15 @@
 {
  "https://reway.com.au/": {
   "date": "2026-12-28",
-  "hash": "96515f6861955a9fa832d3740da37fcc31896f49a23081e079f4d1fc603b232a"
+  "hash": "da4d1b4841eff7e19bf1b829e4c4c490e3d64fa93ef637def7b3cb21371fbbae"
  },
  "https://reway.com.au/pte/": {
   "date": "2026-12-28",
-  "hash": "aa3e1b319445261d127fc159171c0922f5506a617f75809ef202a6723d020590"
+  "hash": "dc084853dfd6073ca3b364250e3dbd7068d68feb3d30dad3afdc3f9c73a2c45c"
  },
  "https://reway.com.au/pte/guide/": {
   "date": "2026-12-28",
-  "hash": "48750e704a96118deff411ea31cf2e65c0d62ba3a33db49e61d7dcd991b0d149"
+  "hash": "d7c3ccc5b686b43a79165bd7d85b8d67937c47592cadbb31c14ee44daeb4cf61"
  },
  "https://reway.com.au/pr/": {
   "date": "2026-12-28",
@@ -57,7 +57,7 @@
  },
  "https://reway.com.au/faq/": {
   "date": "2026-12-28",
-  "hash": "46531dababc9a31fc96a015674118b4a241ce2f6bb23ef3e0586cbec7b6be34d"
+  "hash": "f21739ddbb77d8038ea982b385273d81418eb3c34aec344f245780f7794581a5"
  },
  "https://reway.com.au/migration/": {
   "date": "2026-12-28",
@@ -65,15 +65,15 @@
  },
  "https://reway.com.au/en/": {
   "date": "2026-12-28",
-  "hash": "632ce587c7570eeb638ebc94e09827fe69cc184d2bef92fbb30682a2e8316cae"
+  "hash": "35635767535456feb5779ed533f1008f1c32f836a8e52c67c3430d3faaee9e48"
  },
  "https://reway.com.au/en/pte/": {
   "date": "2026-12-28",
-  "hash": "0d14313bb392e3dc0ccdcce9385620e7292110b7a85804bdc1234128a1aa8e40"
+  "hash": "3578c609bf680f489fa01d99792ffc67f894678b4b89d9fc591b35b1fa5e5933"
  },
  "https://reway.com.au/en/pte/guide/": {
   "date": "2026-12-28",
-  "hash": "0d7da7f1af0c9fd5ed91a2e7ddad2fe9ef9d8edda307ed08d82cf2cc753c3d01"
+  "hash": "fcca97678beb18e9cb8332ddbaffbcd028ded5b0aaf77f168e2bf4b9b0f28123"
  },
  "https://reway.com.au/en/pr/": {
   "date": "2026-12-28",
@@ -121,7 +121,7 @@
  },
  "https://reway.com.au/en/faq/": {
   "date": "2026-12-28",
-  "hash": "94dfcc1b86933e4f4ca014dfc4434015a22b2b4503cbe4fc36cb9dc9c8fc9922"
+  "hash": "24e375d2fcd9560fefa188ccd2ab353d38690e327844cab3eaef09789f88892f"
  },
  "https://reway.com.au/en/migration/": {
   "date": "2026-12-28",
