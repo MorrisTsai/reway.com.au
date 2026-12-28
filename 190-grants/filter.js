@@ -1,5 +1,6 @@
 // Both languages ship fully rendered. Keep the link current even for open-in-new-tab.
 const languageLink=document.querySelector('a[data-language]')
+const peer=document.querySelector('a[data-peer]')
 function stateRanking(){
  const id=location.hash.slice(1)
  if(/^state-[A-Z]{2,3}$/.test(id))return document.querySelector('#by-state details#'+id)
@@ -13,27 +14,61 @@ function syncLanguage(){
  const hash=location.hash
  const section=['#lookup','#top','#reuse','#compare-visas','#by-state','#grant-caption','#painter'].includes(hash)
  languageLink.hash=(selection(hash)||section||stateRanking()||otherRow())?hash:''
+ if(peer){
+  const match=selection(hash)
+  const shared=groups.has(hash)||stateRanking()||match&&document.getElementById(hash.slice(1))?.querySelector('.counterpart')
+  peer.hash=shared?hash:''
+ }
 }
 const query=document.getElementById('query')
 // Keep the static table usable without indexing hundreds of names on page load.
 let records,codes
 function rows(){
- return records??=Array.from(document.querySelectorAll('#lookup tbody tr'),row=>({row,code:row.id.slice(5)}))
+ return records??=Array.from(document.querySelectorAll('#lookup .scroll-table tbody tr'),row=>({row,code:row.id.slice(5)}))
 }
 function knownCode(code){
  if(!/^[0-9]{6}$/.test(code))return false
  codes??=new Set(rows().map(record=>record.code))
  return codes.has(code)
 }
+const comparison=document.querySelector('#state-comparison')
+function compareStates(row){
+ if(!comparison)return
+ comparison.hidden=!row
+ if(!row)return
+ const title=row.cells[0].querySelector('small').textContent
+ const code=row.id.slice(5)
+ comparison.querySelector('caption span').textContent=code+' · '+title
+ const next=row.querySelector('.counterpart')
+ const source=row.cells[10].querySelector('a')
+ const paired=next?.dataset.values.split('|')
+ const current=Number(comparison.dataset.visa)
+ const table=comparison.querySelector('table')
+ const missing=comparison.querySelector('.missing-label').textContent
+ for(const [i,visa] of [190,491].entries()){
+  Array.from(table.tBodies[0].rows).forEach((tr,j)=>{
+   tr.cells[i+1].textContent=visa===current?row.cells[j+1].textContent:paired?.[j]??missing
+  })
+  const cell=table.tFoot.rows[0].cells[i+1]
+  cell.replaceChildren()
+  if(visa!==current&&!next){cell.textContent=missing;continue}
+  const link=source.cloneNode(true)
+  if(visa!==current){
+   link.hash='page='+next.dataset.page
+   link.textContent='p. '+next.dataset.page
+  }
+  cell.append(link)
+ }
+}
 function filter(){
  syncLanguage()
  const terms=query.value.normalize('NFKC').toLowerCase().split(',').map(s=>s.trim()).filter(Boolean)
  if(!terms.length&&!records)return
  const numeric=terms.every(term=>/^[0-9]+$/.test(term))
- let count=0
+ let count=0,single
  for(const record of rows()){
   const {row,code}=record
-  if(!numeric)record.name??=row.cells[0].textContent.toLowerCase()
+  if(!numeric)record.name??=code+' '+row.cells[0].querySelector('small').textContent.toLowerCase()
   const byName=!terms.length||terms.some(term=>(numeric?code:record.name).includes(term))
   let alias=''
   if(!byName&&!numeric){
@@ -47,8 +82,9 @@ function filter(){
   if(record.match&&record.match.textContent!==(alias||''))record.match.textContent=alias||''
   const hide=!byName&&!alias
   if(row.hidden!==hide)row.hidden=hide
-  if(!hide)count++
+  if(!hide){count++;single=row}
  }
+ compareStates(count===1?single:null)
  document.getElementById('count').textContent=count
  document.getElementById('empty').hidden=count>0
  document.querySelector('.scroll-table').scrollTop=0

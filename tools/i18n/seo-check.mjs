@@ -322,9 +322,15 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.deepEqual(fields.slice(3,-1),record.values)
       assert.equal(fields.at(-1),pdf+'#page='+record.page)
     }
-    assert.deepEqual(html.querySelectorAll('#lookup thead th').slice(1,-1).map(n=>n.text),dimensions)
+    assert.deepEqual(html.querySelectorAll('#lookup .scroll-table thead th').slice(1,-1).map(n=>n.text),dimensions)
+    const opposite=visa===491?190:491
+    const pairs=byState?JSON.parse(read(visa===491?'/tools/i18n/state-grants.json':'/tools/i18n/state-491.json')).grants:null
+    if(byState){
+      assert.equal(html.querySelectorAll('a.counterpart').length,277)
+      assert.deepEqual(html.querySelectorAll('#state-comparison thead th').slice(1).map(n=>n.text),['190','491'])
+    }
     const expected=new Set(Object.keys(grants).filter(code=>grants[code][visa]))
-    for(const row of html.querySelectorAll('#lookup tbody tr')){
+    for(const row of html.querySelectorAll('#lookup .scroll-table tbody tr')){
       const code=row.querySelector('th').text.slice(0,6)
       assert.ok(expected.delete(code),'Unknown or repeated code '+code)
       const {values,page}=grants[code][visa]
@@ -332,6 +338,18 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(row.getAttribute('id'),'code-'+code)
       assert.equal(row.querySelector('th a').getAttribute('href'),'#code-'+code)
       assert.equal(row.querySelector('td a').getAttribute('href'),pdf+'#page='+page)
+      if(byState){
+        const other=pairs[code]?.[opposite]
+        const link=row.querySelector('a.counterpart')
+        if(other){
+          assert.equal(link.getAttribute('href'),prefix+'/'+opposite+'-grants/2025-26/#code-'+code)
+          assert.equal(Number(link.getAttribute('data-page')),other.page)
+          assert.deepEqual(link.getAttribute('data-values').replaceAll('&lt;','<').split('|'),other.values)
+        }else{
+          assert.ok(!link)
+          assert.ok(row.querySelector('.unlisted').text.includes(String(opposite)))
+        }
+      }
     }
     assert.equal(expected.size,0,'Missing grant records')
   }

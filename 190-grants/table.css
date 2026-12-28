@@ -41,3 +41,13 @@
 #by-state ul {padding:0;list-style:none}
 #by-state li {padding:.5rem .25rem;overflow-wrap:anywhere}
 #by-state li a:last-child {white-space:nowrap}
+
+.scroll-table th .counterpart {margin-top:.3rem;font-size:.9em}
+.scroll-table .unlisted {color:#52655f}
+#state-comparison {margin:1rem 0 1.5rem}
+#state-comparison table {width:100%;table-layout:fixed;border-spacing:0;font-variant-numeric:tabular-nums}
+#state-comparison caption {text-align:left;font-weight:700;padding:.6rem 0}
+#state-comparison th,#state-comparison td {padding:.35rem;text-align:right;overflow-wrap:anywhere;border-bottom:1px solid #b8ceca}
+#state-comparison th:first-child {width:38%;text-align:left}
+#state-comparison thead {color:white;background:#174e48}
+#state-comparison tbody tr:nth-child(odd) {background:#eef6f4}

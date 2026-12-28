@@ -1,4 +1,8 @@
 {
+ "筛选到一个职业即可并排查看 190 和 491 的州别核签人数。两张原表共有 277 个相同代码。表未列出某个职业，不代表核签人数为零，也不能据此判断签证资格。": "Filter to one occupation to compare subclass 190 and 491 grants by state. The two tables share 277 codes. An unlisted code does not establish zero grants or determine visa eligibility.",
+ "担保州或领地": "Sponsor",
+ "2025–26 财年主申请人获批数": "Primary grants in 2025–26",
+ "未注明": "Unspecified",
  "2025–26 财年各州和领地 491 核签人数前五名是哪些职业？": "Which occupations had the most subclass 491 grants in each state and territory in 2025–26?",
  "展开州或领地查看前五名，点击职业名称比较同一职业在各地的核签人数。排名按担保州或领地统计 346 个职业代码的主申请人获批数，相同人数并列。各职业申请人数不同，不能用排名推断获邀或获批概率。": "Expand a state or territory to see the top five. Select an occupation to compare its grants across jurisdictions. Rankings use primary applicant grants by government sponsor across 346 occupation codes. Equal counts share a rank. Application volumes differ, so the rankings cannot tell you the chances of an invitation or a grant.",
  "核签数字来源于 Australian Government Department of Home Affairs。Reway 从原表提取 491 主申请人记录，按职业代码匹配中英文名称，并保留原表的小数值标记。": "Source of grant figures: Australian Government Department of Home Affairs. Reway extracted subclass 491 primary applicant records, matched occupation codes to English and Chinese labels and retained the original suppression markers.",

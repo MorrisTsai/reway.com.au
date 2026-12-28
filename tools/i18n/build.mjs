@@ -136,6 +136,16 @@ function stateLeaders(names,zh,source,visa){
  })
  return block('leaders',lists.join('\n'))
 }
+function stateCounterpart(code,visa,language){
+ const target=visa===190?491:190
+ const source=target===190?stateData:regionalStateData
+ const entry=source.grants[code]?.[target]
+ const zh=language===languages[0]
+ if(!entry)return '<small class="unlisted">'+target+(zh?' 表未列':' not listed')+'</small>'
+ const label=zh?'对照 '+target:'Compare '+target
+ const link=language.path+'/'+target+'-grants/2025-26/#code-'+code
+ return '<a class="counterpart" href="'+link+'" aria-label="'+label+' · '+code+'" data-values="'+enc(entry.values.join('|'))+'" data-page="'+entry.page+'">'+label+'</a>'
+}
 function grantsTable(l,byState,visa,part='directory'){
  const read=name=>JSON.parse(fs.readFileSync(path.join(site,'pr',name+'.json'),'utf8'))
  const source=visa===491?regionalStateData:byState?stateData:read('grants')
@@ -168,7 +178,7 @@ function grantsTable(l,byState,visa,part='directory'){
   if(!names.has(code)||values.length!==dimensions.length||(visa===491?page<16||page>25:byState?page<6||page>15:page<24||page>30))throw Error('Check visa grant record '+code)
   const label=l===languages[0]?'只看职业代码 ':'Show occupation code '
   const permalink='<a href="#code-'+code+'" aria-label="'+label+code+'">'+code+'</a>'
-  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+enc(names.get(code))+'</small></th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
+  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+enc(names.get(code))+'</small>'+(byState?stateCounterpart(code,visa,l):'')+'</th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
  }).join('\n'))
 }
 // The regulations and their endnotes share one Federal Register URL.
