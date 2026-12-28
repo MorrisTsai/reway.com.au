@@ -7,7 +7,7 @@ import {languages,pages} from '../../i18n/languages.js'
 import {translator,spaced,inline,cjk} from '../../i18n/translate.js'
 import {site,attrs,htmlOptions} from './extract.mjs'
 const origin='https://reway.com.au'
-const catalogs={'/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
+const catalogs={'/anzsco/511112/':'site','/anzsco/511111/':'site','/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
 const file=page=>page.endsWith('/')?page.slice(1)+'index.html':page.slice(1)
 const load=code=>Object.assign({},...fs.readdirSync(path.join(site,'i18n',code)).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(site,'i18n',code,f),'utf8'))))
 const block=(name,body)=>`<!-- ${name}:start -->${body}<!-- ${name}:end -->`
@@ -51,7 +51,8 @@ function structured(html,page,l){
    name:root.querySelector('title').text,description:root.querySelector('meta[name="description"]').getAttribute('content'),
    inLanguage:locale(page,l),isPartOf:website,publisher:organization}
  ]
- if(['/anzsco/','/points/'].includes(page))graph.push({'@type':'Article',mainEntityOfPage:{'@id':url+'#page'},
+ if(page.startsWith('/anzsco/')||page==='/points/')graph.push({'@type':'Article',mainEntityOfPage:{'@id':url+'#page'},
+  ...(root.querySelector('article time')?{datePublished:root.querySelector('article time').getAttribute('datetime')}:{}),
   headline:root.querySelector('h1').text,inLanguage:locale(page,l),author:organization,publisher:organization})
  if(page==='/faq/'){
   const questions=root.querySelectorAll('main section[id]').map(section=>{

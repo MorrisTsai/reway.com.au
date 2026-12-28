@@ -1,0 +1,59 @@
+// Run after build.mjs. Pass --live to compare each public URL with its built page.
+import fs from 'node:fs'
+import path from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {execFileSync} from 'node:child_process'
+import assert from 'node:assert/strict'
+import {parse} from 'node-html-parser'
+import {languages,pages} from '../../i18n/languages.js'
+
+const root=fileURLToPath(new URL('../../',import.meta.url))
+const origin='https://reway.com.au'
+const live=process.argv.includes('--live')
+const read=name=>fs.readFileSync(path.join(root,name),'utf8').replaceAll('\r','')
+const load=name=>{
+  const body=read(name.endsWith('/')?name+'index.html':name)
+  if(live){
+    const remote=execFileSync('curl',['--compressed','--max-time','30','--fail','--silent','--show-error',origin+name],{encoding:'utf8',maxBuffer:4*1024*1024}).replaceAll('\r','')
+    assert.ok(remote===body,'Published file differs: '+name)
+  }
+  return body
+}
+const map=load('/sitemap.xml'),robots=load('/robots.txt'),directory=load('/llms.txt')
+assert.ok(robots.includes('Sitemap: '+origin+'/sitemap.xml'))
+const urls=[...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
+assert.equal(new Set(urls).size,urls.length,'Repeated sitemap URL')
+const seen=new Set(),titles=new Set(),descriptions=new Set(),links=new Map(),anchors=new Map()
+const excluded=['/account/','/account/report.html','/privacy.html','/terms.html']
+for(const {path:prefix} of languages)for(const p of pages){
+  const route=prefix+p,url=origin+route,source=load(route),html=parse(source)
+  const content=key=>html.querySelector('meta[name="'+key+'"]')?.getAttribute('content')
+  const hidden=excluded.includes(p)
+  assert.equal(/\b(noindex|none)\b/i.test(content('robots')||''),hidden,url+' unexpected robots directive')
+  if(hidden)continue
+  seen.add(url)
+  assert.ok(directory.includes('('+url+')'),url+' missing in llms.txt')
+  const title=html.querySelector('title').text,desc=content('description')
+  assert.ok(title&&!titles.has(title),url+' missing or duplicate title')
+  assert.ok(desc&&!descriptions.has(desc),url+' missing or duplicate description')
+  titles.add(title);descriptions.add(desc)
+  assert.equal(html.querySelector('link[rel=canonical]').getAttribute('href'),url)
+  for(const img of html.querySelectorAll('img'))assert.ok(img.hasAttribute('alt'),url+' missing image alternative')
+  const schema=JSON.parse(html.querySelector('script[type="application/ld+json"]').rawText)['@graph']
+  const page=schema.find(x=>x['@id']===url+'#page')
+  assert.equal(page.name,title);assert.equal(page.description,desc)
+  // Include wrappers the lightweight parser can discard around form controls.
+  anchors.set(url,new Set(Array.from(source.matchAll(/<[a-z][^>]*?\sid=["']([^"']+)["']/ig),m=>m[1])))
+  links.set(url,html.querySelectorAll('a[href]').map(a=>new URL(a.getAttribute('href'),url)).filter(a=>a.origin===origin))
+}
+assert.deepEqual(new Set(urls),seen,'Sitemap differs from public pages')
+const reachable=new Set([origin+'/'])
+for(const url of reachable)for(const link of links.get(url)||[]){
+  const base=link.origin+link.pathname
+  if(!seen.has(base))continue
+  reachable.add(base)
+  if(link.hash&&!link.hash.startsWith('#/')&&!anchors.get(base).has(decodeURIComponent(link.hash.slice(1))))
+    throw Error('Missing anchor on '+url+' linking to '+link.href)
+}
+assert.deepEqual(reachable,seen,'Public URLs missing navigation from the homepage')
+console.log(live?'Production':'Local',urls.length,'unique reachable public pages,',languages.length*excluded.length,'excluded pages')

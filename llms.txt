@@ -4,6 +4,9 @@
 
 ## 中文资料
 
+- [项目协调员 511112](https://reway.com.au/anzsco/511112/): 系统上线案例、职业评估和 190 核签数据。
+- [合同管理员 511111](https://reway.com.au/anzsco/511111/): 合同变更案例、职业评估和 190 核签数据。
+
 - [澳洲技术移民常见问题](https://reway.com.au/faq/): EOI 更新、获邀、职业评估与工作经历，每题附官方出处。
 
 - [澳洲签证与大学申请](https://reway.com.au/): 学生签证、毕业生签证、大学申请和毕业后规划。
@@ -15,6 +18,9 @@
 - [澳洲移民法研讀室](https://reway.com.au/migration/): 英文法規與繁體中文翻譯對照，供研讀使用。
 
 ## English resources
+
+- [Program or Project Administrator 511112](https://reway.com.au/en/anzsco/511112/): Project coordination example and historical subclass 190 grants.
+- [Contract Administrator 511111](https://reway.com.au/en/anzsco/511111/): Contract variation example and historical subclass 190 grants.
 
 - [Skilled migration FAQ](https://reway.com.au/en/faq/): Short answers with official sources.
 

@@ -5,4 +5,4 @@ export const languages=[
  {code:'en',path:'/en',name:'English',og:'en_AU'}
 ]
 // Pages that exist in every language.
-export const pages=['/','/pte/','/pte/guide/','/pr/','/anzsco/','/points/','/faq/','/migration/','/account/','/account/report.html','/privacy.html','/terms.html']
+export const pages=['/','/pte/','/pte/guide/','/pr/','/anzsco/','/anzsco/511112/','/anzsco/511111/','/points/','/faq/','/migration/','/account/','/account/report.html','/privacy.html','/terms.html']
