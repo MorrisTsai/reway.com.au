@@ -165,6 +165,7 @@ for(const {path:prefix} of languages)for(const p of pages){
     }
     const report='https://www.homeaffairs.gov.au/research-and-stats/files/report-migration-program-2024-25.pdf#page=7'
     sources.push(report,...[4,5,21,26].map(n=>'https://www.homeaffairs.gov.au/foi/files/data-request-2026/da-260700368-document-released.PDF#page='+n))
+    for(const n of [7,15,23,29,32])sources.push('https://www.homeaffairs.gov.au/foi/files/data-request-2026/da-260800483-document-released.PDF#page='+n)
     assert.deepEqual([...article.citation].sort(),[...sources].sort())
     assert.ok(sources.every(source=>html.querySelector('article').querySelectorAll('a').some(a=>a.getAttribute('href')===source)))
   }

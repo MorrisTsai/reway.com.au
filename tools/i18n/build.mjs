@@ -1,3 +1,4 @@
+import {lodgementTables} from './lodgements.mjs'
 // Writes /<language>/… pages from the source pages and the files in i18n/<language>/.
 //   node tools/i18n/build.mjs
 import fs from 'node:fs'
@@ -228,7 +229,7 @@ function occupationGrants(page,l){
   return '<table id="fy26-'+(visa||code)+'" style="width:100%;text-align:left;font-variant-numeric:tabular-nums"><caption>'+caption+'</caption><thead><tr><th scope="col">'+dimension+'</th>'+head+'</tr></thead><tbody>'+rows.join('\n')+'</tbody></table><p>'+cols[0].data.release+' · '+refs.join(' · ')+'</p>'
  })
  const note=zh?'仅统计主申请人。&lt;5 表示少于五人，横线沿用原表标记，不按零计算。核签人数不能用来推算获邀概率。':'Primary applicants only. &lt;5 means fewer than five. Dashes are reproduced as published and are not counted as zero. Grant counts do not predict invitation chances.'
- return block('occupation-grants','<h2 id="grants-2025-26">2025–26 · '+heading+'</h2><p>'+detail+'</p>'+tables.join('\n')+'<p>'+note+' <a href="'+stateData.url+'#page=26">Department of Home Affairs · PDF p. 26</a></p>')
+ return block('occupation-grants','<h2 id="grants-2025-26">2025–26 · '+heading+'</h2><p>'+detail+'</p>'+tables.join('\n')+'<p>'+note+' <a href="'+stateData.url+'#page=26">Department of Home Affairs · PDF p. 26</a></p>'+lodgementTables(software?['261312','261313']:[code],zh))
 }
 function structured(html,page,l){
  if(html.includes('<!-- occupation-grants:start -->'))html=html.replace(between('occupation-grants'),()=>occupationGrants(page,l))
