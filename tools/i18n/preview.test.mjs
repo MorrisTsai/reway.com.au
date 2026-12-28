@@ -41,7 +41,7 @@ test('One localized preview per public page, linked to current chart data',()=>{
    assert.deepEqual(size,image.endsWith('pte-hero-coaching.webp')?[1200,569]:[1536,1024])
   }
  }
- assert.equal(charts.size,10)
+ assert.equal(charts.size,12)
 })
 
 test('Sitemap lists visible editorial images and primary images match their source',()=>{

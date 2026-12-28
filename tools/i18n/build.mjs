@@ -11,7 +11,7 @@ import {languages,pages} from '../../i18n/languages.js'
 import {translator,spaced,inline,cjk} from '../../i18n/translate.js'
 import {site,attrs,htmlOptions,sourceTemplate} from './extract.mjs'
 const origin='https://reway.com.au'
-const catalogs={'/anzsco/261312-vs-261313/':'site','/anzsco/511112/':'site','/anzsco/511111/':'site','/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/190-grants/':'site','/190-grants/2025-26/':'site','/491-grants/2025-26/':'site','/189-grants/2025-26/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
+const catalogs={'/anzsco/261312-vs-261313/':'site','/anzsco/511112/':'site','/anzsco/511111/':'site','/anzsco/241111/':'site','/pte/':'site pte','/pte/guide/':'site pte','/faq/':'site','/190-grants/':'site','/190-grants/2025-26/':'site','/491-grants/2025-26/':'site','/189-grants/2025-26/':'site','/points/':'site','/anzsco/':'site','/':'site','/privacy.html':'site','/terms.html':'site','/account/':'site account services','/account/report.html':'site account pr data services','/pr/':'site pr data services','/migration/':'site library data cases services'}
 const file=page=>page.endsWith('/')?page.slice(1)+'index.html':page.slice(1)
 const load=code=>Object.assign({},...fs.readdirSync(path.join(site,'i18n',code)).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(site,'i18n',code,f),'utf8'))))
 const block=(name,body)=>`<!-- ${name}:start -->${body}<!-- ${name}:end -->`
@@ -35,7 +35,7 @@ function occupationAliases(label,entry,code){
 }
 const occupationGuides=new Map([
  ['261312','261312-vs-261313'],['261313','261312-vs-261313'],
- ['511111','511111'],['511112','511112']
+ ['241111','241111'],['511111','511111'],['511112','511112']
 ])
 function guideTitle(l,code,title,section=''){
  const slug=occupationGuides.get(code)
@@ -210,7 +210,7 @@ function grantsTable(l,byState,visa,part='directory'){
   if(!names.has(code)||values.length!==dimensions.length||(byState?page<stateReports[visa].start||page>stateReports[visa].end:page<24||page>30))throw Error('Check visa grant record '+code)
   const label=l===languages[0]?'只看职业代码 ':'Show occupation code '
   const permalink='<a href="#code-'+code+'" aria-label="'+label+code+'">'+code+'</a>'
-  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+guideTitle(l,code,names.get(code),byState?(visa===189?'#grants-2025-26':'#lodgements-2025-26'):'')+'</small>'+(byState?(visa===189?'':stateCounterpart(code,visa,l))+regionalLinks(code,visa,l):'')+'</th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
+  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+guideTitle(l,code,names.get(code),byState?(visa===189||code==='241111'?'#grants-2025-26':'#lodgements-2025-26'):'')+'</small>'+(byState?(visa===189?'':stateCounterpart(code,visa,l))+regionalLinks(code,visa,l):'')+'</th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
  }).join('\n'))
 }
 // The regulations and their endnotes share one Federal Register URL.
@@ -281,9 +281,9 @@ function structured(html,page,l){
  const root=parse(html,htmlOptions),url=origin+l.path+page
  const chart=root.querySelector('img.grant-chart')
  if(chart){
-  const src=chart.getAttribute('src'),id=src.match(/^\/assets\/190-(511111|511112|software|project)-(?:zh|en)\.svg$/)?.[1]
+  const src=chart.getAttribute('src'),id=src.match(/^\/assets\/190-(241111|511111|511112|software|project)-(?:zh|en)\.svg$/)?.[1]
   if(!id)throw Error('Unexpected chart path '+src)
-  const table=root.querySelector(id==='project'?'#project-grants':id==='software'?'#national-grants':'article table')
+  const table=root.querySelector(id==='project'?'#project-grants':id==='software'||id==='241111'?'#national-grants':'article table')
   fs.writeFileSync(path.join(site,src),grantChart(table,id,l.code==='en'))
  }
  const preview=previewTags(root,site,origin,l.code==='en')

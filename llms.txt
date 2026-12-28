@@ -12,6 +12,7 @@
 - [261312 和 261313 有什么区别？澳洲程序员与软件工程师](https://reway.com.au/anzsco/261312-vs-261313/): 用后端开发案例区分开发程序员 261312 与软件工程师 261313。比较 2025–26 财年 190、491 分州递交与核签数、189 预计居住地及五年全澳核签趋势。
 - [项目协调员 ANZSCO 511112：职责、职业评估与 190、491 核签](https://reway.com.au/anzsco/511112/): 项目协调员适合 ANZSCO 511112 吗？用系统上线案例核对 VETASSESS 职责，比较 2025–26 财年各州 190、491 境内外递交数与核签数，了解为何核签数可能更高。
 - [合同管理员 ANZSCO 511111：职责、职业评估与 190、491 核签](https://reway.com.au/anzsco/511111/): 合同管理员和项目协调员怎么区分？用施工延期案例核对 VETASSESS 职责，查阅 511111 五年 190 数据及 2025–26 财年各州 190、491 境内外递交数与核签数。
+- [澳洲幼儿教师 241111｜189、190、491 签证核签数据](https://reway.com.au/anzsco/241111/): 澳洲幼儿教师 241111 在 2025–26 财年获批 189 签证后，437 人计划住在维州，204 人计划住在新州。查各州 190、491 担保核签人数和五年全国趋势，附内政部原表页码。
 - [澳洲 190 签证核签数查询与 189、491 职业对比](https://reway.com.au/190-grants/): 按 ANZSCO 代码查澳洲 190 签证历年核签数，或从 481 个职业中选择一个，对比 189、190、491 主申请人获批数。覆盖 2020–21 至 2024–25 财年，附内政部原表和 CSV。
 - [澳洲 190 签证各州获批人数查询｜2025–26 财年](https://reway.com.au/190-grants/2025-26/): 查询 2025–26 财年澳洲 190 签证主申请人获批人数。按担保州或领地比较 329 个 ANZSCO 职业代码，下载中英文 CSV，逐行核对内政部原表。
 - [澳洲 491 签证各州获批人数查询｜2025–26 财年](https://reway.com.au/491-grants/2025-26/): 查询 2025–26 财年澳洲 491 签证主申请人获批人数。按担保州或领地比较 346 个 ANZSCO 职业代码，下载中英文 CSV，逐行核对内政部原表。
@@ -30,6 +31,7 @@
 - [Developer Programmer 261312 vs Software Engineer 261313](https://reway.com.au/en/anzsco/261312-vs-261313/): Compare ACS duties for 261312 and 261313, 2025–26 state 190 and 491 lodgements and grants, 189 grants by intended residence and five-year national trends.
 - [Project Coordinator 511112: Duties, 190 and 491 Grants](https://reway.com.au/en/anzsco/511112/): Check Project Coordinator duties against VETASSESS guidance for 511112. Compare 2025–26 onshore and offshore 190 and 491 lodgements with grants by state.
 - [Contract Administrator 511111: Duties, 190 and 491 Grants](https://reway.com.au/en/anzsco/511111/): Compare 511111 contract duties with project coordination, review VETASSESS guidance and check 2025–26 state 190 and 491 lodgements and grants.
+- [Early childhood teacher 241111 visa grants by state](https://reway.com.au/en/anzsco/241111/): Of 241111 teachers granted a 189 visa in 2025–26, 437 intended to live in Victoria and 204 in NSW. Check 190 and 491 grants and five years of Australian data.
 - [190 visa grants by occupation compared with 189 and 491](https://reway.com.au/en/190-grants/): Look up subclass 190 grants or choose from 481 occupations to compare 189, 190 and 491 primary visa grants from 2020–21 to 2024–25, with source links and CSV.
 - [Australia 190 visa grants by state and occupation, 2025–26](https://reway.com.au/en/190-grants/2025-26/): Check 2025–26 subclass 190 primary grants by sponsoring state or territory for 329 ANZSCO codes. Download the CSV or verify a row with Home Affairs.
 - [Australia 491 visa grants by state and occupation, 2025–26](https://reway.com.au/en/491-grants/2025-26/): Check 2025–26 subclass 491 primary grants by sponsoring state or territory for 346 ANZSCO codes. Download the CSV or verify a row with Home Affairs.

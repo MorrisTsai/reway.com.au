@@ -87,7 +87,7 @@ for(const {path:prefix} of languages)for(const p of pages){
     assert.equal(article.image,origin+src)
     assert.match(article.datePublished,/T\d\d:\d\d:\d\d[+-]\d\d:\d\d$/)
     assert.ok(Number.isFinite(Date.parse(article.datePublished)))
-    const table=html.querySelector(label==='software'?'#national-grants':'article table')
+    const table=html.querySelector(label==='software'||label==='241111'?'#national-grants':'article table')
     assert.equal(load(src),grantChart(table,label,!!prefix))
   }
   if(/^\/(anzsco|189-grants|190-grants|491-grants|points|faq|pte\/guide)\//.test(p)){
@@ -126,6 +126,21 @@ for(const {path:prefix} of languages)for(const p of pages){
       regions.map((region,i)=>[region,left.split(' ')[i],right.split(' ')[i]]))
     const citations=schema.find(x=>x['@type']==='Article').citation
     for(const n of id.length===6?[15,25,26]:[4,5,21,26])assert.ok(citations.includes('https://www.homeaffairs.gov.au/foi/files/data-request-2026/da-260700368-document-released.PDF#page='+n))
+  }
+  if(p==='/anzsco/241111/'){
+    const national=JSON.parse(read('/pr/grants.json'))
+    const article=schema.find(x=>x['@type']==='Article')
+    const rows=id=>html.querySelectorAll('#'+id+' tbody tr').map(row=>row.querySelectorAll('th,td').map(n=>n.text))
+    const regions=['ACT','NSW','NT','QLD','SA','TAS','VIC','WA',prefix?'Unspecified':'未注明']
+    const visas=[189,190,491]
+    const data=['189','grants','491'].map(key=>JSON.parse(read('/tools/i18n/state-'+key+'.json')))
+    const records=data.map((d,i)=>d.grants['241111'][visas[i]])
+    const history=visas.map(v=>v===491?national.regional.grants['241111']:national.grants['241111'][v])
+    assert.deepEqual(rows('teacher-regions'),regions.map((name,i)=>[name,...records.map(r=>r.values[i])]))
+    assert.deepEqual(rows('national-grants'),national.years.map((year,i)=>[year,...history.map(r=>r.values[i])]))
+    assert.deepEqual(html.querySelectorAll('#teacher-regions thead a').map(a=>a.getAttribute('href')),visas.map(v=>prefix+'/'+v+'-grants/2025-26/#code-241111'))
+    assert.deepEqual(article.citation,[...records.map(r=>data[0].url+'#page='+r.page),...history.map(r=>national.url+'#page='+r.page)])
+    assert.ok(html.querySelector('.legal-hero h1 + p').text.includes(String(Number(records[0].values[6])-Number(records[0].values[1]))))
   }
   if(p==='/anzsco/511111/'||p==='/anzsco/511112/'){
     const code=p.split('/')[2],contract=code==='511111'
