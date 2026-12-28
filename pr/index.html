@@ -18,8 +18,18 @@
 <meta property="og:image" content="https://reway.com.au/assets/melbourne.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../home.css?v=lang2">
-<link rel="preload" as="image" href="/assets/melbourne.webp">
-<link rel="stylesheet" href="planner.css?v=lang1">
+<script>
+  // Pick the initial tab image before deferred modules start. Reuse it for the banner.
+  const bannerImages = {'#find':'melbourne', '#assess':'campus'}
+  const bannerName = bannerImages[location.hash] || 'sydney-harbour'
+  const preload = document.createElement('link')
+  preload.rel = 'preload'
+  preload.as = 'image'
+  preload.href = '/assets/' + bannerName + '-828.webp'
+  document.head.append(preload)
+  document.documentElement.style.setProperty('--initial-banner', 'url("' + preload.href + '")')
+</script>
+<link rel="stylesheet" href="planner.css?v=banner2">
 <link rel="icon" href="../assets/favicon.png">
 <script type="importmap">{"imports":{"/pr/tokens.js":"/pr/tokens.js?v=lang1","/pr/intake.js":"/pr/intake.js?v=coin1","/pr/semantic-ui.js":"/pr/semantic-ui.js?v=coin1"}}</script>
 <script type="module" src="planner.js?v=lang1"></script>
@@ -31,7 +41,7 @@
 <body id="top" class="planner">
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/assets/reway-logo.png" alt="" width="48" height="48"><span>Reway<small>留学移民</small></span></a>
+    <a class="brand" href="/"><img src="/assets/reway-logo-144.webp" alt="" width="48" height="48"><span>Reway<small>留学移民</small></span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" data-text="nav" aria-label="主导航">
       <a href="/#visa">签证申请</a>
@@ -147,7 +157,7 @@
   </div>
   <template id="start-guide">
     <div class="guide">
-      <img class="guide-art" loading="lazy" src="../assets/campus.webp" width="1774" height="887" alt="澳洲大学校园">
+      <img class="guide-art" loading="lazy" src="/assets/campus-828.webp" width="1774" height="887" alt="澳洲大学校园">
       <div>
         <h2>提交后，你会看到</h2>
         <div class="step"><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg></span><div><strong>目标职业与其他选择</strong><p>查看哪些履历用词与职业相符。</p></div></div>
