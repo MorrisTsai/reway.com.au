@@ -30,7 +30,7 @@
     <meta name="twitter:image:alt" content="悉尼歌剧院与海港大桥">
     <link rel="icon" href="assets/favicon.png" />
     <link rel="stylesheet" href="home.css?v=pte1" />
-    <script defer src="script.js?v=pte1"></script>
+    <script defer src="script.js?v=topic1"></script>
   <!-- languages-head:start --><meta name="i18n" content="site"><link rel="alternate" hreflang="zh-CN" href="https://reway.com.au/"><link rel="alternate" hreflang="en" href="https://reway.com.au/en/"><link rel="alternate" hreflang="x-default" href="https://reway.com.au/"><script>(()=>{const sync=()=>{for(const link of document.querySelectorAll('a[data-language]'))link.hash=location.hash};document.addEventListener('DOMContentLoaded',sync);window.addEventListener('hashchange',sync);document.addEventListener('click',e=>{if(e.target.closest?.('a[data-language]'))sync()})})()</script><!-- languages-head:end -->
 <!-- schema:start --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://reway.com.au/#organization","@type":"Organization","name":"Reway","alternateName":["Reway 留学移民","Reway Education & Migration"],"url":"https://reway.com.au/","logo":"https://reway.com.au/assets/reway-logo.png","description":"Reway 留学移民提供澳洲留学与签证咨询。按 ANZSCO 职业代码比较 189、190、491 签证获批人数，试算技术移民 EOI 分数，查阅 PTE 备考指南。","contactPoint":{"@type":"ContactPoint","contactType":"Enquiries","url":"https://reway.com.au/#contact","name":"Reway · WeChat RewayAU"}},{"@id":"https://reway.com.au/#website","@type":"WebSite","name":"Reway","alternateName":["Reway 留学移民","Reway Education & Migration"],"url":"https://reway.com.au/","publisher":{"@id":"https://reway.com.au/#organization"}},{"@type":"WebPage","@id":"https://reway.com.au/#page","url":"https://reway.com.au/","name":"Reway 留学移民 | 澳洲签证、大学申请与 PTE 培训","description":"Reway 留学移民提供澳洲留学与签证咨询。按 ANZSCO 职业代码比较 189、190、491 签证获批人数，试算技术移民 EOI 分数，查阅 PTE 备考指南。","inLanguage":"zh-CN","isPartOf":{"@id":"https://reway.com.au/#website"},"publisher":{"@id":"https://reway.com.au/#organization"},"primaryImageOfPage":{"@type":"ImageObject","contentUrl":"https://reway.com.au/assets/sydney-harbour.webp","encodingFormat":"image/webp","description":"悉尼歌剧院与海港大桥","width":1536,"height":1024}}]}</script><!-- schema:end -->
 </head>
@@ -163,12 +163,12 @@
             咨询项目
             <select name="service" required>
               <option value="">请选择咨询方向</option>
-              <option>签证申请咨询</option>
-              <option>PTE 一对一培训</option>
-              <option>本科申请与转学</option>
-              <option>硕士与博士申请</option>
-              <option>毕业后工作与签证规划</option>
-              <option>移民规划咨询</option>
+              <option data-topic="visa">签证申请咨询</option>
+              <option data-topic="pte">PTE 一对一培训</option>
+              <option data-topic="undergraduate">本科申请与转学</option>
+              <option data-topic="postgraduate">硕士与博士申请</option>
+              <option data-topic="graduate">毕业后工作与签证规划</option>
+              <option data-topic="migration">移民规划咨询</option>
             </select>
           </label>
           <label>

@@ -51,3 +51,30 @@ test('Reading room language links follow public routes and omit private paramete
   }
  }
 })
+
+test('Consultation links carry only the selected public topic across languages',()=>{
+ const js=readFileSync(new URL('../../script.js',import.meta.url),'utf8')
+ const setup=js.slice(js.indexOf('function syncContactTopic'),js.indexOf('  contactForm.addEventListener("submit"'))+'\n}'
+ for(const prefix of ['','en/']){
+  const doc=page(prefix)
+  const options=doc.querySelectorAll('select[name=service] option').map(o=>({dataset:{topic:o.getAttribute('data-topic')},value:o.getAttribute('value')??o.text}))
+  const peer=new URL(doc.querySelector('a[data-language]').getAttribute('href'),'https://reway.com.au')
+  const hooks={}
+  const window={addEventListener:(name,fn)=>{hooks[name]=fn}}
+  const service={options,...window,value:'',get selectedOptions(){return options.filter(o=>o.value===this.value)}}
+  const document={querySelectorAll:()=>[peer]}
+  const location={hash:'#contact',search:'?service=pte&unrelated=discard'}
+  runInNewContext(setup,{contactForm:{elements:{service}},window,document,location,URLSearchParams})
+  assert.equal(service.value,'PTE 一对一培训')
+  assert.equal(peer.search,'?service=pte')
+  service.value='移民规划咨询'
+  hooks.change()
+  assert.equal(peer.search,'?service=migration')
+  for(const path of ['faq/','points/']){
+   assert.ok(page(prefix+path).querySelector('main a[href="/'+prefix+'?service=migration#contact"]'))
+  }
+  location.hash='#visa'
+  hooks.hashchange()
+  assert.equal(peer.search,'')
+ }
+})

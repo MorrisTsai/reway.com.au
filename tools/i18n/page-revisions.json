@@ -53,11 +53,11 @@
  },
  "https://reway.com.au/points/": {
   "date": "2026-12-28",
-  "hash": "ba022ed52cc11b443692e7e94e670985f0d0fa5f92c8fef7eb6e408a06b8bb8b"
+  "hash": "2f73458f951e8cd6afd1308a537064bf6c3d5f0ec34660d61b82193b8a3e42a1"
  },
  "https://reway.com.au/faq/": {
   "date": "2026-12-28",
-  "hash": "1e9e219d56f810a628cf2dc9e123faf93e360ba66e41cc1bb5918f17a84c779b"
+  "hash": "f48d5150a504ae16187db261d0c7a01cde1f9ee9fb4550f2a14362a928c9de83"
  },
  "https://reway.com.au/migration/": {
   "date": "2026-12-28",
@@ -117,11 +117,11 @@
  },
  "https://reway.com.au/en/points/": {
   "date": "2026-12-28",
-  "hash": "cd7f6188050c7f2e22ce9cf57a56a392932312ef4a32acb8ab8ee62ce7acd532"
+  "hash": "bd3d5b5767c8e908a5a03fb1d75e9697ad7a31f694c3aa329543902fd9d32a68"
  },
  "https://reway.com.au/en/faq/": {
   "date": "2026-12-28",
-  "hash": "02f0123a0f5a0470a0b8eae2aea3841c5d7c1b6732e5592826dadc74b46378ca"
+  "hash": "87ab5013a3a0548a006affbd00ba378856e7d0732abbedc942596480a6400fd4"
  },
  "https://reway.com.au/en/migration/": {
   "date": "2026-12-28",

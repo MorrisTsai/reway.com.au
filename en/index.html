@@ -30,7 +30,7 @@
     <meta name="twitter:image:alt" content="Sydney Opera House and Harbour Bridge">
     <link rel="icon" href="/assets/favicon.png" />
     <link rel="stylesheet" href="/home.css?v=pte1" />
-    <script defer src="/script.js?v=pte1"></script>
+    <script defer src="/script.js?v=topic1"></script>
   <!-- languages-head:start --><meta name="i18n" content="site"><link rel="alternate" hreflang="zh-CN" href="https://reway.com.au/"><link rel="alternate" hreflang="en" href="https://reway.com.au/en/"><link rel="alternate" hreflang="x-default" href="https://reway.com.au/"><script type="module" src="/i18n/i18n.js"></script><!-- languages-head:end -->
 <!-- schema:start --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://reway.com.au/#organization","@type":"Organization","name":"Reway","alternateName":["Reway 留学移民","Reway Education & Migration"],"url":"https://reway.com.au/","logo":"https://reway.com.au/assets/reway-logo.png","description":"Reway Education & Migration offers Australian visa and study consultations. Compare 189, 190 and 491 grants by occupation, check EOI points and study for PTE.","contactPoint":{"@type":"ContactPoint","contactType":"Enquiries","url":"https://reway.com.au/en/#contact","name":"Reway · WeChat RewayAU"}},{"@id":"https://reway.com.au/#website","@type":"WebSite","name":"Reway","alternateName":["Reway 留学移民","Reway Education & Migration"],"url":"https://reway.com.au/","publisher":{"@id":"https://reway.com.au/#organization"}},{"@type":"WebPage","@id":"https://reway.com.au/en/#page","url":"https://reway.com.au/en/","name":"Reway Education & Migration | Australian visas, study and PTE","description":"Reway Education & Migration offers Australian visa and study consultations. Compare 189, 190 and 491 grants by occupation, check EOI points and study for PTE.","inLanguage":"en","isPartOf":{"@id":"https://reway.com.au/#website"},"publisher":{"@id":"https://reway.com.au/#organization"},"primaryImageOfPage":{"@type":"ImageObject","contentUrl":"https://reway.com.au/assets/sydney-harbour.webp","encodingFormat":"image/webp","description":"Sydney Opera House and Harbour Bridge","width":1536,"height":1024}}]}</script><!-- schema:end -->
 </head>
@@ -159,12 +159,12 @@
           </label>
           <label> Topic of enquiry <select name="service" required>
               <option value="">Choose a topic</option>
-              <option value="签证申请咨询">Visa application enquiry</option>
-              <option value="PTE 一对一培训">One-to-one PTE coaching</option>
-              <option value="本科申请与转学">Undergraduate applications and credit transfer</option>
-              <option value="硕士与博士申请">Master's and PhD applications</option>
-              <option value="毕业后工作与签证规划">Work and visa planning after graduation</option>
-              <option value="移民规划咨询">Migration planning enquiry</option>
+              <option data-topic="visa" value="签证申请咨询">Visa application enquiry</option>
+              <option data-topic="pte" value="PTE 一对一培训">One-to-one PTE coaching</option>
+              <option data-topic="undergraduate" value="本科申请与转学">Undergraduate applications and credit transfer</option>
+              <option data-topic="postgraduate" value="硕士与博士申请">Master's and PhD applications</option>
+              <option data-topic="graduate" value="毕业后工作与签证规划">Work and visa planning after graduation</option>
+              <option data-topic="migration" value="移民规划咨询">Migration planning enquiry</option>
             </select>
           </label>
           <label> Contact details <input type="text" name="contact" placeholder="WeChat / mobile / email" required />

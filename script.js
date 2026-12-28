@@ -110,10 +110,23 @@ if (menuToggle && siteNav) {
 
 
 
-if (contactForm) {
-  if (new URLSearchParams(location.search).get("service") === "pte") {
-    contactForm.elements.service.value = "PTE 一对一培训";
+// The language switch may carry a public service key only. Never copy form text or tracking parameters.
+function syncContactTopic() {
+  const topic = contactForm.elements.service.selectedOptions[0]?.dataset.topic;
+  for (const link of document.querySelectorAll("a[data-language]")) {
+    link.search = location.hash === "#contact" && topic ? "?service=" + encodeURIComponent(topic) : "";
   }
+}
+
+if (contactForm) {
+  const service = contactForm.elements.service;
+  const requested = new URLSearchParams(location.search).get("service");
+  const choice = Array.from(service.options).find(option => option.dataset.topic === requested);
+  if (choice && !service.value) service.value = choice.value;
+  service.addEventListener("change", syncContactTopic);
+  window.addEventListener("pageshow", syncContactTopic);
+  window.addEventListener("hashchange", syncContactTopic);
+  syncContactTopic();
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const note = contactForm.querySelector(".form-note");
@@ -143,6 +156,7 @@ if (contactForm) {
       }
 
       contactForm.reset();
+      syncContactTopic();
       sendGoogleAnalyticsEvent("consultation_submit", {
         service: selectedService,
       });
@@ -164,7 +178,10 @@ if (contactForm) {
 
 document.querySelectorAll("[data-service]").forEach(link => {
   link.addEventListener("click", () => {
-    if (contactForm) contactForm.elements.service.value = link.dataset.service;
+    if (contactForm) {
+      contactForm.elements.service.value = link.dataset.service;
+      syncContactTopic();
+    }
   });
 });
 
