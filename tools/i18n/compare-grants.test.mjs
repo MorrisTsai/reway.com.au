@@ -8,6 +8,12 @@ const read=name=>readFileSync(new URL('../../'+name,import.meta.url),'utf8')
 const source=JSON.parse(read('pr/grants.json'))
 for(const prefix of ['','en/'])test('Compare all occupations and source pages in '+prefix+'190-grants/',async()=>{
  const page=parse(read(prefix+'190-grants/index.html'))
+ const chef=page.querySelector('#chef')
+ const chefRows=[source.grants['351311'][189],source.grants['351311'][190],source.regional.grants['351311']]
+ assert.deepEqual(chef.querySelectorAll('a').map(a=>a.getAttribute('href')),[...chefRows.map(r=>source.url+'#page='+r.page),'#code-351311','#other-351311'])
+ const numbers=chef.querySelector('p').text.match(/[0-9]+/g)
+ assert.deepEqual(numbers.sort(),['25','10','00483','2024','25','351311','189','190','491',...chefRows.map(r=>r.values.at(-1))].sort())
+ assert.ok(page.querySelector('#compare-visas p').text.includes(source.release))
  const example=page.querySelector('#painter')
  const painter=source.grants['332211'][190]
  assert.deepEqual(painter.values,['<5','<5','95','83','116'])
