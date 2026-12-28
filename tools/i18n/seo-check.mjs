@@ -137,6 +137,28 @@ for(const {path:prefix} of languages)for(const p of pages){
       assert.equal(row.getAttribute('data-alias'),text+' '+tw)
     })
   }
+  if(p==='/points/'||p==='/faq/'){
+    const reform=html.querySelector('#reform-2027')
+    const law='https://www.legislation.gov.au/F2026L01742/asmade/2026-12-15/text/original/epub/OEBPS/document_1/document_1.html'
+    assert.ok(reform.querySelectorAll('a').some(a=>a.getAttribute('href')===law))
+    assert.ok(reform.querySelector('p').text.includes('17401(3)'))
+    assert.ok(html.querySelector('a[href="#reform-2027"]'))
+    if(p==='/faq/'){
+      const answer=page.mainEntity.find(x=>x['@id']===url+'#reform-2027').acceptedAnswer
+      assert.equal(answer.text,reform.querySelector('p').text)
+      assert.equal(answer.citation,law)
+    }else{
+      const article=schema.find(item=>item['@type']==='Article')
+      const src='/assets/points-2027-'+(prefix?'en':'zh')+'.svg'
+      assert.equal(article.image,origin+src)
+      assert.ok(article.citation.includes(law))
+      assert.equal(reform.querySelector('img').getAttribute('src'),src)
+      const rows=reform.querySelectorAll('tbody tr').map(row=>row.querySelectorAll('th,td').map(x=>Number(x.text)))
+      assert.deepEqual(rows,[[1,5,5],[2,10,10],[3,15,15],[4,20,20],[5,25,25]])
+      const chart=parse(load(src))
+      assert.deepEqual(chart.querySelectorAll('text').map(n=>n.text).filter(v=>/^\d+$/.test(v)).map(Number),rows.map(row=>row[1]))
+    }
+  }
   if(url.endsWith('/migration/')){
     const docs=JSON.parse(read('/migration/data/catalog.json'))
     const sources=html.querySelectorAll('.official-sources a').map(a=>a.getAttribute('href'))

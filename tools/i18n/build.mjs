@@ -145,8 +145,8 @@ function structured(html,page,l){
  }
  if(page.startsWith('/anzsco/')||page==='/points/')graph.push({'@type':'Article',mainEntityOfPage:{'@id':url+'#page'},
   ...(root.querySelector('article time')?{datePublished:root.querySelector('article time').getAttribute('datetime')}:{}),
-  ...(page.startsWith('/anzsco/')?{citation:root.querySelectorAll('article a[href]').map(n=>n.getAttribute('href')).filter(href=>href.startsWith('https://'))}:{}),
-  ...(chart?{image:origin+chart.getAttribute('src')}:{}),
+  citation:[...new Set(root.querySelectorAll('article a[href]').map(n=>n.getAttribute('href')).filter(href=>href.startsWith('https://')))],
+  image:origin+root.querySelector('img.grant-chart,img.points-chart').getAttribute('src'),
   headline:root.querySelector('h1').text,inLanguage:locale(page,l),author:organization,publisher:organization})
  if(byState||page==='/190-grants/'){
   const source=byState?stateData:JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
@@ -162,7 +162,7 @@ function structured(html,page,l){
   const questions=root.querySelectorAll('main section[id]').map(section=>{
    const id=section.getAttribute('id'),name=section.querySelector('h2').text
    const text=section.querySelector('p').text,citation=section.querySelector('a').getAttribute('href')
-   if(!text||!name||!citation.startsWith('https://immi.homeaffairs.gov.au/'))throw Error(url+' invalid FAQ '+id)
+   if(!text||!name||!['https://immi.homeaffairs.gov.au/','https://www.legislation.gov.au/'].some(prefix=>citation.startsWith(prefix)))throw Error(url+' invalid FAQ '+id)
    return {'@type':'Question','@id':url+'#'+id,name,acceptedAnswer:{'@type':'Answer',text,citation}}
   })
   if(!questions.length)throw Error(url+' missing answers')
@@ -228,7 +228,7 @@ for(const page of pages){
    }
    if(get('rel')!=='alternate')for(const a of ['href','src','action'])if(node.hasAttribute(a)&&url(get(a))!==get(a))set[a]=url(get(a))
    if(l.code==='en')for(const attr of ['src','content']){
-    if(/\/assets\/190-[\w-]+-zh\.svg$/.test(get(attr)))set[attr]=get(attr).replace('-zh.svg','-en.svg')
+    if(/\/assets\/(?:190|points)-[\w-]+-zh\.svg$/.test(get(attr)))set[attr]=get(attr).replace('-zh.svg','-en.svg')
    }
    if(node.tagName==='HTML')set.lang=l.code
    if(get('rel')==='canonical')set.href=origin+l.path+page
