@@ -139,6 +139,7 @@ for(const {path:prefix} of languages)for(const p of pages){
   if(p==='/anzsco/241111/'){
     const national=JSON.parse(read('/pr/grants.json'))
     const article=schema.find(x=>x['@type']==='Article')
+    const annual='https://www.homeaffairs.gov.au/research-and-stats/files/report-migration-program-2025-26.pdf'
     assert.ok(html.querySelector('#teacher-or-carer'))
     assert.ok(html.querySelector('article a[href="'+prefix+'/pr/#find/421111"]'))
     const rows=id=>html.querySelectorAll('#'+id+' tbody tr').map(row=>row.querySelectorAll('th,td').map(n=>n.text))
@@ -150,7 +151,8 @@ for(const {path:prefix} of languages)for(const p of pages){
     assert.deepEqual(rows('teacher-regions'),regions.map((name,i)=>[name,...records.map(r=>r.values[i])]))
     assert.deepEqual(rows('national-grants'),national.years.map((year,i)=>[year,...history.map(r=>r.values[i])]))
     assert.deepEqual(html.querySelectorAll('#teacher-regions thead a').map(a=>a.getAttribute('href')),visas.map(v=>prefix+'/'+v+'-grants/2025-26/#code-241111'))
-    assert.deepEqual(article.citation,[...records.map(r=>data[0].url+'#page='+r.page),...history.map(r=>national.url+'#page='+r.page)])
+    assert.deepEqual(article.citation,[...records.map(r=>data[0].url+'#page='+r.page),...history.map(r=>national.url+'#page='+r.page),annual+'#page=41',annual+'#page=7'])
+    assert.deepEqual(rows('teacher-outcomes'),[["2022–23","1,741","155"],["2023–24","1,429","197"],["2024–25","1,507","185"],["2025–26","1,605","228"]])
     assert.ok(html.querySelector('.legal-hero h1 + p').text.includes(String(Number(records[0].values[6])-Number(records[0].values[1]))))
   }
   if(p==='/anzsco/511111/'||p==='/anzsco/511112/'){
