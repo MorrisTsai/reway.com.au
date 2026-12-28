@@ -49,7 +49,7 @@
  },
  "https://reway.com.au/migration/": {
   "date": "2026-12-28",
-  "hash": "ada50c9e954c99df7f0b0e0023c245d9dee9ab6cf03b4b136b5cf1b3bfc8a1f4"
+  "hash": "107985ba73013de2a39ab4684b3fead6b7593bbd54ae4d0d91d04b46793d1738"
  },
  "https://reway.com.au/en/": {
   "date": "2026-12-28",
@@ -101,6 +101,6 @@
  },
  "https://reway.com.au/en/migration/": {
   "date": "2026-12-28",
-  "hash": "cb0c691f1267a53fe9499bde3d01d0d6bc442761f89a624d8b406aec2e5371f3"
+  "hash": "94efe6b6b9c32350f5535871dced736b8633fdc05f24e5f6cfbdc618e3ce080f"
  }
 }

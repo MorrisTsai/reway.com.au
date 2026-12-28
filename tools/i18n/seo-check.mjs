@@ -220,6 +220,9 @@ for(const {path:prefix} of languages)for(const p of pages){
   }
   if(url.endsWith('/migration/')){
     const docs=JSON.parse(read('/migration/data/catalog.json'))
+    const guides=html.querySelectorAll('#main .library-intro .study-links a')
+    assert.deepEqual(guides.map(a=>a.getAttribute('href')),['/anzsco/#directory','/points/','/faq/#english'].map(path=>prefix+path))
+    assert.ok(guides.every(a=>a.text.trim()&&(!prefix||!/[一-龥]/.test(a.text))))
     const sources=html.querySelectorAll('.official-sources a').map(a=>a.getAttribute('href'))
     assert.deepEqual(sources,[...new Set(docs.map(doc=>doc.sourceUrl))])
     assert.deepEqual(page.citation.map(doc=>doc.url),sources)
