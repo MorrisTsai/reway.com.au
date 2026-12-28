@@ -17,6 +17,8 @@
     <meta property="og:image" content="https://reway.com.au/assets/melbourne.webp">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/assets/favicon.png">
+    <script defer src="/points/compare.js"></script>
+    <link rel="stylesheet" href="/points/compare.css">
     <link rel="stylesheet" href="/home.css?v=lang2">
     <script defer src="/script.js?v=visa1"></script>
     <!-- languages-head:start --><meta name="i18n" content="site"><link rel="alternate" hreflang="zh-CN" href="https://reway.com.au/points/"><link rel="alternate" hreflang="en" href="https://reway.com.au/en/points/"><link rel="alternate" hreflang="x-default" href="https://reway.com.au/points/"><script type="module" src="/i18n/i18n.js"></script><!-- languages-head:end -->
@@ -47,8 +49,25 @@
           <h1>Does an Australian skilled migration EOI score of 65 guarantee an invitation?</h1>
           <p>No. The Department of Home Affairs lists a minimum threshold of 65 points for points-tested 189, 190 and 491 visas. Meeting it does not guarantee an invitation. An EOI is an expression of interest. A calculator gives you an estimate.</p>
           <a class="textlink" href="https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest">Home Affairs guidance on EOIs and the invitation threshold</a>
+          <a class="textlink" href="#compare-points">Compare 189, 190 and 491 nomination and sponsorship points</a>
         </header>
         <div class="legal-content">
+          <section id="compare-points" aria-labelledby="compare-heading">
+            <h2 id="compare-heading">Compare 189, 190 and 491 nomination and sponsorship points</h2>
+            <p>2026 example: with 60 points from other factors, the 189 score stays at 60. If the conditions below are met, the 190 score is 65 and the 491 score is 75. These are separate scenarios. Do not add them together.</p>
+            <label for="base-score">Base score excluding any nomination or sponsorship points</label>
+            <input type="number" id="base-score" step="5" min="0" value="60" inputmode="numeric">
+            <div class="point-totals" aria-live="polite">
+              <div>189 <small>+0</small><strong>60</strong></div>
+              <div>190 <small>+5</small><strong>65</strong></div>
+              <div>491 <small>+15</small><strong>75</strong></div>
+            </div>
+            <p id="invalid-base" hidden>Enter zero or a positive multiple of five.</p>
+            <p>The 190 scenario assumes an invitation and a state or territory nomination that has not been withdrawn. The 491 scenario assumes an invitation and either a nomination that has not been withdrawn or family sponsorship accepted by the Minister. Submitting an EOI or having relatives in Australia alone does not establish these points.</p>
+            <p>This comparison illustrates the 2026 rules only. It cannot establish visa eligibility or predict an invitation. Do not use these figures under the new 2027 points test.</p>
+            <p><a href="https://www.legislation.gov.au/F1996B03551/2026-11-12/2026-11-12/text/original/epub/OEBPS/document_3/document_3.html">Migration Regulations 1994 · 6D121 / 6D131</a> · <a href="https://www.legislation.gov.au/F2026L01742/asmade/2026-12-14/text/original/epub/OEBPS/document_1/document_1.html">2027 points test reform</a></p>
+            <p><a href="/en/anzsco/#directory">Search the ANZSCO occupation directory</a></p>
+          </section>
           <h2 id="rounds">How does the 65-point threshold differ from a past invitation score?</h2>
           <p>The 65 points describe a threshold. A minimum invitation score describes a past outcome. Record the round date, visa subclass, invitation pathway and occupation code together. Check for differences before comparing scores.</p>
           <p>Suppose you estimate 75 points and see a screenshot saying someone was invited with 70. Without a round date and occupation, you cannot tell whether the comparison is meaningful. Even a comparable result cannot predict a future round.</p>

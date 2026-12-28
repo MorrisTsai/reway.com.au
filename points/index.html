@@ -17,6 +17,8 @@
     <meta property="og:image" content="https://reway.com.au/assets/melbourne.webp">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/assets/favicon.png">
+    <script defer src="/points/compare.js"></script>
+    <link rel="stylesheet" href="/points/compare.css">
     <link rel="stylesheet" href="/home.css?v=lang2">
     <script defer src="/script.js?v=visa1"></script>
     <!-- languages-head:start --><meta name="i18n" content="site"><link rel="alternate" hreflang="zh-CN" href="https://reway.com.au/points/"><link rel="alternate" hreflang="en" href="https://reway.com.au/en/points/"><link rel="alternate" hreflang="x-default" href="https://reway.com.au/points/"><script type="module" src="/i18n/i18n.js"></script><!-- languages-head:end -->
@@ -47,8 +49,25 @@
           <h1>澳洲技术移民 EOI 打分达到 65 分就能获邀吗？</h1>
           <p>不能。澳洲内政部列出的 189、190、491 积分制签证最低分数门槛是 65 分。达到门槛不保证收到邀请。EOI 是移民意向书，打分器只能帮你估算分数。</p>
           <a class="textlink" href="https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest">澳洲内政部关于 EOI 和邀请门槛的说明</a>
+          <a class="textlink" href="#compare-points">比较 189、190、491 提名与担保加分</a>
         </header>
         <div class="legal-content">
+          <section id="compare-points" aria-labelledby="compare-heading">
+            <h2 id="compare-heading">比较 189、190、491 提名与担保加分</h2>
+            <p>2026 年算例：假设其他项目合计 60 分，189 仍为 60 分。满足下列条件时，190 为 65 分，491 为 75 分。三列是不同情景，不能叠加。</p>
+            <label for="base-score">基础分（请先扣除已计入的提名或担保分）</label>
+            <input type="number" id="base-score" step="5" min="0" value="60" inputmode="numeric">
+            <div class="point-totals" aria-live="polite">
+              <div>189 <small>+0</small><strong>60</strong></div>
+              <div>190 <small>+5</small><strong>65</strong></div>
+              <div>491 <small>+15</small><strong>75</strong></div>
+            </div>
+            <p id="invalid-base" hidden>请填入零或正的 5 的倍数。</p>
+            <p>190 的 5 分以获邀且州或领地提名未被撤回为前提。491 的 15 分以获邀且州或领地提名未被撤回，或获邀且亲属担保已获部长接受为前提。仅提交 EOI 或有亲属在澳洲，不能确认这些分数。</p>
+            <p>本工具只演示 2026 年规则下的分数差异，不判断签证资格或获邀概率。请勿将结果用于 2027 年新计分表。</p>
+            <p><a href="https://www.legislation.gov.au/F1996B03551/2026-11-12/2026-11-12/text/original/epub/OEBPS/document_3/document_3.html">Migration Regulations 1994 · 6D121 / 6D131</a> · <a href="https://www.legislation.gov.au/F2026L01742/asmade/2026-12-14/text/original/epub/OEBPS/document_1/document_1.html">2027 年计分改革原文</a></p>
+            <p><a href="/anzsco/#directory">查询中英文职业名称和 ANZSCO 代码</a></p>
+          </section>
           <h2 id="rounds">65 分和网上说的“最低获邀分”有什么区别？</h2>
           <p>65 分是积分门槛。某轮的最低获邀分描述的是那一轮的结果。比较时把轮次日期、签证类别、邀请渠道和职业代码写在同一行。任何一项对不上，都先不要套用这个分数。</p>
           <p>举例：假设某人试算为 75 分，看到一张截图写着“70 分获邀”。如果截图没有写明轮次和职业，就无法判断两者能否比较。即使条件一致，过去的结果也不能预测下一轮。</p>

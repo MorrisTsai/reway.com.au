@@ -286,5 +286,13 @@
  "查看 PTE 备考指南 →": "Read the PTE guide →",
  "请简述你的申请或备考计划、关键日期和想咨询的问题。": "Tell us about your application or exam plans, key dates and questions.",
  "例如目标课程、签证类别，或 PTE 目标分数和考试日期。": "For example, your course, visa type or PTE target scores and test date.",
- "了解澳洲签证申请、大学入学与毕业后的移民路径，查阅免费 PTE 答题指南或预约一对一培训。": "Explore Australian visas, university admissions and migration pathways. Read our free PTE guide or book one-to-one coaching."
+ "了解澳洲签证申请、大学入学与毕业后的移民路径，查阅免费 PTE 答题指南或预约一对一培训。": "Explore Australian visas, university admissions and migration pathways. Read our free PTE guide or book one-to-one coaching.",
+ "比较 189、190、491 提名与担保加分": "Compare 189, 190 and 491 nomination and sponsorship points",
+ "2026 年算例：假设其他项目合计 60 分，189 仍为 60 分。满足下列条件时，190 为 65 分，491 为 75 分。三列是不同情景，不能叠加。": "2026 example: with 60 points from other factors, the 189 score stays at 60. If the conditions below are met, the 190 score is 65 and the 491 score is 75. These are separate scenarios. Do not add them together.",
+ "基础分（请先扣除已计入的提名或担保分）": "Base score excluding any nomination or sponsorship points",
+ "请填入零或正的 5 的倍数。": "Enter zero or a positive multiple of five.",
+ "190 的 5 分以获邀且州或领地提名未被撤回为前提。491 的 15 分以获邀且州或领地提名未被撤回，或获邀且亲属担保已获部长接受为前提。仅提交 EOI 或有亲属在澳洲，不能确认这些分数。": "The 190 scenario assumes an invitation and a state or territory nomination that has not been withdrawn. The 491 scenario assumes an invitation and either a nomination that has not been withdrawn or family sponsorship accepted by the Minister. Submitting an EOI or having relatives in Australia alone does not establish these points.",
+ "本工具只演示 2026 年规则下的分数差异，不判断签证资格或获邀概率。请勿将结果用于 2027 年新计分表。": "This comparison illustrates the 2026 rules only. It cannot establish visa eligibility or predict an invitation. Do not use these figures under the new 2027 points test.",
+ "2027 年计分改革原文": "2027 points test reform",
+ "查询中英文职业名称和 ANZSCO 代码": "Search the ANZSCO occupation directory"
 }
