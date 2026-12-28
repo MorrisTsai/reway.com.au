@@ -359,6 +359,25 @@ for(const {path:prefix} of languages)for(const p of pages){
         assert.equal(fields[9],pdf+'#page='+row.page)
       }
       assert.equal(codes.size,481)
+      // The CSV and the static tables must expose exactly the same visa/occupation pairs.
+      const linked=new Set(html.querySelectorAll('#lookup a[href^="#other-"]').map(a=>a.getAttribute('href').slice(7)))
+      const seenCodes=new Set()
+      for(const tr of html.querySelectorAll('#lookup .scroll-table tbody tr, #compare-visas details tbody tr')){
+        const national=tr.id.startsWith('code-')
+        const [code,visa]=national?[tr.id.slice(5),'190']:tr.querySelector('th').text.split(/[^0-9]+/)
+        assert.ok(pairs.delete(code+visa),'Duplicate or unexpected '+code+' '+visa)
+        const row=visa==='491'?data.regional.grants[code]:data.grants[code][visa]
+        const cells=tr.querySelectorAll('td')
+        assert.deepEqual(cells.slice(0,-1).map(td=>td.text),row.values)
+        assert.equal(cells.at(-1).querySelector('a').getAttribute('href'),pdf+'#page='+row.page)
+        if(!national&&!seenCodes.has(code)){
+          assert.equal(tr.id,'other-'+code)
+          assert.equal(linked.delete(code),Boolean(data.grants[code]?.[190]))
+          seenCodes.add(code)
+        }
+      }
+      assert.equal(pairs.size,0)
+      assert.equal(linked.size,0)
     }
     const dataset=schema.find(x=>x['@type']==='Dataset')
     if(!byState){

@@ -127,25 +127,34 @@ function writeCsv(columns,rows,download){
  fs.writeFileSync(path.join(site,download),'\ufeff'+body+'\r\n')
 }
 function otherGrants(source,names,aliases,zh){
+ return block('other-grants',[false,true].map(shared=>grantSupplement(source,names,aliases,zh,shared)).join('\n'))
+}
+function grantSupplement(source,names,aliases,zh,shared){
  const {grants,regional,years,url}=source
- const codes=[...new Set([...Object.keys(grants),...Object.keys(regional.grants)])].filter(code=>!grants[code]?.[190]&&(grants[code]?.[189]||regional.grants[code])).sort()
+ const codes=[...new Set([...Object.keys(grants),...Object.keys(regional.grants)])].filter(code=>Boolean(grants[code]?.[190])===shared&&(grants[code]?.[189]||regional.grants[code])).sort()
  const rows=[]
  for(const code of codes){
   let first=true
   for(const [visa,data] of [[189,grants[code]?.[189]],[491,regional.grants[code]]]){
    if(!data)continue
-   const attrs=first?' id="other-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"':''
+   let attrs=first?' id="other-'+code+'"':''
+   if(first&&!shared)attrs+=' data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"'
    first=false
    rows.push('<tr'+attrs+'><th scope="row">'+code+' · '+visa+' <small>'+enc(names.get(code))+'</small></th>'+
     data.values.map(value=>'<td>'+enc(value)+'</td>').join('')+
     '<td><a href="'+url+'#page='+data.page+'">p. '+data.page+'</a></td></tr>')
   }
  }
- const title=zh?'190 表中查不到职业代码？查看另外 '+codes.length+' 个职业的 189 或 491 核签记录':'Missing a code in the 190 table? Check 189 or 491 grants for '+codes.length+' more occupations'
- const caption=zh?'189 和 491 签证主申请人核签数（仅列 190 表未列出的职业）':'Primary 189 and 491 grants for occupations absent from the 190 table'
- return block('other-grants','<details><summary>'+title+'</summary><div class="scroll-table" tabindex="0" role="region" aria-labelledby="other-caption">'+
-  '<table class="national"><caption id="other-caption">'+caption+'</caption><colgroup><col class="occupation"><col span="5"><col class="source"></colgroup><thead><tr><th scope="col">ANZSCO · '+(zh?'签证':'Visa')+'</th>'+
-  years.map(year=>'<th scope="col">'+year+'</th>').join('')+'<th scope="col">PDF</th></tr></thead><tbody>\n'+rows.join('\n')+'\n</tbody></table></div></details>')
+ const captionId=shared?'shared-caption':'other-caption'
+ const title=shared
+  ? (zh?'已在 190 表中找到职业？查看其中 '+codes.length+' 个职业的 189 或 491 核签记录':'Found your occupation in the 190 table? Compare 189 or 491 grants for '+codes.length+' of those occupations')
+  : zh?'190 表中查不到职业代码？查看另外 '+codes.length+' 个职业的 189 或 491 核签记录':'Missing a code in the 190 table? Check 189 or 491 grants for '+codes.length+' more occupations'
+ const caption=shared
+  ? (zh?'2020–21 至 2024–25 财年 · 190 表内职业的 189 和 491 签证主申请人核签数':'Primary 189 and 491 grants for occupations also in the 190 table, 2020–21 to 2024–25')
+  : zh?'189 和 491 签证主申请人核签数（仅列 190 表未列出的职业）':'Primary 189 and 491 grants for occupations absent from the 190 table'
+ return '<details><summary>'+title+'</summary><div class="scroll-table" tabindex="0" role="region" aria-labelledby="'+captionId+'">'+
+  '<table class="national"><caption id="'+captionId+'">'+caption+'</caption><colgroup><col class="occupation"><col span="5"><col class="source"></colgroup><thead><tr><th scope="col">ANZSCO · '+(zh?'签证':'Visa')+'</th>'+
+  years.map(year=>'<th scope="col">'+year+'</th>').join('')+'<th scope="col">PDF</th></tr></thead><tbody>\n'+rows.join('\n')+'\n</tbody></table></div></details>'
 }
 function stateLeaders(names,zh,source,visa){
  const {states,grants,url}=source
@@ -225,10 +234,12 @@ function grantsTable(l,byState,visa,part='directory'){
   const {page,values}=v[visa]
   if(!names.has(code)||values.length!==dimensions.length||(byState?page<stateReports[visa].start||page>stateReports[visa].end:page<24||page>30))throw Error('Check visa grant record '+code)
   const label=l===languages[0]?'只看职业代码 ':'Show occupation code '
+  const related=byState?[]:[grants[code]?.[189]&&189,source.regional.grants[code]&&491].filter(Boolean)
+  const supplement=related.length?'<small><a href="#other-'+code+'">'+related.join(' / ')+(l===languages[0]?' 历年核签':' grant history')+'</a></small>':''
   const period=alternate190?.[code]?.[190]
    ? '<small><a class="period-link" href="'+periodPath+'#code-'+code+'" aria-label="'+code+' · 190 · '+periodLabel+'">'+periodLabel+'</a></small>':''
   const permalink='<a href="#code-'+code+'" aria-label="'+label+code+'">'+code+'</a>'
-  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+guideTitle(l,code,names.get(code),byState?(visa===189||code==='241111'?'#grants-2025-26':'#lodgements-2025-26'):'')+'</small>'+(byState?(visa===189?'':stateCounterpart(code,visa,l))+regionalLinks(code,visa,l):'')+period+'</th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
+  return '<tr id="code-'+code+'" data-alias="'+enc(aliases.get(code)).replaceAll('"','&quot;')+'"><th scope="row">'+permalink+' <small>'+guideTitle(l,code,names.get(code),byState?(visa===189||code==='241111'?'#grants-2025-26':'#lodgements-2025-26'):'')+'</small>'+(byState?(visa===189?'':stateCounterpart(code,visa,l))+regionalLinks(code,visa,l):'')+supplement+period+'</th>'+values.map(x=>'<td>'+enc(x)+'</td>').join('')+'<td><a href="'+url+'#page='+page+'">p. '+page+'</a></td></tr>'
  }).join('\n'))
 }
 // The regulations and their endnotes share one Federal Register URL.

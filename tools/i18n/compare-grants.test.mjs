@@ -16,7 +16,7 @@ for(const prefix of ['','en/'])test('Compare all occupations and source pages in
  const ids={},events={}
  const aliases=new Map(page.querySelectorAll('tr[data-alias]').map(row=>[row.id,{dataset:{alias:row.getAttribute('data-alias')}}]))
  assert.equal(aliases.size,481)
- const extra=page.querySelectorAll('#compare-visas details tbody tr')
+ const extra=page.querySelectorAll('#compare-visas div[aria-labelledby="other-caption"] tbody tr')
  assert.equal(extra.length,100)
  const extraCodes=new Set(extra.map(row=>row.querySelector('th').text.slice(0,6)))
  assert.equal(extraCodes.size,95)
