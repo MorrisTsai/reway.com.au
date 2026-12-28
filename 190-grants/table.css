@@ -34,3 +34,10 @@
 .scroll-table tr[id] {scroll-margin-top:4rem}
 .scroll-table tr:target th {box-shadow:inset 4px 0 #087061}
 .scroll-table th a {padding:0 0 4px}
+
+#by-state details {border-bottom:1px solid #b8ceca;scroll-margin-top:7rem}
+#by-state summary {padding:.85rem .25rem;cursor:pointer;color:#164d46}
+#by-state summary:hover,#by-state details[open] summary {background:#eef6f4}
+#by-state ul {padding:0;list-style:none}
+#by-state li {padding:.5rem .25rem;overflow-wrap:anywhere}
+#by-state li a:last-child {white-space:nowrap}

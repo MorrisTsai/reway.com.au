@@ -1,5 +1,9 @@
 // Both languages ship fully rendered. Keep the link current even for open-in-new-tab.
 const languageLink=document.querySelector('a[data-language]')
+function stateRanking(){
+ const id=location.hash.slice(1)
+ if(/^state-[A-Z]{2,3}$/.test(id))return document.querySelector('#by-state details#'+id)
+}
 function otherRow(){
  const id=location.hash.slice(1)
  if(!/^other-[0-9]{6}$/.test(id))return
@@ -8,7 +12,7 @@ function otherRow(){
 function syncLanguage(){
  const hash=location.hash
  const section=['#lookup','#top','#reuse','#compare-visas','#by-state','#grant-caption','#painter'].includes(hash)
- languageLink.hash=(selection(hash)||section||otherRow())?hash:''
+ languageLink.hash=(selection(hash)||section||stateRanking()||otherRow())?hash:''
 }
 const query=document.getElementById('query')
 // Keep the static table usable without indexing hundreds of names on page load.
@@ -62,11 +66,19 @@ function applyQuery(){
  const key=term.replace(/\s+/g,'').replace('，',',')
  let target=knownCode(term)?'#code-'+term:''
  for(const [hash,pair] of groups)if(pair.replace(' ','')===key)target=hash
- if(!target&&selection(location.hash))target='#lookup'
+ if(!target&&(selection(location.hash)||stateRanking()))target='#lookup'
  if(target&&target!==location.hash)history.replaceState(history.state,'',target)
  filter()
 }
 function restoreComparison(){
+ const state=stateRanking()
+ if(state){
+  if(query.value){query.value='';filter()}
+  state.open=true
+  state.scrollIntoView({block:'start'})
+  syncLanguage()
+  return
+ }
  const extra=otherRow()
  if(extra){
   extra.closest('details').open=true
@@ -85,6 +97,6 @@ for(const [id,value] of [['example',groups.get('#compare')],['software-pair',gro
  document.getElementById(id).onclick=()=>{query.value=value;applyQuery();query.focus()}
 }
 document.getElementById('filters').hidden=false
-if(selection(location.hash)||otherRow())restoreComparison()
+if(selection(location.hash)||stateRanking()||otherRow())restoreComparison()
 else if(query.value)filter()
 else syncLanguage()

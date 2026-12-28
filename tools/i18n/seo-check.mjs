@@ -233,18 +233,26 @@ for(const {path:prefix} of languages)for(const p of pages){
     const data=JSON.parse(read(byState?'/tools/i18n/state-grants.json':'/pr/grants.json'))
     const {grants,url:pdf}=data,dimensions=byState?data.states:data.years
     if(byState){
-      const leaders=html.querySelectorAll('#by-state li')
+      const leaders=html.querySelectorAll('#by-state details')
       assert.deepEqual(leaders.map(el=>el.getAttribute('data-state')),dimensions.slice(0,8))
       for(const [i,el] of leaders.entries()){
-        const number=v=>Number(v[190].values[i])||0
-        const highest=Math.max(...Object.values(grants).map(number))
-        assert.ok(highest>=5)
-        const winners=Object.keys(grants).filter(code=>number(grants[code])===highest)
-        assert.equal(winners.length,1,'Review ties for '+dimensions[i])
-        const [code]=winners
-        assert.ok(el.text.includes(dimensions[i]))
-        assert.deepEqual(el.text.match(/\d+/g),[code,String(highest),String(grants[code][190].page)])
-        assert.equal(el.querySelector('a').getAttribute('href'),pdf+'#page='+grants[code][190].page)
+        const entries=Object.keys(grants).map(code=>[code,Number(grants[code][190].values[i])]).filter(([,v])=>v>=5)
+        const values=entries.map(([,v])=>v).sort((a,b)=>b-a)
+        const top=entries.filter(([,v])=>v>=values[4]).sort((a,b)=>b[1]-a[1])
+        assert.ok(el.querySelector('summary').text.includes(dimensions[i]))
+        assert.equal(Number(el.querySelector('summary').text.match(/\d+/g).at(-1)),values[0])
+        assert.equal(el.id,'state-'+dimensions[i])
+        const items=el.querySelectorAll('li')
+        assert.equal(items.length,top.length)
+        for(const [j,item] of items.entries()){
+          const [code,count]=top[j],page=grants[code][190].page
+          const rank=values.indexOf(count)+1
+          assert.equal(/Joint|并列/.test(item.text),values.lastIndexOf(count)!==rank-1)
+          const [occupation,original]=item.querySelectorAll('a')
+          assert.equal(occupation.getAttribute('href'),'#code-'+code)
+          assert.equal(original.getAttribute('href'),pdf+'#page='+page)
+          assert.deepEqual(item.text.match(/\d+/g),[String(rank),code,String(count),String(page)])
+        }
       }
     }
     if(!byState){

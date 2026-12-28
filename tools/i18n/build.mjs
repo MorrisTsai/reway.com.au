@@ -111,7 +111,28 @@ function otherGrants(source,names,aliases,zh){
   '<table class="national"><caption id="other-caption">'+caption+'</caption><colgroup><col class="occupation"><col span="5"><col class="source"></colgroup><thead><tr><th scope="col">ANZSCO · '+(zh?'签证':'Visa')+'</th>'+
   years.map(year=>'<th scope="col">'+year+'</th>').join('')+'<th scope="col">PDF</th></tr></thead><tbody>\n'+rows.join('\n')+'\n</tbody></table></div></details>')
 }
-function grantsTable(l,byState,other=false){
+function stateLeaders(names,zh){
+ const {states,grants,url}=stateData
+ const regions=zh?['澳大利亚首都领地','新南威尔士州','北领地','昆士兰州','南澳大利亚州','塔斯马尼亚州','维多利亚州','西澳大利亚州']:['Australian Capital Territory','New South Wales','Northern Territory','Queensland','South Australia','Tasmania','Victoria','Western Australia']
+ const lists=states.slice(0,8).map((state,i)=>{
+  const rows=Object.entries(grants).map(([code,data])=>({code,count:Number(data[190].values[i]),page:data[190].page}))
+   .filter(row=>row.count>=5).sort((a,b)=>b.count-a.count||a.code.localeCompare(b.code))
+  if(rows.length<5)throw Error('Insufficient published counts for '+state)
+  const selected=rows.filter(row=>row.count>=rows[4].count)
+  const label=regions[i]+' ('+state+')'
+  const items=selected.map(({code,count,page})=>{
+   const rank=selected.findIndex(r=>r.count===count)+1
+   const tie=selected.filter(r=>r.count===count).length>1
+   const position=zh?(tie?'并列第 ':'第 ')+rank+' 名':(tie?'Joint ':'')+'#'+rank
+   const title=names.get(code)[zh?1:0]
+   return '<li><strong>'+position+'</strong> · <a href="#code-'+code+'">'+enc(title)+' ('+code+')</a> · '+count+(zh?' 人':' grants')+' · <a href="'+url+'#page='+page+'">PDF p. '+page+'</a></li>'
+  })
+  const leader=selected[0]
+  return '<details id="state-'+state+'" data-state="'+state+'"><summary><strong>'+label+'</strong> · '+enc(names.get(leader.code)[zh?1:0])+' · '+leader.count+(zh?' 人':' grants')+'</summary><ul>'+items.join('\n')+'</ul><p><a href="#state-'+state+'">'+state+(zh?' 排名链接':' ranking link')+'</a></p></details>'
+ })
+ return block('leaders',lists.join('\n'))
+}
+function grantsTable(l,byState,part='directory'){
  const read=name=>JSON.parse(fs.readFileSync(path.join(site,'pr',name+'.json'),'utf8'))
  const source=byState?stateData:read('grants')
  const {grants,url}=source,csvNames=new Map()
@@ -131,7 +152,8 @@ function grantsTable(l,byState,other=false){
    }else if(!previous)aliases.set(code,terms)
   }
  })
- if(other)return otherGrants(source,names,aliases,l===languages[0])
+ if(part==='leaders')return stateLeaders(csvNames,l===languages[0])
+ if(part==='other')return otherGrants(source,names,aliases,l===languages[0])
  const records=Object.entries(grants).filter(([,v])=>v[190])
  const expected=byState?'ACT,NSW,NT,QLD,SA,TAS,VIC,WA,Not specified':'2020–21,2021–22,2022–23,2023–24,2024–25'
  if(records.length!==(byState?329:386)||dimensions.join()!==expected)throw Error('Review subclass 190 source coverage')
@@ -165,8 +187,9 @@ function structured(html,page,l){
   html=html.replace(between('directory'),()=>block('directory',rows.join('\n')))
  }
  const byState=page==='/190-grants/2025-26/'
+ if(byState)html=html.replace(between('leaders'),()=>grantsTable(l,true,'leaders'))
  if(byState||page==='/190-grants/')html=html.replace(between('directory'),()=>grantsTable(l,byState))
- if(page==='/190-grants/')html=html.replace(between('other-grants'),()=>grantsTable(l,false,true))
+ if(page==='/190-grants/')html=html.replace(between('other-grants'),()=>grantsTable(l,false,'other'))
  if(page==='/anzsco/')html=html.replace(between('directory'),()=>directory(l))
  if(!open.includes(page))return html
  const root=parse(html,htmlOptions),url=origin+l.path+page
@@ -252,7 +275,7 @@ function structured(html,page,l){
 let missing=0
 for(const page of pages){
  const source=path.join(site,file(page)),before=fs.readFileSync(source,'utf8')
- const text=mark(before.replace(between('other-grants'),block('other-grants','')).replace(between('directory'),block('directory','')).replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,''),page,languages[0])
+ const text=mark(before.replace(between('leaders'),block('leaders','')).replace(between('other-grants'),block('other-grants','')).replace(between('directory'),block('directory','')).replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,''),page,languages[0])
  const original=structured(text,page,languages[0])
  if(original!==before)fs.writeFileSync(source,original)
  for(const l of languages.slice(1)){
