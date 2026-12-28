@@ -3,7 +3,6 @@
  "澳洲移民法研讀室": "Australian Migration Law Reading Room",
  "按法條或簽證類別查閱《移民法》和《移民規例》，逐段對照英文原文與繁體中文翻譯。": "Browse the Migration Act and Migration Regulations by provision or visa subclass. Open the Chinese edition for a parallel translation.",
  "跳至閱讀內容": "Skip to reading content",
- "移民法研讀室首頁": "Migration Law Reading Room home",
  "seal:法": "§",
  "移民法研讀室": "Migration Law Reading Room",
  "主選單": "Main menu",
@@ -93,7 +92,6 @@
  "Legal Training Australia · 外部原始文件；未重製全文": "Legal Training Australia · external original documents; full text not reproduced",
  "原始 PDF": "Original PDF",
  "英文原文 × 繁體中文": "Official English text",
- "把法條，讀得清楚。": "Read the law with clarity.",
  "一個可以慢慢讀、隨時查、接著讀的移民法書庫。": "A migration law library you can read slowly, check any time and pick up where you left off.",
  "從法律架構到簽證條件，讓每一個引用都有來處。": "From the legal framework to visa conditions, every citation can be traced to its source.",
  "01 / 法律與具體要求": "01 / The law and specific requirements",
@@ -1737,5 +1735,6 @@
  "編寫日期 {0}。簽證、表件、費用與資格可能隨修法調整。查閱時以對應分支的官方資料及適用法規核對。{1}": "Written {0}. Visas, forms, fees and eligibility may change with amendments. When reading, check against the official sources and applicable law for the relevant stream. {1}",
  "▸ {0}": "▸ {0}",
  "第 {0} 卷": "Volume {0}",
- "第 {0} 卷 / {1}": "Volume {0} / {1}"
+ "第 {0} 卷 / {1}": "Volume {0} / {1}",
+ "研讀工具與案例": "Study tools and cases"
 }
