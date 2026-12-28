@@ -45,6 +45,15 @@ for(const {path:prefix} of languages)for(const p of pages){
     assert.ok(!new URL(link.getAttribute('href'),url).pathname.endsWith('/index.html'),'Link to canonical directory on '+url)
   }
   if(hidden)continue
+  if(p==='/pr/'){
+    assert.ok(html.querySelector('span#snapshot[data-nosnippet]'))
+    for(const id of ['grant-load-error','finder-error'])
+      assert.ok(html.querySelector('div[data-nosnippet] #'+id))
+    assert.ok(html.querySelector('#occupation-intro').text.includes('ANZSCO'))
+    assert.deepEqual(html.querySelectorAll('#occupation-examples a').map(a=>a.getAttribute('href')),
+      [prefix+'/anzsco/241111/',prefix+'/anzsco/261312-vs-261313/'])
+    assert.ok(!html.querySelector('[data-nosnippet] #occupation-intro,[data-nosnippet] #occupation-examples'))
+  }
   seen.add(url)
   assert.deepEqual(revision(html,revisions[url]),revisions[url],'Outdated revision for '+url)
   assert.ok(map.includes('<loc>'+url+'</loc><lastmod>'+revisions[url].date+'</lastmod>'),'Wrong lastmod for '+url)
