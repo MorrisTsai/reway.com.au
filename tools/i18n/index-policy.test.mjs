@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {parse} from 'node-html-parser'
-import {checkCrawlPolicy,checkIndexPolicy,splitResponse} from './index-policy.mjs'
+import {checkCsvDownload,checkCrawlPolicy,checkIndexPolicy,splitResponse} from './index-policy.mjs'
 const meta=(name,value)=>'<meta name="'+name+'" content="'+value+'">'
 const page=meta('robots','index, follow, max-snippet:-1')
 test('origin headers only, no redirects or body matches',()=>{
@@ -26,4 +26,14 @@ test('inspect all X-Robots-Tag lines and scoped rules',()=>{
 test('review any new nonempty crawl exclusion',()=>{
   checkCrawlPolicy('User-agent: *\nAllow: /\nDisallow: # no path')
   assert.throws(()=>checkCrawlPolicy('User-agent: *\nUser-agent: Googlebot\nDisallow: /pr/'),/exclusions/)
+})
+
+test('Bilingual CSV downloads preserve readable headers and UTF-8',()=>{
+ const body='\uFEFF"ANZSCO","Occupation_EN","Occupation_ZH"\n"351311","Chef","主厨"'
+ const headers='HTTP/2 200\nContent-Type: text/csv; charset=utf-8'
+ checkCsvDownload(body,headers,'/ok.csv')
+ for(const text of [body.slice(1),body+'\r',body+'\uFFFD'])assert.throws(()=>checkCsvDownload(text,headers,'/bad.csv'))
+ for(const value of ['text/html','text/csv; charset=gbk','text/csv; charset=utf-8\nContent-Type: text/html']){
+  assert.throws(()=>checkCsvDownload(body,'Content-Type: '+value,'/bad.csv'))
+ }
 })

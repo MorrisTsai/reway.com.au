@@ -9,21 +9,22 @@ import assert from 'node:assert/strict'
 import {parse} from 'node-html-parser'
 import {languages,pages} from '../../i18n/languages.js'
 
-import {checkCrawlPolicy,checkIndexPolicy,splitResponse} from './index-policy.mjs'
+import {checkCsvDownload,checkCrawlPolicy,checkIndexPolicy,splitResponse} from './index-policy.mjs'
 
 const responseHeaders=new Map()
 const root=fileURLToPath(new URL('../../',import.meta.url))
 const origin='https://reway.com.au'
 const live=process.argv.includes('--live')
-const read=name=>fs.readFileSync(path.join(root,name),'utf8').replaceAll('\r','')
+const read=name=>fs.readFileSync(path.join(root,name),'utf8').replaceAll('\r\n','\n')
 const load=name=>{
   const body=read(name.endsWith('/')?name+'index.html':name)
   if(live){
-    const raw=execFileSync('curl',['--include','--compressed','--max-time','30','--fail','--silent','--show-error',origin+name],{encoding:'utf8',maxBuffer:4*1024*1024}).replaceAll('\r','')
+    const raw=execFileSync('curl',['--include','--compressed','--max-time','30','--fail','--silent','--show-error',origin+name],{encoding:'utf8',maxBuffer:4*1024*1024}).replaceAll('\r\n','\n')
     const {body:remote,headers}=splitResponse(raw,name)
     responseHeaders.set(name,headers)
     assert.ok(remote===body,'Published file differs: '+name)
   }
+  if(name.endsWith('.csv'))checkCsvDownload(body,responseHeaders.get(name),name)
   return body
 }
 const map=load('/sitemap.xml'),robots=load('/robots.txt'),directory=load('/llms.txt')
@@ -562,7 +563,7 @@ for(const {path:prefix} of languages){
   if(live)for(const path of ['/404','/404.html','/missing-page-seo-check']){
     const response=await fetch(origin+prefix+path,{redirect:'manual',signal:AbortSignal.timeout(15000)})
     assert.equal(response.status,404)
-    assert.ok((await response.text()).replaceAll('\r','')===missing,'Wrong recovery page for '+prefix+path)
+    assert.ok((await response.text()).replaceAll('\r\n','\n')===missing,'Wrong recovery page for '+prefix+path)
   }
 }
 console.log(live?'Production':'Local',urls.length,'unique reachable public pages,',languages.length*excluded.length,'excluded pages')

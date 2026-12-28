@@ -15,6 +15,17 @@ export function splitResponse(raw,route){
   }
 }
 
+// These bilingual data downloads are also opened directly in spreadsheet software.
+export function checkCsvDownload(body,headers,path){
+  assert.ok(body.startsWith('\uFEFF"ANZSCO",'),path+' missing UTF-8 BOM or ANZSCO header')
+  assert.ok(!body.includes('\uFFFD')&&!body.includes('\r'),path+' invalid text or stray carriage return')
+  if(headers){
+    const types=headers.split('\n').filter(h=>/^content-type:/i.test(h))
+    assert.equal(types.length,1,path+' expected one Content-Type')
+    assert.match(types[0],/^content-type:\s*text\/csv\s*;\s*charset\s*=\s*(?:utf-8|"utf-8")\s*$/i,path+' unexpected CSV encoding')
+  }
+}
+
 // Flag changes to the site's deliberately open public crawl policy for review.
 export function checkCrawlPolicy(text){
   const rules=text.split('\n').map(line=>line.split('#')[0].trim().toLowerCase()).filter(Boolean)
