@@ -86,7 +86,7 @@ function writeCsv(columns,rows,download){
 }
 function otherGrants(source,names,aliases,zh){
  const {grants,regional,years,url}=source
- const codes=[...new Set([...Object.keys(grants),...Object.keys(regional.grants)])].filter(code=>!grants[code]?.[190]).sort()
+ const codes=[...new Set([...Object.keys(grants),...Object.keys(regional.grants)])].filter(code=>!grants[code]?.[190]&&(grants[code]?.[189]||regional.grants[code])).sort()
  const rows=[]
  for(const code of codes){
   let first=true

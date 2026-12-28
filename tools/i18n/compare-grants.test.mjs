@@ -13,6 +13,10 @@ for(const prefix of ['','en/'])test('Compare all occupations and source pages in
  assert.equal(aliases.size,481)
  const extra=page.querySelectorAll('#compare-visas details tbody tr')
  assert.equal(extra.length,100)
+ const extraCodes=new Set(extra.map(row=>row.querySelector('th').text.slice(0,6)))
+ assert.equal(extraCodes.size,95)
+ const title=page.querySelector('#compare-visas details summary').text
+ assert.deepEqual(title.match(/[0-9]+/g).filter(n=>!['189','190','491'].includes(n)),[String(extraCodes.size)])
  const seen=new Set()
  for(const tr of extra){
   const [code,visa]=tr.querySelector('th').text.match(/[0-9]+/g)
