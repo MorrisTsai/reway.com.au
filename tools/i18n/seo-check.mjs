@@ -57,6 +57,8 @@ for(const {path:prefix} of languages)for(const p of pages){
     const href=new URL(a.getAttribute('href'),url)
     if(href.origin===origin&&href.pathname.endsWith('.csv'))assert.ok(directory.includes('('+href.href+')'))
   }
+  // Bing URL Inspection flagged the previous English software guide title.
+  assert.ok([...title.trim()].length<70,url+' review long search title')
   titles.add(title);descriptions.add(desc)
   assert.equal(html.querySelector('link[rel=canonical]').getAttribute('href'),url)
   for(const img of html.querySelectorAll('img'))assert.ok(img.hasAttribute('alt'),url+' missing image alternative')
