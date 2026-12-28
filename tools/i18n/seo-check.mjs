@@ -130,7 +130,17 @@ for(const {path:prefix} of languages)for(const p of pages){
       const rows=table.querySelectorAll('tbody tr').map(row=>row.querySelectorAll('th,td').map(n=>n.text))
       assert.deepEqual(rows,keys.map((key,i)=>[key,...records.map(row=>row.values[i])]))
     }
-    assert.deepEqual(article.citation,sources)
+    const summary=html.querySelectorAll('#primary-2024-25 tbody tr')
+    assert.equal(summary.length,3)
+    const pdf=visa=>national.url+'#page='+({'189':24,'190':28,'491':34})[visa]
+    for(const [i,visa] of [189,190,491].entries()){
+      const values=['261312','261313'].map(code=>(visa===491?national.regional.grants[code]:national.grants[code][visa]).values[4])
+      assert.deepEqual(summary[i].querySelectorAll('th,td').slice(0,3).map(n=>n.text),[String(visa),...values])
+      assert.equal(summary[i].querySelector('a').getAttribute('href'),pdf(visa))
+    }
+    const report='https://www.homeaffairs.gov.au/research-and-stats/files/report-migration-program-2024-25.pdf#page=7'
+    sources.push(report)
+    assert.deepEqual([...article.citation].sort(),[...sources].sort())
     assert.ok(sources.every(source=>html.querySelector('article').querySelectorAll('a').some(a=>a.getAttribute('href')===source)))
   }
   if(p==='/anzsco/'){

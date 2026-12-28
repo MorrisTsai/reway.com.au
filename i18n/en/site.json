@@ -470,5 +470,11 @@
  "加分": "Points",
  "内政部 189 积分表": "Home Affairs subclass 189 points table",
  "按科目查看 PTE Academic 答题指南": "Explore the PTE Academic guide by skill",
- "输入六位代码、中文或英文职称，例如“项目协调员”“專案協調員”或 Project Coordinator。点击代码查看职业详情。年份表示 ANZSCO 版本。搜索结果是核对职责的起点，不能单凭职称判断签证资格。": "Search by six-digit code or job title in English or Chinese, such as Project Coordinator or Contract Officer. Select a code to read the occupation details. Years indicate ANZSCO editions. Compare the duties before drawing conclusions about visa eligibility."
+ "输入六位代码、中文或英文职称，例如“项目协调员”“專案協調員”或 Project Coordinator。点击代码查看职业详情。年份表示 ANZSCO 版本。搜索结果是核对职责的起点，不能单凭职称判断签证资格。": "Search by six-digit code or job title in English or Chinese, such as Project Coordinator or Contract Officer. Select a code to read the occupation details. Years indicate ANZSCO editions. Compare the duties before drawing conclusions about visa eligibility.",
+ "2024–25 财年全澳主申请人核签数 · 内政部 DA 25/10/00483": "Primary visas granted across Australia in 2024–25 · Home Affairs DA 25/10/00483",
+ "签证类别": "Subclass",
+ "原表": "Source",
+ "为什么同一职业、同一财年的核签数会有不同版本？": "Why can figures differ for the same occupation and financial year?",
+ "先看表头。这里查的是内政部按职业列出的主申请人签证获批数（visa grants）。如果另一张表统计的是移民计划计入人数（Migration Program outcome），已计入过该计划的人通常不会重复计算，同一计划年度内获批后又被取消的签证也不计入。": "Check the table heading first. The figures here count visa grants to primary applicants by occupation. Migration Program outcomes use different rules. A person already counted towards the program generally does not count again. A visa granted and cancelled in the same program year is also excluded from the outcome.",
+ "例如，核对 261313 的 190 签证时，在上表打开 PDF 第 28 页，找到 Software Engineer，读取 2024–25 列的 882。对比其他资料时，还要确认是否包含家属、统计期间和签证类别是否一致。仅凭两个总数，无法确定差额的具体原因。": "For example, to check subclass 190 for 261313, open page 28 of the PDF above. Find Software Engineer and read 882 in the 2024–25 column. When comparing sources, check the period, subclass and whether family members are included. Two totals alone cannot explain the precise difference."
 }
