@@ -26,10 +26,17 @@ for(const lang of ['','en/'])test('FY26 application locations, metadata and sour
   assert.equal(html.querySelectorAll('details[id^=lodged-]').length,matches.length)
   for(const [p,q,visa,code,on,off] of matches){
    const panel=html.querySelector('#lodged-'+code+'-'+visa)
-   assert.deepEqual(panel.querySelectorAll('thead th').map(n=>n.text),lang?['Sponsor','Onshore','Offshore']:['担保地区','境内','境外'])
+   assert.deepEqual(panel.querySelectorAll('thead th').map(n=>n.text),lang?['Region','Onshore','Offshore','Grants']:['地区','境内递交','境外递交','核签'])
+   const data=JSON.parse(readFileSync(new URL(visa===190?'state-grants.json':'state-491.json',import.meta.url),'utf8'))
+   const {values,page}=data.grants[code][visa]
+   assert.ok(html.querySelector('header a[href="#lodgements-2025-26"]'))
+   if(code==='261313'&&visa===190){
+    assert.ok(panel.hasAttribute('open'))
+    assert.deepEqual(panel.querySelectorAll('tbody tr')[6].querySelectorAll('th,td').map(n=>n.text),['VIC','119','27','325'])
+   }
    const regions=['ACT','NSW','NT','QLD','SA','TAS','VIC','WA',lang?'Not specified':'未注明']
-   assert.deepEqual(panel.querySelectorAll('tbody tr').map(r=>r.querySelectorAll('th,td').map(n=>n.text)),regions.map((r,i)=>[r,on.split(' ')[i],off.split(' ')[i]]))
-   assert.deepEqual(panel.querySelectorAll('a').map(n=>n.getAttribute('href')),[base+p,base+q])
+   assert.deepEqual(panel.querySelectorAll('tbody tr').map(r=>r.querySelectorAll('th,td').map(n=>n.text)),regions.map((r,i)=>[r,on.split(' ')[i],off.split(' ')[i],values[i]]))
+   assert.deepEqual(panel.querySelectorAll('a').map(n=>n.getAttribute('href')),[base+p,base+q,data.url+"#page="+page])
    for(const n of [p,q,32])assert.ok(article.citation.includes(base+n))
   }
  }
