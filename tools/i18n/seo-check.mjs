@@ -63,6 +63,16 @@ for(const {path:prefix} of languages)for(const p of pages){
   }
   const page=schema.find(x=>x['@id']===url+'#page')
   assert.equal(page.name,title);assert.equal(page.description,desc)
+  // DA 25/10/00483 pp. 12–13 are scanned. Page 1 identifies the primary lodgement columns.
+  if(p==='/anzsco/511111/'||p==='/anzsco/511112/'){
+    const code=p.split('/')[2],contract=code==='511111'
+    const lodged=contract?['6','28','94','29','38']:['25','51','224','41','46']
+    const data=JSON.parse(read('/pr/grants.json')),record=data.grants[code][190]
+    const rows=html.querySelectorAll('article tbody tr').map(tr=>tr.querySelectorAll('th,td').map(n=>n.text))
+    assert.deepEqual(rows,data.years.map((year,i)=>[year,lodged[i],record.values[i]]))
+    const citations=schema.find(x=>x['@type']==='Article').citation
+    for(const number of [contract?12:13,record.page])assert.ok(citations.includes(data.url+'#page='+number))
+  }
   if(p==='/anzsco/261312-vs-261313/'){
     const article=schema.find(x=>x['@type']==='Article')
     const sources=['https://www.acs.org.au/msa/information-for-applicants/occupations-anzsco-codes/information-technology.html']

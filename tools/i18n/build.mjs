@@ -125,7 +125,7 @@ function structured(html,page,l){
  }
  if(page.startsWith('/anzsco/')||page==='/points/')graph.push({'@type':'Article',mainEntityOfPage:{'@id':url+'#page'},
   ...(root.querySelector('article time')?{datePublished:root.querySelector('article time').getAttribute('datetime')}:{}),
-  ...(page==='/anzsco/261312-vs-261313/'?{citation:root.querySelectorAll('article a[href]').map(n=>n.getAttribute('href')).filter(href=>href.startsWith('https://'))}:{}),
+  ...(page.startsWith('/anzsco/')?{citation:root.querySelectorAll('article a[href]').map(n=>n.getAttribute('href')).filter(href=>href.startsWith('https://'))}:{}),
   headline:root.querySelector('h1').text,inLanguage:locale(page,l),author:organization,publisher:organization})
  if(byState||page==='/190-grants/'){
   const source=byState?stateData:JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
