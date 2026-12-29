@@ -42,7 +42,7 @@
 .facts+.choices{margin-top:36px}
 /* Guide: each skill opens with its own colour */
 .pte.wrap{position:relative;isolation:isolate}.pte.wrap:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-2;background:#f9ede4 url(/assets/paper/t-cream.webp) 0 0/max(900px,100%) auto}
-.pte.wrap>.section:first-child{position:relative;padding:clamp(18px,2.2vw,56px) 0 calc(max(120px,15.4vw) + 26px);margin-bottom:26px}.pte.wrap>.section:first-child:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:url(/assets/paper/strip-harbour.webp) 50% 100%/max(780px,100%) auto no-repeat,#94dffb url(/assets/paper/t-sky.webp) 0 0/max(500px,62.5vw) auto}.pte.wrap>.section:first-child:after{content:"";position:absolute;left:calc(50% - 50vw);width:100vw;bottom:-1px;height:clamp(20px,3vw,76px);background:#f9ede4;-webkit-mask:var(--wave) 0 0/100% 100%;mask:var(--wave) 0 0/100% 100%}
+.pte.wrap>.section:first-child{position:relative;padding:clamp(10px,1vw,24px) 0 calc(clamp(20px,3vw,76px) + 6px);margin-bottom:16px}.pte.wrap>.section:first-child h1{font-size:clamp(28px,2.4vw,58px)}.pte.wrap>.section:first-child:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:#94dffb url(/assets/paper/t-sky.webp) 0 0/max(500px,62.5vw) auto}.pte.wrap>.section:first-child:after{content:"";position:absolute;left:calc(50% - 50vw);width:100vw;bottom:-1px;height:clamp(20px,3vw,76px);background:#f9ede4;-webkit-mask:var(--wave) 0 0/100% 100%;mask:var(--wave) 0 0/100% 100%}
 .guide-nav{position:sticky;top:10px;z-index:3;box-shadow:0 8px 24px #15303f14}
 .topics{padding:0 0 12px;overflow:hidden;border:0;border-radius:5px;background:var(--panel);box-shadow:3px 8px 16px #06204a33;scroll-margin-top:110px}
 .topics>.label{display:none}

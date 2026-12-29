@@ -207,11 +207,14 @@ function matches(){
  return a.sort((a,b)=>Number(!!hasAudio(b))-Number(!!hasAudio(a)))
 }
 const star=q=>btn('star:'+q.id,icon('star'),state.star.includes(q.id)?'icon starred':'icon','aria-label="收藏题目" aria-pressed="'+state.star.includes(q.id)+'"')
+// The title of a question with sound is its sentence or topic, which the exam never shows. Searching needs it.
+let titles=false
+const veiled=q=>byType[q.type].voice&&!titles&&!search.trim()
 function rows(){
  const a=matches(),pages=Math.ceil(a.length/15)
- $('#rows').innerHTML=`<div class="spread rowlabel"><span>共 ${a.length} 题 · ${a.filter(x=>ready(x)).length} 题可直接作答${a.some(textOnly)?' · 其余可练速记':''}</span>${btn('quick:all','顺序练习 '+icon('right',16),'link')}</div>`+
+ $('#rows').innerHTML=`<div class="spread rowlabel"><span>共 ${a.length} 题 · ${a.filter(x=>ready(x)).length} 题可直接作答${a.some(textOnly)?' · 其余可练速记':''}</span><span class="row">${a.some(q=>byType[q.type].voice)&&!search.trim()?btn('titles',titles?'隐藏题目内容':'显示题目内容','link'):''}${btn('quick:all','顺序练习 '+icon('right',16),'link')}</span></div>`+
  a.slice(15*listPage,15*listPage+15).map(q=>`<div class="item">${star(q)}<div class="grow"><b>${q.type}　#${escape(q.id.slice(q.type.length+1))} ${q.reconstructed?' · 重建版':q.original?' · 自编':''}</b>
- <p>${escape(q.title)}</p><small class="muted">${[byType[q.type].voice?(hasAudio(q)?'有声练习':q.state==='review'?'资料待核对':'文字资料 · 未配音'):'',latest[q.id]?'已练习':''].filter(Boolean).join(' · ')}</small></div>
+ ${veiled(q)?'':'<p>'+escape(q.title)+'</p>'}<small class="muted">${[byType[q.type].voice?(hasAudio(q)?'有声练习':q.state==='review'?'资料待核对':'文字资料 · 未配音'):'',latest[q.id]?'已练习':''].filter(Boolean).join(' · ')}</small></div>
  ${byType[q.type].voice&&!hasAudio(q)?btn('import:'+q.id,'配音','link'):''}${btn('ref:'+q.id,'资料','link')}${playable(q)?btn('start:'+q.id,textOnly(q)?'速记':'练习','soft'):''}</div>`).join('')+
  (pages>1?'<div class="row center">'+btn('prev','上一页','soft',listPage?'':'disabled')+(listPage+1)+' / '+pages+btn('nextpage','下一页','soft',listPage+1>=pages?'disabled':'')+'</div>':a.length?'':empty('没有符合条件的题目'))
 }
@@ -543,9 +546,9 @@ function blanks(q,a){
   if(i<gaps(q)){
    if(session.locked?.[i])return escape(v)+'<mark>'+escape(a[i])+'</mark>'
    const attrs=' aria-label="Blank '+(i+1)+'" data-gap="'+i+'"'
-   if(q.type==='FIB-D')tag='<select'+attrs+'><option value="">'+(i+1)+'</option>'+[...new Set(q.options[i])].map(x=>'<option value="'+escape(x)+'" '+(x===a[i]?'selected':'')+'>'+escape(x)+'</option>').join('')+'</select>'
+   if(q.type==='FIB-D')tag='<select'+attrs+'><option value=""></option>'+[...new Set(q.options[i])].map(x=>'<option value="'+escape(x)+'" '+(x===a[i]?'selected':'')+'>'+escape(x)+'</option>').join('')+'</select>'
    if(q.type==='FIB-L')tag='<input autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" class="gap" '+attrs+' value="'+escape(a[i])+'">'
-   if(q.type==='FIB-W')tag=btn('gap:'+i,escape(a[i]||String(i+1)),'gap '+(a[i]?'filled':''),attrs+' draggable="'+!!a[i]+'"')
+   if(q.type==='FIB-W')tag=btn('gap:'+i,(a[i]?escape(a[i]):'&nbsp;'),'gap '+(a[i]?'filled':''),attrs+' draggable="'+!!a[i]+'"')
   }
   return escape(v)+tag
  }).join('')+'</p>'
@@ -599,7 +602,7 @@ function formatPreview(k,text){
 }
 function editor(k){
  const wordsMax={SWT:75,WE:300,SST:70}[k],practice=wordsMax&&!timed()
- return `<div class="editor"><div class="spread"><b>Your response</b><div class="row mini">${['Cut','Copy','Paste'].map(v=>btn('edit:'+v,v,'link')).join('')}</div></div><textarea spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" id="answer" rows="${k==='WE'?13:k==='WFD'?4:7}" placeholder="Type your answer here…">${escape(session.answer)}</textarea><div class="spread"><span id="wc">${words(session.answer).length} words</span><span>${!practice&&wordsMax?'Max. '+wordsMax+' words':''}</span></div>${practice?'<div id="formatPreview" aria-live="polite" aria-atomic="true">'+formatPreview(k,session.answer)+'</div>':''}</div>`
+ return `<div class="editor"><div class="spread"><b>Your response</b><div class="row mini">${['Cut','Copy','Paste'].map(v=>btn('edit:'+v,v,'link')).join('')}</div></div><textarea spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" id="answer" rows="${k==='WE'?13:k==='WFD'?4:7}" placeholder="Type your answer here…">${escape(session.answer)}</textarea><div class="spread"><span id="wc">Total Word Count: ${words(session.answer).length}</span><span>${!practice&&wordsMax?'Max. '+wordsMax+' words':''}</span></div>${practice?'<details class="aids"><summary>格式分预估</summary><div id="formatPreview" aria-live="polite" aria-atomic="true">'+formatPreview(k,session.answer)+'</div></details>':''}</div>`
 }
 let memoryTimer
 function memory(q){
@@ -625,9 +628,15 @@ function visualizer(stream){
   render()
  }catch{ /* the recorder still works without a visualizer */ }
 }
-function recorder(t){
- const upload=!timed()&&t.code!=='INTRO'?btn('importAudio','导入本机录音','soft')+'<input type="file" id="spokenFile" hidden accept="audio/*">':''
- return '<div class="recorder"><div class="spread"><strong id="stage">Ready</strong><span id="recTime">00:00</span></div><div id="signal" hidden>'+('<i></i>'.repeat(50))+'</div><div class="track"><i id="meter" style="width:0"></i></div><div class="row" id="recordButtons">'+(timed()?'':btn('record',icon('mic',18)+' 开始录音','primary')+upload)+'</div><div id="playback"></div></div>'
+// What the exam does not show stays folded until the member opens it.
+function speakingAids(k){
+ return '<details class="aids"'+(k==='ASQ'&&session.answer?' open':'')+'><summary>评分说明与其他作答方式</summary>'+
+ (oralHint[k]?'<p>'+oralHint[k]+(k==='ASQ'?'':' 发音和流利度各 5 分。内容为 0 时整题计 0 分。')+'</p>':'')+
+ (k==='ASQ'?'<label>不录音，改为输入答案<input id="answer" value="'+escape(session.answer)+'"></label>':'')+
+ btn('importAudio','导入本机录音','soft')+'<input type="file" id="spokenFile" hidden accept="audio/*"></details>'
+}
+function recorder(){
+ return '<div class="recorder"><div class="spread"><strong id="stage">Ready</strong><span id="recTime">00:00</span></div><div id="signal" hidden>'+('<i></i>'.repeat(50))+'</div><div class="track"><i id="meter" style="width:0"></i></div><div class="row" id="recordButtons">'+(timed()?'':btn('record',icon('mic',18)+' 开始录音','primary'))+'</div><div id="playback"></div></div>'
 }
 // The next question could not be fetched. The run is kept, so it can go on from here or later.
 function stuck(err,again){
@@ -660,10 +669,8 @@ async function question(resume=false){
  ${textOnly(q)?memory(q):''}${imageView(q)}
  <div class="workspace">
  ${q.prompt&&!k.startsWith('FIB')&&k!=='HIW'?'<div class="passage">'+escape(q.prompt)+'</div>':''}
- ${!isTimed&&oralHint[k]?'<p class="muted">'+oralHint[k]+(k==='ASQ'?'':' 发音和流利度各 5 分。内容为 0 时整题计 0 分。')+'</p>':''}
- ${oral?recorder(t):['SWT','WE','SST','WFD'].includes(k)?editor(k):'<div id="widget">'+widgets(q)+'</div>'}
+ ${oral?recorder()+(isTimed?'':speakingAids(k)):['SWT','WE','SST','WFD'].includes(k)?editor(k):'<div id="widget">'+widgets(q)+'</div>'}
  </div>
- ${k==='ASQ'&&!isTimed?'<label>或输入答案核对意思<input id="answer" value="'+escape(session.answer)+'"></label>':''}
  <div class="spread bottom">${isTimed?'<span>Answers cannot be changed after submission.</span>':btn('restart',icon('sync',16)+' 重新练习','link')}
  <div class="row">${!isTimed?btn('skip','跳过','link'):''}${btn('submit',(isTimed?'Next':'提交答案')+icon('right',17),'primary','id="submit"')}</div></div></section>`)
  if(!isTimed)timer=setInterval(()=>{if($('#time'))$('#time').textContent=fmt((Date.now()-answerStart)/1000)},500)
@@ -947,7 +954,7 @@ function handleInput(e){
  if(!session)return
  if(el.id==='answer'){
   session.answer=el.value
-  if($('#wc'))$('#wc').textContent=words(el.value).length+' words'
+  if($('#wc'))$('#wc').textContent='Total Word Count: '+words(el.value).length
   const preview=$('#formatPreview')
   if(preview){const html=formatPreview(current().type,el.value);if(preview.innerHTML!==html)preview.innerHTML=html}
  }else if(el.dataset.gap!=null)session.answer[+el.dataset.gap]=el.value
@@ -998,6 +1005,7 @@ async function action(el){
  case 'list':section=byType[v].section;openList(v);return
  case 'stars':openList('','stars');return
  case 'guide':location.href='/pte/guide/';return
+ case 'titles':titles=!titles;rows();return
  case 'prev':case 'nextpage':listPage+=a==='prev'?-1:1;rows();window.scrollTo(0,0);return
  case 'star':
   toggle(state.star,v);save();el.classList.toggle('starred',state.star.includes(v));el.setAttribute('aria-pressed',String(state.star.includes(v)))

@@ -36,7 +36,6 @@ body{background:var(--bg);color:var(--ink)}
 /* The same paper scene as the law section on the home page */
 body{background:var(--bg) url(/assets/paper/grain.webp);background-blend-mode:multiply}
 h1,h2,.serif,.brand strong{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei UI","Noto Sans SC",sans-serif;font-weight:900;letter-spacing:.01em}
-#main>.library-intro:has(.official-sources){position:relative;color:#f3f1ec;background:#071e4c url(/assets/paper/law.webp) 100% 100%/cover;border-radius:5px;box-shadow:3px 8px 18px #06204a66;padding:clamp(26px,2.6vw,56px) 50% clamp(26px,2.6vw,56px) clamp(22px,2.4vw,52px);min-height:max(340px,26vw);margin-bottom:34px}
+#main>.library-intro:has(.official-sources){position:relative;color:#f3f1ec;background:#071e4c;border-radius:5px;box-shadow:3px 8px 18px #06204a66;padding:clamp(18px,1.5vw,34px) clamp(20px,2.4vw,52px);min-height:0;margin-bottom:24px}
 #main>.library-intro:has(.official-sources) :is(p,span,summary,time,a,strong,.study-links){color:inherit}
-@media(max-width:1100px){#main>.library-intro:has(.official-sources){padding:24px 20px 62%;background-size:auto 60%;background-repeat:no-repeat;background-position:100% 100%}}
 @media(min-width:1800px){.app-shell{max-width:none!important;zoom:1.25}}

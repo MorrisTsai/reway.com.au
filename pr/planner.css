@@ -1,14 +1,14 @@
 .planner main{min-height:88vh;padding-bottom:65px}
-#upload,#find,#assess{scroll-margin-top:400px}
+#upload,#find,#assess{scroll-margin-top:20px}
 .tool-top,.tabs,.tabs a,.commands,.finderbar,.step,.privacy-hint,.guide a,.examples{display:flex;align-items:center}
-.tool-banner{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:1.6vw 0 calc(max(170px,24vw) + 20px);min-height:0}
-.tool-banner:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:url(/assets/paper/jobs-strip.webp) 50% 100%/max(1000px,100%) auto no-repeat,#94dffb url(/assets/paper/t-sky.webp) 0 0/max(500px,62.5vw) auto}
+.tool-banner{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(8px,.8vw,20px) 0 calc(clamp(20px,3vw,76px) + 6px);min-height:0}
+.tool-banner:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:#94dffb url(/assets/paper/t-sky.webp) 0 0/max(500px,62.5vw) auto}
 .tool-banner:after{content:"";position:absolute;left:calc(50% - 50vw);width:100vw;bottom:-1px;height:clamp(20px,3vw,76px);background:#f9ede4;-webkit-mask:var(--wave) 0 0/100% 100%;mask:var(--wave) 0 0/100% 100%}
 .planner main{position:relative;isolation:isolate;padding-bottom:110px}.planner main:before{content:"";position:absolute;inset:0;z-index:-2;background:#f9ede4 url(/assets/paper/t-cream.webp) 0 0/max(900px,100%) auto}
 .tool-top{display:block}
 .tool-banner .tabs{margin-bottom:0}
 .tool-top h1{width:fit-content}
-.tool-top h1{font-size:clamp(32px,3.3vw,80px)}
+.tool-top h1{font-size:clamp(28px,2.4vw,58px)}
 
 .tool-top .label{font-size:11px;margin-bottom:8px}
 #snapshot,#match,#count,main small{color:var(--muted);font-size:13px}
