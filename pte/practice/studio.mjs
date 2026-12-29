@@ -1,5 +1,4 @@
 import {types,byType,sections,groups,shuffle,grade,words,practiceRate,raBreakdown,strategy,form,formatBands,hiwWords,isChoice} from './model.mjs?v=13'
-import samples from './samples.mjs?v=3'
 import {readingReview,readingScope} from './reading-review.mjs?v=4'
 import {own,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,helper,known,launch,outdated,pack,score as sendScore} from './member.mjs?v=5'
 const $=s=>document.querySelector(s), app=$('#app'),panel=$('#panel')
@@ -72,8 +71,8 @@ const iconSet=['mic','wave','image','phones','chat','chat','mic','paper','pen','
 async function init(){
  if(!await openMember())return gate()
  db=await new Promise((resolve,reject)=>{const r=indexedDB.open('rewayAcademic',1);r.onupgradeneeded=()=>r.result.createObjectStore('local');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
- const [{questions,sounds},log]=await Promise.all([loadList(),store('get','log')])
- bank=questions.concat(samples.map(q=>({...q,audio:sounds.includes(q.id)})))
+ const [{questions},log]=await Promise.all([loadList(),store('get','log')])
+ bank=questions
  lookup=Object.fromEntries(bank.map(q=>[q.id,q]))
  lookup.intro=intro;historyList=log||[]
  refresh()
@@ -1116,7 +1115,7 @@ async function action(el){
   const ids=['intro']
   for(const t of types){
    const arr=shuffle(pool(t.code,true))
-   if(!arr.length)return notify(t.code+' 缺少可用试题')
+   if(!arr.length)continue
    for(let i=0;i<(v==='short'?1:t.count);i++)ids.push(arr[i%arr.length].id)
   }
   return start(ids,v,silent)
