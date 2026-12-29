@@ -6,6 +6,7 @@ const $ = (selector) => document.querySelector(selector);
 const views = Object.keys(TITLES).map((id) => $("#" + id));
 let pending = null; // Kept in memory only: the code ticket and what is needed to resend it.
 let timer;
+const toPractice = new URLSearchParams(location.search).get("next") === "practice"; // sent here by the practice page
 
 function notice(text = "", error = false) {
   $("#notice").textContent = text;
@@ -16,6 +17,7 @@ function notice(text = "", error = false) {
 function show(id) {
   for (const view of views) view.hidden = view.id !== id;
   $("#title").textContent = TITLES[id];
+  $("#next-note").hidden = !toPractice || id === "member";
   for (const node of document.querySelectorAll(`#${id} .address`)) node.textContent = pending?.email || "";
   $(`#${id} input`)?.focus({ preventScroll: true });
   scrollTo(0, 0); // the hash matches a form id, so undo the browser's jump to it
@@ -31,6 +33,7 @@ async function route() {
   if (session.get()) {
     try {
       const { email, tokens } = await call("/me");
+      if (toPractice) { location.replace("/pte/practice/"); return; }
       show("member");
       $("#member .address").textContent = email;
       $("#tokens").textContent = tokens + " 个代币";

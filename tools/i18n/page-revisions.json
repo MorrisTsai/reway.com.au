@@ -1,127 +1,135 @@
 {
  "https://reway.com.au/": {
-  "date": "2026-12-28",
-  "hash": "2e49ceafa9fda0620107d808ded6970527bb2eec55a8e4a54bd0d7eed914abec"
+  "date": "2026-12-29",
+  "hash": "1ff22cbe7b3e2d15b3fbc76510c168a232d5696ebb44ae589fa419b3aaf2492f"
  },
  "https://reway.com.au/pte/": {
-  "date": "2026-12-28",
-  "hash": "470da71e57e9d1106a122ef8ed90b5dbac79b84bf0c9aa51175d17ccf7b1427f"
+  "date": "2026-12-29",
+  "hash": "e71be641a0535a7fa5224ba130f473c7d2e7727be8999621c19974cb3bea6799"
  },
  "https://reway.com.au/pte/guide/": {
   "date": "2026-12-28",
-  "hash": "d7c3ccc5b686b43a79165bd7d85b8d67937c47592cadbb31c14ee44daeb4cf61"
+  "hash": "7d298a9381a979ad7f4106f94c3445e2ed48869c7954e4f85e64531ac27f47f5"
+ },
+ "https://reway.com.au/pte/exam/": {
+  "date": "2026-12-29",
+  "hash": "a57a8a72a91fb2f5f6158291cdcda76a675b29362116ab85de2a2e4b546ea6a4"
  },
  "https://reway.com.au/pr/": {
-  "date": "2026-12-28",
-  "hash": "e561c1a53f378ebbea347b9ee7fa19538de6f9d02746b5321e117e6d24753f1c"
+  "date": "2026-12-29",
+  "hash": "6734e77ea98f60ea508eaaed54d41c83c3c70f3d0791ce19cd66d6a522c62716"
  },
  "https://reway.com.au/anzsco/": {
   "date": "2026-12-28",
-  "hash": "444bd99c8254fabdb6928dd6383d811d8b08da50cf3a757cc17421b71d21aa64"
+  "hash": "3bbedd6bb8c4a33af10a3271754844df47c48a823c5e1dbf1a6331cda12dc798"
  },
  "https://reway.com.au/anzsco/261312-vs-261313/": {
   "date": "2026-12-28",
-  "hash": "a83d794cccb81ca44dccbb5141fce96a534e5c637a08565fcadecc4ad46ef72b"
+  "hash": "a0cec30f9c506b7a14be65f3f657468f5dcb6014a9575aa7805cef139d285a26"
  },
  "https://reway.com.au/anzsco/511112/": {
   "date": "2026-12-28",
-  "hash": "ad83c76080b167a5b7847f1b156e56801bcfa69bb80dd2fb693a6070ff7f8bfa"
+  "hash": "436d569df8dbdab563af3ea436794f15722aa02130fa477c744e1c7d7e399e72"
  },
  "https://reway.com.au/anzsco/511111/": {
   "date": "2026-12-28",
-  "hash": "47d1bc5191b4dbba8f991ec3b9428afedac58d48aa2c5d8fdb362b6966d75cd5"
+  "hash": "caeac267dea3239f651f9d0389bbc9cf6496a4337a3760f61618f8efb0826009"
  },
  "https://reway.com.au/anzsco/241111/": {
   "date": "2026-12-28",
-  "hash": "8b5c6c3781b214d3b60e2c4155b77788602df2afe0cd37609ad10911f87471e8"
+  "hash": "e9e1cbf7769eba99e9c30b9f04337e06b00d218cf5e4910eecb8da80ed779868"
  },
  "https://reway.com.au/190-grants/": {
   "date": "2026-12-28",
-  "hash": "4bbbb084d14de9812118593c621f9d51a8614fe403a370d5fe341bd57ca4bf7e"
+  "hash": "6af6a8abcd3eb81c57cfd9c6c05c0a05b9dcb3d3583ca8ef8b0c9a7e6a21d542"
  },
  "https://reway.com.au/190-grants/2025-26/": {
-  "date": "2026-12-28",
-  "hash": "bef36c23a357c79a72186648fefa707e1560c616f327a8380747d66934f8bc0d"
+  "date": "2026-12-29",
+  "hash": "9c2d09d38c80c3b395e7ed254a7b94c3315bd43fc7117105ccf53771a4164fec"
  },
  "https://reway.com.au/491-grants/2025-26/": {
-  "date": "2026-12-28",
-  "hash": "e83372ad23ab03cf278ac9d9ba84141a56a4389e937d020808330b4c05a04929"
+  "date": "2026-12-29",
+  "hash": "16839c0b4ca4e0d5810c0990e37b1d64e7d283df9ca3ba8ee0c6240f70e44643"
  },
  "https://reway.com.au/189-grants/2025-26/": {
   "date": "2026-12-28",
-  "hash": "b548f0580d12ff4a59df09fd58b31a5f9ef7cd4d7c630c470cea6acc05936191"
+  "hash": "a589f49cb5e2295f5cd5cc4469e605678e2e6359e26a093bfdd56f67cdef27a8"
  },
  "https://reway.com.au/points/": {
   "date": "2026-12-28",
-  "hash": "2f73458f951e8cd6afd1308a537064bf6c3d5f0ec34660d61b82193b8a3e42a1"
+  "hash": "c0ad50e65569decddac5db61384f36f86899ec5f1732447a7dd9d20b2449d43a"
  },
  "https://reway.com.au/faq/": {
   "date": "2026-12-28",
-  "hash": "f48d5150a504ae16187db261d0c7a01cde1f9ee9fb4550f2a14362a928c9de83"
+  "hash": "7374d0fd62227b8c60414a8191e51866444e16bfb192512eef71513a98286da1"
  },
  "https://reway.com.au/migration/": {
   "date": "2026-12-28",
   "hash": "107985ba73013de2a39ab4684b3fead6b7593bbd54ae4d0d91d04b46793d1738"
  },
  "https://reway.com.au/en/": {
-  "date": "2026-12-28",
-  "hash": "8b45ce72ca01c9f7f565033a1347af39c43a964146680a3d478a72a2ffe148df"
+  "date": "2026-12-29",
+  "hash": "d3059248d745a58d913b98047bcf02605607d1180c7da1cabf4880a8fd129fc2"
  },
  "https://reway.com.au/en/pte/": {
-  "date": "2026-12-28",
-  "hash": "485390335c4200a2b0544d9386c206f4dcb1a569bf3d42c9fbecbe12c081bb7f"
+  "date": "2026-12-29",
+  "hash": "ab73885969d0b84642d07547c8f8c2f12ed108b8fbcc878440ae018221214ac0"
  },
  "https://reway.com.au/en/pte/guide/": {
   "date": "2026-12-28",
-  "hash": "30d89f44cd3bca6f6b9b3660b29c5843c44871ee474e7f2aa0afba5a8644897e"
+  "hash": "e1c3574ca676910b1f392859bbe542fed629dae41ffe8afdd0ff280245bc02bf"
+ },
+ "https://reway.com.au/en/pte/exam/": {
+  "date": "2026-12-29",
+  "hash": "c5747c3d016396370ff599b86cd635dd823947906d8f63f1d3b2fe6e0acd467d"
  },
  "https://reway.com.au/en/pr/": {
-  "date": "2026-12-28",
-  "hash": "28c9da8d49893342db2703efe6ea7ec944f6505931b6c4500e2fb2d467f2c00e"
+  "date": "2026-12-29",
+  "hash": "3ff0deb8b5d7483944585bb8e7791a02914d5d028a75cf70c181df2fbde7a7c3"
  },
  "https://reway.com.au/en/anzsco/": {
   "date": "2026-12-28",
-  "hash": "965e8aaf8f99437294b4b846cee00a7f876502fbc14d27f7de4ec21d1fd1d8fd"
+  "hash": "0c3d0c529595ec4a2bd7de23c0b5bdd4319a8012da81bbb044516ac054e194bd"
  },
  "https://reway.com.au/en/anzsco/261312-vs-261313/": {
   "date": "2026-12-28",
-  "hash": "7a9a837ffb168d735ad7b5c265bc2d593008d3553b6e0012cdbe15eade501e72"
+  "hash": "521249e765c00bd8d06a2226c425e952466d4f4435ffb3f64cdb95088cb5d1fc"
  },
  "https://reway.com.au/en/anzsco/511112/": {
   "date": "2026-12-28",
-  "hash": "9821911af4a5439a4fba5e8bd232f66b26dc1fc8b0293f446bb9efcd70e49797"
+  "hash": "60768b408a75540137f9d3d15ac5a7d8bc5511927d71deda24ad5fd1a7b71bd3"
  },
  "https://reway.com.au/en/anzsco/511111/": {
   "date": "2026-12-28",
-  "hash": "dfe2dd28a22426677173dafa2b516ed652f4337973fd729109419ab72c98c521"
+  "hash": "054966f4580c06555e0fff1fdbf237f73fdc39fc850c1c9603b8a0a020df6800"
  },
  "https://reway.com.au/en/anzsco/241111/": {
   "date": "2026-12-28",
-  "hash": "101c700a4386aa8094d9a10c88d748722a8c704afaab295ac895da9252b801ee"
+  "hash": "bac0d79b12a19c7b753724b62840568a843537716a9aa93c4e2bd373cd4b2915"
  },
  "https://reway.com.au/en/190-grants/": {
   "date": "2026-12-28",
-  "hash": "0ca4e5e45fe7b7295994cbdd8e3deca4a46f304c00fed0e3f7a1180098ed95b6"
+  "hash": "527e44108bc39488ecf64ad93d3c7f3c33d28b5ee439b33f36a7ccab85ece17e"
  },
  "https://reway.com.au/en/190-grants/2025-26/": {
-  "date": "2026-12-28",
-  "hash": "2a2ef994a71c1428485a44b0871c33557c93fad52d0b5b32883cc9b496773c3b"
+  "date": "2026-12-29",
+  "hash": "729e18a8e7777563fdc124d406b95adf4e786403519a293d0a313e08f5959db8"
  },
  "https://reway.com.au/en/491-grants/2025-26/": {
-  "date": "2026-12-28",
-  "hash": "d61c065073383d95d1cf9e1d5bd599edde8cd252f6d1250d7e54ebaa90efc86e"
+  "date": "2026-12-29",
+  "hash": "39bf5c0a8e5930cc2a4ae62741c161180ee0fd7f3a8ec7eb0fc38efc35c71add"
  },
  "https://reway.com.au/en/189-grants/2025-26/": {
   "date": "2026-12-28",
-  "hash": "e77660ca2a16124d24526946a0fd4e5189cc1101f2c59703751c3a32b6d038da"
+  "hash": "a4c3511c964498a48227746e950e81e6c0ab40c609555f3c547e5b470f20723d"
  },
  "https://reway.com.au/en/points/": {
   "date": "2026-12-28",
-  "hash": "bd3d5b5767c8e908a5a03fb1d75e9697ad7a31f694c3aa329543902fd9d32a68"
+  "hash": "d5ba985a688e9e073476f595374d4c3f7776879c4be2ebde6b00458a18590387"
  },
  "https://reway.com.au/en/faq/": {
   "date": "2026-12-28",
-  "hash": "87ab5013a3a0548a006affbd00ba378856e7d0732abbedc942596480a6400fd4"
+  "hash": "3cba2c6e5a349488ad1c520085d33435141114d49dfb512b99c09c5d13c1d959"
  },
  "https://reway.com.au/en/migration/": {
   "date": "2026-12-28",

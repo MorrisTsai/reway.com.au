@@ -100,9 +100,9 @@ for(const {path:prefix} of languages)for(const p of pages){
     const table=html.querySelector(label==='software'||label==='241111'?'#national-grants':'article table')
     assert.equal(load(src),grantChart(table,label,!!prefix))
   }
-  if(/^\/(anzsco|189-grants|190-grants|491-grants|points|faq|pte\/guide)\//.test(p)){
+  if(/^\/(anzsco|189-grants|190-grants|491-grants|points|faq|pte\/guide|pte\/exam)\//.test(p)){
     const nav=html.querySelector('nav.breadcrumbs'),crumbs=nav.querySelectorAll('li')
-    const parent=p==='/pte/guide/'?'/pte/':p.includes('-grants/')||p.startsWith('/anzsco/')&&p!=='/anzsco/'?'/anzsco/':null
+    const parent=p==='/pte/guide/'||p==='/pte/exam/'?'/pte/':p.includes('-grants/')||p.startsWith('/anzsco/')&&p!=='/anzsco/'?'/anzsco/':null
     const expected=['/',...(parent?[parent]:[]),p].map(path=>origin+prefix+path)
     assert.equal(crumbs.length,expected.length)
     assert.equal(crumbs.at(-1).getAttribute('aria-current'),'page')

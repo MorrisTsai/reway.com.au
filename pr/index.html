@@ -15,31 +15,21 @@
 <meta property="og:title" content="澳洲技术移民 EOI 打分器与 ANZSCO 职业查询 | Reway">
 <meta property="og:description" content="按职位、工作职责或 ANZSCO 代码查找澳洲提名职业，比较职业评估机构与要求，再根据学历、英语和工作经验试算 189、190、491 技术移民积分。">
 <meta property="og:url" content="https://reway.com.au/pr/">
-<meta property="og:image" content="https://reway.com.au/assets/melbourne.webp">
-    <meta property="og:image:type" content="image/webp">
-    <meta property="og:image:width" content="1536">
-    <meta property="og:image:height" content="1024">
-    <meta property="og:image:alt" content="墨尔本街头的专业工作者">
+<meta property="og:image" content="https://reway.com.au/assets/paper/jobs-share.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="纸雕街道上各行各业的人">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://reway.com.au/assets/melbourne.webp">
-    <meta name="twitter:image:alt" content="墨尔本街头的专业工作者">
-<link rel="stylesheet" href="../home.css?v=coast1">
-<script>
-  // Pick the initial tab image before deferred modules start. Reuse it for the banner.
-  const bannerImages = {'#find':'melbourne', '#assess':'campus'}
-  const bannerName = bannerImages[location.hash.split('/')[0]] || 'sydney-harbour'
-  const preload = document.createElement('link')
-  preload.rel = 'preload'
-  preload.as = 'image'
-  preload.href = '/assets/' + bannerName + '-828.webp'
-  document.head.append(preload)
-  document.documentElement.style.setProperty('--initial-banner', 'url("' + preload.href + '")')
-</script>
-<link rel="stylesheet" href="planner.css?v=coast1">
+    <meta name="twitter:image" content="https://reway.com.au/assets/paper/jobs-share.jpg">
+    <meta name="twitter:image:alt" content="纸雕街道上各行各业的人">
+<link rel="stylesheet" href="../home.css?v=paper1">
+<link rel="stylesheet" href="planner.css?v=paper1">
 <link rel="icon" href="../assets/favicon.png">
 <script type="importmap">{"imports":{"/pr/tokens.js":"/pr/tokens.js?v=lang1","/pr/intake.js":"/pr/intake.js?v=coin1","/pr/semantic-ui.js":"/pr/semantic-ui.js?v=coin1"}}</script>
 <script type="module" src="planner.js?v=load3"></script>
-<link rel="stylesheet" href="finder.css?v=coast1">
+<link rel="stylesheet" href="finder.css?v=paper1">
+<link rel="stylesheet" href="/paper.css?v=paper2">
 <style>
   html:not([data-finder-error]) #finder-error,
   html[data-finder-error] #finder :is(.tabs,#restartFind,#upload,#find,#snapshot),
@@ -47,6 +37,7 @@
 </style>
 <script type="module" src="finder.js?v=fallback1" onerror="document.documentElement.setAttribute('data-finder-error','')"></script>
 <!-- languages-head:start --><meta name="i18n" content="site pr data services"><link rel="alternate" hreflang="zh-CN" href="https://reway.com.au/pr/"><link rel="alternate" hreflang="en" href="https://reway.com.au/en/pr/"><link rel="alternate" hreflang="x-default" href="https://reway.com.au/pr/"><script type="module" src="/i18n/i18n.js"></script><!-- languages-head:end -->
+<script defer src="/nav.js?v=2"></script>
 <!-- schema:start --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://reway.com.au/#organization","@type":"Organization","name":"Reway","alternateName":["Reway 留学移民","Reway Education & Migration"],"url":"https://reway.com.au/","logo":"https://reway.com.au/assets/reway-logo.png"},{"@id":"https://reway.com.au/#website","@type":"WebSite","name":"Reway","alternateName":["Reway 留学移民","Reway Education & Migration"],"url":"https://reway.com.au/","publisher":{"@id":"https://reway.com.au/#organization"}},{"@type":"WebPage","@id":"https://reway.com.au/pr/#page","url":"https://reway.com.au/pr/","name":"澳洲技术移民 EOI 打分器与 ANZSCO 职业查询 | Reway","description":"按职位、工作职责或 ANZSCO 代码查找澳洲提名职业，比较职业评估机构与要求，再根据学历、英语和工作经验试算 189、190、491 技术移民积分。","inLanguage":"zh-CN","isPartOf":{"@id":"https://reway.com.au/#website"},"publisher":{"@id":"https://reway.com.au/#organization"}}]}</script><!-- schema:end -->
 </head>
 <body id="top" class="planner">
@@ -55,12 +46,23 @@
     <a class="brand" href="/"><img src="/assets/reway-logo-144.webp" alt="Reway" aria-hidden="true" width="48" height="48"><span>Reway<small>留学移民</small></span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" data-text="nav" aria-label="主导航">
-      <a href="/#visa">签证申请</a>
-      <a href="/pr/#upload">PR 路径评估</a>
-      <a href="/pr/#find">找职业</a>
-      <a href="/#study">大学申请</a>
-      <a href="/#graduate">毕业后规划</a>
-      <a href="/migration/">移民法研读室 ↗</a>
+      <details class="nav-group" name="nav"><summary>签证移民</summary><div>
+        <a href="/#visa">签证申请</a>
+        <a href="/pr/#upload">PR 路径评估</a>
+        <a href="/pr/#find">找职业</a>
+        <a href="/points/">移民打分</a>
+        <a href="/migration/">移民法研读室 ↗</a>
+      </div></details>
+      <details class="nav-group" name="nav"><summary>留学</summary><div>
+        <a href="/#study">大学申请</a>
+        <a href="/#graduate">毕业后规划</a>
+      </div></details>
+      <details class="nav-group" name="nav"><summary>PTE</summary><div>
+        <a href="/pte/practice/">在线练习</a>
+        <a href="/pte/">一对一培训</a>
+        <a href="/pte/guide/">答题指南</a>
+        <a href="/pte/exam/">考试指南</a>
+      </div></details>
       <a href="/account/">会员中心</a>
       <!-- languages:start --><a class="language-link" data-language href="/en/pr/" hreflang="en" lang="en">English</a><!-- languages:end -->
       <a class="button" href="/#contact">预约咨询 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
@@ -176,7 +178,7 @@
   </div>
   <template id="start-guide">
     <div class="guide">
-      <img class="guide-art" loading="lazy" src="/assets/campus-828.webp" width="1774" height="887" alt="澳洲大学校园">
+      <img class="guide-art" loading="lazy" src="/assets/paper/study.webp" width="560" height="560" alt="">
       <div>
         <h2>提交后，你会看到</h2>
         <div class="step"><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg></span><div><strong>目标职业与其他选择</strong><p>查看哪些履历用词与职业相符。</p></div></div>
@@ -247,8 +249,12 @@
 <article id="result" tabindex="-1" aria-live="polite"></article>
 </div>
 </main>
-<footer class="site-footer"><div class="wrap">
-  <strong>Reway 留学移民</strong>
+<footer class="site-footer"><div class="wrap foot">
+  <div><strong>Reway 留学移民</strong><p>微信咨询：<span class="wechat">RewayAU</span></p></div>
+  <nav data-text="nav" aria-label="签证移民"><b>签证移民</b><a href="/#visa">签证申请</a><a href="/pr/#upload">PR 路径评估</a><a href="/pr/#find">找职业</a><a href="/points/">移民打分</a></nav>
+  <nav data-text="nav" aria-label="留学"><b>留学</b><a href="/#study">大学申请</a><a href="/#graduate">毕业后规划</a><a href="/account/">会员中心</a></nav>
+  <nav data-text="nav" aria-label="PTE"><b>PTE</b><a href="/pte/practice/">在线练习</a><a href="/pte/">一对一培训</a><a href="/pte/guide/">答题指南</a><a href="/pte/exam/">考试指南</a></nav>
+</div><div class="wrap legal">
   <div><a href="/faq/">澳洲技术移民常见问题</a><a href="/privacy.html">隐私政策</a><a href="/terms.html">使用条款</a><a href="#top">返回顶部 ↑</a></div>
 </div></footer>
 </body></html>

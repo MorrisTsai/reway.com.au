@@ -4,10 +4,10 @@ import {createHash} from 'node:crypto'
 import {Resvg} from '@resvg/resvg-js'
 
 const photos={
- 'sydney-harbour.webp':[1536,1024,'悉尼歌剧院与海港大桥','Sydney Opera House and Harbour Bridge'],
- 'melbourne.webp':[1536,1024,'墨尔本街头的专业工作者','Professionals on a Melbourne street'],
- 'pte-hero-coaching.webp':[1200,569,'学员戴着耳麦，在老师指导下练习 PTE 口语','A student wearing a headset practises PTE speaking with a teacher'],
- 'migration-law-reading-room.jpg':[1536,1024,'法典与放大镜','A law code and a magnifying glass']
+ 'share.jpg':[1200,600,'纸雕悉尼歌剧院、海港大桥和白色纸飞机','Papercraft Sydney Opera House, Harbour Bridge and a white paper plane'],
+ 'jobs-share.jpg':[1200,600,'纸雕街道上各行各业的人','People in different jobs on a papercraft street'],
+ 'coach-share.jpg':[1200,600,'纸雕场景：老师和戴耳麦的学员在海港边练习口语','A papercraft teacher and a student with a headset practise speaking by the harbour'],
+ 'law-share.jpg':[1200,600,'纸雕法律书籍、天平和台灯','Papercraft law books, scales and a lamp']
 }
 
 // Committed chart previews are reusable without fonts on other build machines.

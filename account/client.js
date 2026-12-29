@@ -1,5 +1,5 @@
 // Member API client shared by the account page and the PR tools.
-const API = (["127.0.0.1", "localhost"].includes(location.hostname) ? "http://127.0.0.1:9971" : "https://api.reway.com.au") + "/api/member";
+export const API = (["127.0.0.1", "localhost"].includes(location.hostname) ? "http://127.0.0.1:9971" : "https://api.reway.com.au") + "/api/member";
 export const KEY = "reway-member-session";
 
 export const session = {

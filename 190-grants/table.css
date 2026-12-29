@@ -1,4 +1,4 @@
-.legal-page{width:min(1100px,94%);padding:clamp(18px,4vw,54px)}
+.legal-page{width:min(1500px,92%)}
 .legal-page section{margin-top:2rem}
 .legal-page h2{margin-bottom:1rem}
 .legal-page a:not(.textlink){text-decoration:underline;text-underline-offset:3px}

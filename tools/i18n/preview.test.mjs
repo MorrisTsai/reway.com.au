@@ -23,7 +23,7 @@ test('One localized preview per public page, linked to current chart data',()=>{
   assert.equal(/[\u4e00-\u9fff]/.test(alt),!pathname.startsWith('/en/'))
   const file=new URL(image)
   assert.equal(file.origin,origin)
-  assert.match(file.pathname,/^\/assets\/[\w-]+\.(png|webp|jpg)$/)
+  assert.match(file.pathname,/^\/assets\/(paper\/)?[\w-]+\.(png|webp|jpg)$/)
   const data=read(file.pathname)
   assert.ok(data.length>1000&&data.length<5000000)
   const size=['width','height'].map(key=>Number(meta('og:image:'+key)))
@@ -38,7 +38,7 @@ test('One localized preview per public page, linked to current chart data',()=>{
    charts.add(image)
   }else{
    assert.equal(meta('og:image:type'),image.endsWith('.jpg')?'image/jpeg':'image/webp')
-   assert.deepEqual(size,image.endsWith('pte-hero-coaching.webp')?[1200,569]:[1536,1024])
+   assert.deepEqual(size,[1200,600])
   }
  }
  assert.equal(charts.size,12)
@@ -52,7 +52,8 @@ test('Sitemap lists visible editorial images and primary images match their sour
  for(const [,url,entry] of entries){
   const {origin,pathname}=new URL(url)
   const html=parse(read(pathname+'index.html').toString())
-  const expected=html.querySelectorAll('main img').map(img=>new URL(img.getAttribute('src'),url).href).filter(h=>!h.includes('wechat-qr'))
+  const editorial=html.querySelectorAll('main img').filter(img=>img.getAttribute('alt')?.trim())
+  const expected=editorial.map(img=>new URL(img.getAttribute('src'),url).href).filter(h=>!h.includes('wechat-qr'))
   const listed=[...entry.matchAll(/<image:image><image:loc>([^<]+)<\/image:loc><\/image:image>/g)].map(m=>m[1])
   assert.deepEqual(listed,expected,pathname)
   const page=JSON.parse(html.querySelector('script[type="application/ld+json"]').rawText)['@graph'].find(n=>n['@id']===url+'#page')
@@ -60,7 +61,7 @@ test('Sitemap lists visible editorial images and primary images match their sour
   if(!listed.length){assert.equal(primary,undefined);continue}
   assert.equal(primary.contentUrl,listed[0])
   assert.equal(primary['@type'],'ImageObject')
-  const image=html.querySelector('main img')
+  const image=editorial[0]
   for(const dim of ['width','height'])assert.equal(primary[dim],Number(image.getAttribute(dim)))
   if(primary.contentUrl.endsWith('.svg')){
    assert.equal(primary.encodingFormat,'image/svg+xml')

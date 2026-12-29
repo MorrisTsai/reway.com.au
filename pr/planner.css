@@ -1,15 +1,15 @@
 .planner main{min-height:88vh;padding-bottom:65px}
 #upload,#find,#assess{scroll-margin-top:400px}
 .tool-top,.tabs,.tabs a,.commands,.finderbar,.step,.privacy-hint,.guide a,.examples{display:flex;align-items:center}
-.tool-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:18px;background:var(--sand);border-radius:var(--radius);margin:28px 0 22px;padding:34px 36px;min-height:260px}
-.tool-banner:before{content:"";position:absolute;inset:0 0 0 auto;z-index:-1;width:42%;background:var(--initial-banner,url('../assets/sydney-harbour-828.webp')) 50% 45%/cover}
-.tool-banner:has(a[href="#upload"][aria-current="page"]):before{background-image:url('../assets/sydney-harbour-828.webp');background-position:50% 56%}
-.tool-banner:has(a[href="#assess"][aria-current="page"]):before{background-image:url('../assets/campus-828.webp')}
+.tool-banner{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:1.6vw 0 calc(max(170px,24vw) + 20px);min-height:0}
+.tool-banner:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:url(/assets/paper/jobs-strip.webp) 50% 100%/max(1000px,100%) auto no-repeat,#94dffb url(/assets/paper/t-sky.webp) 0 0/max(500px,62.5vw) auto}
+.tool-banner:after{content:"";position:absolute;left:calc(50% - 50vw);width:100vw;bottom:-1px;height:clamp(20px,3vw,76px);background:#f9ede4;-webkit-mask:var(--wave) 0 0/100% 100%;mask:var(--wave) 0 0/100% 100%}
+.planner main{position:relative;isolation:isolate;padding-bottom:110px}.planner main:before{content:"";position:absolute;inset:0;z-index:-2;background:#f9ede4 url(/assets/paper/t-cream.webp) 0 0/max(900px,100%) auto}
 .tool-top{display:block}
 .tool-banner .tabs{margin-bottom:0}
 .tool-top h1{width:fit-content}
-.tool-top h1{font-size:clamp(30px,3vw,44px)}
-.tool-top{max-width:54%}
+.tool-top h1{font-size:clamp(32px,3.3vw,80px)}
+
 .tool-top .label{font-size:11px;margin-bottom:8px}
 #snapshot,#match,#count,main small{color:var(--muted);font-size:13px}
 #snapshot{display:block;margin-top:10px;color:#284769}
@@ -22,8 +22,8 @@
 #profile,#result,.upload-form,#suggestions[data-submitted=yes]{padding:clamp(22px,2.4vw,36px);min-width:0}
 h2{font-size:24px;margin:0 0 10px}
 h3{font-size:18px;margin:20px 0 8px}
-main p{font-size:15px}
-main label{display:block;margin:18px 0 7px;font-size:15px}
+main p{font-size:.95em}
+main label{display:block;margin:18px 0 7px;font-size:.95em}
 main label span{color:var(--muted);font-size:13px;font-weight:400}
 input,select,textarea{max-width:100%;padding:10px 12px}
 input::placeholder,textarea::placeholder{font-size:15px}
@@ -49,13 +49,10 @@ summary{font-size:17px;padding:16px 0}
 #profile button[type=submit]{margin:0 6px 10px 0}
 @media(max-width:900px){
  .workspace,.layout{grid-template-columns:1fr}
- .tool-banner{padding:26px 24px;min-height:216px}.tool-banner:before{width:34%}.tool-top{max-width:62%}
  .tabs a{font-size:15px;padding:10px 14px}
  #snapshot{background:transparent;padding:0}
 }
 @media(max-width:680px){
- .tool-banner{padding:calc(40vw + 18px) 18px 18px;gap:14px;margin:18px 0}
- .tool-banner:before{width:100%;height:40vw;background-position:50% 43%}.tool-banner:has(a[href="#upload"][aria-current="page"]):before{background-position:center 50%}
  .tool-top{max-width:none}
  .tool-top h1{font-size:25px}
  #snapshot{margin-top:4px}
@@ -146,10 +143,8 @@ summary{font-size:17px;padding:16px 0}
 /* Languages with longer words than Chinese: keep the heading off the picture */
 @media(min-width:681px){
  html:not(:lang(zh)) .tool-top h1{font-size:clamp(28px,2.7vw,40px)}
- html:not(:lang(zh)) .tool-banner:before{width:38%}
 }
 html:lang(en){--try:"Try";--swipe:"  Swipe to compare"}
-.tool-banner:has(a[href="#find"][aria-current="page"]):before{background-image:url('../assets/melbourne-828.webp')}
 
 /* Reports and guides sit in columns above the form */
 #finder>#occupation-intro{font-size:16px}

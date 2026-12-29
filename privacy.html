@@ -10,8 +10,10 @@
     <link rel="canonical" href="https://reway.com.au/privacy.html" />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
     <link rel="apple-touch-icon" href="assets/favicon.png" />
-    <link rel="stylesheet" href="home.css?v=coast1" />
+    <link rel="stylesheet" href="home.css?v=paper1" />
+<link rel="stylesheet" href="/paper.css?v=paper2">
   <!-- languages-head:start --><meta name="i18n" content="site"><link rel="alternate" hreflang="zh-CN" href="https://reway.com.au/privacy.html"><link rel="alternate" hreflang="en" href="https://reway.com.au/en/privacy.html"><link rel="alternate" hreflang="x-default" href="https://reway.com.au/privacy.html"><script type="module" src="/i18n/i18n.js"></script><!-- languages-head:end -->
+<script defer src="/nav.js?v=2"></script>
 </head>
   <body>
     <header class="site-header">
@@ -19,12 +21,23 @@
     <a class="brand" href="/"><img src="/assets/reway-logo.png" alt="" width="48" height="48"><span>Reway<small>留学移民</small></span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" data-text="nav" aria-label="主导航">
-      <a href="/#visa">签证申请</a>
-      <a href="/pr/#upload">PR 路径评估</a>
-      <a href="/pr/#find">找职业</a>
-      <a href="/#study">大学申请</a>
-      <a href="/#graduate">毕业后规划</a>
-      <a href="/migration/">移民法研读室 ↗</a>
+      <details class="nav-group" name="nav"><summary>签证移民</summary><div>
+        <a href="/#visa">签证申请</a>
+        <a href="/pr/#upload">PR 路径评估</a>
+        <a href="/pr/#find">找职业</a>
+        <a href="/points/">移民打分</a>
+        <a href="/migration/">移民法研读室 ↗</a>
+      </div></details>
+      <details class="nav-group" name="nav"><summary>留学</summary><div>
+        <a href="/#study">大学申请</a>
+        <a href="/#graduate">毕业后规划</a>
+      </div></details>
+      <details class="nav-group" name="nav"><summary>PTE</summary><div>
+        <a href="/pte/practice/">在线练习</a>
+        <a href="/pte/">一对一培训</a>
+        <a href="/pte/guide/">答题指南</a>
+        <a href="/pte/exam/">考试指南</a>
+      </div></details>
       <a href="/account/">会员中心</a>
       <!-- languages:start --><a class="language-link" data-language href="/en/privacy.html" hreflang="en" lang="en">English</a><!-- languages:end -->
       <a class="button" href="/#contact">预约咨询 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
@@ -116,7 +129,8 @@
           <h2>会员账号</h2>
           <p>上传资料评估和个人条件核对需要登录会员并使用代币；找职业、普通版匹配（仅在本机）和咨询不需要注册。会员信息只用于验证邮箱、登录、管理账号和计算代币，保存在中国香港的阿里云服务器。如果你在香港以外的地区注册，资料会传输到香港。</p>
           <p>为让你重看历史报告，我们会保存资料评估的匹配结果和生成的完整报告。报告可能包含你填写的条件，以及从学历和履历中引用的原文。我们不保存上传的原始文件。每个账号最多保留最近 50 份，超出时移除最早的报告；你可以随时在会员中心逐份删除。登录状态最长保留 30 天，并在你的浏览器中保存一个登录凭证；退出登录会将其移除。</p>
-          <p>你可以随时在<a href="/account/">会员中心</a>删除账号。账号、密码哈希、登录记录、代币记录和历史报告会立即从会员数据库移除。为避免重复领取注册赠送，我们会保留邮箱的哈希值；加密的数据库备份最多保留约 5 周，到期后清除。</p>
+          <p>使用 PTE 练习时，我们会记录你的账号打开过哪些题目和时间，用于限制每天的题量和防止题库被批量复制。作答、录音和批改结果保存在你的电脑上，不会上传。</p>
+          <p>你可以随时在<a href="/account/">会员中心</a>删除账号。账号、密码哈希、登录记录、代币记录、练习题目记录和历史报告会立即从会员数据库移除。为避免重复领取注册赠送，我们会保留邮箱的哈希值；加密的数据库备份最多保留约 5 周，到期后清除。</p>
         </section>
         <section id="analytics">
           <h2>网站分析与选择</h2>
@@ -126,8 +140,12 @@
       </article>
     </main>
 
-    <footer class="site-footer"><div class="wrap">
-  <strong>Reway 留学移民</strong>
+    <footer class="site-footer"><div class="wrap foot">
+  <div><strong>Reway 留学移民</strong><p>微信咨询：<span class="wechat">RewayAU</span></p></div>
+  <nav data-text="nav" aria-label="签证移民"><b>签证移民</b><a href="/#visa">签证申请</a><a href="/pr/#upload">PR 路径评估</a><a href="/pr/#find">找职业</a><a href="/points/">移民打分</a></nav>
+  <nav data-text="nav" aria-label="留学"><b>留学</b><a href="/#study">大学申请</a><a href="/#graduate">毕业后规划</a><a href="/account/">会员中心</a></nav>
+  <nav data-text="nav" aria-label="PTE"><b>PTE</b><a href="/pte/practice/">在线练习</a><a href="/pte/">一对一培训</a><a href="/pte/guide/">答题指南</a><a href="/pte/exam/">考试指南</a></nav>
+</div><div class="wrap legal">
   <div><a href="/privacy.html">隐私政策</a><a href="/terms.html">使用条款</a><a href="#top">返回顶部 ↑</a></div>
 </div></footer>
     <script src="script.js?v=uni1"></script>

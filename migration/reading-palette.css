@@ -1,7 +1,7 @@
-/* Neutral reading surfaces. Colors are design choices; contrast follows WCAG. */
-:root{--bg:#f4f3ef;--paper:#fcfcfa;--side:#f0f0ec;--ink:#25282b;--muted:#5d6369;--line:#d7dbde;--green:#315d83;--green-light:#e6edf4;--gold:#425f7b;--shadow:0 12px 38px #17212b21}
+/* Reading surfaces in the site's paper colours: cream, sky and evening navy. Contrast follows WCAG. */
+:root{--bg:#f9ede4;--paper:#fffdfa;--side:#e3f3fb;--ink:#08214f;--muted:#3a4f70;--line:#dccfc6;--green:#14528c;--green-light:#dceefa;--gold:#b93a26;--shadow:0 12px 38px #06204a26}
 .theme-warm{--bg:#eeeae2;--paper:#f8f4ec;--side:#e8e3d9;--ink:#302e2b;--muted:#625d55;--line:#cfc9be;--green:#315c7c;--green-light:#e3eaf0;--gold:#4a6176}
-.theme-dark{--bg:#17191c;--paper:#202327;--side:#1b1e22;--ink:#e5e7eb;--muted:#a8afb8;--line:#3a414a;--green:#9fc7f0;--green-light:#293b4e;--gold:#c0cad5}
+.theme-dark{--bg:#071e4c;--paper:#0e2b63;--side:#0a2455;--ink:#f3f1ec;--muted:#b4c4dd;--line:#2b477d;--green:#9fd6f7;--green-light:#17407c;--gold:#ffb3a6}
 body{background:var(--bg);color:var(--ink)}
 .paragraph-text.en,.theme-dark .paragraph-text.en{color:var(--muted)}
 .lang-en .paragraph-text.en{color:var(--ink)}
@@ -33,3 +33,10 @@ body{background:var(--bg);color:var(--ink)}
 .chapter-menu-group>div{padding-left:12px}
 #chapter-menu-open[aria-expanded="true"]{background:var(--green-light);border-color:var(--green)}
 @media(max-width:700px){.chapter-menu{width:calc(100vw - 44px);padding:14px}.chapter-menu-scroll{max-height:55vh}.chapter-menu-link{font-size:12px}.chapter-menu-link strong{min-width:48px}}
+/* The same paper scene as the law section on the home page */
+body{background:var(--bg) url(/assets/paper/grain.webp);background-blend-mode:multiply}
+h1,h2,.serif,.brand strong{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei UI","Noto Sans SC",sans-serif;font-weight:900;letter-spacing:.01em}
+#main>.library-intro:has(.official-sources){position:relative;color:#f3f1ec;background:#071e4c url(/assets/paper/law.webp) 100% 100%/cover;border-radius:5px;box-shadow:3px 8px 18px #06204a66;padding:clamp(26px,2.6vw,56px) 50% clamp(26px,2.6vw,56px) clamp(22px,2.4vw,52px);min-height:max(340px,26vw);margin-bottom:34px}
+#main>.library-intro:has(.official-sources) :is(p,span,summary,time,a,strong,.study-links){color:inherit}
+@media(max-width:1100px){#main>.library-intro:has(.official-sources){padding:24px 20px 62%;background-size:auto 60%;background-repeat:no-repeat;background-position:100% 100%}}
+@media(min-width:1800px){.app-shell{max-width:none!important;zoom:1.25}}

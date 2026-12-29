@@ -1,0 +1,83 @@
+/* The papercraft look shared by every page: colours, header, footer, and full-width paper scenes.
+   Loaded after home.css, or after studio.css in the practice centre. Pictures are in /assets/paper/. */
+@import url("/fonts.css?v=1");
+:root{--ink:#08214f;--muted:#3a4f70;--line:#0821402e;--field:#7e8ea6;--teal:#14528c;--deep:#0d3c6b;--gold:#b93a26;--coral:#ff6a59;--red:#cf3f2b;--sand:#f9ede4;--wash:#e3f3fb;--ground:#fffaf5;--panel:#fffdfa;--paper:#fffdfa;--sky:#94dffb;--navy:#071e4c;
+--speaking:#c43c29;--writing:#8a5a00;--reading:#2f7552;--listening:#1d5d9b;--edge:1px solid var(--line);--radius:8px;--g:6.35vw;
+--wave:url(/assets/paper/wave.svg)}
+html{background:var(--navy)}
+body{background:#94dffb url(/assets/paper/t-sky.webp) 0 0/max(500px,62.5vw) auto;color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei UI","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;letter-spacing:.015em}
+html:not(:lang(zh)) :is(h1,h2,h3){letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:5px}
+/* Header */
+.site-header{position:relative;z-index:9;background:none;border:0}
+.site-header .bar{width:auto;margin:0 3.9vw;height:clamp(66px,5.4vw,136px)}
+.brand img,.brand small{display:none}
+.brand,.brand:hover{font:800 clamp(30px,3.2vw,82px)/1 "Figtree","Noto Sans SC",sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.site-nav{gap:clamp(16px,2.5vw,64px);font-size:clamp(16px,1.25vw,31px)}
+.site-nav a:not(.button),.nav-group summary{font-weight:500;color:var(--ink)}
+.site-nav .language-link{border:0;padding:0}
+.site-nav .button,.site-nav .button:hover{background:none;border:0;box-shadow:none;color:var(--ink);font-size:inherit;font-weight:700;padding:0;border-bottom:.12em solid;border-radius:0}
+.site-nav .button svg{display:none}
+.site-nav a:hover,.nav-group summary:hover,.nav-group[open] summary,.nav-group.is-current summary{color:#0b437a}
+/* Buttons that lead somewhere from a scene */
+.go,a.go{display:inline-block;background:var(--coral);color:#fff;font-weight:700;font-size:clamp(19px,1.95vw,50px);line-height:1.4;padding:.5em 1.05em .55em;border:0;border-radius:.36em;transition:translate .15s,box-shadow .15s}
+.go:hover,a.go:hover{color:#fff;background:var(--coral);translate:0 -3px;box-shadow:0 .35em .5em #06204a40}
+.lk{font-weight:700;border-bottom:.1em solid;padding-bottom:.06em}.lk:hover{color:inherit;border-color:var(--coral)}
+/* Scenes: each section is a sheet of paper; .wv cuts its top edge into a wave and .al flips that wave */
+.ps{position:relative;isolation:isolate}
+.ps>.bg{position:absolute;inset:0;z-index:-1;filter:drop-shadow(0 -.12vw 0 #ffffffb0) drop-shadow(0 -.7vw .55vw #06204a59)}
+.ps>.bg i{display:block;width:100%;height:100%;background:var(--im) 50% 100%/cover}
+.wv{margin-top:-4.4vw}
+.wv>.bg i{-webkit-mask:var(--wave) 0 0/100% 4.4vw no-repeat,linear-gradient(#000,#000) 0 4.35vw/100% 100% no-repeat;mask:var(--wave) 0 0/100% 4.4vw no-repeat,linear-gradient(#000,#000) 0 4.35vw/100% 100% no-repeat}
+.al>.bg i{transform:scaleX(-1)}
+.fcream>.bg i{background:#f9ede4 url(/assets/paper/t-cream.webp) 0 0/max(900px,100%) auto}
+.fsky>.bg i{background:#94dffb url(/assets/paper/t-sky.webp) 0 0/max(500px,62.5vw) auto}
+.fnavy>.bg i{background:#071e4c url(/assets/paper/t-navy.webp) 0 0/max(500px,62.5vw) auto}
+.fnavy,.dark{color:#fff}.fnavy :focus-visible,.dark :focus-visible{outline-color:#fff}
+.full{height:50vw}
+.flat>.bg{filter:none}
+.pad{padding:8.4vw var(--g) 9.4vw}
+.say{position:absolute;left:var(--g);top:7.6vw}
+.say h1,.sayh{font-size:6.3vw;line-height:1.13;margin:0;font-weight:900}
+.say p{font-size:1.55vw;font-weight:500;margin:.8em 0 1.3em;line-height:1.65;color:inherit;max-width:25em}
+.say .big{font-size:2.15vw;margin:.3em 0 .6em;line-height:1.4;max-width:none}
+.say .lk{font-size:1.95vw;margin-left:1.5em}
+.phead{position:absolute;left:var(--g);right:var(--g);top:5.6vw;display:flex;align-items:center;gap:5vw}
+.phead h2{font-size:3.7vw;margin:0;line-height:1.15}.phead p{color:inherit;font-size:1.15vw;margin:0}.phead .go{margin-left:auto;flex:none}
+/* Links laid over the objects in a picture: --x is the centre and --b the bottom, both in vw */
+.spots{position:absolute;inset:0;pointer-events:none}
+.spots>*{pointer-events:auto;position:absolute;left:calc(var(--x)*1vw - 11vw);width:22vw;top:15vw;height:calc(var(--b)*1vw - 15vw);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0;text-align:center;line-height:1.5;font-size:1.15vw;font-weight:400;padding:0;text-wrap:balance}
+.spots img{display:none}
+.spots b{font-weight:900;font-size:2.7vw;line-height:1.3;transition:translate .2s}
+.spots>:hover b{translate:0 -.35vw}
+/* Footer */
+.site-footer{position:relative;margin-top:-1px;color:#fff;background:#071e4c url(/assets/paper/t-navy.webp) 0 0/max(500px,62.5vw) auto;border:0;padding-top:2vw}
+.site-footer:before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(22px,3.6vw,92px);background:#071e4c;-webkit-mask:var(--wave) 0 0/100% 100%;mask:var(--wave) 0 0/100% 100%;pointer-events:none}
+.site-footer a{color:#c9dcf0;font-weight:500}.site-footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.site-footer :focus-visible{outline-color:#fff}
+@media(max-width:960px){
+.site-header .bar{height:64px;margin:0 20px}
+.menu-toggle span{height:3px;border-radius:2px}
+.site-nav{background:#fffaf5;color:var(--ink);font-size:17px;padding:8px 22px 24px}
+}
+@media(max-width:820px){:root{--g:22px}
+.full{height:auto}.wv{margin-top:-20px}
+.wv>.bg i{-webkit-mask-size:100% 20px,100% 100%;mask-size:100% 20px,100% 100%;-webkit-mask-position:0 0,0 19px;mask-position:0 0,0 19px}
+.pad{padding:58px 22px 76px}
+.say{top:84px;right:22px}.say h1,.sayh{font-size:clamp(38px,12.6vw,56px)}html:not(:lang(zh)) .say h1{font-size:clamp(34px,10.5vw,46px)}.say p{font-size:17px;margin:.6em 0 1em}.say .big{font-size:20px}.say .lk{font-size:19px}
+.phead{position:static;flex-wrap:wrap;gap:14px}.phead h2{font-size:33px}.phead p{font-size:17px}.phead .go{margin:0}
+.spots{position:static;display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:24px}
+.spots>*{position:static;width:auto;height:auto;font-size:16px;justify-content:flex-start}
+.spots img{display:block;width:100%;height:auto;filter:drop-shadow(2px 7px 6px #06204a59)}.spots b{font-size:28px}
+/* A picture whose right side matters sits under the text on phones */
+.low{padding:84px 22px 66vw}.low .say{position:static}.low>.bg i{background:var(--im) var(--mx,100%) 100%/auto 74vw no-repeat,linear-gradient(var(--top,#94dffb),var(--top,#94dffb));}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.site-header,.site-footer{display:none}body,html{background:#fff}}
+
+.lk,.go{white-space:nowrap}
+html:not(:lang(zh)) .spots span{max-width:11em}
+@media(min-width:821px){html:not(:lang(zh)) .scenic main .opening .say h1{font-size:4.7vw}html:not(:lang(zh)) .say .go,html:not(:lang(zh)) .say .lk{font-size:1.6vw}html:not(:lang(zh)) .phead h2{font-size:3.1vw}}
+@media(max-width:820px){html:not(:lang(zh)) .say h1{font-size:clamp(28px,8.6vw,40px)}}
+@media(max-width:820px){.phead .lk{white-space:normal}}
