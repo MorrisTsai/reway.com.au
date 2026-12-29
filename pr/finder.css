@@ -222,7 +222,9 @@ dialog.scan-modal[open]{display:flex;flex-direction:column}
 
 #upload.results-open{grid-template-columns:minmax(0,1fr)}
 #upload.results-open .upload-form{display:none}
-#upload.results-open #suggestions,#upload,#result{scroll-margin-top:96px}
+#upload.results-open #suggestions,#result{scroll-margin-top:96px}
+/* The browser scrolls to the tab named in the address. This keeps that at the top of the page. */
+#find,#upload,#assess{scroll-margin-top:100000px}
 .fit-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 10px}
 .fit-top h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
 .fit-top p{margin:0;color:#145e73;font-weight:600}
