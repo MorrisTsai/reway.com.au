@@ -65,9 +65,7 @@ function switchTab(){
  }
  $('#restartFind').hidden=tab!=='#find'
  $('.tool-top h1').textContent={'#find':'探索澳洲职业','#upload':'澳洲 PR 路径评估','#assess':'个人条件核对'}[tab]
- if(tab==='#assess'&&$('#assess').classList.contains('report-only'))$('#result').scrollIntoView({block:'start'})
- else if(tab==='#upload'&&$('#upload').classList.contains('results-open'))$('#suggestions').scrollIntoView({block:'start'})
- else window.scrollTo(0,0)
+ window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',()=>{switchTab();openOccupation()})
 switchTab()

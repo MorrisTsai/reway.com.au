@@ -6,7 +6,7 @@ import {parse} from 'node-html-parser'
 const page=path=>parse(readFileSync(new URL('../../'+path+'index.html',import.meta.url),'utf8'))
 const modulePath='script[src="/i18n/i18n.js"]'
 test('Source pages keep fragments without downloading translation modules',()=>{
- for(const path of ['','pte/','pte/guide/','faq/','points/','anzsco/','anzsco/511111/','anzsco/511112/','anzsco/241111/','anzsco/261312-vs-261313/']){
+ for(const path of ['','visa/','study/','graduate/','contact/','pte/','pte/guide/','faq/','points/','anzsco/','anzsco/511111/','anzsco/511112/','anzsco/241111/','anzsco/261312-vs-261313/']){
   const doc=page(path)
   assert.ok(!doc.querySelector(modulePath))
   assert.ok(page('en/'+path).querySelector(modulePath))
@@ -63,7 +63,7 @@ test('Consultation links carry only the selected public topic across languages',
   const window={addEventListener:(name,fn)=>{hooks[name]=fn}}
   const service={options,...window,value:'',get selectedOptions(){return options.filter(o=>o.value===this.value)}}
   const document={querySelectorAll:()=>[peer]}
-  const location={hash:'#contact',search:'?service=pte&unrelated=discard'}
+  const location={hash:'#contact',pathname:'/',search:'?service=pte&unrelated=discard'}
   runInNewContext(setup,{contactForm:{elements:{service}},window,document,location,URLSearchParams})
   assert.equal(service.value,'PTE 一对一培训')
   assert.equal(peer.search,'?service=pte')
@@ -71,10 +71,15 @@ test('Consultation links carry only the selected public topic across languages',
   hooks.change()
   assert.equal(peer.search,'?service=migration')
   for(const path of ['faq/','points/']){
-   assert.ok(page(prefix+path).querySelector('main a[href="/'+prefix+'?service=migration#contact"]'))
+   assert.ok(page(prefix+path).querySelector('main a[href="/'+prefix+'contact/?service=migration"]'))
   }
   location.hash='#visa'
   hooks.hashchange()
   assert.equal(peer.search,'')
+  // The contact page needs no fragment.
+  location.pathname='/'+prefix+'contact/'
+  location.hash=''
+  hooks.hashchange()
+  assert.equal(peer.search,'?service=migration')
  }
 })

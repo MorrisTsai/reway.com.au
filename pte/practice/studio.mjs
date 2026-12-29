@@ -94,7 +94,7 @@ async function init(){
  if(location.hash==='#pack'&&!own){history.replaceState(null,'',location.pathname);packPanel()}
  const asked=location.hash.slice(1)
  if(byType[asked])openList(asked)
- else if(skills.includes(asked)){section=skills.indexOf(asked);draw();$('#types').scrollIntoView({block:'center'})}
+ else if(skills.includes(asked)){section=skills.indexOf(asked);draw()}
 }
 function gate(){
  $('#nav').innerHTML=''

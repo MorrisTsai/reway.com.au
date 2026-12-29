@@ -88,7 +88,7 @@ document.addEventListener("click", (event) => {
     sendGoogleAnalyticsEvent("wechat_click");
     return;
   }
-  if (href.includes("#contact") || target.classList?.contains("nav-consult-link")) {
+  if (href.includes("/contact/") || target.classList?.contains("nav-consult-link")) {
     sendGoogleAnalyticsEvent("consultation_click", { label: target.textContent?.trim() || "" });
     return;
   }
@@ -114,7 +114,7 @@ if (menuToggle && siteNav) {
 function syncContactTopic() {
   const topic = contactForm.elements.service.selectedOptions[0]?.dataset.topic;
   for (const link of document.querySelectorAll("a[data-language]")) {
-    link.search = location.hash === "#contact" && topic ? "?service=" + encodeURIComponent(topic) : "";
+    link.search = (location.hash === "#contact" || location.pathname.endsWith("/contact/")) && topic ? "?service=" + encodeURIComponent(topic) : "";
   }
 }
 
