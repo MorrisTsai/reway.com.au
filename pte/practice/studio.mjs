@@ -1,6 +1,7 @@
 import {types,byType,sections,groups,shuffle,grade,words,practiceRate,raBreakdown,strategy,form,formatBands,hiwWords,isChoice} from './model.mjs?v=13'
 import {readingReview,readingScope} from './reading-review.mjs?v=4'
 import {own,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,helper,known,launch,outdated,pack,score as sendScore} from './member.mjs?v=5'
+import {desk} from './desk.mjs?v=1'
 const $=s=>document.querySelector(s), app=$('#app'),panel=$('#panel')
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const paths={
@@ -36,6 +37,8 @@ function modal(title,body){
 }
 function move(html){app.innerHTML=html;window.scrollTo(0,0)}
 let db,bank=[],lookup,historyList=[],latest={},state=JSON.parse(localStorage.getItem('pte:preferences')||'{"goal":15,"star":[],"review":[],"vocab":[],"rate":1}'),session,section=0,view='home',filter='all',listType='WFD',listPage=0,search='',report,urls=[],clip='',recording,mic,recordPromise,activeAudio,timer,epoch=0,ending=false,version=0,drag=null,selected=null,testing,recordStart,answerStart
+// What the member's own pages keep, for browsers that saved their preferences before these pages existed.
+for(const [k,v] of Object.entries({plan:[],known:[],spelled:[],notes:{},target:['','','','',''],exam:'',scores:[],flash:[],templates:{},folders:[]}))state[k]??=v
 const save=()=>localStorage.setItem('pte:preferences',JSON.stringify(state))
 const store=(action,key,value)=>new Promise((resolve,reject)=>{
  const tx=db.transaction('local',action==='get'?'readonly':'readwrite')
@@ -67,6 +70,12 @@ const playable=q=>q.state!=='review'&&(ready(q)||textOnly(q))
 const ready=q=>q.state!=='review'&&(!byType[q.type].voice||hasAudio(q)||q.type==='RTS')
 const intact=q=>q.intact!==false
 const pool=(k,voice=false)=>bank.filter(q=>q.type===k&&playable(q)&&(!voice||intact(q)&&(!byType[k].voice||hasAudio(q)))).sort((a,b)=>Number(!!hasAudio(b))-Number(!!hasAudio(a)))
+const my=desk({$,state,save,move,btn,icon,escape,notify,empty,bank:()=>bank,history:()=>historyList,latest:()=>latest,isDue,playable,complete:h=>complete(h),solve,start,redraw(to,skill){
+ if(to==='rows')return rows()
+ if(to==='list')return library()
+ if(skill!=null)section=skill
+ view=to;draw()
+}})
 const iconSet=['mic','wave','image','phones','chat','chat','mic','paper','pen','list','tick','list','book','tick','pen','tick','pen','paper','tick','wave','flag','phones']
 async function init(){
  if(!await openMember())return gate()
@@ -95,6 +104,8 @@ async function init(){
  const asked=location.hash.slice(1)
  if(byType[asked])openList(asked)
  else if(skills.includes(asked)){section=skills.indexOf(asked);draw()}
+ else if(my.views[asked]||['mock','review','history'].includes(asked)){view=asked;draw()}
+ else if(asked==='stars')openList('','stars')
 }
 function gate(){
  $('#nav').innerHTML=''
@@ -141,7 +152,7 @@ async function checkPack(){
 }
 function refresh(){latest=Object.fromEntries(historyList.map(h=>[h.id,h]))}
 function nav(){
- $('#nav').innerHTML=[['home','练习中心','home'],['mock','模拟考试','paper'],['review','错题复习','book'],['history','学习记录','chart']].map(([v,t,ic])=>btn('go:'+v,icon(ic,18)+t,(view===v||view==='list'&&v==='home')?'active':'')).join('')
+ $('#nav').innerHTML=[['home','练习中心','home'],['mock','模拟考试','paper'],['plan','每日计划','target'],['review','错题复习','book'],['history','学习记录','chart']].map(([v,t,ic])=>btn('go:'+v,icon(ic,18)+t,(view===v||v==='home'&&(view==='list'||my.views[view]&&view!=='plan'))?'active':'')).join('')
 }
 function draw(){
  nav()
@@ -150,6 +161,7 @@ function draw(){
  if(view==='mock')mock()
  if(view==='review')review()
  if(view==='history')historyPage()
+ my.views[view]?.()
 }
 const heading=(title,sub='')=>'<div class="heading"><h1>'+title+'</h1><p>'+sub+'</p></div>'
 const skills=['speaking','writing','reading','listening']
@@ -157,6 +169,7 @@ function home(){
  const daily=today(),last=historyList.at(-1),next=last?.type,goal=state.goal
  const resumed=localStorage.getItem('pte:run')
  const line=resumed?'继续未完成的练习':last?'继续练习 · '+byType[next].cn:''
+ const planned=my.progress(day(Date.now())),count=k=>planned.reduce((s,p)=>s+p[k],0),left=my.until()
  const done=daily.length,rest=Math.min(100,done/goal*100),minutes=Math.round(daily.reduce((s,h)=>s+h.elapsed,0)/60)
  move(`${scene('今天练哪一科？',true)}
  <section class="sheet" id="types" aria-labelledby="skill-${section}">
@@ -168,9 +181,9 @@ function home(){
  <section class="ps wv fsky today"><div class="bg" aria-hidden="true"><i></i></div>
  <div class="spread"><h2>今天 ${done} / ${goal} 题</h2>${btn('settings','调整目标','lk')}</div>
  <div class="flight" style="--done:${rest}%" aria-hidden="true"><img src="/assets/paper/plane.webp" alt=""><b>${goal}</b></div>
- <div class="spread ends"><div class="tools">${[['go:review','待复习',bank.filter(q=>isDue(q.id)).length],['stars','收藏题目',state.star.length],['vocab','单词本',state.vocab.length],['guide','答题指南','']].map(([a,label,n])=>btn(a,label+(n===''?'':' '+n),'lk')).join('')}</div>
+ <div class="spread ends"><div class="tools">${[['go:review','待复习',bank.filter(q=>isDue(q.id)).length],['stars','收藏题目',state.star.length],['go:words','单词本',state.vocab.length],['go:flash','快速过题',''],['go:goals','目标与成绩',''],['go:templates','我的模板',''],['guide','答题指南','']].map(([a,label,n])=>btn(a,label+(n===''?'':' '+n),'lk')).join('')}</div>
  <div class="week" aria-label="最近七天">${Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return '<span>'+('日一二三四五六'[d.getDay()])+'<i class="'+(historyList.some(h=>day(h.time)===day(d))?'done':i===6?'now':'')+'">'+d.getDate()+'</i></span>'}).join('')}</div></div>
- ${minutes?'<p>今天已经练了 '+minutes+' 分钟。</p>':''}</section>`)
+ ${planned.length||minutes||left>=0?'<p>'+[planned.length?btn('go:plan','今日计划 '+count('done')+' / '+count('n')+' 题','lk'):'',minutes?'今天已经练了 '+minutes+' 分钟':'',left>0?'距离考试 '+left+' 天':left===0?'今天考试':''].filter(Boolean).join('　')+'</p>':''}</section>`)
 }
 // The four paper objects on the quay. Members pick a skill with them; for guests they are only the picture.
 function scene(title,pick=false){
@@ -179,14 +192,14 @@ function scene(title,pick=false){
   const inner=`<img src="/assets/paper/${art[i]}.webp" width="560" height="560" alt=""><b>${s}</b>`,at=`style="--x:${x[i]};--b:40.6"`
   return pick?`<button ${at} data-act="tab:${i}" id="skill-${i}" aria-controls="types" aria-pressed="${i===section}">${inner}</button>`:`<div ${at}>${inner}</div>`}).join('')}</div></section>`
 }
-function openList(k,mode='all'){view='list';listType=k;filter=mode;listPage=0;search='';found=new Set();draw()}
+function openList(k,mode='all'){view='list';listType=k;filter=mode;listPage=0;search='';found=new Set();my.openFolders();draw()}
 function library(){
  const t=byType[listType]
- move('<section class="typehead"'+(t?' data-skill="'+skills[t.section]+'"':'')+'>'+btn('go:home',icon('back',16)+' 练习中心','link')+heading(t?t.cn+' <em>'+t.code+'</em>':'全部题库',t?t.name:'搜索英文关键词、原题编号或中文标题')+'</section>'+
+ move('<section class="typehead"'+(t?' data-skill="'+skills[t.section]+'"':'')+'>'+btn('go:home',icon('back',16)+' 练习中心','link')+heading(t?t.cn+' <em>'+t.code+'</em>':filter==='stars'?'我的收藏':'全部题库',t?t.name:'搜索英文关键词、原题编号或中文标题')+'</section>'+
  `<section class="box"><div class="row filters"><label class="search">${icon('search',18)}<input id="query" type="search" placeholder="搜索题号或关键词" value="${escape(search)}"></label>
  <select aria-label="题型" id="category"><option value="">全部题型</option>${types.map(v=>'<option value="'+v.code+'" '+(v===t?'selected':'')+'>'+v.code+' · '+v.cn+'</option>').join('')}</select>
  <select aria-label="筛选" id="filter">${Object.entries({all:'全部',audio:'有声题',new:'未练习',done:'已练习',wrong:'待复习',stars:'已收藏',review:'待核对'}).map(([k,v])=>'<option value="'+k+'" '+(filter===k?'selected':'')+'>'+v+'</option>').join('')}</select>
- ${btn('random','随机练习','soft')}${btn('mini','限时小测','primary')}</div><div id="rows"></div></section>`)
+ ${btn('random','随机练习','soft')}${btn('mini','限时小测','primary')}</div>${filter==='stars'?my.folderBar():''}<div id="rows"></div></section>`)
  rows()
 }
 // Question text is searched where the bank is; numbers and titles are matched here at once.
@@ -203,7 +216,7 @@ function lookFor(text){
 function matches(){
  const q=search.trim().toLowerCase().replace(/^#/,'')
  const a=bank.filter(x=>(!listType||listType===x.type)&&(!q||[x.id,x.title,x.prompt,x.transcript].join(' ').toLowerCase().includes(q)||found.has(x.id))&&
- (filter==='review'?x.state==='review':x.state!=='review'&&({all:true,audio:hasAudio(x),new:!latest[x.id],done:latest[x.id],wrong:isDue(x.id),stars:state.star.includes(x.id)})[filter]))
+ (filter==='review'?x.state==='review':x.state!=='review'&&({all:true,audio:hasAudio(x),new:!latest[x.id],done:latest[x.id],wrong:isDue(x.id),stars:state.star.includes(x.id)&&my.inFolder(x.id)})[filter]))
  return a.sort((a,b)=>Number(!!hasAudio(b))-Number(!!hasAudio(a)))
 }
 const star=q=>btn('star:'+q.id,icon('star'),state.star.includes(q.id)?'icon starred':'icon','aria-label="收藏题目" aria-pressed="'+state.star.includes(q.id)+'"')
@@ -215,7 +228,7 @@ function rows(){
  $('#rows').innerHTML=`<div class="spread rowlabel"><span>共 ${a.length} 题 · ${a.filter(x=>ready(x)).length} 题可直接作答${a.some(textOnly)?' · 其余可练速记':''}</span><span class="row">${a.some(q=>byType[q.type].voice)&&!search.trim()?btn('titles',titles?'隐藏题目内容':'显示题目内容','link'):''}${btn('quick:all','顺序练习 '+icon('right',16),'link')}</span></div>`+
  a.slice(15*listPage,15*listPage+15).map(q=>`<div class="item">${star(q)}<div class="grow"><b>${q.type}　#${escape(q.id.slice(q.type.length+1))} ${q.reconstructed?' · 重建版':q.original?' · 自编':''}</b>
  ${veiled(q)?'':'<p>'+escape(q.title)+'</p>'}<small class="muted">${[byType[q.type].voice?(hasAudio(q)?'有声练习':q.state==='review'?'资料待核对':'文字资料 · 未配音'):'',latest[q.id]?'已练习':''].filter(Boolean).join(' · ')}</small></div>
- ${byType[q.type].voice&&!hasAudio(q)?btn('import:'+q.id,'配音','link'):''}${btn('ref:'+q.id,'资料','link')}${playable(q)?btn('start:'+q.id,textOnly(q)?'速记':'练习','soft'):''}</div>`).join('')+
+ ${filter==='stars'?my.folderPick(q.id):''}${byType[q.type].voice&&!hasAudio(q)?btn('import:'+q.id,'配音','link'):''}${btn('ref:'+q.id,'资料','link')}${playable(q)?btn('start:'+q.id,textOnly(q)?'速记':'练习','soft'):''}</div>`).join('')+
  (pages>1?'<div class="row center">'+btn('prev','上一页','soft',listPage?'':'disabled')+(listPage+1)+' / '+pages+btn('nextpage','下一页','soft',listPage+1>=pages?'disabled':'')+'</div>':a.length?'':empty('没有符合条件的题目'))
 }
 function mock(){
@@ -236,7 +249,7 @@ function setup(kind){
 function settings(){
  modal('练习设置',`<label>每日目标（题）<input id="goal" type="number" min="1" max="500" value="${state.goal}"></label>
  <label>练习音频速度<select id="rate">${[.75,.9,1,1.1,1.25,1.5].map(n=>'<option '+(state.rate===n?'selected':'')+' value="'+n+'">'+n+' ×</option>').join('')}</select></label>
- <p>本机题库 · ${bank.length} 条记录，含 ${bank.filter(q=>q.state==='review').length} 条待核对资料。答题与录音仅保存在当前浏览器，清理网站数据会移除记录。</p>
+ <p>本机题库 · ${bank.length} 条记录，含 ${bank.filter(q=>q.state==='review').length} 条待核对资料。答题、录音、计划、单词和考试成绩仅保存在当前浏览器，清理网站数据会移除记录。</p>
  <div class="row">${btn('export','导出学习记录','soft')}${btn('apply','保存设置','primary')}</div>`)
 }
 async function reference(id){
@@ -246,7 +259,7 @@ async function reference(id){
 function review(){
  const ids=bank.filter(q=>isDue(q.id)&&playable(q))
  move(heading('错题复习','未得满分的题目自动加入，复盘后可手动移出。')+
- '<div class="row tools">'+btn('stars',icon('star')+' 收藏 '+state.star.length,'soft')+btn('vocab',icon('book')+' 单词本 '+state.vocab.length,'soft')+btn('retryAll','复习 '+ids.length+' 题','primary',ids.length?'':'disabled')+'</div><section class="box">'+(ids.length?ids.map(q=>'<div class="item">'+star(q)+'<div class="grow"><b>'+q.id+'</b><p>'+byType[q.type].cn+' · '+resultText(latest[q.id])+'</p></div>'+btn('master:'+q.id,'移出','link')+btn('retry:'+q.id,'重练','soft')+'</div>').join(''):empty('目前没有待复习的题目。'))+'</section>')
+ '<div class="row tools">'+btn('stars',icon('star')+' 收藏 '+state.star.length,'soft')+btn('go:words',icon('book')+' 单词本 '+state.vocab.length,'soft')+btn('retryAll','复习 '+ids.length+' 题','primary',ids.length?'':'disabled')+'</div><section class="box">'+(ids.length?ids.map(q=>'<div class="item">'+star(q)+'<div class="grow"><b>'+q.id+'</b><p>'+byType[q.type].cn+' · '+resultText(latest[q.id])+'</p></div>'+btn('master:'+q.id,'移出','link')+btn('retry:'+q.id,'重练','soft')+'</div>').join(''):empty('目前没有待复习的题目。'))+'</section>')
 }
 const traitLabels={content:'内容',clarity:'发音可辨识度估计',fluency:'口语流利度',form:'格式',grammar:'语法',vocabulary:'词汇',organisation:'结构与论证',range:'语言表达范围',spelling:'拼写'}
 const queue=new Set()
@@ -462,12 +475,13 @@ function historyPage(){
  const total=historyList.length,stats=historyStats()
  const runs=[...new Set(historyList.filter(h=>h.mode!=='free').map(h=>h.run))].reverse()
  move(heading('学习记录','完成 '+total+' 次作答 · '+new Set(historyList.map(h=>h.id)).size+' 道不同题目')+
- '<section class="box" id="historyStats">'+(stats||empty('完成练习后，这里会显示各题型表现。'))+'</section>'+
+ my.week()+'<section class="box" id="historyStats">'+(stats||empty('完成练习后，这里会显示各题型表现。'))+'</section>'+
  (runs.length?'<section class="box"><h3>限时练习与模考</h3>'+runs.map(run=>{const a=historyList.filter(h=>h.run===run);return '<div class="item"><b class="grow">'+dateTime(a[0].time)+' · '+a.length+' 题</b>'+btn('report:'+run,'查看报告','soft')+'</div>'}).join('')+'</section>':'')+
  '<section class="box"><div class="spread"><h3>作答详情</h3>'+btn('export','导出记录','link')+'</div><div class="scroll">'+historyList.slice().reverse().map(h=>'<div class="item"><div class="grow"><b>'+h.id+'</b><p>'+dateTime(h.time)+' · '+fmt(h.elapsed)+'</p></div><span data-score-time="'+h.time+'">'+resultText(h)+'</span>'+btn('detail:'+h.time,'复盘','soft')+'</div>').join('')+'</div></section>')
 }
+// Adding a word while looking at a result. The word book itself is a page of its own.
 function vocab(){
- modal('我的单词本',`<div class="row"><input class="grow" id="term" maxlength="70" placeholder="单词或固定搭配">${btn('addword','添加','primary')}</div><div class="scroll">${state.vocab.map((w,i)=>'<div class="item"><b class="grow">'+escape(w)+'</b>'+btn('say:'+i,icon('wave'),'icon','aria-label="朗读"')+btn('delword:'+i,'移除','link')+'</div>').join('')||empty('可在听写复盘中收藏错词。')}</div>`)
+ modal('加入单词本',`<div class="row"><input class="grow" id="newWord" maxlength="70" placeholder="单词或固定搭配" aria-label="单词或固定搭配">${btn('addword','添加','primary')}</div><p>${state.vocab.slice(0,12).map(escape).join(' · ')||'还没有单词。'}</p>`)
 }
 function keyView(q){
  if(q.type==='RO')return '<ol>'+q.answer.map(id=>'<li>'+escape(q.cards[id])+'</li>').join('')+'</ol>'
@@ -671,6 +685,7 @@ async function question(resume=false){
  ${q.prompt&&!k.startsWith('FIB')&&k!=='HIW'?'<div class="passage">'+escape(q.prompt)+'</div>':''}
  ${oral?recorder()+(isTimed?'':speakingAids(k)):['SWT','WE','SST','WFD'].includes(k)?editor(k):'<div id="widget">'+widgets(q)+'</div>'}
  </div>
+ ${isTimed?'':my.templateFor(k)}
  <div class="spread bottom">${isTimed?'<span>Answers cannot be changed after submission.</span>':btn('restart',icon('sync',16)+' 重新练习','link')}
  <div class="row">${!isTimed?btn('skip','跳过','link'):''}${btn('submit',(isTimed?'Next':'提交答案')+icon('right',17),'primary','id="submit"')}</div></div></section>`)
  if(!isTimed)timer=setInterval(()=>{if($('#time'))$('#time').textContent=fmt((Date.now()-answerStart)/1000)},500)
@@ -921,7 +936,7 @@ async function detail(h){
  ${referenceImages(q)}
  ${keyView(q)}
  ${q.explanation?'<p>'+escape(q.explanation)+'</p>':''}
- <div class="row tools">${h.checks?.some(x=>!x)?btn('fix:'+h.time,'只练错空','soft'):''}${btn('ref:'+q.id,'查看完整资料','link')}${btn('mark:'+q.id,state.review.includes(q.id)?'取消标记':'标记复习','link')}${btn('vocab','单词本','link')}</div>
+ <div class="row tools">${h.checks?.some(x=>!x)?btn('fix:'+h.time,'只练错空','soft'):''}${btn('ref:'+q.id,'查看完整资料','link')}${btn('mark:'+q.id,state.review.includes(q.id)?'取消标记':'标记复习','link')}${btn('vocab','加入单词本','link')}</div>
  ${h.note?'<details><summary>之前的笔记</summary><p class="reference">'+escape(h.note)+'</p></details>':''}
  <div class="spread bottom">${btn(session?'restart':'retry:'+q.id,icon('sync')+' 重新作答','soft')}${session?btn('advance',session.i===session.ids.length-1?'查看报告':'下一题 '+icon('right'),'primary'):''}</div></div>`)
 }
@@ -950,7 +965,8 @@ function handleInput(e){
  if(el.id==='seek'&&!timed()&&Number.isFinite(activeAudio.duration)){activeAudio.currentTime=activeAudio.duration*(+el.value/1000);return}
  if(el.id==='query'){lookFor(el.value);return}
  if(el.id==='category'){listType=el.value;listPage=0;library();return}
- if(el.id==='filter'){filter=el.value;listPage=0;rows();return}
+ if(el.id==='filter'){filter=el.value;listPage=0;library();return}
+ if(my.input(el))return
  if(!session)return
  if(el.id==='answer'){
   session.answer=el.value
@@ -993,9 +1009,10 @@ window.addEventListener('beforeunload',()=>{if(session)persist()})
 
 async function action(el){
  const [a,v,w,clipEnd]=el.dataset.act.split(':')
+ if(my.has(a))return my.run(a,v,el)
  switch(a){
  case 'close':panel.close();return
- case 'go':cleanup();report=null;view=v;draw();return
+ case 'go':cleanup();report=null;my.leave();view=v;draw();return
  case 'tab':{const pos=window.scrollY;section=+v;home();window.scrollTo(0,pos);$('#skill-'+v).focus({preventScroll:true});return}
  case 'pack':packPanel();return
   case 'packLaunch':launch();return
@@ -1008,16 +1025,14 @@ async function action(el){
  case 'titles':titles=!titles;rows();return
  case 'prev':case 'nextpage':listPage+=a==='prev'?-1:1;rows();window.scrollTo(0,0);return
  case 'star':
-  toggle(state.star,v);save();el.classList.toggle('starred',state.star.includes(v));el.setAttribute('aria-pressed',String(state.star.includes(v)))
+  toggle(state.star,v);if(!state.star.includes(v))my.unfile(v);save();el.classList.toggle('starred',state.star.includes(v));el.setAttribute('aria-pressed',String(state.star.includes(v)))
   if(view==='list'&&filter==='stars'&&$('#rows'))rows()
   return
  case 'mark':toggle(state.review,v);save();el.textContent=state.review.includes(v)?'取消标记':'标记复习';return
  case 'master':state.review=state.review.filter(x=>x!==v);state.mastered=[...(state.mastered||[]),v];save();review();return
  case 'ref':return reference(v)
  case 'vocab':vocab();return
- case 'addword':{const word=$('#term').value.trim();if(word&&!state.vocab.includes(word)){state.vocab.unshift(word);save();vocab()}return}
- case 'say':{const s=new SpeechSynthesisUtterance(state.vocab[+v]);s.lang='en-AU';speechSynthesis.cancel();speechSynthesis.speak(s);return}
- case 'delword':state.vocab.splice(+v,1);save();vocab();return
+ case 'addword':{const word=$('#newWord').value.trim();if(word&&!state.vocab.includes(word)){state.vocab.unshift(word);save();vocab()}return}
  case 'import':{
   const text=(await solve(v)).transcript
   modal('为 '+v+' 添加本机音频','<p>选择与该题原文一致的音频。仅保存在当前浏览器。</p><input id="file" type="file" accept="audio/*"><p class="reference">'+escape(text||'此题仅有参考资料，无法直接加入作答队列。')+'</p>')

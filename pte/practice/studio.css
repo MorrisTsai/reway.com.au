@@ -326,3 +326,31 @@ body{display:flex;flex-direction:column}body>*{flex:none}body>#app{flex:1 0 auto
 /* Help that the exam does not show, folded until opened */
 .aids{margin:14px 0 0;font-size:15px}.aids summary{width:fit-content;padding:6px 0;color:var(--teal);font-weight:600;font-size:15px;cursor:pointer}
 .aids p{margin:6px 0 14px}.editor .aids{border-top:1px solid var(--line);padding-top:6px}.editor .aids #formatPreview{border:0;padding-top:4px;margin-top:0}
+/* The member's own pages: plan, words, goals, quick review, templates */
+#nav button{white-space:nowrap}.heading .link{margin-bottom:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.end{margin-top:20px}.muted0,.fine{color:var(--muted);font-size:14px}.fine{margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 18px}.chips button{padding:4px 0;border-bottom:3px solid transparent;color:var(--muted)}
+.chips [aria-pressed=true]{color:var(--ink);font-weight:800;border-color:var(--coral)}
+.box .chips{margin:0}.folders{margin-top:16px;flex-wrap:wrap}.folders input{width:11em}
+.item select{padding:6px 9px;max-width:10em}.item .ok,.goalTable .ok{padding:2px 8px;border-radius:4px;font-size:14px;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,92px));gap:clamp(4px,1vw,14px);margin-bottom:22px}
+.days button{display:grid;justify-items:center;gap:0;padding:8px 0 10px;border-radius:4px}.days small{color:inherit}.days b{font-size:24px;line-height:1.35}
+.days i{width:7px;height:7px;border-radius:50%}.days i.on{background:var(--coral)}
+.days [aria-pressed=true]{background:var(--panel);box-shadow:2px 5px 12px #06204a33}
+.fields{display:grid;grid-template-columns:2fr 1fr 1.5fr 1.5fr auto;gap:14px;align-items:end;margin-top:14px}.fields label:not(.options label){margin:0;min-width:0}.fields :is(input,select){width:100%}
+.fields.five{grid-template-columns:repeat(5,1fr) 1.7fr auto}.fields.five:has(#scoreDay){grid-template-columns:1.7fr repeat(5,1fr)}
+.box textarea{width:100%;margin:0}#templateText{margin-top:14px}
+.weekTable,.goalTable{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+.weekTable :is(th,td),.goalTable :is(th,td){padding:9px 6px;text-align:center;border-top:2px dashed var(--line);font-weight:500}
+.weekTable thead th,.goalTable thead th{border:0;color:var(--muted);font-size:14px}.weekTable small{display:block}
+.weekTable [scope=row],.goalTable [scope=row]{text-align:left;font-weight:700;white-space:nowrap}.weekTable .now{color:var(--red);font-weight:800}.nil{color:#0821404d}
+.far{color:var(--red)}.hint{border-top:2px dashed var(--line);padding-top:16px;flex-wrap:wrap}.hint p{color:var(--ink);font-weight:700}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:24px}.modes div{display:grid;justify-items:start;gap:4px}.modes b{font-size:20px}.modes .primary{margin-top:8px}
+.modes+form,.modes+.item{margin-top:4px}.box form.row{margin-bottom:16px}.folders form.row{margin:0}
+.drill{text-align:center;padding:clamp(30px,5vw,64px) 24px}.drill h1{font-size:clamp(34px,5vw,58px);overflow-wrap:anywhere}.drill>p{margin:14px auto;width:fit-content;max-width:36em;font-size:18px}
+.drill .row{justify-content:center;margin:26px 0 0}.drill .ok,.drill .miss{padding:3px 12px;border-radius:4px}.drill .example{color:var(--ink)}#heard{font-size:22px;text-align:center;width:min(360px,100%)}
+.tick:not(.options label){display:flex;align-items:flex-start;gap:12px;margin:0;cursor:pointer}.tick input{margin-top:5px}.tick span{font-size:17px}
+@media(max-width:900px){.fields,.fields.five,.fields.five:has(#scoreDay){grid-template-columns:1fr 1fr}.fields .primary{grid-column:1/-1}}
+@media(max-width:530px){.subbar #nav button{font-size:13.5px}.chips{gap:4px 18px}.weekTable :is(th,td){padding:8px 1px;font-size:14px}.goalTable :is(th,td){padding:9px 3px;font-size:14px}.goalTable thead th{font-size:12.5px}.modes{gap:14px}.tick span{font-size:16px}.item .tick.grow{flex-basis:100%}.folders form{width:100%}.folders input{flex:1}}
+@media(max-width:530px){.tick~.link{margin-left:auto}}
