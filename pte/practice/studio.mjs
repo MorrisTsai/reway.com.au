@@ -1,7 +1,8 @@
 import {types,byType,sections,groups,shuffle,grade,words,practiceRate,raBreakdown,strategy,form,formatBands,hiwWords,isChoice} from './model.mjs?v=13'
 import {readingReview,readingScope} from './reading-review.mjs?v=4'
-import {own,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,helper,known,launch,outdated,pack,score as sendScore} from './member.mjs?v=5'
-import {desk} from './desk.mjs?v=1'
+import {own,member,account,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,helper,known,launch,outdated,pack,score as sendScore} from './member.mjs?v=6'
+import {desk} from './desk.mjs?v=2'
+import {sync as connect} from './sync.mjs?v=1'
 const $=s=>document.querySelector(s), app=$('#app'),panel=$('#panel')
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const paths={
@@ -36,10 +37,19 @@ function modal(title,body){
  if(!panel.open)panel.showModal()
 }
 function move(html){app.innerHTML=html;window.scrollTo(0,0)}
-let db,bank=[],lookup,historyList=[],latest={},state=JSON.parse(localStorage.getItem('pte:preferences')||'{"goal":15,"star":[],"review":[],"vocab":[],"rate":1}'),session,section=0,view='home',filter='all',listType='WFD',listPage=0,search='',report,urls=[],clip='',recording,mic,recordPromise,activeAudio,timer,epoch=0,ending=false,version=0,drag=null,selected=null,testing,recordStart,answerStart
-// What the member's own pages keep, for browsers that saved their preferences before these pages existed.
-for(const [k,v] of Object.entries({plan:[],known:[],spelled:[],notes:{},target:['','','','',''],exam:'',scores:[],flash:[],templates:{},folders:[]}))state[k]??=v
-const save=()=>localStorage.setItem('pte:preferences',JSON.stringify(state))
+let db,bank=[],lookup,historyList=[],latest={},state={},session,section=0,view='home',filter='all',listType='WFD',listPage=0,search='',report,urls=[],clip='',recording,mic,recordPromise,activeAudio,timer,epoch=0,ending=false,version=0,drag=null,selected=null,testing,recordStart,answerStart
+const DEFAULTS=()=>({goal:15,star:[],review:[],vocab:[],rate:1,mastered:[],plan:[],known:[],spelled:[],notes:{},target:['','','','',''],exam:'',scores:[],flash:[],templates:{},folders:[]})
+Object.assign(state,DEFAULTS())
+// Members who share a browser each have their own copy. The author's page without a member service uses the plain names.
+const named=name=>member?name+':'+member:name
+const runKey=()=>named('pte:run')
+const record={history:historyList,next:0,state,base:DEFAULTS(),version:0,defaults:DEFAULTS()},unsent=new Set(),recorded=new Set()
+let cloud,saved={waiting:0,error:''}
+const keepState=()=>localStorage.setItem(named('pte:preferences'),JSON.stringify(member?{state,base:record.base,version:record.version}:state))
+const save=()=>{keepState();cloud?.soon()}
+// Every change of an answer goes through here. The answers are kept together with the place reached in the account's list.
+const keepLog=()=>store('put',named('log'),member?{next:record.next,attempts:historyList}:historyList)
+async function log(...changed){if(cloud)await cloud.touch(...changed);await keepLog();cloud?.soon()}
 const store=(action,key,value)=>new Promise((resolve,reject)=>{
  const tx=db.transaction('local',action==='get'?'readonly':'readwrite')
  const obj=tx.objectStore('local')
@@ -77,13 +87,49 @@ const my=desk({$,state,save,move,btn,icon,escape,notify,empty,bank:()=>bank,hist
  view=to;draw()
 }})
 const iconSet=['mic','wave','image','phones','chat','chat','mic','paper','pen','list','tick','list','book','tick','pen','tick','pen','paper','tick','wave','flag','phones']
+// Reads this browser's copy. Records from before they belonged to an account go to the member who opens the page first.
+async function restore(){
+ const read=name=>JSON.parse(localStorage.getItem(name)||'null')
+ let prefs=read(named('pte:preferences')),log=await store('get',named('log')),first=false
+ if(member){
+  const old=[prefs?null:read('pte:preferences'),log?null:await store('get','log')]
+  if(old[0]){prefs={state:old[0]};first=true;const run=localStorage.getItem('pte:run');if(run)localStorage.setItem(runKey(),run)}
+  if(old[1]?.length){log={next:0,attempts:old[1]};first=true}
+  record.next=log?.next||0;record.version=prefs?.version||0;record.base=prefs?.base||DEFAULTS()
+  historyList.push(...log?.attempts||[])
+  Object.assign(state,prefs?.state)
+ }else{historyList.push(...log||[]);Object.assign(state,prefs)}
+ for(const k of await store('getAllKeys')){
+  if(String(k).startsWith('rec:'))recorded.add(+k.slice(4))
+  if(member&&String(k).startsWith('unsent:'+member+':'))unsent.add(+String(k).split(':').at(-1))
+ }
+ if(!member)return
+ const unsentKey=time=>'unsent:'+member+':'+time
+ cloud=connect({record,unsent,call:account,busy:h=>queue.has(h.time),mark:time=>store('put',unsentKey(time),1),unmark:time=>store('delete',unsentKey(time)),keepLog,keepState,
+  changed(){refresh();if(bank.length&&!session&&!panel.open&&['home','history','review'].includes(view)&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)){const top=window.scrollY;draw();window.scrollTo(0,top)}},
+  status(v){saved=v;const el=$('#saved');if(el)el.innerHTML=savedText()}})
+ if(first){
+  await cloud.touch(...historyList);keepState();await keepLog()
+  for(const k of ['pte:preferences','pte:run'])localStorage.removeItem(k)
+  await store('delete','log')
+  localStorage.setItem(named('pte:tell'),'1')
+ }
+ // The page used to say that answers stay on this computer, so older ones are only sent after the member has read this.
+ if(localStorage.getItem(named('pte:tell')))cloud.hold(true)
+}
+function tell(){
+ modal('练习记录改为保存到会员账号',`<p>作答、分数、批改结果、计划、单词、收藏和考试成绩会保存到你的账号，换电脑登录也能看到。这个浏览器里以前的记录也会一起保存。</p><p>录音不会上传，仍然只在你作答的电脑上。详情见<a class="lk" href="/privacy.html#members">隐私政策</a>。</p><div class="row">${btn('close','知道了','primary')}</div>`)
+ panel.addEventListener('close',()=>{localStorage.removeItem(named('pte:tell'));cloud.hold(false)},{once:true})
+}
+const savedText=()=>!cloud?'':localStorage.getItem(named('pte:tell'))?'以前的记录还没有保存到会员账号。'+btn('tell','查看说明','link'):saved.waiting?'有 '+saved.waiting+' 项正在保存到会员账号'+(saved.error?'：'+escape(saved.error)+' '+btn('saveNow','重试','link'):'…'):saved.error?'暂时读不到账号里的记录：'+escape(saved.error)+' '+btn('saveNow','重试','link'):'已保存到会员账号'
 async function init(){
  if(!await openMember())return gate()
  db=await new Promise((resolve,reject)=>{const r=indexedDB.open('rewayAcademic',1);r.onupgradeneeded=()=>r.result.createObjectStore('local');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
- const [{questions},log]=await Promise.all([loadList(),store('get','log')])
+ const [{questions}]=await Promise.all([loadList(),restore()])
  bank=questions
  lookup=Object.fromEntries(bank.map(q=>[q.id,q]))
- lookup.intro=intro;historyList=log||[]
+ lookup.intro=intro
+ if(cloud)await cloud.run(true)
  refresh()
  for(const h of [...historyList].reverse()){
   if(!lookup[h.id])continue
@@ -100,6 +146,7 @@ async function init(){
  $('#subbar').hidden=false
  showPack()
  draw()
+ if(localStorage.getItem(named('pte:tell'))&&location.hash!=='#pack')tell()
  if(location.hash==='#pack'&&!own){history.replaceState(null,'',location.pathname);packPanel()}
  const asked=location.hash.slice(1)
  if(byType[asked])openList(asked)
@@ -112,7 +159,7 @@ function gate(){
  move(`${scene('PTE 练习中心')}
  <section class="sheet"><div class="join"><p>注册会员后可以使用全部题库，并下载批改程序，在自己的电脑上批改口语和写作。</p>
  <div class="row"><a class="go" href="/account/?next=practice#register">注册会员</a><a class="lk" href="/account/?next=practice#login">登录</a></div></div>
- <ol class="steps"><li><b>注册会员</b><p>用邮箱收取验证码，完成注册。</p></li><li><b>安装批改程序</b><p>${needs}</p></li><li><b>开始练习</b><p>网页会自动连接批改程序。录音和作文只在你的电脑上批改，不会上传。</p></li></ol></section>`)
+ <ol class="steps"><li><b>注册会员</b><p>用邮箱收取验证码，完成注册。</p></li><li><b>安装批改程序</b><p>${needs}</p></li><li><b>开始练习</b><p>网页会自动连接批改程序。口语和写作在你的电脑上批改，录音不会上传。练习记录保存在会员账号，换电脑也能看到。</p></li></ol></section>`)
 }
 const needs='需要 Windows 电脑、8 GB 以上显存的 NVIDIA 显卡，以及约 30 GB 硬盘空间。'
 let packState
@@ -167,7 +214,7 @@ const heading=(title,sub='')=>'<div class="heading"><h1>'+title+'</h1><p>'+sub+'
 const skills=['speaking','writing','reading','listening']
 function home(){
  const daily=today(),last=historyList.at(-1),next=last?.type,goal=state.goal
- const resumed=localStorage.getItem('pte:run')
+ const resumed=localStorage.getItem(runKey())
  const line=resumed?'继续未完成的练习':last?'继续练习 · '+byType[next].cn:''
  const planned=my.progress(day(Date.now())),count=k=>planned.reduce((s,p)=>s+p[k],0),left=my.until()
  const done=daily.length,rest=Math.min(100,done/goal*100),minutes=Math.round(daily.reduce((s,h)=>s+h.elapsed,0)/60)
@@ -234,8 +281,8 @@ function rows(){
 function mock(){
  move(heading('模拟考试','客观题即时批改，口语与写作在本机后台估分，交卷后统一查看。')+
  `<div class="mockgrid">${[['short','22 题','全题型体验','每种题型 1 道，听力材料不重复。'],['long','70 题','全长流程演练','按 37 / 16 / 17 配题。部分题型仅有两段音频，会重复出现。'],['custom','自选','专项小测','自由选择题型与数量，提交整组后查看解析。']].map(([k,n,t,s])=>'<section class="box"><h2>'+t+'</h2><b>'+n+'</b><p>'+s+'</p>'+btn('setup:'+k,'设置考试 '+icon('right',17),'primary')+'</section>').join('')}</div>
- <section class="box"><h3>考前说明</h3><p>模拟考试以英文显示题目，单次播放、录音和提交。整卷结束后统一复盘。全长演练使用阅读 26 分钟、听力 34 分钟的分部计时，口语与写作逐题计时。短卷按题计时。</p><p>本机合成语音每个有声题型两题。重复题、未录音和自评结果不用于推算 10–90 分。录音与历史只保存在当前浏览器。</p></section>`+
- (localStorage.getItem('pte:run')?btn('resume','继续未完成的练习','primary'):''))
+ <section class="box"><h3>考前说明</h3><p>模拟考试以英文显示题目，单次播放、录音和提交。整卷结束后统一复盘。全长演练使用阅读 26 分钟、听力 34 分钟的分部计时，口语与写作逐题计时。短卷按题计时。</p><p>本机合成语音每个有声题型两题。重复题、未录音和自评结果不用于推算 10–90 分。练习记录保存在会员账号，录音只在作答的电脑上。</p></section>`+
+ (localStorage.getItem(runKey())?btn('resume','继续未完成的练习','primary'):''))
 }
 function setup(kind){
  const custom=kind==='custom'
@@ -249,7 +296,7 @@ function setup(kind){
 function settings(){
  modal('练习设置',`<label>每日目标（题）<input id="goal" type="number" min="1" max="500" value="${state.goal}"></label>
  <label>练习音频速度<select id="rate">${[.75,.9,1,1.1,1.25,1.5].map(n=>'<option '+(state.rate===n?'selected':'')+' value="'+n+'">'+n+' ×</option>').join('')}</select></label>
- <p>本机题库 · ${bank.length} 条记录，含 ${bank.filter(q=>q.state==='review').length} 条待核对资料。答题、录音、计划、单词和考试成绩仅保存在当前浏览器，清理网站数据会移除记录。</p>
+ <p>本机题库 · ${bank.length} 条记录，含 ${bank.filter(q=>q.state==='review').length} 条待核对资料。${own?'记录和录音仅保存在当前浏览器，清理网站数据会移除记录。':'练习记录、计划和单词保存在会员账号。录音只在这个浏览器，清理网站数据会移除录音。'}</p>
  <div class="row">${btn('export','导出学习记录','soft')}${btn('apply','保存设置','primary')}</div>`)
 }
 async function reference(id){
@@ -291,6 +338,7 @@ function resultText(h){
  if(!h||h.skipped)return '未作答'
  if(h.error)return '设备异常'
  if(h.rehearsal)return '无录音演练'
+ if(!h.estimate&&elsewhere(h))return '录音在另一台电脑'
  if(h.pending)return '批改中'
  if(h.failed)return h.offline?'待连接批改程序':h.unclearAudio?'录音未能辨识':'待重试'
  if(!h.max)return '无有效作答'
@@ -312,8 +360,11 @@ function scoreUI(h){
  }
  for(const el of document.querySelectorAll('[data-score-time="'+h.time+'"]'))el.textContent=resultText(h)
 }
+// Only the computer that recorded an answer can grade it.
+const elsewhere=h=>!!h.audio&&!recorded.has(h.time)
 function enqueue(h,correction){
  if(!eligible(h)||queue.has(h.time))return
+ if(elsewhere(h)){h.pending=false;return}
  h.pending=true;h.failed=false;h.offline=false;h.unclearAudio=false;queue.add(h.time)
  scoreUI(h)
  grading=grading.then(async()=>{
@@ -344,7 +395,7 @@ function enqueue(h,correction){
   }catch(err){h.failed=true;h.offline=!!err.offline;if(h.offline)showPack().then(wake)}
   finally{
    h.pending=false;queue.delete(h.time)
-   await store('put','log',historyList).catch(()=>notify('无法保存评分，请检查浏览器空间'))
+   await log(h).catch(()=>notify('无法保存评分，请检查浏览器空间'))
    scoreUI(h)
   }
  }).catch(()=>notify('请在复盘页重试批改'))
@@ -474,7 +525,7 @@ function historyStats(){
 function historyPage(){
  const total=historyList.length,stats=historyStats()
  const runs=[...new Set(historyList.filter(h=>h.mode!=='free').map(h=>h.run))].reverse()
- move(heading('学习记录','完成 '+total+' 次作答 · '+new Set(historyList.map(h=>h.id)).size+' 道不同题目')+
+ move(heading('学习记录','完成 '+total+' 次作答 · '+new Set(historyList.map(h=>h.id)).size+' 道不同题目')+(cloud?'<p id="saved">'+savedText()+'</p>':'')+
  my.week()+'<section class="box" id="historyStats">'+(stats||empty('完成练习后，这里会显示各题型表现。'))+'</section>'+
  (runs.length?'<section class="box"><h3>限时练习与模考</h3>'+runs.map(run=>{const a=historyList.filter(h=>h.run===run);return '<div class="item"><b class="grow">'+dateTime(a[0].time)+' · '+a.length+' 题</b>'+btn('report:'+run,'查看报告','soft')+'</div>'}).join('')+'</section>':'')+
  '<section class="box"><div class="spread"><h3>作答详情</h3>'+btn('export','导出记录','link')+'</div><div class="scroll">'+historyList.slice().reverse().map(h=>'<div class="item"><div class="grow"><b>'+h.id+'</b><p>'+dateTime(h.time)+' · '+fmt(h.elapsed)+'</p></div><span data-score-time="'+h.time+'">'+resultText(h)+'</span>'+btn('detail:'+h.time,'复盘','soft')+'</div>').join('')+'</div></section>')
@@ -498,7 +549,7 @@ byType.INTRO={code:'INTRO',name:'Personal Introduction',cn:'自我介绍',task:'
 function persist(){
  if(!session)return
  session.changed=Date.now()
- localStorage.setItem('pte:run',JSON.stringify(session))
+ localStorage.setItem(runKey(),JSON.stringify(session))
 }
 const timed=()=>session.mode!=='free'
 async function getMic(){
@@ -517,7 +568,7 @@ function cleanup(){
 }
 async function start(ids,mode='free',silent=false){
  if(!ids.length)return notify('当前筛选没有可作答的题目')
- if(localStorage.getItem('pte:run')&&!session&&!confirm('已有未完成的练习，开始新练习会替换原进度。已提交的记录会保留。'))return
+ if(localStorage.getItem(runKey())&&!session&&!confirm('已有未完成的练习，开始新练习会替换原进度。已提交的记录会保留。'))return
  if(mode!=='free'&&!silent&&ids.some(id=>byType[lookup[id]?.type]?.section===0||id==='intro')){
   try{await getMic()}catch{notify('未取得麦克风权限，可选择不录音演练');return}
  }
@@ -792,10 +843,10 @@ async function submit(auto=false){
  if(full.order)given=a.map(i=>full.order[i])
  const h={id:q.id,type:q.type,answer:given,elapsed:Math.round((Date.now()-session.started)/1000),time:Date.now(),textOnly:textOnly(q),focused:!!session.locked,run:session.run,mode:session.mode,plays:session.played,rehearsal:!!session.silent&&byType[q.type].section===0,error:session.error,skipped:!answered(q,a),...grade(full,given)}
  try{
-  if(blob?.size){await store('put','rec:'+h.time,blob);h.audio=true}
+  if(blob?.size){await store('put','rec:'+h.time,blob);recorded.add(h.time);h.audio=true}
   if(eligible(h))h.pending=true
   historyList.push(h)
-  await store('put','log',historyList)
+  await log(h)
  }catch{
   if(historyList.at(-1)===h)historyList.pop()
   ending=false;$('#submit').disabled=false;notify('保存失败，请检查浏览器剩余空间后重新提交');return
@@ -818,7 +869,7 @@ async function advance(){
  if(!timed()||typeOf(next).section>0)releaseMic()
  if(session.mode==='long'){
   // Questions left when a section's time is over count as not answered.
-  const late=[]
+  const late=[],missing=[]
   while(next<session.ids.length&&session.ends?.[typeOf(next).section]<=Date.now())late.push(session.ids[next++])
   let missed
   try{missed=await Promise.all(late.map(solve))}
@@ -827,9 +878,9 @@ async function advance(){
   for(const q of missed){
    const a=initial(q)
    const h={id:q.id,type:q.type,answer:a,elapsed:0,time:Math.max(Date.now(),historyList.at(-1).time+1),run:session.run,mode:session.mode,skipped:true,...grade(q,a)}
-   session.items.push(h.time);historyList.push(h)
+   session.items.push(h.time);historyList.push(h);missing.push(h)
   }
-  await store('put','log',historyList);refresh()
+  await log(...missing);refresh()
  }
  if(next===session.ids.length)return finish()
  session.i=next
@@ -837,7 +888,7 @@ async function advance(){
 }
 function finish(){
  const run=session.run,back=session.back,ist=timed()
- cleanup();releaseMic();session=null;localStorage.removeItem('pte:run')
+ cleanup();releaseMic();session=null;localStorage.removeItem(runKey())
  document.body.classList.remove('working');view=ist?'history':back;nav()
  if(historyList.some(h=>h.run===run))showReport(run)
  else draw()
@@ -928,7 +979,7 @@ async function detail(h){
  ${prior?'<p>上次：'+resultText(prior)+'　'+dateTime(prior.time)+'</p>':''}
  ${h.error?'<p class="extra">'+escape(h.error)+'</p>':''}
  ${src?'<h3>题目音频</h3><audio controls src="'+src+'"></audio>':''}
- ${rec?'<h3>我的录音</h3><audio id="rec-'+h.time+'" controls src="'+urlFor(rec)+'"></audio>'+btn('download:'+h.time,'保存录音','link'):''}
+ ${rec?'<h3>我的录音</h3><audio id="rec-'+h.time+'" controls src="'+urlFor(rec)+'"></audio>'+btn('download:'+h.time,'保存录音','link'):h.audio?'<p>录音在作答时的那台电脑上。</p>':''}
  ${h.manual&&h.answer?'<h3>我的作答</h3><p class="reference">'+escape(h.answer)+'</p>':''}
  <h3>批改详情</h3><div id="assess-${h.time}" aria-live="polite">${feedback(q,h)}</div>
  <details class="strategy"><summary>本题得分技巧</summary><p>${escape(strategy[q.type])}</p></details>
@@ -1012,6 +1063,8 @@ async function action(el){
  if(my.has(a))return my.run(a,v,el)
  switch(a){
  case 'close':panel.close();return
+ case 'tell':return tell()
+ case 'saveNow':return cloud.run(true)
  case 'go':cleanup();report=null;my.leave();view=v;draw();return
  case 'tab':{const pos=window.scrollY;section=+v;home();window.scrollTo(0,pos);$('#skill-'+v).focus({preventScroll:true});return}
  case 'pack':packPanel();return
@@ -1104,8 +1157,8 @@ async function action(el){
  case 'retryAll':return start(bank.filter(q=>isDue(q.id)&&playable(q)).map(q=>q.id))
  case 'repeatRun':return start(historyList.filter(h=>h.run===report).map(h=>h.id))
  case 'resume':{
-  session=JSON.parse(localStorage.getItem('pte:run'))
-  if(!session||session.ids.some(id=>!lookup[id])){localStorage.removeItem('pte:run');session=null;notify('题库已变化，已保留已交记录');return home()}
+  session=JSON.parse(localStorage.getItem(runKey()))
+  if(!session||session.ids.some(id=>!lookup[id])){localStorage.removeItem(runKey());session=null;notify('题库已变化，已保留已交记录');return home()}
   if(session.phase==='result'){document.body.classList.add('working');return timed()?advance():detail(historyList.find(h=>h.time===session.items.at(-1)))}
   return question(true)
  }
@@ -1184,6 +1237,7 @@ async function action(el){
   const h=historyList.find(h=>h.time===+v)
   const text=a==='correct'?$('#corrected').value.trim():undefined
   if(a==='correct'&&!text)return notify('请填写校正后的内容')
+  if(elsewhere(h))return notify('录音在作答时的那台电脑上，请在那台电脑批改')
   enqueue(h,text);return
  }
 
@@ -1194,6 +1248,10 @@ document.addEventListener('click',e=>{
  if(el)action(el).catch(err=>{console.error(err);notify(err.status?err.message:'操作未完成，请检查设备或本机数据')})
 })
 // Coming back from starting the pack is enough to connect.
+let checked=Date.now()
+addEventListener('focus',()=>{if(cloud&&!session&&Date.now()-checked>60000){checked=Date.now();cloud.run(true)}})
+addEventListener('online',()=>cloud?.run(true))
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cloud?.waiting())cloud.run(false)})
 addEventListener('focus',()=>{if(packState&&packState!=='ready')showPack(true)})
 init().catch(err=>{console.error(err);app.innerHTML=empty(''+(own?'未连接本机题库。请使用本机 PTE 启动程序打开。':escape(err.status?err.message:'练习题库暂时无法加载，请刷新重试。')))})
 

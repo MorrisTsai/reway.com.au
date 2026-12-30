@@ -3,6 +3,9 @@
 import {session,call,API} from '/account/client.js'
 const local=['127.0.0.1','localhost'].includes(location.hostname)&&location.port==='8776'
 export let own=false
+// The signed-in member's number, and requests to the member service on their behalf.
+export let member=''
+export const account=call
 const HELPER='http://127.0.0.1:8778'
 export let pack=null
 // A recording for the headphone check.
@@ -14,7 +17,7 @@ export async function open(){
  if(!session.get())return false
  try{
   const r=await call('/practice/session')
-  sample=API+r.sample;pack=r.pack&&{...r.pack,path:API+r.pack.path}
+  member=r.member;sample=API+r.sample;pack=r.pack&&{...r.pack,path:API+r.pack.path}
   return true
  }catch(err){
   if(err.status!==401)throw err

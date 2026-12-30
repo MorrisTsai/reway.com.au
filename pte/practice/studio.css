@@ -354,3 +354,4 @@ body{display:flex;flex-direction:column}body>*{flex:none}body>#app{flex:1 0 auto
 @media(max-width:900px){.fields,.fields.five,.fields.five:has(#scoreDay){grid-template-columns:1fr 1fr}.fields .primary{grid-column:1/-1}}
 @media(max-width:530px){.subbar #nav button{font-size:13.5px}.chips{gap:4px 18px}.weekTable :is(th,td){padding:8px 1px;font-size:14px}.goalTable :is(th,td){padding:9px 3px;font-size:14px}.goalTable thead th{font-size:12.5px}.modes{gap:14px}.tick span{font-size:16px}.item .tick.grow{flex-basis:100%}.folders form{width:100%}.folders input{flex:1}}
 @media(max-width:530px){.tick~.link{margin-left:auto}}
+#saved{margin:-14px 0 20px;font-size:15px}#saved .link{margin-left:8px}
