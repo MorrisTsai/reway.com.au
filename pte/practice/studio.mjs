@@ -909,7 +909,7 @@ async function detail(h){
  const prior=historyList.filter(x=>x.id===h.id&&x.time<h.time).at(-1)
  move(`<div class="spread runhead">${session?btn('exit',icon('back',16)+' 结束练习','link'):btn(report?'report:'+report:'go:history',icon('back',16)+' 返回记录','link')}${star(q)}</div>
  <div class="box result"><div class="spread"><div><div class="eyebrow">${q.id} · ${fmt(h.elapsed)}${q.reconstructed?' · 重建版':''}</div><h1>${byType[q.type].cn}复盘</h1></div><strong class="score">${resultText(h)}</strong></div>
- ${q.reconstructed?'<p>本题英文讲座依据现有资料重建，措辞和细节可能与原录音不同。</p>':''}
+ ${q.reconstructed?'<p>'+(q.type.endsWith('-R')?'重建版：文字不是考试原文，答案供练习参考。'+escape(q.basis||''):'本题英文讲座依据现有资料重建，措辞和细节可能与原录音不同。')+'</p>':''}
  ${prior?'<p>上次：'+resultText(prior)+'　'+dateTime(prior.time)+'</p>':''}
  ${h.error?'<p class="extra">'+escape(h.error)+'</p>':''}
  ${src?'<h3>题目音频</h3><audio controls src="'+src+'"></audio>':''}
