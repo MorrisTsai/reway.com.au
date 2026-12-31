@@ -1,4 +1,4 @@
-import {words,readingSpelling} from './model.mjs?v=14'
+import {words,readingSpelling} from './model.mjs?v=29'
 
 // Older graders omitted onset diagnostics for the entire recording if a
 // dictionary entry was missing. Only offer neutral playback for consecutive
@@ -29,6 +29,11 @@ export function readingReview(prompt,estimate){
  const marks=estimate.alignment?.marks??[]
  const raw=estimate.delivery,w=raw?.words??[],asr=estimate.asr??{}
  const notes=[],clips=[]
+ if(!Array.isArray(marks)||!Array.isArray(w)||
+    marks.some(m=>!Array.isArray(m)||typeof m[1]!=='string')||
+    w.some(x=>!x||typeof x.word!=='string'||x.start!=null&&!Number.isFinite(x.start)||x.end!=null&&!Number.isFinite(x.end))||
+    raw?.unaligned!=null&&!Array.isArray(raw.unaligned))
+  return {notes:['旧记录的逐词对齐资料不完整。请用原录音核对。'],clips,limited:true}
  if(!marks.length||!w.length)return {notes,clips}
  prompt=prompt||''
  const ref=marks.filter(([k])=>k!=='extra')

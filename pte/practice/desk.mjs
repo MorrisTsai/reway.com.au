@@ -1,6 +1,11 @@
 // The member's own pages: daily plan, week figures, word book, goals and results, quick review, own templates.
-import {types,byType,sections,practiceRate,shuffle} from './model.mjs?v=13'
-import {dayKey,addDays,daysBetween,weekday,planOn,planProgress,monday,weekTable,commonWords,exampleFor,sameWord,validScore,latestScore} from './notebook.mjs?v=1'
+import {types,byType,sections,shuffle,practiceSection,sourceReviewReason} from './model.mjs?v=29'
+import {requiresAsqList} from './asq-list.mjs?v=1'
+import {dictationTarget} from './dictation-target.mjs?v=2'
+import {skillEvidence} from './practice-focus.mjs?v=37'
+import {practiceId} from './practice-identity.mjs?v=1'
+import {recentPractice,skillPractice} from './skill-coverage.mjs?v=42'
+import {dayKey,addDays,daysBetween,weekday,planOn,planProgress,submittedPractice,monday,weekTable,commonWords,exampleFor,sameWord,validScore,scoreOverview,scoreDate} from './notebook.mjs?v=4'
 const FROM={all:'全部题目',new:'未练习',wrong:'待复习',stars:'已收藏'}
 const SPAN={one:'只这一天',7:'连续 7 天',15:'连续 15 天',20:'连续 20 天',every:'每天'}
 const TEMPLATES=['DI','RL','SGD','RTS','SWT','WE','SST']
@@ -14,15 +19,15 @@ export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,histor
 
  // Daily plan
  let planDay=today()
- const candidates=p=>bank().filter(q=>q.type===p.type&&playable(q)&&(p.from==='new'?!latest()[q.id]:p.from==='wrong'?isDue(q.id):p.from==='stars'?state.star.includes(q.id):true))
+ const candidates=(p,submitted)=>bank().filter(q=>q.type===p.type&&fullPractice(q)&&(p.from==='new'?!submitted.has(practiceId(q.id)):p.from==='wrong'?isDue(q.id):p.from==='stars'?state.star.includes(q.id):true))
  const progress=date=>planProgress(state.plan,date,history())
  const sum=(rows,k)=>rows.reduce((s,p)=>s+p[k],0)
  function plan(){
   if(planDay<today())planDay=today()
   const rows=progress(planDay),now=planDay===today(),n=sum(rows,'n'),done=sum(rows,'done')
   move(head('每日计划',now?(n?`今天 ${done} / ${n} 题${done>=n?'，已完成':''}`:'选好题型和题数，每天照着练。'):short(planDay)+(n?` · 共 ${n} 题`:''),false)+
-  `<div class="days">${Array.from({length:7},(_,i)=>{const d=addDays(today(),i);return btn('planDay:'+d,`<small>${i?'周'+weekday(d):'今天'}</small><b>${+d.slice(8)}</b><i${planOn(state.plan,d).length?' class="on"':''}></i>`,'',`aria-pressed="${d===planDay}" aria-label="${short(d)}"`)}).join('')}</div>
-  <section class="box">${rows.length?rows.map(p=>`<div class="item"><div class="grow"><b>${byType[p.type].cn}　${p.type}</b><p>${[FROM[p.from],p.end===''?'每天':p.start===p.end?'只这一天':'到 '+short(p.end)].join(' · ')}</p></div><span>${now?p.done+' / ':''}${p.n} 题</span>${now&&p.done<p.n?btn('planStart:'+state.plan.findIndex(x=>x.id===p.id),'开始','soft'):now?'<span class="ok">完成</span>':''}${btn('planDrop:'+p.id,'移除','link')}</div>`).join(''):empty('这一天还没有计划。')}
+  `<p class="muted">每天每道题只记一次。跳过、设备异常、文字速记、无录音演练和错空重练不占计划题数。已提交的完整作答可先记进度，分数另行核对。</p><div class="days">${Array.from({length:7},(_,i)=>{const d=addDays(today(),i);return btn('planDay:'+d,`<small>${i?'周'+weekday(d):'今天'}</small><b>${+d.slice(8)}</b><i${planOn(state.plan,d).length?' class="on"':''}></i>`,'',`aria-pressed="${d===planDay}" aria-label="${short(d)}"`)}).join('')}</div>
+  <section class="box">${rows.length?rows.map(p=>`<div class="item"><div class="grow"><b>${byType[p.type].cn}　${p.type}</b><p>${[FROM[p.from],p.end===''?'每天':p.start===p.end?'只这一天':'到 '+short(p.end)].join(' · ')}</p></div><span>${now?p.done+' / ':''}${p.n} 题</span>${now&&p.done<p.n?btn('planStart:'+p.id,'开始','soft'):now?'<span class="ok">完成</span>':''}${btn('planDrop:'+p.id,'移除','link')}</div>`).join(''):empty('这一天还没有计划。')}
   ${now&&rows.filter(p=>p.done<p.n).length>1?'<div class="row end">'+btn('planAll',icon('play',17)+'按计划开始','primary')+'</div>':''}</section>
   <section class="box"><h3>加入计划</h3><div class="fields"><label>题型<select id="planType">${sections.map((s,i)=>`<optgroup label="${s}">${types.filter(t=>t.section===i).map(t=>option(t.code,t.cn+' '+t.code)).join('')}</optgroup>`).join('')}</select></label>
   <label>题数<input id="planN" type="number" min="1" max="50" value="5"></label>
@@ -30,21 +35,48 @@ export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,histor
   <label>持续<select id="planSpan">${['one','7','15','20','every'].map(v=>option(v,SPAN[v])).join('')}</select></label>${btn('planAdd','加入','primary')}</div></section>`)
  }
  function begin(rows){
-  const did=new Set(history().filter(h=>dayKey(h.time)===today()).map(h=>h.id)),ids=[]
-  for(const p of rows){
-   const list=candidates(p).filter(q=>!did.has(q.id)&&!ids.includes(q.id)),fresh=q=>latest()[q.id]?1:0
-   ids.push(...shuffle(list).sort((a,b)=>fresh(a)-fresh(b)).slice(0,p.n-p.done).map(q=>q.id))
+  if(!rows.length)return notify('计划已经更新，请查看今天的进度。')
+  const answered=history().filter(submittedPractice),submitted=new Set(answered.map(h=>practiceId(h.id))),date=today()
+  const did=new Set(answered.filter(h=>dayKey(h.time)===date).map(h=>practiceId(h.id))),ids=[],planIds=[]
+  // Reserve scarce choices (for example a single starred item) before
+  // filling broader pools. Present questions in the learner's plan order.
+  const choices=rows.map(p=>{
+   const variants=new Map()
+   for(const q of shuffle(candidates(p,submitted))){
+    const key=practiceId(q.id)
+    if(!did.has(key)&&!variants.has(key))variants.set(key,q.id)
+   }
+   const list=[...variants.keys()].sort((a,b)=>Number(submitted.has(a))-Number(submitted.has(b)))
+   return {p,chosen:new Set(),variants,list}
+  })
+  const assigned=new Map()
+  function reserve(slot,visited){
+   if(visited.has(slot))return false
+   visited.add(slot)
+   // Move another row's assignment only when it can still be filled.
+   const id=slot.list.find(id=>!assigned.has(id))??
+    slot.list.find(id=>reserve(assigned.get(id),visited))
+   if(id==null)return false
+   assigned.get(id)?.chosen.delete(id)
+   slot.chosen.add(id);assigned.set(id,slot)
+   return true
   }
-  return ids.length?start(ids):notify('“'+FROM[rows[0].from]+'”里没有可以练的题目了，可以换一个选题范围')
+  for(const slot of [...choices].sort((a,b)=>a.list.length-b.list.length)){
+   const {p,chosen}=slot
+   while(chosen.size<p.n-p.done)if(!reserve(slot,new Set()))break
+  }
+  for(const {p,chosen,variants} of choices)for(const id of chosen){ids.push(variants.get(id));planIds.push(p.id)}
+  return ids.length?start(ids,'free',false,planIds):notify('当前范围没有可补练的完整题目，请检查配音或更换选题范围。')
  }
 
  // Week figures, shown at the top of the study record
  let weekStart=monday(today())
  function week(){
-  const w=weekTable(history(),weekStart,k=>byType[k]?.section),now=today(),cell=n=>n||'<span class="nil">0</span>'
+  const w=weekTable(history(),weekStart,practiceSection),now=today(),cell=n=>n||'<span class="nil">0</span>'
   const column=i=>w.rows.reduce((s,r)=>s+r[i],0)
   return `<section class="box" id="week"><div class="spread"><h3>${weekStart===monday(now)?'本周':short(w.days[0])+' – '+short(w.days[6])}　${w.total} 次练习</h3><div class="row">${btn('week:-7','上一周','link')}${btn('week:7','下一周','link',weekStart===monday(now)?'disabled':'')}</div></div>
   <p>${w.different} 道不同题目 · ${w.minutes} 分钟</p>
+  <p class="muted">这里统计练习次数，含重复练习、跳过和未计分记录。ASQ 归入听力，跨科题只记录一次。</p>
   <table class="weekTable"><thead><tr><th scope="col"><span class="vh">科目</span></th>${w.days.map(d=>`<th scope="col"${d===now?' class="now"':''}><small>周${weekday(d)}</small>${+d.slice(8)}</th>`).join('')}<th scope="col">合计</th></tr></thead>
   <tbody>${sections.map((s,i)=>`<tr><th scope="row">${s}</th>${w.rows[i].map(n=>'<td>'+cell(n)+'</td>').join('')}<td><b>${cell(w.rows[i].reduce((a,b)=>a+b,0))}</b></td></tr>`).join('')}</tbody>
   <tfoot><tr><th scope="row">合计</th>${w.days.map((_,i)=>'<td><b>'+cell(column(i))+'</b></td>').join('')}<td><b>${cell(w.total)}</b></td></tr></tfoot></table></section>`
@@ -94,22 +126,166 @@ export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,histor
 
  // Goals and results. marks: overall, then the four skills in the order of `sections`.
  const NAMES=['总分',...sections]
- function rate(section){
-  const since=Date.now()-30*86400000,rows=history().filter(h=>h.time>since&&byType[h.type]?.section===section&&complete(h))
-  return rows.length?Math.round(100*rows.reduce((s,h)=>s+practiceRate(h),0)/rows.length)+'%':'—'
- }
  const until=()=>state.exam?daysBetween(today(),state.exam):-1
- function goals(){
-  const last=latestScore(state.scores),target=state.target,left=until()
-  const gap=NAMES.map((_,i)=>last&&target[i]!==''&&last.marks[i]!==''?target[i]-last.marks[i]:null)
-  const worst=gap.slice(1).reduce((b,g,i)=>g>0&&(b<0||g>gap[b+1])?i:b,-1)
+ const fullPractice=q=>playable(q)&&!sourceReviewReason(q.id)&&q.intact!==false&&
+  (!byType[q.type]?.voice||q.type==='RTS'||q.audio||state.audio?.[q.id])
+ function freshExamples(types){
+  const needed=new Set(types),examples=new Map()
+  if(!needed.size)return examples
+  const seen=new Set(history().map(h=>practiceId(h.id)))
+  for(const q of bank()){
+   if(!needed.has(q.type)||seen.has(practiceId(q.id))||!fullPractice(q))continue
+   examples.set(q.type,q.id)
+   needed.delete(q.type)
+   if(!needed.size)break
+  }
+  return examples
+ }
+ function targetChoice(type,target,listening,known){
+  const rows=history()
+  const evidence=()=>{
+   const groups=skillEvidence(rows,Date.now())
+   return (listening?groups.listening:groups.evidence).find(g=>g.type===type)
+  }
+  const need=known||evidence()
+  if(!need||!target||need.target!==target)return null
+  const seen=new Set(rows.map(h=>practiceId(h.id)))
+  const usable=q=>q.type===type&&fullPractice(q)
+  const fresh=bank().find(q=>usable(q)&&!seen.has(practiceId(q.id))&&
+   (type==='ASQ'?requiresAsqList(q.id):dictationTarget(q,target)))
+  if(fresh)return {kind:'new',id:fresh.id}
+  const prior=need.targetIds?need:evidence()
+  if(prior?.target!==target)return null
+  const available=new Set(bank().filter(usable).map(q=>q.id))
+  const id=prior.targetIds.find(item=>available.has(item))
+  return id?{kind:'retry',id}:null
+ }
+ function targetButton(need){
+  const {type,target,listening}=need
+  const choice=targetChoice(type,target,listening,need)
+  if(!choice)return '<span class="muted">暂无可用的完整'+(type==='ASQ'?'列举':'听写')+'题</span>'
+  if(type==='ASQ')return btn('focusList:'+choice.kind,choice.kind==='new'?'练列举新题':'重练列举题','soft')
+  const key=(listening?'listen':'write')+'-'+target+'-'+choice.kind
+  return btn('focusDictation:'+key,choice.kind==='new'?'练同类新题 WFD':'重练同类题 WFD','soft')
+ }
+ function coveragePanel(coverage,practice){
+  const fresh=freshExamples(practice.flat().map(g=>g.type))
+  const available=new Set(bank().filter(fullPractice).map(q=>q.type))
+  const labels=code=>code+' '+byType[code].cn
+  const links=codes=>'<div class="row">'+codes.map(k=>available.has(k)?btn('coverageTry:'+k,labels(k),'soft'):
+   '<span class="muted">'+labels(k)+'（暂无完整题目）</span>').join('')+'</div>'
+  const coaching=items=>items.length?'<h4>下一步练习</h4>'+items.map(g=>
+   '<div class="skillTip"><b>'+g.type+' · '+escape(g.title)+'</b><p>最近练过的 '+g.total+' 道不同题中，有 '+g.count+' 道在这一项未得满分。</p>'+
+   (g.check?'<p>跨科题，单凭这项失分无法判断是哪一科的问题。'+escape(g.check)+'</p>':'')+
+   '<p>'+escape(g.tip)+'</p>'+
+   (g.target?targetButton(g):fresh.has(g.type)?btn('focusNew:'+g.type,'练新题 '+g.type,'soft'):available.has(g.type)?btn('coverageTry:'+g.type,'继续练 '+g.type,'soft'):'')+'</div>'
+  ).join(''):''
+  const rows=coverage.map(({skill,covered,remaining,total},i)=>
+   '<details class="strategy"><summary>'+skill+' · 已练 '+covered.length+' / '+total+' 类 · 待补练 '+remaining.length+' 类</summary>'+coaching(practice[i])+
+   (remaining.length?'<p>待补练</p>'+links(remaining):'<p>已覆盖全部相关题型。</p>')+
+   (covered.length?'<p>已练习 · 可继续练习</p>'+links(covered):'')+'</details>'
+  ).join('')
+  return '<section class="box" id="skillCoverage"><h3>近 30 天各科题型覆盖</h3><p class="muted">按 Pearson 评分指南列出各科关联题型，只看有没有完成有效练习。跨科题会在两科出现，例如 RS 同时涉及听力和口语。覆盖数只计题型。练习建议看每道题最近一次有效作答，同一分项至少两道不同题未得满分才提示。建议不改变得分，不把发音分算入听力，也不推算考试分数。</p>'+rows+'</section>'
+ }
+ // Unsaved goals and exam recollections stay in this tab only. Do not
+ // overwrite unchanged fields when a different device updates the account.
+ const draftFields=new Map()
+ const goalFields=['exam',...NAMES.map((_,i)=>'target'+i)]
+ const resultFields=['scoreDay','recall',...NAMES.map((_,i)=>'score'+i)]
+ function bindDrafts(ids,notice){
+  // Static report rendering has no input controls.
+  if(!$)return
+  const note=$('#'+notice)
+  const refresh=()=>{note.hidden=!ids.some(id=>draftFields.has(id))}
+  for(const id of ids){
+   const el=$('#'+id)
+   if(draftFields.has(id)){
+    if(el.value===draftFields.get(id))draftFields.delete(id)
+    else el.value=draftFields.get(id)
+   }
+   el.addEventListener('input',()=>{
+    if(el.value===el.defaultValue)draftFields.delete(id)
+    else draftFields.set(id,el.value)
+    refresh()
+   })
+  }
+  refresh()
+ }
+ function savedFields(ids,notice){
+  for(const id of ids){
+   draftFields.delete(id)
+   const el=$('#'+id)
+   el.defaultValue=el.value
+  }
+  $('#'+notice).hidden=true
+ }
+ let chosenScore='',shownScores=[]
+ const scoreLabel=s=>NAMES.map((n,i)=>s.marks[i]===''?'':n+' '+s.marks[i]).filter(Boolean).join(' · ')||'未填成绩'
+ function comparison(rate){
+  const {candidates,last,target,gap,priorities}=scoreOverview(state.scores,state.target,chosenScore)
+  const pick=candidates.length>1?'<p>同一天有不同成绩，请选一份对照。本页不会合并多份成绩。</p>'+
+   candidates.map(s=>btn('compareScore:'+s.key,scoreLabel(s),'soft','aria-pressed="'+(last===s)+'"')).join(' '):''
+  const date=candidates.length?'<h3>成绩对照 · '+candidates[0].date+'</h3>':''
+  const partial=last?.marks.slice(1).includes('')?'<p class="muted">只比较本次已填科目，空缺不从其他考试补入。</p>':''
+  const tips=priorities.map(i=>'<div class="spread hint"><p>'+sections[i]+'距目标还差 '+gap[i+1]+' 分。</p>'+
+   btn('goalPractise:'+i,'去练'+sections[i]+' '+icon('right',16),'primary')+'</div>').join('')
+  return date+pick+partial+`<table class="goalTable"><thead><tr><th scope="col"><span class="vh">科目</span></th><th scope="col">目标</th><th scope="col">本次成绩</th><th scope="col">还差</th><th scope="col">近 30 天分区练习率</th></tr></thead><tbody>${NAMES.map((n,i)=>`<tr><th scope="row">${n}</th><td>${target[i]===''?'—':target[i]}</td><td>${last&&last.marks[i]!==''?last.marks[i]:'—'}</td><td>${gap[i]==null?'—':gap[i]>0?`<b class="far">${gap[i]} 分</b>`:'<span class="ok">已达到</span>'}</td><td>${i?rate(i-1):''}</td></tr>`).join('')}</tbody></table>`+tips
+ }
+ function examHistory(rows){
+  shownScores=Array.isArray(state.scores)?state.scores.slice():[]
+  return rows.length?`<section class="box"><h3>考试记录</h3>${rows.map(s=>`<div class="item"><div class="grow"><b>${escape(s.date)}${s.valid?'':' · 日期或分数待核对，未参与比较'}</b><p>${scoreLabel(s)}</p>${s.note?'<p class="reference">'+escape(s.note)+'</p>':''}</div>${btn('scoreDrop:'+s.i,'删除','link')}</div>`).join('')}</section>`:''
+ }
+ function goals(refreshOnly=false){
+  const now=Date.now(),rowsNow=history(),{rates,coverage,distinct,paired,conflicts}=recentPractice(rowsNow,now),practice=skillPractice(rowsNow,now)
+  const repeats=distinct.map(({count,retries,percent},i)=>retries?
+   '<p><b>'+sections[i]+' · '+percent+'%</b>　'+count+' 道不同题，另有 '+retries+' 次重做</p>':'').join('')
+  const modes={free:'自由练习',long:'长卷',short:'短卷',mini:'限时小测',mock:'模考',quick:'限时练习'}
+  const changes=paired.length?'<details class="strategy" id="pairedPractice"><summary>同题重做与新题首答</summary>'+
+   '<p class="fine">近 30 天，每题以最近一次有效作答为准，和同一编号、模式及评分版本下最早一次可比作答对照。题目版本不同、只有一次记录带版本信息、同一时间的记录有冲突或自由朗读选段时不做对照。两次都是旧记录时无法核实原题版本。简短问答的录音与文字输入分开比较，无法确认作答方式时不做对照。评分版本不同会分组显示。新题只看相同模式和评分版本下首次出现且只有一次有效作答的其他题目，题目难度可能不同。</p>'+
+   paired.map(g=>'<div class="item"><div class="grow"><b>'+g.type+' · '+modes[g.mode]+(g.response==='audio'?' · 录音':g.response==='typed'?' · 文字输入':'')+(g.versionGroup?' · 评分版本分组 '+g.versionGroup:'')+' · '+g.pairs+' 道重做题</b>'+
+    '<p>首次 '+g.first+'% → 最近 '+g.latest+'%</p><p>'+
+    (g.newCount?'另有 '+g.newCount+' 道新题，首答 '+g.newPercent+'%。':'还没有可对照的新题。')+
+    (g.pairs<3||g.newCount<3?'题数较少，建议再练不同题目。':'')+'</p></div></div>').join('')+'</details>':''
+  const summary=()=>comparison(rate)+'<p class="fine">表中练习率按每次有效练习的得分率等权平均，重做也计入，不代表官方各科成绩。ASQ 仅计入听力练习，跨科题不重复计算。计时模式未答按零分计入练习率，不算已练习题型。自由练习跳过和待核对题均不计入。</p>'+
+   (conflicts?'<p class="gradeReason">近 30 天有 '+conflicts+' 组同题同一时间的记录不一致，已从练习率和弱项分析中排除。请到学习记录核对原作答。</p>':'')+
+   (repeats?'<div id="repeatSummary"><h3>近 30 天有重做的分区 · 每题只看最近一次</h3>'+repeats+
+   '<p class="fine">每道题只取最近一次有效作答，再平均各题得分率。跳过、待核对和有争议的作答不计入。熟题表现不能预测新题成绩。</p>'+changes+'</div>':'')
+  const rate=i=>rates[i].count?rates[i].percent+'%<br><small>'+rates[i].count+' 题'+(rates[i].skipped?'，含未答 '+rates[i].skipped+' 题':'')+'</small>':'—'
+  if(refreshOnly){
+   const panel=$('#skillCoverage')
+   if(!panel)return
+   // Keep unsaved target and exam edits, including keyboard focus.
+   const compare=$('#scoreComparison'),html=summary()
+   if(compare.innerHTML!==html){
+    const active=compare.contains(document.activeElement)?document.activeElement.dataset.act:null
+    const expanded=$('#pairedPractice')?.open
+    compare.innerHTML=html
+    if(expanded)$('#pairedPractice')?.setAttribute('open','')
+    if(active)compare.querySelector('[data-act="'+CSS.escape(active)+'"]')?.focus({preventScroll:true})
+   }
+   if(JSON.stringify(shownScores)!==JSON.stringify(state.scores))
+    $('#examHistory').innerHTML=examHistory(scoreOverview(state.scores,state.target).rows)
+   const fresh=document.createElement('template')
+   fresh.innerHTML=coveragePanel(coverage,practice)
+   const next=fresh.content.querySelectorAll('details')
+   panel.querySelectorAll('details').forEach((row,i)=>{
+    if(row.innerHTML===next[i].innerHTML)return
+    row.querySelector('summary').textContent=next[i].querySelector('summary').textContent
+    while(row.children.length>1)row.lastElementChild.remove()
+    row.append(...Array.from(next[i].children).slice(1))
+   })
+   return
+  }
+  const {rows,target}=scoreOverview(state.scores,state.target),left=until()
   const inputs=(id,values)=>NAMES.map((n,i)=>`<label>${n}<input type="number" min="10" max="90" id="${id+i}" value="${escape(values[i])}"></label>`).join('')
   move(head('目标与成绩',left>0?`距离考试还有 ${left} 天`:left===0?'今天考试':'')+
-  `<section class="box"><table class="goalTable"><thead><tr><th scope="col"><span class="vh">科目</span></th><th scope="col">目标</th><th scope="col">最近成绩</th><th scope="col">还差</th><th scope="col">近 30 天练习得分率</th></tr></thead><tbody>${NAMES.map((n,i)=>`<tr><th scope="row">${n}</th><td>${target[i]===''?'—':target[i]}</td><td>${last&&last.marks[i]!==''?last.marks[i]:'—'}</td><td>${gap[i]==null?'—':gap[i]>0?`<b class="far">${gap[i]} 分</b>`:'<span class="ok">已达到</span>'}</td><td>${i?rate(i-1):''}</td></tr>`).join('')}</tbody></table>
-  ${worst>=0?`<div class="spread hint"><p>${sections[worst]}离目标最远，还差 ${gap[worst+1]} 分。</p>${btn('goalPractise:'+worst,'去练'+sections[worst]+' '+icon('right',16),'primary')}</div>`:''}<p class="fine">练习得分率是本站各题得分占满分的平均，不等于考试分数。</p></section>
-  <section class="box"><h3>我的目标</h3><div class="fields five">${inputs('target',target)}<label>考试日期<input type="date" id="exam" value="${escape(state.exam)}"></label>${btn('goalSave','保存目标','primary')}</div></section>
-  <section class="box"><h3>记录一次考试</h3><div class="fields five"><label>考试日期<input type="date" id="scoreDay" max="${today()}" value="${today()}"></label>${inputs('score',['','','','',''])}</div><label>考场回忆<textarea id="recall" rows="3" maxlength="3000" placeholder="记得的题目、题型和当时的情况"></textarea></label>${btn('scoreAdd','保存记录','primary')}</section>
-  ${state.scores.length?`<section class="box"><h3>考试记录</h3>${state.scores.map((s,i)=>({...s,i})).sort((a,b)=>b.date.localeCompare(a.date)).map(s=>`<div class="item"><div class="grow"><b>${s.date}</b><p>${NAMES.map((n,i)=>s.marks[i]===''?'':n+' '+s.marks[i]).filter(Boolean).join(' · ')||'未填成绩'}</p>${s.note?'<p class="reference">'+escape(s.note)+'</p>':''}</div>${btn('scoreDrop:'+s.i,'删除','link')}</div>`).join('')}</section>`:''}`)
+  `<section class="box"><div id="scoreComparison">${summary()}</div></section>
+  ${coveragePanel(coverage,practice)}
+  <section class="box"><h3>我的目标</h3><p hidden class="muted" id="goalDraft">尚未保存。练习后返回可继续填写，刷新或关闭页面会清除草稿。</p><div class="fields five">${inputs('target',target)}<label>考试日期<input type="date" id="exam" value="${escape(state.exam)}"></label>${btn('goalSave','保存目标','primary')}</div></section>
+  <section class="box"><h3>记录一次考试</h3><p hidden class="muted" id="resultDraft">尚未保存。练习后返回可继续填写，刷新或关闭页面会清除草稿。</p><div class="fields five"><label>考试日期<input type="date" id="scoreDay" max="${today()}" value="${today()}"></label>${inputs('score',['','','','',''])}</div><label>考场回忆<textarea id="recall" rows="3" maxlength="3000" placeholder="记得的题目、题型和当时的情况"></textarea></label>${btn('scoreAdd','保存记录','primary')}</section>
+  <div id="examHistory">${examHistory(rows)}</div>`)
+  bindDrafts(goalFields,'goalDraft')
+  bindDrafts(resultFields,'resultDraft')
  }
 
  // Quick review: sentences and short answers to read through, without answering
@@ -156,7 +332,7 @@ export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,histor
    if(p.start!==p.end&&!confirm('这项计划包含其他日期，会一起移除。'))return
    state.plan=state.plan.filter(x=>x!==p);save();plan()
   },
-  planStart(v){return begin(progress(today()).filter(p=>p.id===state.plan[v].id))},
+  planStart(v){return begin(progress(today()).filter(p=>String(p.id)===v&&p.done<p.n))},
   planAll(){return begin(progress(today()).filter(p=>p.done<p.n))},
   week(v){weekStart=addDays(weekStart,+v);$('#week').outerHTML=week()},
   book(v){book=v;wordPage=0;words()},
@@ -187,16 +363,67 @@ export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,histor
    save();words()
   },
   drillNext(){advance()},
-  goalSave(){const v=marks('target');if(v){state.target=v;state.exam=read('exam');save();goals();notify('目标已保存')}},
-  goalPractise(v){redraw('home',+v)},
+  goalSave(){
+   const v=marks('target')
+   if(!v)return
+   state.target=v;state.exam=read('exam');save()
+   savedFields(goalFields,'goalDraft')
+   const left=until()
+   $('#app .heading').outerHTML=head('目标与成绩',left>0?`距离考试还有 ${left} 天`:left===0?'今天考试':'')
+   goals(true);notify('目标已保存')
+  },
+  goalPractise(v){
+   const row=$('#skillCoverage')?.querySelectorAll('details')[+v]
+   if(!row)return
+   row.open=true
+   row.querySelector('summary').focus({preventScroll:true})
+   row.scrollIntoView({block:'start'})
+  },
+  focusList(kind){
+   const choice=targetChoice('ASQ','list',false)
+   if(!choice||choice.kind!==kind)return notify('练习记录或题目已更新，请重新查看列举题建议。')
+   return start([choice.id])
+  },
+  focusDictation(key){
+   const [skill,target,kind]=key.split('-')
+   const choice=targetChoice('WFD',target,skill==='listen')
+   if(!choice||choice.kind!==kind)return notify('练习记录或题目已更新，请重新查看听写建议。')
+   return start([choice.id])
+  },
+  focusNew(type){
+   const id=freshExamples([type]).get(type)
+   return id?start([id]):notify('暂无未练过的完整题目。请重新查看复习建议。')
+  },
+  coverageTry(type){
+   const pool=candidates({type,from:'all'})
+   const records=latest(),seen=new Map()
+   // Even an unavailable edition may have exposed this passage already.
+   // Never substitute a different ID for an explicit review request.
+   for(const [id,h] of Object.entries(records)){
+    const key=practiceId(id)
+    if(Number.isSafeInteger(h.time))seen.set(key,Math.max(seen.get(key)??0,h.time))
+   }
+   const oldest=(list,time)=>list.reduce((best,q)=>!best||time(q.id)<time(best.id)?q:best,null)
+   const next=oldest(pool.filter(q=>isDue(q.id)),id=>records[id]?.time??0)||
+    oldest(pool,id=>seen.get(practiceId(id))??0)
+   return next?start([next.id]):notify('暂时没有可用的完整练习，请先检查题目配音。')
+  },
+  compareScore(v){chosenScore=v;goals(true)},
   scoreAdd(){
    const v=marks('score'),date=read('scoreDay'),note=read('recall')
    if(!v)return
-   if(!date)return notify('请选择考试日期')
+   if(!scoreDate(date))return notify('请填写今天或更早的有效考试日期')
    if(v.every(x=>x==='')&&!note)return notify('请填写分数或考场回忆')
-   state.scores.push({date,marks:v,note});save();goals();notify('考试记录已保存')
+   state.scores.push({date,marks:v,note});chosenScore='';save()
+   $('#scoreDay').value=today();$('#recall').value=''
+   NAMES.forEach((_,i)=>{$('#score'+i).value=''})
+   savedFields(resultFields,'resultDraft')
+   goals(true);notify('考试记录已保存')
   },
-  scoreDrop(v){if(confirm('删除这次考试记录？')){state.scores.splice(+v,1);save();goals()}},
+  scoreDrop(v){
+   if(JSON.stringify(shownScores[v])!==JSON.stringify(state.scores[v]))return notify('考试记录已同步变更，请重新打开目标页核对。')
+   if(confirm('删除这次考试记录？')){state.scores.splice(+v,1);save();goals(true)}
+  },
   flashType(v){flashType=v;flashPage=0;flash()},
   flashShow(v){flashShow=v;flashPage=0;flash()},
   flashPage(v){flashPage+=+v;flash()},
@@ -215,7 +442,8 @@ export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,histor
  // Forms only exist so that Enter works; their button carries the action.
  document.addEventListener('submit',e=>e.preventDefault())
  return {
-  views,week,progress,until,templateFor,folderBar,inFolder,folderPick,unfile,
+  views,week,progress,until,templateFor,folderBar,inFolder,folderPick,unfile,freshExamples,targetButton,
+  refreshGoals:()=>goals(true),
   leave(){drill=null},
   openFolders(){folder=''},
   run:(name,value,el)=>acts[name](value,el),

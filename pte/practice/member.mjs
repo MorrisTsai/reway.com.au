@@ -1,7 +1,17 @@
 // The member service supplies the questions one at a time, and the grading pack on this computer grades.
 // Only when serve.mjs runs on the author's computer without a member service do both come from serve.mjs, without sign-in.
 import {session,call,API} from '/account/client.js'
-const local=['127.0.0.1','localhost'].includes(location.hostname)&&location.port==='8776'
+import {newerPack} from './pack-version.mjs?v=1'
+const loopback=['127.0.0.1','localhost'].includes(location.hostname)
+async function authorPreview(){
+ if(!loopback)return false
+ if(location.port==='8776')return true
+ // serve.mjs accepts PTE_PORT. Only recognise the local practice service.
+ try{
+  const r=await fetch('/health',{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(1500)})
+  return r.ok&&(await r.json()).service==='reway-practice'
+ }catch{return false}
+}
 export let own=false
 // The signed-in member's number, and requests to the member service on their behalf.
 export let member=''
@@ -12,7 +22,7 @@ export let pack=null
 export let sample='/local/audio/RS-021001.mp3'
 // Resolves to true when questions can be loaded, false when the visitor has to sign in.
 export async function open(){
- if(local)own=!await fetch(API+'/health',{signal:AbortSignal.timeout(3000)}).then(r=>r.ok,()=>false)
+ if(await authorPreview())own=!await fetch(API+'/health',{signal:AbortSignal.timeout(3000)}).then(r=>r.ok,()=>false)
  if(own)return true
  if(!session.get())return false
  try{
@@ -64,7 +74,9 @@ export async function helper(fresh=false){
  last={...last,at:Date.now(),state}
  return state
 }
-export const outdated=()=>!!(pack&&last.version&&pack.version!==last.version)
+export const installedVersion=()=>last.state!=='offline'&&typeof last.version==='string'?last.version.trim():''
+export const outdated=()=>newerPack(pack?.version,installedVersion())
+export const ahead=()=>newerPack(installedVersion(),pack?.version)
 const base64=blob=>new Promise((resolve,reject)=>{
  const reader=new FileReader()
  reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(blob)

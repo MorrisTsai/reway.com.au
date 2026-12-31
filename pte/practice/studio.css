@@ -355,3 +355,12 @@ body{display:flex;flex-direction:column}body>*{flex:none}body>#app{flex:1 0 auto
 @media(max-width:530px){.subbar #nav button{font-size:13.5px}.chips{gap:4px 18px}.weekTable :is(th,td){padding:8px 1px;font-size:14px}.goalTable :is(th,td){padding:9px 3px;font-size:14px}.goalTable thead th{font-size:12.5px}.modes{gap:14px}.tick span{font-size:16px}.item .tick.grow{flex-basis:100%}.folders form{width:100%}.folders input{flex:1}}
 @media(max-width:530px){.tick~.link{margin-left:auto}}
 #saved{margin:-14px 0 20px;font-size:15px}#saved .link{margin-left:8px}
+
+.mockGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}
+.mockGrid>div{padding:12px 4px;text-align:center;background:#eff7f5;border-radius:12px;font-size:14px}
+.mockGrid>div:first-child{background:#125e58;color:#fff}
+.mockGrid strong{display:block;font-size:clamp(21px,3vw,30px);line-height:1.5}
+details[data-mock]>summary{cursor:pointer;padding:12px 0;font-weight:600}
+.mockScore details{border-top:1px solid var(--line)}
+.mockScore .item>div:last-child{text-align:right}
+@media(max-width:660px){.mockGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mockGrid>div:first-child{grid-column:1/-1}.mockScore .item{flex-wrap:wrap}}
