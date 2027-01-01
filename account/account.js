@@ -115,7 +115,11 @@ function signedIn({ token }) {
 
 submit("login", async ({ email, password }) => signedIn(await call("/login", { email, password })));
 submit("register", async ({ email, password, consent }) => { await requestCode("/register", { email, password, consent: consent === "on", lang }); go("verify"); });
-submit("verify", async ({ code }) => signedIn(await call("/verify", { ticket: pending.ticket, code })));
+submit("verify", async ({ code }) => {
+  const verified = await call("/verify", { ticket: pending.ticket, code });
+  document.dispatchEvent(new Event("reway-verified"));
+  signedIn(verified);
+});
 submit("forgot", async ({ email }) => { await requestCode("/request-reset", { email, lang }); go("reset"); });
 submit("reset", async ({ code, password }, form) => {
   await call("/reset", { ticket: pending.ticket, code, password });

@@ -25,6 +25,7 @@ export function start(root){
   const q=items[index],done=answers.length===items.length&&!q
   const score=answers.filter((v,i)=>items[i].answer===v).length
   if(done){
+   document.dispatchEvent(new Event('reway-trial-finish'))
    panel.innerHTML=`<h3 tabindex="-1">答对 ${score} / ${items.length} 题</h3>
    <p>这是本次练习的正确题数，不能换算为 PTE 官方分数。</p>
    ${items.map((item,i)=>`<details><summary>第 ${i+1} 题 · ${item.kind} · ${item.answer===answers[i]?'答对':'复习'}</summary><p lang="en">${item.passage}</p><p>你的答案：${item.options[answers[i]]}。正确答案：${item.options[item.answer]}。</p><p>${item.why}</p></details>`).join('')}

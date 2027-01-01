@@ -155,6 +155,7 @@ if (contactForm) {
         throw new Error("Form submission failed");
       }
 
+      document.dispatchEvent(new Event("reway-contact-sent"));
       contactForm.reset();
       syncContactTopic();
       sendGoogleAnalyticsEvent("consultation_submit", {
