@@ -1,4 +1,4 @@
-import {form,formatBands} from './model.mjs?v=29'
+import {form,formatBands} from './model.mjs?v=30'
 
 export function writingTarget(type){
  const bands=formatBands[type]

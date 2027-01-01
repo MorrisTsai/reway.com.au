@@ -1,7 +1,7 @@
-import {countedAttempt,practiceRate} from './model.mjs?v=29'
+import {countedAttempt,practiceRate} from './model.mjs?v=30'
 
 import {practiceId} from './practice-identity.mjs?v=1'
-import {samePracticeEvidence} from './practice-focus.mjs?v=37'
+import {samePracticeEvidence} from './practice-focus.mjs?v=38'
 
 // Same exercise and key, not just the same passage. FIB-W-081324 uses
 // different distractors from FIB-W-081208, so keep its mistakes separate.

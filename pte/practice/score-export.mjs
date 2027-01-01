@@ -1,6 +1,6 @@
-import {sourceReviewReason,byType,sections,practiceSection,countedAttempt,practiceRate,scoringView,readingTotals,scoreReview,traitLimits} from './model.mjs?v=29'
+import {sourceReviewReason,byType,sections,practiceSection,countedAttempt,practiceRate,scoringView,readingTotals,scoreReview,traitLimits} from './model.mjs?v=30'
 import {dayKey} from './notebook.mjs?v=4'
-import {samePracticeEvidence} from './practice-focus.mjs?v=37'
+import {samePracticeEvidence} from './practice-focus.mjs?v=38'
 
 // Build a read-only report projection. Never modify the backup, replace an
 // original answer, or choose a winner based on the arrival order of a sync.
@@ -46,7 +46,7 @@ export function attemptStatus(h){
  if(h.sourceChanged&&h.error)return '题目版本待核对 · 未计分'
  if(h.error)return '设备异常'
  if(h.pending)return '批改中'
- if(h.failed)return h.offline?'待连接批改程序':h.unclearAudio?'录音未能辨识':'待重试'
+ if(h.failed)return h.offline?'待连接批改程序':h.unclearAudio?'录音未能识别':'待重试'
  if(h.rehearsal)return '无录音演练 · 未计分'
  if(h.textOnly)return '文字速记 · 未计分'
  if(h.focused)return '错空重练 · 未计分'

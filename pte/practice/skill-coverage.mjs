@@ -1,7 +1,7 @@
 import {responseMode} from './asq-response.mjs?v=2'
-import {skillEvidence,samePracticeEvidence,practiceSamples} from './practice-focus.mjs?v=37'
+import {skillEvidence,samePracticeEvidence,practiceSamples} from './practice-focus.mjs?v=38'
 import {practiceId} from './practice-identity.mjs?v=1'
-import {sections,practiceSection,practiceRate,countedAttempt,scoringView,readingTotals} from './model.mjs?v=29'
+import {sections,practiceSection,practiceRate,countedAttempt,scoringView,readingTotals} from './model.mjs?v=30'
 // Pearson Academic Test Taker Score Guide, pp. 15–44. These are type
 // memberships only. Never turn them into weights or copy a grade.
 export const typesBySkill=[

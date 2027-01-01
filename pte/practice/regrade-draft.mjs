@@ -1,5 +1,5 @@
 import {consistentWords} from './word-evidence.mjs?v=2'
-import {words,scoringView,countedAttempt,practiceRate,traitLimits} from './model.mjs?v=29'
+import {words,scoringView,countedAttempt,practiceRate,traitLimits} from './model.mjs?v=30'
 // Keep the user's pending choice on the device with the recording. An
 // explicit return to the recording must survive retries just like an edit.
 export function matchesRegrade(result,correction,original){

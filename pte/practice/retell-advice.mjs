@@ -12,7 +12,7 @@ export function retellAdvice(band,comment,lecture){
  const claim=comment.toLowerCase().replace(/n['’]t\b/g,' not').replace(reassurance,'')
  if(sourceCorrection.test(claim)&&!literal.test(claim))return comment
  if(!absence.test(claim)&&!literal.test(claim)&&!(band<=2&&overstated.test(claim)))return comment
- if(!band)return '请回听并核对辨识稿，先确认复述的主题和讲座是否一致。'
+ if(!band)return '请回听并核对文字稿，先确认复述的主题和讲座是否一致。'
  if(lecture?.incorrect?.length)return '请对照讲座核实复述中的说法，检查对象、事实及其关系。准确的同义表达可以保留。'
  if(band<=2)return '先用自己的话说出讲座主旨，再用一个具体事实说明它。'
  return '复听时核对主要观点与支持它的细节是否连贯。准确的同义表达可以保留。'

@@ -1,6 +1,6 @@
-import {traitLimits,writingSentences} from './model.mjs?v=29'
+import {traitLimits,writingSentences} from './model.mjs?v=30'
 import {writingExcerpt} from './writing-excerpt.mjs?v=1'
-import {revisionDisplay} from './writing-revision.mjs?v=6'
+import {revisionDisplay} from './writing-revision.mjs?v=7'
 
 // A rewrite of an off-topic answer can combine two unrelated subjects. Keep
 // only small, quoted local edits for review. This never assigns points.

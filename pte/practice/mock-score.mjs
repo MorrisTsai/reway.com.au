@@ -1,5 +1,5 @@
-import {types,sections,countedAttempt,traitLimits,readingTotals,scoringView,scoreReview} from './model.mjs?v=29'
-import {reportAttempts,withheldMaxima} from './score-export.mjs?v=26'
+import {types,sections,countedAttempt,traitLimits,readingTotals,scoringView,scoreReview} from './model.mjs?v=30'
+import {reportAttempts,withheldMaxima} from './score-export.mjs?v=27'
 import {materialId} from './paper.mjs?v=1'
 
 // PTE Mat (Oct 2026), lecture 1 slide 7 and lecture 8 slide 42.

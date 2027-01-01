@@ -1,4 +1,4 @@
-import {dictationSource,grade,refreshDictation} from './model.mjs?v=29'
+import {dictationSource,grade,refreshDictation} from './model.mjs?v=30'
 
 // Both the member and local lists carry complete WFD sentences as titles.
 // Two older titles include a translation note absent from the answer key.

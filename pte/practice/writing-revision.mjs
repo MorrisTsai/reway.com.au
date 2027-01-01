@@ -1,7 +1,7 @@
 import {sameQuantityNotation} from './writing-quantities.mjs?v=1'
 import {sameDirection} from './writing-meaning.mjs?v=1'
 import {consistentClaim,safePair,sameImpact} from './writing-claims.mjs?v=1'
-import {writingSentences} from './model.mjs?v=29'
+import {writingSentences} from './model.mjs?v=30'
 
 // Rendering guard. A generated sentence is not itself evidence for a fact.
 // An explicit correction can remain useful even if the surrounding

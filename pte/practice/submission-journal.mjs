@@ -1,4 +1,4 @@
-import {hiwWords,isChoice} from './model.mjs?v=29'
+import {hiwWords,isChoice} from './model.mjs?v=30'
 // A timed answer is fixed before fetching the marking key. Keep the Blob
 // off the account transport and out of localStorage.
 export function submissionJournal(store,named){

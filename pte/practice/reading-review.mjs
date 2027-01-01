@@ -1,4 +1,4 @@
-import {words,readingSpelling} from './model.mjs?v=29'
+import {words,readingSpelling} from './model.mjs?v=30'
 
 // Older graders omitted onset diagnostics for the entire recording if a
 // dictionary entry was missing. Only offer neutral playback for consecutive
@@ -33,7 +33,7 @@ export function readingReview(prompt,estimate){
     marks.some(m=>!Array.isArray(m)||typeof m[1]!=='string')||
     w.some(x=>!x||typeof x.word!=='string'||x.start!=null&&!Number.isFinite(x.start)||x.end!=null&&!Number.isFinite(x.end))||
     raw?.unaligned!=null&&!Array.isArray(raw.unaligned))
-  return {notes:['旧记录的逐词对齐资料不完整。请用原录音核对。'],clips,limited:true}
+  return {notes:['旧记录的逐词资料不完整。请用原录音核对。'],clips,limited:true}
  if(!marks.length||!w.length)return {notes,clips}
  prompt=prompt||''
  const ref=marks.filter(([k])=>k!=='extra')
@@ -53,18 +53,18 @@ export function readingReview(prompt,estimate){
    if(start>=offset&&end<offset+part.length&&(start>offset||end<offset+part.length-1))contained=true
    if(offset===start&&end===offset+part.length-1&&split.length>1){
     if(!short)scope='sentence'
-    notes.push('辨识范围对应第 '+(index+1)+' 句。片段外的文字不扣练习分，句内仍需核对漏词和换词。')
+    notes.push('识别范围对应第 '+(index+1)+' 句。片段外的文字不扣练习分，句内仍需核对漏词和换词。')
    }
    offset+=part.length
   }
   limited=limited||contained
   if(contained&&!short)scope='partial'
-  if(!short&&contained)notes.push('只对齐到一句中的一部分。未对齐的词可能没有读出，也可能是辨识遗漏。请先回听，分数只适用于已对齐的片段。')
+  if(!short&&contained)notes.push('只识别到一句中的一部分。其余的词可能没有读出，也可能是识别遗漏。请先回听，分数只适用于识别到的片段。')
  }
  const a=words(normalize(asr.whisper||'')),b=words(normalize(asr.qwen||''))
  if(asr.content&&asr.content!=='fusion'){
   limited=true
-  notes.push('本次内容分只采用一份辨识稿，请先回听核对。')
+  notes.push('本次内容分只采用一份文字稿，请先回听核对。')
  }
  if(a.length&&b.length){
   const counts=new Map()
@@ -73,13 +73,13 @@ export function readingReview(prompt,estimate){
   for(const t of b)if(counts.get(t)>0){common++;counts.set(t,counts.get(t)-1)}
   if(common/Math.max(a.length,b.length)<.7){
    limited=true
-   notes.push('两份辨识稿用词差异较大，内容分可能不稳定。请回听原音后再判断是否漏读。')
+   notes.push('两份文字稿用词差异较大，内容分可能不稳定。请回听原音后再判断是否漏读。')
   }
  }
  const fastRate=raw.wpm>=240||raw.articulation>=7
  if(raw.blindPace){
   limited=true
-  notes.push('逐词对齐稿有 '+w.length+' 词，两份独立辨识稿都得到 '+raw.blindPace.count+' 词、'+raw.blindPace.syllables+' 个音节。流利度另按每分钟约 '+Math.round(60*raw.blindPace.count/raw.seconds)+' 词复核。辨识稿不一致，请回听确认。')
+  notes.push('初次识别有 '+w.length+' 词，复核的两份文字稿都得到 '+raw.blindPace.count+' 词、'+raw.blindPace.syllables+' 个音节。流利度另按每分钟约 '+Math.round(60*raw.blindPace.count/raw.seconds)+' 词复核。文字稿不一致，请回听确认。')
  }
  if(fastRate)notes.push('语速较快，请核对词尾和相邻单词是否清楚。语速本身不能证明吞音。')
  const missing=!!raw.unaligned?.length
@@ -98,7 +98,7 @@ export function readingReview(prompt,estimate){
    const restart=estimate.restarts?.find(e=>e.index===i&&e.word===right.word)
    if(restart){
     limited=true
-    notes.push(right.word+' 附近有重复的声音，辨识稿可能漏记。请回听确认是否重新起读，流利度估分仍可能偏高。')
+    notes.push(right.word+' 附近有重复的声音，文字稿可能漏记。请回听确认是否重新起读，流利度估分仍可能偏高。')
     clips.push({start:left.start,end:Math.max(right.end,restart.end??right.end),gap,restart:true,label:'疑似重新起读 · '+right.word})
     continue
    }
@@ -114,7 +114,7 @@ export function readingReview(prompt,estimate){
     continue
    }
    if(estimate.interrupted?.some(e=>e.index===i)){
-    notes.push(left.word+' 和 '+right.word+' 之间检测到辨识稿未记录的音节，可能是犹豫、重读或漏识。请回听确认。')
+    notes.push(left.word+' 和 '+right.word+' 之间检测到文字稿未记录的音节，可能是犹豫、重读或漏识。请回听确认。')
     clips.push({start:left.start,end:right.end,gap,restart:true,label:'核对额外音节 · '+left.word+' → '+right.word})
     continue
    }
@@ -125,7 +125,7 @@ export function readingReview(prompt,estimate){
    clips.push({start:left.start,end:right.end,gap,label:left.word+' → '+right.word+' · '+gap.toFixed(2)+' 秒'})
   }
  }
- if(clips.some(c=>!c.restart&&c.gap>0))notes.push('这些词之间有较长的对齐间隔，可能是停顿、重新起读或辨识遗漏。点按回听，间隔不等于静音。')
+ if(clips.some(c=>!c.restart&&c.gap>0))notes.push('这些词之间有较长的间隔，可能是停顿、重新起读或识别遗漏。点按回听，间隔不等于静音。')
  // A 20 ms CTC step leaves very little timing detail at 1–1.5 frames
  // per phone. Replay surrounding words instead of claiming an omission.
  if(fastRate&&raw.confidence?.length&&
@@ -142,7 +142,7 @@ export function readingReview(prompt,estimate){
   }
   if(fast.length){
    limited=true
-   notes.push('部分词的对齐时间很短，辨识也不稳定。回听位置仅供参考，不能据此确定你读错了哪些词。')
+   notes.push('部分词读得很短，识别也不稳定。回听位置仅供参考，不能据此确定你读错了哪些词。')
    clips.push(...fast)
   }
  }

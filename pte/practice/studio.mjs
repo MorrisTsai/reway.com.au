@@ -1,4 +1,4 @@
-import {submissionJournal,recordedSubmission,expiredSlots,visibleSource,resolveSubmission,matchesGradeSource,objectiveSource} from './submission-journal.mjs?v=10'
+import {submissionJournal,recordedSubmission,expiredSlots,visibleSource,resolveSubmission,matchesGradeSource,objectiveSource} from './submission-journal.mjs?v=11'
 import {captureRecording} from './capture-recording.mjs?v=1'
 import {distinctQuestions,assemblePaper,materialId} from './paper.mjs?v=1'
 import {practiceId} from './practice-identity.mjs?v=1'
@@ -7,32 +7,32 @@ import {gapAdvice,gapReason} from './reading-gap-advice.mjs?v=2'
 import {listeningAdvice} from './listening-gap-advice.mjs?v=1'
 import {orderCues,linkHint} from './order-advice.mjs?v=2'
 import {dictationCues} from './dictation-advice.mjs?v=4'
-import {formatPreview,writingTarget,writingSummary} from './writing-preview.mjs?v=5'
-import {types,byType as scoredTypes,sections,groups,shuffle,grade,words,practiceRate,practiceSection,raBreakdown,readingTotals,scoreReview,writingCount,strategy,form,formatBands,hiwWords,isChoice} from './model.mjs?v=29'
-import {readingReview,readingScope} from './reading-review.mjs?v=16'
+import {formatPreview,writingTarget,writingSummary} from './writing-preview.mjs?v=6'
+import {types,byType as scoredTypes,sections,groups,shuffle,grade,words,practiceRate,practiceSection,raBreakdown,readingTotals,scoreReview,writingCount,strategy,form,formatBands,hiwWords,isChoice} from './model.mjs?v=30'
+import {readingReview,readingScope} from './reading-review.mjs?v=17'
 import {own,member,account,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,helper,known,launch,outdated,ahead,installedVersion,pack,score as sendScore} from './member.mjs?v=9'
-import {priorComparison,firstByMaterial,meanPracticePercent} from './skill-coverage.mjs?v=42'
-import {desk} from './desk.mjs?v=56'
+import {priorComparison,firstByMaterial,meanPracticePercent} from './skill-coverage.mjs?v=43'
+import {desk} from './desk.mjs?v=57'
 import {submittedPractice} from './notebook.mjs?v=4'
-import {practiceFocus,validTraitScale} from './practice-focus.mjs?v=37'
-import {mockScorePanel,skillLabels} from './mock-score.mjs?v=2'
-import {reportAttempts,scoreCsv,objectiveTotals,withheldMaxima,attemptStatus} from './score-export.mjs?v=26'
-import {countedAttempt,hasAnswer,scoringView,dictationSource,traitLimits} from './model.mjs?v=29'
-import {updateDictation} from './dictation-history.mjs?v=11'
+import {practiceFocus,validTraitScale} from './practice-focus.mjs?v=38'
+import {mockScorePanel,skillLabels} from './mock-score.mjs?v=3'
+import {reportAttempts,scoreCsv,objectiveTotals,withheldMaxima,attemptStatus} from './score-export.mjs?v=27'
+import {countedAttempt,hasAnswer,scoringView,dictationSource,traitLimits} from './model.mjs?v=30'
+import {updateDictation} from './dictation-history.mjs?v=12'
 import {repeatSource,staleAlignment,readingNumberNote,shortAnswerReview,shortSource,revisedShort,staleShort} from './repeat-source.mjs?v=6'
-import {readingSource,readingNote,readingHistoryNote} from './reading-source.mjs?v=13'
-import {displayEstimate} from './retell-advice.mjs?v=1'
-import {writingDisplay} from './writing-display.mjs?v=9'
+import {readingSource,readingNote,readingHistoryNote} from './reading-source.mjs?v=14'
+import {displayEstimate} from './retell-advice.mjs?v=2'
+import {writingDisplay} from './writing-display.mjs?v=10'
 const recordedSource=q=>q.type==='ASQ'?shortSource(q):q.type==='RS'||q.type==='RA'?repeatSource(q):readingSource(dictationSource(q))
 function sourceWarning(q){
  const note=readingNote(q)
  return note?'<p class="readingNote">'+escape(note)+'</p>':''
 }
 import {sync as connect} from './sync.mjs?v=6'
-import {repeatUpgradeText,repeatUpgradeMatches,regradeDrafts,matchesRegrade,validGrade,gradeHistory,retainedGrade} from './regrade-draft.mjs?v=15'
+import {repeatUpgradeText,repeatUpgradeMatches,regradeDrafts,matchesRegrade,validGrade,gradeHistory,retainedGrade} from './regrade-draft.mjs?v=16'
 import {shortDisplay,staleList,guardTypedList,recordedShort} from './asq-display.mjs?v=4'
 import {asqRecognitionConflict} from './asq-recognition.mjs?v=3'
-import {reviewAttempts,reviewDue,dismissReview,applyReviewResult,updateReviewAttempt} from './review-state.mjs?v=24'
+import {reviewAttempts,reviewDue,dismissReview,applyReviewResult,updateReviewAttempt} from './review-state.mjs?v=25'
 const $=s=>document.querySelector(s), app=$('#app'),panel=$('#panel')
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const paths={
@@ -486,12 +486,12 @@ function review(refreshOnly=false){
  app.innerHTML=html
  if(active)app.querySelector('[data-act="'+CSS.escape(active)+'"]')?.focus({preventScroll:true})
 }
-const traitLabels={content:'内容',clarity:'发音可辨识度估计',fluency:'口语流利度',form:'格式',grammar:'语法',vocabulary:'词汇',organisation:'结构与论证',range:'语言表达范围',spelling:'拼写'}
+const traitLabels={content:'内容',clarity:'发音',fluency:'口语流利度',form:'格式',grammar:'语法',vocabulary:'词汇',organisation:'结构与论证',range:'语言表达范围',spelling:'拼写'}
 const queue=new Set()
 let grading=Promise.resolve()
 const oralV1=['RS','ASQ','DI','SGD','RTS']
 const oralHint={
- RS:'内容 3 分 · 按原词顺序复述，注意完整的意群。首尾附加语和犹豫音不影响内容分。',
+ RS:'内容 3 分 · 全对 3 分，说对一半以上 2 分，不足一半 1 分。发音和流利度另外评分。复述得越完整、越连贯，整句声音通常越接近原句，这两项也往往更高，所以拿到 2 分后仍要尽量多说。',
  ASQ:'答案 1 分 · 按题意作答，要求列举时要答全。等义表达也可得分，无需凑字数。录音优先于输入的文字。',
  DI:'内容 6 分 · 描述主要特征和具体细节，说明趋势、位置或各部分之间的关系。',
  SGD:'内容 6 分 · 用自己的话概括各方观点和理由，说明观点之间的联系或分歧。',
@@ -629,7 +629,7 @@ function updateRepeat(h){
   const res=await sendScore(question,{answer:h.answer||'',audio,correction:text})
   const data=res.ok?await res.json():null
   if(!historyList.includes(h)||h.estimate!==original||sharedTimes.has(h.time)||!repeatUpgradeMatches(h,data))
-   return notify('未能确认新版内容结果。请核对批改程序版本，原成绩和辨识稿已保留。')
+   return notify('未能确认新版内容结果。请核对批改程序版本，原成绩和文字稿已保留。')
   const {score,max,traits,alignment,gate,comment,rubricRevision}=data
   const estimate={...original,score,max,traits,alignment,gate,comment,rubricRevision}
   const next={...h,estimate,score,max}
@@ -645,7 +645,7 @@ function updateRepeat(h){
  }catch{notify('内容更新未完成，请检查批改程序和本机存储。')}
  finally{
   queue.delete(h.time)
-  if(button){button.disabled=false;button.textContent='用原辨识稿核对内容'}
+  if(button){button.disabled=false;button.textContent='用原文字稿核对内容'}
  }
  }).catch(()=>notify('请重新打开复盘页核对记录。'))
 }
@@ -736,6 +736,9 @@ function enqueue(h,request){
   }
  }).catch(()=>notify('请在复盘页重试批改'))
 }
+// Recordings store sounds as dictionary codes. Show a spelling with an everyday word.
+const soundWords={AA:'o（hot）',AE:'a（cat）',AH:'u（cup）',AO:'aw（saw）',AW:'ow（now）',AY:'i（my）',B:'b',CH:'ch',D:'d',DH:'th（this）',EH:'e（bed）',ER:'er（her）',EY:'ay（day）',F:'f',G:'g',HH:'h',IH:'i（sit）',IY:'ee（see）',JH:'j',K:'k',L:'l',M:'m',N:'n',NG:'ng（sing）',OW:'o（go）',OY:'oy（boy）',P:'p',R:'r',S:'s',SH:'sh',T:'t',TH:'th（think）',UH:'oo（book）',UW:'oo（too）',V:'v',W:'w',Y:'y（yes）',Z:'z',ZH:'s（vision）'}
+const soundName=code=>soundWords[code.replace(/\d$/,'')]??code.toLowerCase()
 function acousticFeedback(d,h){
  const words=d.words
  if(!Array.isArray(words)||words.some(w=>typeof w?.word!=='string'||!Number.isFinite(w.score))||
@@ -743,15 +746,15 @@ function acousticFeedback(d,h){
     !Array.isArray(d.unaligned)||d.articulation!=null&&!Number.isFinite(d.articulation))
   return '<p class="muted">这条记录的语音明细不完整，暂不显示逐词发音和节奏分析。请用原录音核对。</p>'
  const gaps=d.gaps.length?d.gaps.length+' 次 · 最长 '+Math.max(...d.gaps)+' 秒':'未检测到明显停顿'
- const rate=d.blindPace?'逐词对齐稿约 '+d.wpm+' 词 / 分 · 双模型复核约 '+Math.round(60*d.blindPace.count/d.seconds)+' 词 / 分':'每分钟约 '+d.wpm+' 词'
+ const rate=d.blindPace?'初次识别约 '+d.wpm+' 词 / 分 · 复核约 '+Math.round(60*d.blindPace.count/d.seconds)+' 词 / 分':'每分钟约 '+d.wpm+' 词'
  let s='<h3>口语节奏</h3><p>'+rate+' · 录音中停顿 '+gaps+'</p>'
- if(d.articulation)s+='<p>'+(d.blindPace?'逐词对齐稿约 '+d.articulation.toFixed(1)+' 音节 / 秒 · 双模型复核约 '+(d.articulation*d.blindPace.syllables/d.syllables).toFixed(1):'发音速度约 '+d.articulation.toFixed(1))+' 音节 / 秒 · 句中静音占比 '+Math.round(d.quietFraction*100)+'%</p>'
+ if(d.articulation)s+='<p>'+(d.blindPace?'初次识别约 '+d.articulation.toFixed(1)+' 音节 / 秒 · 复核约 '+(d.articulation*d.blindPace.syllables/d.syllables).toFixed(1):'发音速度约 '+d.articulation.toFixed(1))+' 音节 / 秒 · 句中静音占比 '+Math.round(d.quietFraction*100)+'%</p>'
  s+='<p class="muted">流利度综合语速、停顿分布、节奏、音量和音高变化估算。</p>'
- s+='<h3>逐词发音</h3><p>点击单词查看各音素的练习估分。'+(h.audio&&!elsewhere(h)?'可同时回听录音。':'')+'音素分不另计入总分。</p>'
+ s+='<h3>逐词发音</h3><p>点击单词，看里面每个音读得怎么样，满分 5 分。'+(h.audio&&!elsewhere(h)?'可同时回听录音。':'')+'单个音的分数不另计入总分。</p>'
  s+='<div class="row" lang="en">'+words.map((p,i)=>btn('phone:'+h.time+':'+i,escape(p.word)+' · '+p.score.toFixed(1),'soft')).join('')+'</div>'
  s+='<p id="phoneDetail-'+h.time+'" role="status"></p>'
  if(d.unaligned.length)s+='<p>词典未收录，未计入发音分的词有 '+escape(d.unaligned.join('、'))+'。</p>'
- return s+'<p class="muted">按录音辨识稿对齐英语音素。音素用美式发音词典的 ARPAbet 标记，口音、连读和辨识错误都可能影响估分。校正文字不改变发音和流利度。</p>'
+ return s+'<p class="muted">发音以美式读音为参考，口音、连读和识别错误都可能影响估分。校正文字不改变发音和流利度。</p>'
 }
 function priorGradeNote(h){
  if(staleAlignment(h)||staleShort(h)||h.self||h.skipped)return ''
@@ -772,13 +775,13 @@ function modelFeedback(q,h){
  const draft=regrades.get(h)
  const formatNote=writingSummary(h)
  const summary=priorNote+(formatNote?'<p>'+escape(formatNote)+'</p>':draft&&h.failed?
-  (draft.text?'<p>重试将使用这台设备保留的校正稿。</p><p class="reference">'+escape(draft.text)+'</p>'+btn('original:'+h.time,'改用原录音重评','link'):'<p>重试将重新辨识原录音。</p>'):'')
+  (draft.text?'<p>重试将使用这台设备保留的校正稿。</p><p class="reference">'+escape(draft.text)+'</p>'+btn('original:'+h.time,'改用原录音重评','link'):'<p>重试将重新识别原录音。</p>'):'')
  if(lookup?.[h.id]?.state==='review')return '<p>题目资料待核对，原作答保留，暂停批改。</p>'
  if(!eligible(h))return '<p>本题未取得有效作答。</p>'
  if(elsewhere(h)&&(h.failed||h.pending||!d))return summary+'<p role="status">这台设备没有原录音。本次结果尚未确认，暂不计分。请在保存录音的设备上核对批改状态或重试。</p>'
  if(h.pending)return summary+'<p role="status">本机批改中，可以继续下一题。结果将自动保存到学习记录。</p>'
  if(h.failed&&h.invalidGrade)return summary+'<p role="status">返回的作答或评分分项不一致，未采用这次结果。作答已保留，请核对批改程序版本后重试。</p>'+(own?'':btn('pack','核对批改程序版本','soft'))+btn('evaluate:'+h.time,'重新批改','soft')
- if(h.failed&&h.unclearAudio)return summary+'<p role="status">录音未能可靠辨识，已保留原音，本次不计分。请回听录音，检查音量后重新录制。</p>'+btn('evaluate:'+h.time,'重试辨识','soft')
+ if(h.failed&&h.unclearAudio)return summary+'<p role="status">录音未能可靠识别，已保留原音，本次不计分。请回听录音，检查音量后重新录制。</p>'+btn('evaluate:'+h.time,'重试识别','soft')
  if(h.offline)return summary+'<p role="status">作答和录音已保存。连接本机批改程序后会自动批改。</p>'+btn('pack','连接批改程序','primary')
  if(!d||h.failed)return summary+'<p>'+(h.failed?'批改暂不可用，作答已保留。':'这条记录尚未估分。')+'</p>'+btn('evaluate:'+h.time,'重新批改','soft')
  const delivery=h.type==='ASQ'?null:d.delivery,a=d.alignment,full=readingTotals(h),review=staleShort(h)?'本题的参考答案已修订，旧分数已暂停使用。请用原作答重新批改。':staleAlignment(h)?'这次记录使用了含额外提示词的旧题目，已暂停计分。请在有原录音的设备重新批改。':staleList(h)&&!recordedShort(h)?'列举题的输入答案与原内容分不符，请重新批改。':scoreReview(h)
@@ -791,20 +794,20 @@ function modelFeedback(q,h){
   if(review&&h.type==='ASQ')return '<div><span>答案</span><b>待核对</b></div>'
   const n=full&&k==='content'?full.credit:d.traits?.[k]
   if(full&&k==='content')m=full.max
-  const label=full&&k==='content'?'全文内容':k==='content'&&h.type==='ASQ'?'答案':k==='clarity'&&delivery?.engine?'发音（音素估分）':traitLabels[k]
+  const label=full&&k==='content'?'全文内容':k==='content'&&h.type==='ASQ'?'答案':traitLabels[k]
   if(!validTraitScale(h.type,k,n,m))return '<div><span>'+escape(label)+'</span><b>分项待核对</b></div>'
   return '<div><span>'+label+'</span><b>'+(n==null?'未评':n+' / '+m)+'</b><progress max="'+m+'" value="'+(n||0)+'"></progress></div>'
  }).join('')+'</div>'
  if(full){
   if([full.omitted,full.replaced,full.inserted].every(Number.isFinite))s+='<p>全文漏词 '+full.omitted+' · 换词 '+full.replaced+' · 加词 '+full.inserted+'。每处只计一次，覆盖率和起读位置不另扣分。</p>'
-  s+=full.score===null?'<p>辨识结果有分歧，保留各分项供回听，暂不推算全文总分。</p>':'<p>全文估分 '+full.score+' / '+full.total+'。'+(!full.credit?'按课堂规则，全文内容为零时全文练习计零，发音和流利度仅供参考。':'')+'请回听核实辨识稿。</p>'
+  s+=full.score===null?'<p>识别结果有分歧，保留各分项供回听，暂不推算全文总分。</p>':'<p>全文估分 '+full.score+' / '+full.total+'。'+(!full.credit?'按课堂规则，全文内容为零时全文练习计零，发音和流利度仅供参考。':'')+'请回听核实文字稿。</p>'
  }else if(!review&&!d.gate&&d.comment)s+='<p>'+escape(d.comment)+'</p>'
  if(review)s='<p class="gradeReason"><b>待核对 · 本次不计入统计</b>　'+escape(review)+'</p>'+s
  if(Number.isFinite(d.prediction)){
-  if(a)s+='<h3>选段练习估分</h3><p>已辨识词的匹配率 '+Math.round(100*a.correct/Math.max(1,a.spoken??a.compared))+'%。只分析读出的片段，不代表全文分或正式考分。</p>'
+  if(a)s+='<h3>选段练习估分</h3><p>已识别词的匹配率 '+Math.round(100*a.correct/Math.max(1,a.spoken??a.compared))+'%。只分析读出的片段，不代表全文分或正式考分。</p>'
   if(d.combination&&!d.gate){
    const m=d.combination
-   s+='<p>发音和流利度只依据录音及原始辨识稿评估。校正文字可改变内容分和预测总分。</p>'
+   s+='<p>发音和流利度只依据录音及原始文字稿评估。校正文字可改变内容分和预测总分。</p>'
    s+='<p>'+(reading?.limited?'<strong>证据有限 · '+(reading.scope==='full'?'估分待核对':'片段估分')+'</strong> ':'预测总分 ')+d.prediction+' ≈ 起点 10 + 内容 '+m.content+' + '+(a?'结合原文匹配情况的口语表现':'口语表现')+' '+m.joint+'。</p>'
   }
   if(d.lecture){
@@ -829,10 +832,10 @@ function modelFeedback(q,h){
   if(h.type==='ASQ')s+='<p>按答案意思计分，不另评发音或流利度。</p>'
  }else if(delivery&&!d.gate&&!review){
   const factor=a?a.coverage:Math.round(100*d.traits.content/d.maxima.content)
-  s+='<p>练习估分 '+Math.round(practiceRate(h)*100)+'% · 原始分项合计 '+h.score+' / '+h.max+'。可辨识度与流利度按'+(a?'原文命中率':'内容得分率')+' '+factor+'% 计入。</p>'
+  s+='<p>练习估分 '+Math.round(practiceRate(h)*100)+'% · 原始分项合计 '+h.score+' / '+h.max+'。发音与流利度按'+(a?'原文命中率':'内容得分率')+' '+factor+'% 计入。</p>'
  }
  if(reading){
-  if(delivery.unaligned?.length)s+='<p>部分词缺少词典读音，发音估分和停顿判断可能受影响。请对照原音，未对齐不代表读错。</p>'
+  if(delivery.unaligned?.length)s+='<p>部分词缺少词典读音，发音估分和停顿判断可能受影响。请对照原音，没有分数的词不代表读错。</p>'
   const {notes,clips}=reading
   if(notes.length)s+='<h3>朗读片段核对</h3>'+notes.map(note=>'<p>'+escape(note)+'</p>').join('')
   if(canReplay&&clips.length)s+='<div class="row">'+clips.map(p=>btn('gapAudio:'+h.time+':'+p.start+':'+p.end,icon('play',14)+' '+escape(p.label),'soft')).join('')+'</div>'
@@ -858,40 +861,39 @@ function modelFeedback(q,h){
  if(d.revision)s+='<h3>改写示例 · 单句</h3><p class="reference" lang="en">'+escape(d.revision)+'</p>'
  if(d.transcript){
   const corrected=d.transcript!==d.recognized
-  s+='<h3>'+(corrected?(conflict?'校正稿 · 待核对':'校正稿 · 已重新估分'):'录音辨识稿')+'</h3><p class="reference">'+escape(d.transcript)+'</p>'
-  if(corrected)s+='<p>原始辨识稿　'+escape(d.recognized)+'</p>'
+  s+='<h3>'+(corrected?(conflict?'校正稿 · 待核对':'校正稿 · 已重新估分'):'录音文字稿')+'</h3><p class="reference">'+escape(d.transcript)+'</p>'
+  if(corrected)s+='<p>原始文字稿　'+escape(d.recognized)+'</p>'
   if(d.asr){
-   const label=({fusion:'Whisper Large v3（完整版）与 Qwen3-ASR 1.7B 双模型',qwen:'Qwen3-ASR 1.7B','large-v3':'Whisper Large v3（完整版）',small:'Whisper Small'})[d.asr.content]||'历史版本'
-   s+='<p class="muted">内容辨识使用 '+label+(d.asr.fallback?'（备用辨识）':'')+(delivery?'。发音和流利度根据原音评估，逐词对齐使用独立的 Whisper Small 辨识稿。':'。')+'</p>'
-   if(d.asr.content==='small'&&d.asr.fallback)s+='<p class="warn">本次只有备用辨识稿可用。请回听核对漏词、换词和数字，再参考内容分。辨识来源本身不扣分。</p>'
+   s+='<p class="muted">内容分'+(d.asr.content==='fusion'?'对照两份文字稿得出':'根据一份文字稿得出')+(delivery?'。发音和流利度直接根据录音评估。':'。')+'</p>'
+   if(d.asr.content==='small'&&d.asr.fallback)s+='<p class="warn">本次只有备用文字稿可用。请回听核对漏词、换词和数字，再参考内容分。识别来源本身不扣分。</p>'
    if(d.asr.content==='fusion'||asqDifference){
-    if(d.asr.repeatRestored)s+='<p>Qwen 与独立对齐稿都辨识到重复的短语，已保留重复作答。</p>'
+    if(d.asr.repeatRestored)s+='<p>两次识别都听到重复的短语，已保留重复作答。</p>'
     if(asqDifference)s+='<p class="warn">请核对'+asqDifference+'。'+(canReplay?'回听后按实际说出的内容确认或校正，勿照抄参考答案。':'请在保留原录音的设备上核对。')+'</p>'
-    s+='<details'+(asqDifference?' open':'')+'><summary>查看两份独立辨识稿</summary><strong>Whisper Large v3</strong><p lang="en">'+escape(d.asr.whisper)+'</p><strong>Qwen3-ASR 1.7B</strong><p lang="en">'+escape(d.asr.qwen)+'</p>'
-    if(d.asr.changes?.length)s+='<p>以下差异按录音中的音素核对。'+replayTip+'</p><div class="row">'+d.asr.changes.map((p,i)=>clip('fusionAudio:'+h.time+':'+i,escape(p.heard||'—')+' → '+escape(p.candidate||'—'))).join('')+'</div>'
+    s+='<details'+(asqDifference?' open':'')+'><summary>查看两份独立文字稿</summary><strong>第一份</strong><p lang="en">'+escape(d.asr.whisper)+'</p><strong>第二份</strong><p lang="en">'+escape(d.asr.qwen)+'</p>'
+    if(d.asr.changes?.length)s+='<p>以下差异已对照录音里的发音核对。'+replayTip+'</p><div class="row">'+d.asr.changes.map((p,i)=>clip('fusionAudio:'+h.time+':'+i,escape(p.heard||'—')+' → '+escape(p.candidate||'—'))).join('')+'</div>'
     s+='</details>'
    }
   }
   if(d.asr?.guided?.length){
-   s+='<h3>朗读内容核对</h3><p>以下词经过两份独立辨识稿和录音音素比对。仅用于内容估计，发音和流利度仍按原始录音计算。'+replayTip+'</p>'
+   s+='<h3>朗读内容核对</h3><p>以下词已对照两份文字稿和录音里的发音。仅用于内容估计，发音和流利度仍按原始录音计算。'+replayTip+'</p>'
    s+='<div class="row" lang="en">'+d.asr.guided.map((p,i)=>clip('guidedAudio:'+h.time+':'+i,escape(p.heard)+' → '+escape(p.candidate))).join('')+'</div>'
   }
-  if(d.asr?.blind&&d.asr.blind!==d.recognized)s+='<details><summary>查看题文核对前的辨识稿</summary><p lang="en">'+escape(d.asr.blind)+'</p></details>'
+  if(d.asr?.blind&&d.asr.blind!==d.recognized)s+='<details><summary>查看题文核对前的文字稿</summary><p lang="en">'+escape(d.asr.blind)+'</p></details>'
   if(d.asr?.spans?.length){
-   s+='<h3>辨识差异'+(canReplay?' · 回听原音':'')+'</h3><p class="muted">左侧为内容辨识，右侧为发音对齐。'+replayTip+'差异可能来自词典或辨识，不单独扣分。</p>'
+   s+='<h3>识别差异'+(canReplay?' · 回听原音':'')+'</h3><p class="muted">左侧用于内容评分，右侧用于发音评分。'+replayTip+'差异可能来自词典或识别，不单独扣分。</p>'
    s+='<div class="row" lang="en">'+d.asr.spans.map((p,i)=>clip('compareAudio:'+h.time+':'+i,escape(p.content||'—')+' / '+escape(p.acoustic||'—'))).join('')+'</div>'
   }
-  if(d.originalRecognition)s+='<details><summary>查看发音对齐稿</summary><p>'+escape(d.originalRecognition)+'</p></details>'
-  if(h.type==='ASQ'&&d.transcriptConfirmed===true)s+='<p class="muted">已按回听后确认的辨识稿重评。</p>'
-  if(h.audio&&!elsewhere(h))s+='<details'+(asqDifference?' open':'')+'><summary>'+(asqDifference?'确认或校正辨识稿':'辨识有误？校正后重评内容')+'</summary><textarea id="corrected" maxlength="4000">'+escape(d.transcript)+'</textarea>'+btn('correct:'+h.time,asqDifference?'确认这份辨识稿并重评':'按校正稿重评','soft')+btn('original:'+h.time,'恢复录音估分','link')+'</details>'
+  if(d.originalRecognition)s+='<details><summary>查看发音评分用的文字稿</summary><p>'+escape(d.originalRecognition)+'</p></details>'
+  if(h.type==='ASQ'&&d.transcriptConfirmed===true)s+='<p class="muted">已按回听后确认的文字稿重评。</p>'
+  if(h.audio&&!elsewhere(h))s+='<details'+(asqDifference?' open':'')+'><summary>'+(asqDifference?'确认或校正文字稿':'识别有误？校正后重评内容')+'</summary><textarea id="corrected" maxlength="4000">'+escape(d.transcript)+'</textarea>'+btn('correct:'+h.time,asqDifference?'确认这份文字稿并重评':'按校正稿重评','soft')+btn('original:'+h.time,'恢复录音估分','link')+'</details>'
   else s+='<p class="muted">这台设备没有原录音。校正重评需要使用保存录音的设备。</p>'
  }
- if(a?.compared!=null&&[a.coverage,a.unread,a.miss,a.changed,a.insertions].every(Number.isFinite))s+='<p>全文覆盖率（仅供参考） '+a.coverage+'% · 片段外 '+a.unread+' 词（灰色）</p><p>片段内未辨识 '+a.miss+' · 换词 '+a.changed+' · 插词 '+a.insertions+'</p>'
+ if(a?.compared!=null&&[a.coverage,a.unread,a.miss,a.changed,a.insertions].every(Number.isFinite))s+='<p>全文覆盖率（仅供参考） '+a.coverage+'% · 片段外 '+a.unread+' 词（灰色）</p><p>片段内未识别 '+a.miss+' · 换词 '+a.changed+' · 插词 '+a.insertions+'</p>'
  else if(a&&[a.correct,a.total,a.coverage,a.miss,a.changed,a.insertions].every(Number.isFinite))s+='<p>顺序命中 '+a.correct+' / '+a.total+' 词 · 覆盖 '+a.coverage+'% · 漏读 '+a.miss+' · 换词 '+a.changed+' · 插词 '+a.insertions+'</p>'
  if(Array.isArray(a?.marks))s+='<div class="diff">'+a.marks.map(([k,v,w])=>'<span class="'+(k==='replace'?'miss':k)+'">'+escape(k==='extra'?'+ '+v:k==='miss'?'− '+v:k==='replace'?w+' → '+v:v)+'</span>').join(' ')+'</div>'
  if(delivery?.engine)s+=acousticFeedback(delivery,h)
- else if(delivery&&Array.isArray(delivery.uncertain)&&[delivery.wpm,delivery.pauses,delivery.longest,delivery.repeats].every(Number.isFinite))s+='<p>每分钟 '+delivery.wpm+' 词 · 0.8 秒以上停顿 '+delivery.pauses+' 次 · 最长 '+delivery.longest+' 秒 · 连续重复 '+delivery.repeats+' 次</p><p class="muted">可辨识度根据语音识别置信度估计，无法诊断单个音素。'+(delivery.uncertain.length?'建议回听 '+escape(delivery.uncertain.join('、')):'')+'</p>'
- if(canReplay&&!review&&repeatUpgradeText(h)&&!draft)s+='<p class="muted">旧版复述可能把部分拼法或犹豫音算作内容错误。更新批改程序后，可用已保存的辨识稿和原录音核对，不改发音和流利度。</p>'+btn('updateRepeat:'+h.time,'用原辨识稿核对内容','soft')
+ else if(delivery&&Array.isArray(delivery.uncertain)&&[delivery.wpm,delivery.pauses,delivery.longest,delivery.repeats].every(Number.isFinite))s+='<p>每分钟 '+delivery.wpm+' 词 · 0.8 秒以上停顿 '+delivery.pauses+' 次 · 最长 '+delivery.longest+' 秒 · 连续重复 '+delivery.repeats+' 次</p><p class="muted">发音分按整段录音估计，无法指出单个音的问题。'+(delivery.uncertain.length?'建议回听 '+escape(delivery.uncertain.join('、')):'')+'</p>'
+ if(canReplay&&!review&&repeatUpgradeText(h)&&!draft)s+='<p class="muted">旧版复述可能把部分拼法或犹豫音算作内容错误。更新批改程序后，可用已保存的文字稿和原录音核对，不改发音和流利度。</p>'+btn('updateRepeat:'+h.time,'用原文字稿核对内容','soft')
  if(d.needsRubricReview){if(!elsewhere(h))s+=btn('rubric:'+h.time,'用本机版本重评','soft')}
  else if(!elsewhere(h)&&(h.format||h.type==='ASQ')&&!d.rubricRevision)s+='<p class="muted">这次使用旧版评分规则。更新本机批改程序后可重评。</p>'+btn('rubric:'+h.time,'用本机版本重评','soft')
  return s+'<p class="muted">由本机自动批改。</p>'
@@ -1742,7 +1744,7 @@ async function action(el){
   if(!p)return
   if(a==='phone'&&$('#phoneDetail-'+v)){
    const phones=Array.isArray(p.phones)?p.phones.filter(pair=>Array.isArray(pair)&&typeof pair[0]==='string'&&Number.isFinite(pair[1])):[]
-   $('#phoneDetail-'+v).textContent=p.word+'　'+(phones.map(([ph,n])=>ph+' '+n.toFixed(1)).join(' · ')||'没有可用的音素明细。')
+   $('#phoneDetail-'+v).textContent=p.word+'　'+(phones.map(([ph,n])=>soundName(ph)+' '+n.toFixed(1)).join(' · ')||'没有每个音的分数。')
   }
   if(!player)return
   if(!Number.isFinite(p.start)||!Number.isFinite(p.end)||p.end<=p.start)return notify('没有可用的片段时间，请使用上方录音播放器回听。')

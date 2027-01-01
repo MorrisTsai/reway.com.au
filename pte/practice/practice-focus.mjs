@@ -2,7 +2,7 @@ import {listResult,responseMode} from './asq-response.mjs?v=2'
 import {practiceId} from './practice-identity.mjs?v=1'
 // Teaching only. Never change a grade, select phrases from a student's
 // private text for display, or make a claim about official proficiency.
-import {byType,countedAttempt,readingTotals,scoringView,traitLimits} from './model.mjs?v=29'
+import {byType,countedAttempt,readingTotals,scoringView,traitLimits} from './model.mjs?v=30'
 import {dictationCues,onlyCapitalLoss} from './dictation-advice.mjs?v=4'
 import {gapReason} from './reading-gap-advice.mjs?v=2'
 import {orderCues} from './order-advice.mjs?v=2'
@@ -19,7 +19,7 @@ export function validTraitScale(type,key,value,max){
 }
 
 const advice={
- RA:'回听有差异的片段，先核对辨识稿，再按意群重读。不要为了追赶语速跳过词尾。',
+ RA:'回听有差异的片段，先核对文字稿，再按意群重读。不要为了追赶语速跳过词尾。',
  RS:'听完先复述第一个意群，再按原顺序接上后半句。回听时只核对漏、换、加词。',
  DI:'先说图中最重要的信息，再用图上的两项细节解释它们的关系。',
  RL:'用一句话讲清主旨，再用一个事实说明讲者如何支持这个主旨。',
@@ -48,7 +48,7 @@ const traits={
  missed:'漏选',case:'首字母大小写',multiple:'一空多词',misplaced:'词卡放错位置'
 }
 const drills={
- clarity:'回听录音和辨识稿，选一个不清楚的词，慢读后放回原句，检查重音与词尾。',
+ clarity:'回听录音和文字稿，选一个不清楚的词，慢读后放回原句，检查重音与词尾。',
  fluency:'按意思分组回听，标记打断句意的停顿。保持自然节奏再说一遍。',
  grammar:'先圈出每句主语和谓语，再核对时态、一致性和从句连接。',
  vocabulary:'结合上下文检查词义和搭配，优先保留准确术语。',
@@ -127,7 +127,7 @@ function wordTip(type,pattern){
  }[pattern]
  return {
   omitted:'对照全文找出漏读位置，先从前一个意群读到下一个意群，再完整读一遍。',
-  replaced:'在原文中标出换词位置，回听核对辨识稿，再把原词放回句子重读。',
+  replaced:'在原文中标出换词位置，回听核对文字稿，再把原词放回句子重读。',
   inserted:'回听多读的词，沿原文继续读，避免读错后从头重复整个意群。'
  }[pattern]
 }
@@ -250,7 +250,7 @@ export function focusEvidence(history,now=Date.now(),{listening=false}={}){
     .sort(([a,x],[b,y])=>y.count-x.count||y.links-x.links||y.time-x.time||a.localeCompare(b))[0]||[]
    const label=g.type==='ASQ'?'词义':g.type==='FIB-L'&&g.issue==='spelling'?'听辨与拼写':traits[g.issue]
    const tip=pattern&&['WFD','RO','ASQ'].includes(g.type)?'其中 '+example.count+' 题可先核对'+example.cue.label+'。'+example.cue.tip:
-    pattern?'其中 '+example.count+' 题的辨识稿出现'+wordLabels[pattern]+'。'+wordTip(g.type,pattern):tipFor(g.type,g.issue)
+    pattern?'其中 '+example.count+' 题的文字稿出现'+wordLabels[pattern]+'。'+wordTip(g.type,pattern):tipFor(g.type,g.issue)
    const sample=example??(g.hurdles>=2?zero:g)
    return {...g,...(example?.targetItems?{target:g.type==='ASQ'?'list':pattern,
      targetIds:example.targetItems.sort((a,b)=>b.time-a.time||a.id.localeCompare(b.id)).map(x=>x.id)}:{}),id:sample.id,exampleTime:sample.time,total:totals.get(g.type),title:byType[g.type].cn+' · '+label,

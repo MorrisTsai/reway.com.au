@@ -1,4 +1,4 @@
-import {compare,dictationSource} from './model.mjs?v=29'
+import {compare,dictationSource} from './model.mjs?v=30'
 import {dictationCues} from './dictation-advice.mjs?v=4'
 
 // Classify only the visible sentence on the question card. No learner

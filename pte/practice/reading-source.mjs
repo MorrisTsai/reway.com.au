@@ -1,4 +1,4 @@
-import {sourceReviewReason} from './model.mjs?v=29'
+import {sourceReviewReason} from './model.mjs?v=30'
 // List responses omit the passage.
 export function readingSource(q){
  const reason=sourceReviewReason(q.id)

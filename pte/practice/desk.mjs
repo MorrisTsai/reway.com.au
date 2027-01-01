@@ -1,10 +1,10 @@
 // The member's own pages: daily plan, week figures, word book, goals and results, quick review, own templates.
-import {types,byType,sections,shuffle,practiceSection,sourceReviewReason} from './model.mjs?v=29'
+import {types,byType,sections,shuffle,practiceSection,sourceReviewReason} from './model.mjs?v=30'
 import {requiresAsqList} from './asq-list.mjs?v=1'
-import {dictationTarget} from './dictation-target.mjs?v=2'
-import {skillEvidence} from './practice-focus.mjs?v=37'
+import {dictationTarget} from './dictation-target.mjs?v=3'
+import {skillEvidence} from './practice-focus.mjs?v=38'
 import {practiceId} from './practice-identity.mjs?v=1'
-import {recentPractice,skillPractice} from './skill-coverage.mjs?v=42'
+import {recentPractice,skillPractice} from './skill-coverage.mjs?v=43'
 import {dayKey,addDays,daysBetween,weekday,planOn,planProgress,submittedPractice,monday,weekTable,commonWords,exampleFor,sameWord,validScore,scoreOverview,scoreDate} from './notebook.mjs?v=4'
 const FROM={all:'全部题目',new:'未练习',wrong:'待复习',stars:'已收藏'}
 const SPAN={one:'只这一天',7:'连续 7 天',15:'连续 15 天',20:'连续 20 天',every:'每天'}

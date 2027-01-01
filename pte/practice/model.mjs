@@ -396,25 +396,25 @@ export function scoreReview(h){
  if(viewed?.evidenceConflict==='lecture')return '讲座内容评定与保存的内容分不一致，请用原录音重新批改。'
  if(viewed?.evidenceConflict==='voice')return '发音或流利度分数超出量表，请用原录音重新批改。'
  if(viewed?.evidenceConflict)return viewed.evidenceConflict==='form'?
-  '原作答与记录的格式分不符，请核对原文后重新批改。':'原录音的对照词数与评分记录不符，请核对辨识稿后重评。'
+  '原作答与记录的格式分不符，请核对原文后重新批改。':'原录音的对照词数与评分记录不符，请核对文字稿后重评。'
  if(viewed?.scaleConflict)return '旧记录的分项满分与本题量表不符，无法确认总分。请用原作答重新批改。'
  if(viewed?.invalidBand)return '旧记录包含不适用的分值，无法确认总分。请用原作答重新批改。'
  if(viewed?.needsAcousticReview)return '旧记录的口语估分或全文分项不完整，请用原录音重新批改。'
  if(viewed?.inconsistentTotal)return '旧记录的总分与适用分项或满分不符，无法还原，请重新批改。'
  if(viewed?.needsRubricReview)return '旧记录混有不适用的分项，缺少可复原的有效分数。请重新批改。'
  const disagreement=asqRecognitionConflict(h)
- if(disagreement)return '两份辨识稿对'+disagreement+'的判断不同。请回听原录音，确认或校正辨识稿后重评。'
+ if(disagreement)return '两份文字稿对'+disagreement+'的判断不同。请回听原录音，确认或校正文字稿后重评。'
  if(h.type==='ASQ'&&!viewed?.gate&&!viewed?.review?.uncertain&&typeof viewed?.transcript==='string'){
   const required=asqListVerdict(h.id,viewed.transcript)
   if(required!==null&&required!==viewed.traits?.content)
-   return '列举题的辨识稿与原内容分不符。请回听并重新批改，本次暂不计入统计。'
+   return '列举题的文字稿与原内容分不符。请回听并重新批改，本次暂不计入统计。'
  }
  // Lecture 2, slides 50/52: keep the classroom match. It does not
  // establish a final answer for listening statistics (Score Guide p.24).
  if(h.type==='ASQ'&&h.mode!=='free'&&h.estimate?.review?.uncertain&&!h.estimate.gate)
-  return '检测到多个可能不同的答案，无法确认最终选择。请核对辨识稿或重新作答。'
+  return '检测到多个可能不同的答案，无法确认最终选择。请核对文字稿或重新作答。'
  if(!h.mode||h.mode==='free'||h.estimate?.gate)return ''
- if(h.type==='RA'&&readingTotals(h)?.score===null)return '两份辨识稿对全文内容是否为零有分歧，请回听并校正后重评。'
+ if(h.type==='RA'&&readingTotals(h)?.score===null)return '两份文字稿对全文内容是否为零有分歧，请回听并校正后重评。'
  return ''
 }
 // Use the same trait list in local grading, cloud history and the review UI.
@@ -730,7 +730,7 @@ export function practiceRate(h){
 
 export const strategy={
  RA:'对照原文检查漏读、换词和插词，再回听停顿与重音。按意群连读，读错一个词后继续往下读。',
- RS:'先保留连续的意群和原词序。漏掉中间一小段，可以接着说后半句。只重复前几个词不会增加覆盖率。',
+ RS:'先保留连续的意群和原词序。漏掉中间一小段，可以接着说后半句。说对一半以上内容有 2 分，但别停在一半，说得越完整、越连贯，整句声音通常越接近原句，发音和流利度往往也更高。',
  DI:'图表先说对象和趋势，再用具体对比支持判断。流程图按阶段讲，照片讲人物、动作与位置。空泛开场不能代替图中信息。',
  RL:'先说讲者的主张，再讲原因、例子或结论。笔记里用箭头连接观点，避免把关键词串成清单。',
  ASQ:'准确说出答案即可，等义词也可得分。课堂试词仅供练习，正式考试建议给出一个明确答案。',
