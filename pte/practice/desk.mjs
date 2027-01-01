@@ -10,7 +10,7 @@ const FROM={all:'全部题目',new:'未练习',wrong:'待复习',stars:'已收�
 const SPAN={one:'只这一天',7:'连续 7 天',15:'连续 15 天',20:'连续 20 天',every:'每天'}
 const TEMPLATES=['DI','RL','SGD','RTS','SWT','WE','SST']
 const FLASH=['WFD','RS','ASQ']
-export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,history,latest,isDue,playable,complete,solve,start,redraw}){
+export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,history,latest,isDue,playable,complete,solve,start,unfinished,redraw}){
  const today=()=>dayKey(Date.now())
  const short=key=>+key.slice(5,7)+' 月 '+ +key.slice(8)+' 日'
  const head=(title,sub='',back=true)=>`<div class="heading">${!back?'':btn('go:home',icon('back',16)+' 练习中心','link')}<h1>${title}</h1>${sub?'<p>'+sub+'</p>':''}</div>`
@@ -24,11 +24,11 @@ export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,histor
  const sum=(rows,k)=>rows.reduce((s,p)=>s+p[k],0)
  function plan(){
   if(planDay<today())planDay=today()
-  const rows=progress(planDay),now=planDay===today(),n=sum(rows,'n'),done=sum(rows,'done')
+  const rows=progress(planDay),now=planDay===today(),n=sum(rows,'n'),done=sum(rows,'done'),going=now&&unfinished()?.planIds
   move(head('每日计划',now?(n?`今天 ${done} / ${n} 题${done>=n?'，已完成':''}`:'选好题型和题数，每天照着练。'):short(planDay)+(n?` · 共 ${n} 题`:''),false)+
-  `<p class="muted">每天每道题只记一次。跳过、设备异常、文字速记、无录音演练和错空重练不占计划题数。已提交的完整作答可先记进度，分数另行核对。</p><div class="days">${Array.from({length:7},(_,i)=>{const d=addDays(today(),i);return btn('planDay:'+d,`<small>${i?'周'+weekday(d):'今天'}</small><b>${+d.slice(8)}</b><i${planOn(state.plan,d).length?' class="on"':''}></i>`,'',`aria-pressed="${d===planDay}" aria-label="${short(d)}"`)}).join('')}</div>
-  <section class="box">${rows.length?rows.map(p=>`<div class="item"><div class="grow"><b>${byType[p.type].cn}　${p.type}</b><p>${[FROM[p.from],p.end===''?'每天':p.start===p.end?'只这一天':'到 '+short(p.end)].join(' · ')}</p></div><span>${now?p.done+' / ':''}${p.n} 题</span>${now&&p.done<p.n?btn('planStart:'+p.id,'开始','soft'):now?'<span class="ok">完成</span>':''}${btn('planDrop:'+p.id,'移除','link')}</div>`).join(''):empty('这一天还没有计划。')}
-  ${now&&rows.filter(p=>p.done<p.n).length>1?'<div class="row end">'+btn('planAll',icon('play',17)+'按计划开始','primary')+'</div>':''}</section>
+  `<div class="days">${Array.from({length:7},(_,i)=>{const d=addDays(today(),i);return btn('planDay:'+d,`<small>${i?'周'+weekday(d):'今天'}</small><b>${+d.slice(8)}</b><i${planOn(state.plan,d).length?' class="on"':''}></i>`,'',`aria-pressed="${d===planDay}" aria-label="${short(d)}"`)}).join('')}</div>
+  ${going||now&&done<n?'<div class="planGo">'+btn(going?'resume':'planAll',icon('play',19)+(going?'继续上次的练习':done?'继续今天的练习':'开始今天的练习')+(n>done?' · 还剩 '+(n-done)+' 题':''),'primary')+'</div>':''}
+  <section class="box">${rows.length?rows.map(p=>`<div class="item"><div class="grow"><b>${byType[p.type].cn}　${p.type}</b><p>${[FROM[p.from],p.end===''?'每天':p.start===p.end?'只这一天':'到 '+short(p.end)].join(' · ')}</p></div><span>${now?p.done+' / ':''}${p.n} 题</span>${now&&p.done<p.n?btn('planStart:'+p.id,'开始','soft'):now?'<span class="ok">完成</span>':''}${btn('planDrop:'+p.id,'移除','link')}</div>`).join(''):empty('这一天还没有计划。')}</section>
   <section class="box"><h3>加入计划</h3><div class="fields"><label>题型<select id="planType">${sections.map((s,i)=>`<optgroup label="${s}">${types.filter(t=>t.section===i).map(t=>option(t.code,t.cn+' '+t.code)).join('')}</optgroup>`).join('')}</select></label>
   <label>题数<input id="planN" type="number" min="1" max="50" value="5"></label>
   <label>从哪里选题<select id="planFrom">${Object.entries(FROM).map(([v,l])=>option(v,l)).join('')}</select></label>
@@ -76,7 +76,6 @@ export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,histor
   const column=i=>w.rows.reduce((s,r)=>s+r[i],0)
   return `<section class="box" id="week"><div class="spread"><h3>${weekStart===monday(now)?'本周':short(w.days[0])+' – '+short(w.days[6])}　${w.total} 次练习</h3><div class="row">${btn('week:-7','上一周','link')}${btn('week:7','下一周','link',weekStart===monday(now)?'disabled':'')}</div></div>
   <p>${w.different} 道不同题目 · ${w.minutes} 分钟</p>
-  <p class="muted">这里统计练习次数，含重复练习、跳过和未计分记录。ASQ 归入听力，跨科题只记录一次。</p>
   <table class="weekTable"><thead><tr><th scope="col"><span class="vh">科目</span></th>${w.days.map(d=>`<th scope="col"${d===now?' class="now"':''}><small>周${weekday(d)}</small>${+d.slice(8)}</th>`).join('')}<th scope="col">合计</th></tr></thead>
   <tbody>${sections.map((s,i)=>`<tr><th scope="row">${s}</th>${w.rows[i].map(n=>'<td>'+cell(n)+'</td>').join('')}<td><b>${cell(w.rows[i].reduce((a,b)=>a+b,0))}</b></td></tr>`).join('')}</tbody>
   <tfoot><tr><th scope="row">合计</th>${w.days.map((_,i)=>'<td><b>'+cell(column(i))+'</b></td>').join('')}<td><b>${cell(w.total)}</b></td></tr></tfoot></table></section>`
@@ -185,7 +184,7 @@ export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,histor
    (remaining.length?'<p>待补练</p>'+links(remaining):'<p>已覆盖全部相关题型。</p>')+
    (covered.length?'<p>已练习 · 可继续练习</p>'+links(covered):'')+'</details>'
   ).join('')
-  return '<section class="box" id="skillCoverage"><h3>近 30 天各科题型覆盖</h3><p class="muted">按 Pearson 评分指南列出各科关联题型，只看有没有完成有效练习。跨科题会在两科出现，例如 RS 同时涉及听力和口语。覆盖数只计题型。练习建议看每道题最近一次有效作答，同一分项至少两道不同题未得满分才提示。建议不改变得分，不把发音分算入听力，也不推算考试分数。</p>'+rows+'</section>'
+  return '<section class="box" id="skillCoverage"><h3>近 30 天各科题型覆盖</h3>'+rows+'</section>'
  }
  // Unsaved goals and exam recollections stay in this tab only. Do not
  // overwrite unchanged fields when a different device updates the account.
@@ -241,15 +240,14 @@ export function desk({$,state,save,move,btn,icon,escape,notify,empty,bank,histor
    '<p><b>'+sections[i]+' · '+percent+'%</b>　'+count+' 道不同题，另有 '+retries+' 次重做</p>':'').join('')
   const modes={free:'自由练习',long:'长卷',short:'短卷',mini:'限时小测',mock:'模考',quick:'限时练习'}
   const changes=paired.length?'<details class="strategy" id="pairedPractice"><summary>同题重做与新题首答</summary>'+
-   '<p class="fine">近 30 天，每题以最近一次有效作答为准，和同一编号、模式及评分版本下最早一次可比作答对照。题目版本不同、只有一次记录带版本信息、同一时间的记录有冲突或自由朗读选段时不做对照。两次都是旧记录时无法核实原题版本。简短问答的录音与文字输入分开比较，无法确认作答方式时不做对照。评分版本不同会分组显示。新题只看相同模式和评分版本下首次出现且只有一次有效作答的其他题目，题目难度可能不同。</p>'+
    paired.map(g=>'<div class="item"><div class="grow"><b>'+g.type+' · '+modes[g.mode]+(g.response==='audio'?' · 录音':g.response==='typed'?' · 文字输入':'')+(g.versionGroup?' · 评分版本分组 '+g.versionGroup:'')+' · '+g.pairs+' 道重做题</b>'+
     '<p>首次 '+g.first+'% → 最近 '+g.latest+'%</p><p>'+
     (g.newCount?'另有 '+g.newCount+' 道新题，首答 '+g.newPercent+'%。':'还没有可对照的新题。')+
     (g.pairs<3||g.newCount<3?'题数较少，建议再练不同题目。':'')+'</p></div></div>').join('')+'</details>':''
-  const summary=()=>comparison(rate)+'<p class="fine">表中练习率按每次有效练习的得分率等权平均，重做也计入，不代表官方各科成绩。ASQ 仅计入听力练习，跨科题不重复计算。计时模式未答按零分计入练习率，不算已练习题型。自由练习跳过和待核对题均不计入。</p>'+
+  const summary=()=>comparison(rate)+'<p class="fine">练习率不等于考试分数。</p>'+
    (conflicts?'<p class="gradeReason">近 30 天有 '+conflicts+' 组同题同一时间的记录不一致，已从练习率和弱项分析中排除。请到学习记录核对原作答。</p>':'')+
    (repeats?'<div id="repeatSummary"><h3>近 30 天有重做的分区 · 每题只看最近一次</h3>'+repeats+
-   '<p class="fine">每道题只取最近一次有效作答，再平均各题得分率。跳过、待核对和有争议的作答不计入。熟题表现不能预测新题成绩。</p>'+changes+'</div>':'')
+   changes+'</div>':'')
   const rate=i=>rates[i].count?rates[i].percent+'%<br><small>'+rates[i].count+' 题'+(rates[i].skipped?'，含未答 '+rates[i].skipped+' 题':'')+'</small>':'—'
   if(refreshOnly){
    const panel=$('#skillCoverage')

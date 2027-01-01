@@ -1,6 +1,6 @@
 import {submissionJournal,recordedSubmission,expiredSlots,visibleSource,resolveSubmission,matchesGradeSource,objectiveSource} from './submission-journal.mjs?v=11'
 import {captureRecording} from './capture-recording.mjs?v=1'
-import {distinctQuestions,assemblePaper,materialId} from './paper.mjs?v=1'
+import {distinctQuestions,assemblePaper} from './paper.mjs?v=1'
 import {practiceId} from './practice-identity.mjs?v=1'
 import {selectionSummary,listeningContexts,alignedListeningKey} from './selection-advice.mjs?v=1'
 import {gapAdvice,gapReason} from './reading-gap-advice.mjs?v=2'
@@ -12,10 +12,10 @@ import {types,byType as scoredTypes,sections,groups,shuffle,grade,words,practice
 import {readingReview,readingScope} from './reading-review.mjs?v=17'
 import {own,member,account,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,grader,online,known,launch,outdated,ahead,installedVersion,pack,score as sendScore} from './member.mjs?v=11'
 import {priorComparison,firstByMaterial,meanPracticePercent} from './skill-coverage.mjs?v=43'
-import {desk} from './desk.mjs?v=57'
+import {desk} from './desk.mjs?v=58'
 import {submittedPractice} from './notebook.mjs?v=4'
 import {practiceFocus,validTraitScale} from './practice-focus.mjs?v=38'
-import {mockScorePanel,skillLabels} from './mock-score.mjs?v=3'
+import {mockScorePanel,skillLabels} from './mock-score.mjs?v=4'
 import {reportAttempts,scoreCsv,objectiveTotals,withheldMaxima,attemptStatus} from './score-export.mjs?v=27'
 import {countedAttempt,hasAnswer,scoringView,dictationSource,traitLimits} from './model.mjs?v=30'
 import {updateDictation} from './dictation-history.mjs?v=12'
@@ -115,7 +115,7 @@ const playable=q=>q.state!=='review'&&(ready(q)||textOnly(q))
 const ready=q=>q.state!=='review'&&(!byType[q.type].voice||hasAudio(q)||q.type==='RTS')
 const intact=q=>q.intact!==false
 const pool=(k,voice=false)=>bank.filter(q=>q.type===k&&playable(q)&&(!voice||intact(q)&&(!byType[k].voice||hasAudio(q)))).sort((a,b)=>Number(!!hasAudio(b))-Number(!!hasAudio(a)))
-const my=desk({$,state,save,move,btn,icon,escape,notify,empty,bank:()=>bank,history:()=>historyList.filter(exercise),latest:()=>latest,isDue,playable,complete:h=>complete(h),solve,start,redraw(to,skill){
+const my=desk({$,state,save,move,btn,icon,escape,notify,empty,bank:()=>bank,history:()=>historyList.filter(exercise),latest:()=>latest,isDue,playable,complete:h=>complete(h),solve,start,unfinished:()=>JSON.parse(localStorage.getItem(runKey())||'null'),redraw(to,skill){
  if(to==='rows')return rows()
  if(to==='list')return library()
  if(skill!=null)section=skill
@@ -386,11 +386,11 @@ function home(){
  const daily=today().filter(exercise),last=historyList.findLast(h=>exercise(h)&&lookup[h.id]?.state!=='review'),next=last?.type,goal=state.goal
  const resumed=localStorage.getItem(runKey())
  const line=resumed?'继续未完成的练习':last?'继续练习 · '+byType[next].cn:''
- const planned=my.progress(day(Date.now())),count=k=>planned.reduce((s,p)=>s+p[k],0),left=my.until()
+ const planned=my.progress(day(Date.now())),count=k=>planned.reduce((s,p)=>s+p[k],0),left=my.until(),due=count('n')-count('done')
  const done=daily.filter(submittedPractice).length,rest=Math.min(100,done/goal*100),minutes=Math.round(daily.reduce((s,h)=>s+h.elapsed,0)/60)
  move(`${scene('今天练哪一科？',true)}
  <section class="sheet" id="types" aria-labelledby="skill-${section}">
- <div class="spread above">${line?btn(resumed?'resume':'quick:'+next,icon('play',17)+line,'primary'):btn('go:mock','先做一套模拟考试 '+icon('right',17),'lk')}${btn('search',icon('search',17)+' 搜索题库','lk')}</div>
+ <div class="spread above">${!resumed&&due>0?btn('planAll',icon('play',17)+'按今天的计划练 · 还剩 '+due+' 题','primary'):line?btn(resumed?'resume':'quick:'+next,icon('play',17)+line,'primary'):btn('go:mock','先做一套模拟考试 '+icon('right',17),'lk')}${btn('search',icon('search',17)+' 搜索题库','lk')}</div>
  <div class="types">${types.filter(t=>t.section===section).map(t=>{
  const all=distinctQuestions(bank.filter(q=>q.type===t.code&&q.state!=='review'),practiceId),n=all.filter(q=>practised.has(practiceId(q.id))).length
  return `<button data-act="list:${t.code}"><b>${t.cn}</b><small>${t.name}</small><span>${n?'<i>已练 '+n+'</i>':''}${all.length} 题</span></button>`
@@ -931,7 +931,7 @@ function reportBreakdown(a){
   const avg=meanPracticePercent(done)
   return '<div><span>'+label+' · 已计 '+done.length+' / '+all.length+' 题'+readingCount(done)+reviewCount(all)+'</span><b>'+(avg==null?'—':avg+'%')+'</b><progress max="100" value="'+(avg||0)+'"></progress></div>'
  }).join('')
- return by?'<section class="box"><h3>分区练习表现</h3><div class="traitGrid">'+by+'</div><p class="muted">分区练习率按各题得分率等权平均，不代表官方各科成绩。ASQ 在口语区作答，仅归入听力练习。跨科题不重复计算。主观题含本机估分。限时未作答按零分计。待核对、批改中、设备异常、无录音演练、自评、文字速记和错空重练不计入。</p></section>':''
+ return by?'<section class="box"><h3>分区练习表现</h3><div class="traitGrid">'+by+'</div><p class="muted">练习率不等于考试分数。</p></section>':''
 }
 function historyStats(attempts=reportRows()){
  const focus=practiceFocus(historyList,Date.now(),types.length)
@@ -941,7 +941,7 @@ function historyStats(attempts=reportRows()){
   '<div class="row">'+(lookup[g.id]?(sharedTimes.has(g.exampleTime)?btn('savedAttempt:'+g.exampleTime+':'+g.id,'核对记录','link'):btn('reviewExample:'+g.exampleTime,'查看作答','link'))+
    (!g.target&&playable(lookup[g.id])?btn('retry:'+g.id,'重练 '+escape(g.type),'soft'):''):'')+
    (g.target?my.targetButton(g):fresh.has(g.type)?btn('focusNew:'+g.type,'练新题 '+escape(g.type),'soft'):'')+'</div></div>')
- const tips=cards.length?'<h3>下一次练什么</h3><p class="muted">近 30 天每道题只看最近一次有效作答，已核实的同题不同编号合并统计。以下分项在至少两道不同题目中未得满分。优先复习反复触发零分规则的题型，再按该分项失分题数占本题型练习题数的比例排序。建议仅供复习，不改变得分。</p>'+
+ const tips=cards.length?'<h3>下一次练什么</h3>'+
   cards.slice(0,3).join('')+(cards.length>3?'<details class="strategy" id="moreFocus"><summary>查看其余 '+(cards.length-3)+' 个题型的建议</summary>'+cards.slice(3).join('')+'</details>':'')+'<h3>各题型练习记录</h3>':''
  return tips+types.map(t=>{
   const rows=attempts.filter(h=>h.type===t.code),first=firstByMaterial(rows)
@@ -955,7 +955,7 @@ function historyPage(){
  my.week()+'<section class="box" id="historyStats">'+(stats||empty('完成练习后，这里会显示各题型表现。'))+'</section>'+
  (runs.length?'<section class="box"><h3>限时练习与模考</h3>'+runs.map(run=>{const a=attempts.filter(h=>h.run===run);return '<div class="item"><b class="grow">'+dateTime(a[0].time)+' · '+a.length+' 题</b>'+btn('report:'+run,'查看报告','soft')+'</div>'}).join('')+'</section>':'')+
  '<section class="box"><div class="spread"><h3>作答详情</h3><div class="row">'+btn('exportScores','导出成绩 CSV','link')+btn('export','备份记录','link')+'</div></div>'+
- '<p class="muted">成绩表只列逐题练习结果，不含作答原文或笔记。口语预测仅列练习得分率。备份记录保留原始分数、作答和设置，不含录音。</p>'+
+ '<p class="muted">备份不含录音。</p>'+
  '<div class="scroll">'+attempts.slice().reverse().map(h=>'<div class="item"><div class="grow"><b>'+h.id+'</b><p>'+dateTime(h.time)+' · '+fmt(h.elapsed)+'</p></div><span data-score-time="'+h.time+'">'+resultText(h)+'</span>'+detailButton(h,'复盘')+'</div>').join('')+'</div></section>')
 }
 // Adding a word while looking at a result. The word book itself is a page of its own.
@@ -1447,7 +1447,7 @@ function showReport(run){
  const full=types.every(t=>totals.get(t.code)>=t.count),all=types.every(t=>totals.has(t.code))
  move(heading('练习报告',dateTime(a[0].time)+'　·　'+({'long':full?'全长流程演练':'部分流程演练','short':all?'全题型体验':'短卷体验','free':'自由练习','mini':'专项小测'}[a[0].mode]))+
  '<div class="reportStats">'+[['作答题数',a.filter(h=>!h.skipped&&!h.reviewConflict).length+' / '+a.length],['客观题原始分',objectiveTotals(a)],['批改中 / 待重试',a.filter(h=>h.pending).length+' / '+a.filter(h=>h.failed).length],['累计用时',fmt(a.reduce((v,r)=>v+r.elapsed,0))]].map(([k,v])=>'<div class="box"><p>'+k+'</p><h2>'+v+'</h2></div>').join('')+'</div>'+
- panel+(panel?'<details data-mock="legacy"><summary>分区练习率（不参与模考指数）</summary>'+reportBreakdown(a)+'</details>':reportBreakdown(a))+'<p class="muted">客观题原始分仅统计适用的规则分。'+(held?held+' 道限时未答的客观题满分待核对，分区练习率按零分计，原始分合计暂不纳入。':'')+(new Set(a.map(h=>materialId(h.id))).size<a.length?'本次包含重复材料。':'')+'</p><section class="box"><div class="spread"><h3>逐题复盘</h3>'+btn('repeatRun','再练一组','soft')+'</div>'+a.map(h=>'<div class="item"><div class="grow"><b>'+h.id+'</b><p>'+byType[h.type].cn+' · '+skillLabels(h.type)+' · '+fmt(h.elapsed)+'</p></div><span data-score-time="'+h.time+'">'+resultText(h)+'</span>'+detailButton(h,'查看')+'</div>').join('')+'</section>'+btn('go:home','返回练习中心','primary'))
+ panel+(panel?'<details data-mock="legacy"><summary>分区练习率（不参与模考指数）</summary>'+reportBreakdown(a)+'</details>':reportBreakdown(a))+(held?'<p class="muted">'+held+' 道限时未答的客观题满分待核对，原始分合计暂不纳入。</p>':'')+'<section class="box"><div class="spread"><h3>逐题复盘</h3>'+btn('repeatRun','再练一组','soft')+'</div>'+a.map(h=>'<div class="item"><div class="grow"><b>'+h.id+'</b><p>'+byType[h.type].cn+' · '+skillLabels(h.type)+' · '+fmt(h.elapsed)+'</p></div><span data-score-time="'+h.time+'">'+resultText(h)+'</span>'+detailButton(h,'查看')+'</div>').join('')+'</section>'+btn('go:home','返回练习中心','primary'))
 }
 function choiceFeedback(q,h){
  const multi=q.type.startsWith('MCMA'),r=grade(q,h.answer)

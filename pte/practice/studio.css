@@ -329,7 +329,7 @@ body{display:flex;flex-direction:column}body>*{flex:none}body>#app{flex:1 0 auto
 /* The member's own pages: plan, words, goals, quick review, templates */
 #nav button{white-space:nowrap}.heading .link{margin-bottom:6px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.end{margin-top:20px}.muted0,.fine{color:var(--muted);font-size:14px}.fine{margin-top:14px}
+.planGo{margin-bottom:22px}.planGo button{min-height:56px;padding-inline:28px;font-size:19px}.end{margin-top:20px}.muted0,.fine{color:var(--muted);font-size:14px}.fine{margin-top:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 18px}.chips button{padding:4px 0;border-bottom:3px solid transparent;color:var(--muted)}
 .chips [aria-pressed=true]{color:var(--ink);font-weight:800;border-color:var(--coral)}
 .box .chips{margin:0}.folders{margin-top:16px;flex-wrap:wrap}.folders input{width:11em}

@@ -126,7 +126,7 @@ export function mockScorePanel(history){
  (skips?'，含限时未答 '+skips+' 题（零分）':'')+'。'+(repeat?'含重复材料。':'')+(!consistent?'题号位置重复或不连续。':'')+
  (show?'本机指数按 10 + 80 × 加权得分率换算，仅供练习，不能预测官方成绩。':'仅完整且无重复材料的全长卷全部评完后显示指数。待评、资料冲突、设备异常、无录音演练及缺少评分依据的题目暂不计入。当前比例可能变化。')+
  '</p><div class="mockGrid">'+ordered.map(s=>'<div>'+s.label+'<strong>'+(show?s.index:pct(s.percent))+'</strong>'+(show?pct(s.percent):s.done+' / '+s.count+' 题')+'</div>').join('')+
- '</div><p class="muted">四科按 PTE Mat 课程占比估算。整卷按 Pearson 公布的近似原始分权重独立计算，每道题只计一次。展开查看各题型对百分制得分率的贡献。</p>'+
+ '</div><p class="muted">点开可看各题型的贡献。</p>'+
  ordered.map(breakdown).join('')+
  '<details data-mock="method"><summary>计分方法与限制</summary><p>同题型客观题合并原始分和满分，主观题取各题量表得分率的平均值。跨科题中，RS、RL、SGD、SST 的听力与 SWT 的阅读只取内容，整题判零时各科均为零。WFD、HIW、HCS 两科共用答题结果。</p><p>上述拆分为本机估算。各项按已评题型的权重之和归一化，部分题型尚未评完时，以已评题代表该题型。原权重有取整，贡献分显示到小数点后两位。</p></details></section>'
 }
