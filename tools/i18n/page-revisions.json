@@ -166,5 +166,9 @@
  "https://reway.com.au/en/migration/": {
   "date": "2026-12-28",
   "hash": "94efe6b6b9c32350f5535871dced736b8633fdc05f24e5f6cfbdc618e3ce080f"
+ },
+ "https://reway.com.au/pte/practice/": {
+  "date": "2027-01-01",
+  "hash": "86ed96396f3fe1ae9bc0341a6a4baab922d382bb901f152c00719bb303bb6b7c"
  }
 }

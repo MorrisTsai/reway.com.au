@@ -552,12 +552,21 @@ for(const l of languages)for(const page of pages){
  check('meta[property="og:description"]','content',meta('description'))
  for(const alt of languages)check('link[hreflang="'+locale(page,alt)+'"]','href',origin+alt.path+page)
 }
+// Practice has one shared Chinese entry point and no translated app.
+const practiceURL=origin+'/pte/practice/'
+const practice=parse(fs.readFileSync(path.join(site,'pte/practice/index.html'),'utf8'))
+if(practice.querySelector('link[rel=canonical]')?.getAttribute('href')!==practiceURL ||
+   /\b(noindex|none)\b/i.test(practice.querySelector('meta[name=robots]')?.getAttribute('content')))
+ throw Error('Check practice indexing before publication')
+revisions[practiceURL]=revision(practice,previous[practiceURL])
+resources.get('zh-CN').push('- ['+practice.querySelector('h1').text+']('+practiceURL+'): '+practice.querySelector('meta[name=description]').getAttribute('content'))
 if(missing===0){
 fs.writeFileSync(path.join(site,'llms.txt'),resourceDirectory())
 fs.writeFileSync(historyFile,JSON.stringify(revisions,null,1)+'\n')
 fs.writeFileSync(path.join(site,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${languages.flatMap(l=>open.map(p=>`  <url><loc>${origin+l.path+p}</loc><lastmod>${revisions[origin+l.path+p].date}</lastmod>${sitemapImages.get(origin+l.path+p)}</url>`)).join('\n')}
+  <url><loc>${practiceURL}</loc><lastmod>${revisions[practiceURL].date}</lastmod></url>
 </urlset>
 `)
 }

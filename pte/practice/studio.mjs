@@ -293,8 +293,9 @@ async function init(){
 }
 function gate(){
  $('#nav').innerHTML=''
- move(`${scene('PTE 练习中心')}
- <section class="sheet"><div class="join"><p>注册会员后可以使用全部题库，并下载批改程序，在自己的电脑上批改口语和写作。</p>
+ move(`${scene('PTE Academic 练习中心')}
+ <section class="sheet"><div class="join"><p>注册会员后，可按题型练习口语、写作、阅读和听力，也可以参加模拟考试，查看成绩并复习错题。</p>
+ <p><a class="lk" href="/pte/guide/">查看答题指南</a> · <a class="lk" href="/pte/exam/">了解考试题型</a></p>
  <div class="row"><a class="go" href="/account/?next=practice#register">注册会员</a><a class="lk" href="/account/?next=practice#login">登录</a></div></div>
  <ol class="steps"><li><b>注册会员</b><p>用邮箱收取验证码，完成注册。</p></li><li><b>安装批改程序</b><p>${needs}</p></li><li><b>开始练习</b><p>网页会自动连接批改程序。口语和写作在你的电脑上批改，录音不会上传。练习记录保存在会员账号，换电脑也能看到。</p></li></ol></section>`)
 }

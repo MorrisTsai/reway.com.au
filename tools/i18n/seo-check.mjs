@@ -498,6 +498,16 @@ for(const {path:prefix} of languages)for(const p of pages){
   anchors.set(url,new Set(Array.from(source.matchAll(/<[a-z][^>]*?\sid=["']([^"']+)["']/ig),m=>m[1])))
   links.set(url,html.querySelectorAll('a[href]').map(a=>new URL(a.getAttribute('href'),url)).filter(a=>a.origin===origin))
 }
+const practiceRoute='/pte/practice/',practiceURL=origin+practiceRoute
+const practice=parse(load(practiceRoute))
+checkIndexPolicy(practice,responseHeaders.get(practiceRoute)||'',practiceURL,false)
+assert.equal(practice.querySelector('link[rel=canonical]').getAttribute('href'),practiceURL)
+assert.equal(practice.querySelectorAll('main h1').length,1)
+assert.deepEqual(revision(practice,revisions[practiceURL]),revisions[practiceURL])
+seen.add(practiceURL)
+// The studio routes these fragments in JavaScript after member sign-in.
+anchors.set(practiceURL,new Set(['speaking','writing','reading','listening','mock','review','history','pack','plan','stars','flash','words','templates','goals']))
+links.set(practiceURL,practice.querySelectorAll('main a[href]').map(a=>new URL(a.getAttribute('href'),practiceURL)))
 assert.deepEqual(new Set(urls),seen,'Sitemap differs from public pages')
 const sitePages=Array.from(directory.matchAll(/\]\((https:\/\/reway\.com\.au\/[^)]+|https:\/\/reway\.com\.au\/)\)/g),m=>m[1]).filter(link=>!link.endsWith('.csv'))
 assert.deepEqual(sitePages.sort(),[...seen].sort(),'Unexpected or duplicate text directory URL')
