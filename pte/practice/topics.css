@@ -1,0 +1,18 @@
+.topic{width:min(1120px,90%);margin:auto;padding:32px 0 72px;--tone:#165f57;--wash:#deeee6;overflow-wrap:anywhere}
+.topic-1{--tone:#853928;--wash:#f8e5da}.topic-2{--tone:#354b83;--wash:#e4ebfa}.topic-3{--tone:#674379;--wash:#f0e5f5}.topic-4{--tone:#70481c;--wash:#faedcc}
+.topic a,.topic summary{color:var(--tone);text-decoration:underline;text-underline-offset:4px}
+.topic h1{font-size:clamp(30px,4vw,54px);line-height:1.2;margin:12px 0 20px;letter-spacing:-.03em}
+.topic h2{font-size:24px;margin:36px 0 16px}.topic h3{font-size:19px;margin:18px 0 8px}.topic p{margin:12px 0}
+.topic .intro,.topic .lesson{display:grid;grid-template-columns:1.8fr 1fr;gap:clamp(20px,4vw,56px);padding:clamp(20px,4vw,48px);border-radius:24px;margin:22px 0}
+.topic .intro{background:var(--wash);align-items:center;font-size:18px}.topic .intro strong{color:var(--tone);letter-spacing:.04em}
+.topic .intro>div+div{font-size:15px}
+.topic .begin,.topic #play{display:inline-block;background:var(--tone);color:white;border:0;padding:12px 22px;border-radius:28px;text-decoration:none;font-weight:700;cursor:pointer;font-size:17px}
+.topic #play[hidden]{display:none}.topic .lesson{background:#fffdf8}.topic .lesson h2{margin-top:0}
+.topic .prompt{white-space:pre-line;font:21px/1.6 Georgia,serif;margin:20px 0}
+.topic details{margin-top:16px;padding-top:14px;border-top:1px solid #ddd6c9}.topic summary{cursor:pointer}
+.topic .task-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+.topic .task-cards a{padding:20px;background:#fffdf8;border:1px solid #ddd6c9;border-radius:16px;text-decoration:none;line-height:1.45}
+.topic .task-cards a:hover,.topic .task-cards a:focus-visible{background:var(--wash);border-color:var(--tone)}
+.topic .task-cards strong{display:block;font-size:20px;margin:10px 0}.topic small{text-transform:uppercase;font-weight:700}
+.topic figure{margin:12px 0}.topic .barline{display:flex;align-items:center;gap:8px;margin:10px 0}.topic .barline span{height:22px;background:var(--tone)}
+@media(max-width:760px){.topic .intro,.topic .lesson{grid-template-columns:1fr}.topic .prompt{font-size:18px}}

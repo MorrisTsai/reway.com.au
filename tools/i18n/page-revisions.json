@@ -169,6 +169,114 @@
  },
  "https://reway.com.au/pte/practice/": {
   "date": "2027-01-01",
-  "hash": "de9e7d3bc0d5a3c84d423787525f11608a885fc943c25b6c85607a713b3d68c6"
+  "hash": "4b1499f4114d2faec94648c8013ff984c412f5f3168cbecb5e39ec610472892e"
+ },
+ "https://reway.com.au/pte/practice/speaking/": {
+  "date": "2027-01-01",
+  "hash": "54d1a06e550d2faafa53f509677884b40869f06f5dc22406082eba218f8f9de1"
+ },
+ "https://reway.com.au/pte/practice/writing/": {
+  "date": "2027-01-01",
+  "hash": "575bacb8d7ec5a08ba3e704078ae5fc5e2a2d887803bc55f51199053e9e982e4"
+ },
+ "https://reway.com.au/pte/practice/reading/": {
+  "date": "2027-01-01",
+  "hash": "91a4afef93cbb6bcac810e68b967017afe482a89b1072ed42d1c7e8aa573d058"
+ },
+ "https://reway.com.au/pte/practice/listening/": {
+  "date": "2027-01-01",
+  "hash": "8a466c501113e0b87f85dd7ac91739e0df6b5ecf5661792404c219e4bc86c0a3"
+ },
+ "https://reway.com.au/pte/practice/mock-test/": {
+  "date": "2027-01-01",
+  "hash": "ee8d1ebda2290e1fbd3d14928a3005d34fadafa08c49618589fda8784ed40248"
+ },
+ "https://reway.com.au/pte/practice/speaking/read-aloud/": {
+  "date": "2027-01-01",
+  "hash": "2b8c1c6d8447520f0b4562b3e044474826f97800d921bf017eb1ca063920631f"
+ },
+ "https://reway.com.au/pte/practice/speaking/repeat-sentence/": {
+  "date": "2027-01-01",
+  "hash": "ed76ea98c501c7dda4abb2fc3f09f6eecf2b45760290e3de7ed15280bc8824af"
+ },
+ "https://reway.com.au/pte/practice/speaking/describe-image/": {
+  "date": "2027-01-01",
+  "hash": "447a00bbe2e8318b75e0532a8155c21be000011ffe39f43a2b1a1bf71efa09d8"
+ },
+ "https://reway.com.au/pte/practice/speaking/retell-lecture/": {
+  "date": "2027-01-01",
+  "hash": "4d0b82d6520af687d16166d7042bbfcf97a02836b41eba9dd5bdff86bc0ca083"
+ },
+ "https://reway.com.au/pte/practice/speaking/answer-short-question/": {
+  "date": "2027-01-01",
+  "hash": "96a4c9b33c5ec8b05063aab4977fa0895603e23ab4e94f31fd22bce93a990ebf"
+ },
+ "https://reway.com.au/pte/practice/speaking/summarize-group-discussion/": {
+  "date": "2027-01-01",
+  "hash": "f15184970e20723c714e225887cc1e42c6667517d2e7e6f599b738b186cb094c"
+ },
+ "https://reway.com.au/pte/practice/speaking/respond-to-a-situation/": {
+  "date": "2027-01-01",
+  "hash": "3d4e91d887291d7395f0e2cc3a13ba85e147b0e256fe2b7313f94a93fb3db149"
+ },
+ "https://reway.com.au/pte/practice/writing/summarize-written-text/": {
+  "date": "2027-01-01",
+  "hash": "2297430227da724e373fc375519e1ff277254e719f5c05fd3e09d2e33730072b"
+ },
+ "https://reway.com.au/pte/practice/writing/write-essay/": {
+  "date": "2027-01-01",
+  "hash": "c75bd088f9ffed5ce6d3937a3f46468fd5a185b88e9404b2be86c76059420040"
+ },
+ "https://reway.com.au/pte/practice/reading/fill-in-the-blanks-dropdown/": {
+  "date": "2027-01-01",
+  "hash": "ead019e44578232d4c92a51f94434b81ff024ba4a8635c99148056d50f50072d"
+ },
+ "https://reway.com.au/pte/practice/reading/multiple-choice-multiple-answers/": {
+  "date": "2027-01-01",
+  "hash": "c93736ac75012c301e5326562b263483a081db60dfc6be4f85bbb82f775515ae"
+ },
+ "https://reway.com.au/pte/practice/reading/reorder-paragraphs/": {
+  "date": "2027-01-01",
+  "hash": "b842916f3eb724d8356a79cd3a365caaf17018e8ef79b4f14603fd72384d80a6"
+ },
+ "https://reway.com.au/pte/practice/reading/fill-in-the-blanks-drag-and-drop/": {
+  "date": "2027-01-01",
+  "hash": "4cdf2f021ece4840adcf1cd886e6d3cfdd018dabbb7d2a4bf799fafdb868416d"
+ },
+ "https://reway.com.au/pte/practice/reading/multiple-choice-single-answer/": {
+  "date": "2027-01-01",
+  "hash": "f27553e3e61e43b46d4922347c562a8346b2d16c01118e8122e641c19b0f6a28"
+ },
+ "https://reway.com.au/pte/practice/listening/summarize-spoken-text/": {
+  "date": "2027-01-01",
+  "hash": "57bef7c4f1d8a73f2581b0ec13ac6105635e60d2e7594da4643f1184f419df49"
+ },
+ "https://reway.com.au/pte/practice/listening/multiple-choice-multiple-answers/": {
+  "date": "2027-01-01",
+  "hash": "6f51e67b3f982738503f55ab642e23a7eeb2c9f96a7cfc7c681c56e074a10705"
+ },
+ "https://reway.com.au/pte/practice/listening/fill-in-the-blanks-type-in/": {
+  "date": "2027-01-01",
+  "hash": "108bdfe6d6f72dec30add7154a4e3cf811b8604742dba9ac3d1cae54063a5a1d"
+ },
+ "https://reway.com.au/pte/practice/listening/highlight-correct-summary/": {
+  "date": "2027-01-01",
+  "hash": "5b5a3315594215a821c8b359cda528aa1d2bdd76c7e0bac8a501c66dd662b187"
+ },
+ "https://reway.com.au/pte/practice/listening/multiple-choice-single-answer/": {
+  "date": "2027-01-01",
+  "hash": "794abf1ab96d98172b97a001fb59442da17884fdd348ef59f5ffa25064042bdb"
+ },
+ "https://reway.com.au/pte/practice/listening/select-missing-word/": {
+  "date": "2027-01-01",
+  "hash": "9838ac4a8d887329cdf475537283b0affc026246be582b323e717f894a76b9a5"
+ },
+ "https://reway.com.au/pte/practice/listening/highlight-incorrect-words/": {
+  "date": "2027-01-01",
+  "hash": "23ddec511395c53b7087b04b2e1e7cefe1fb29843c6b3481d30fa2fc40d78d70"
+ },
+ "https://reway.com.au/pte/practice/listening/write-from-dictation/": {
+  "date": "2027-01-01",
+  "hash": "54588d1dfae5db537d61ee4076d40578357c09df205e0b919aff1e5c645faa43"
  }
 }

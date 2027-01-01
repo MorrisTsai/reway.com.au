@@ -1,3 +1,4 @@
+import {pages as landings,tasks} from './pte-pages.mjs'
 // Run after build.mjs. Pass --live to compare each public URL with its built page.
 import fs from 'node:fs'
 import {grantChart} from './grant-chart.mjs'
@@ -507,7 +508,28 @@ assert.deepEqual(revision(practice,revisions[practiceURL]),revisions[practiceURL
 seen.add(practiceURL)
 // The studio routes these fragments in JavaScript after member sign-in.
 anchors.set(practiceURL,new Set(['speaking','writing','reading','listening','mock','review','history','pack','plan','stars','flash','words','templates','goals']))
-links.set(practiceURL,practice.querySelectorAll('main a[href]').map(a=>new URL(a.getAttribute('href'),practiceURL)))
+links.set(practiceURL,practice.querySelectorAll('main a[href],.practice-guide a[href]').map(a=>new URL(a.getAttribute('href'),practiceURL)))
+assert.equal(tasks.length,22)
+assert.equal(landings.length,27)
+for(const {url,key,t} of landings){
+ const base=origin+url,doc=parse(load(url))
+ checkIndexPolicy(doc,responseHeaders.get(url)||'',base,false)
+ assert.equal(doc.querySelector('link[rel=canonical]').getAttribute('href'),base)
+ assert.equal(doc.querySelectorAll('main h1').length,1)
+ assert.deepEqual(revision(doc,revisions[base]),revisions[base])
+ for(const [set,text] of [[titles,doc.querySelector('title').text],[descriptions,doc.querySelector('meta[name=description]').getAttribute('content')]]){
+  assert.ok(text&&!set.has(text),base)
+  set.add(text)
+ }
+ assert.equal(doc.querySelector('a.begin').getAttribute('href'),practiceRoute+'#'+key)
+ if(t){
+  assert.ok(doc.querySelector('article .prompt')?.text.trim())
+  anchors.get(practiceURL).add(key)
+ }
+ seen.add(base)
+ anchors.set(base,new Set(['top']))
+ links.set(base,doc.querySelectorAll('main a[href]').map(a=>new URL(a.getAttribute('href'),base)))
+}
 assert.deepEqual(new Set(urls),seen,'Sitemap differs from public pages')
 const sitePages=Array.from(directory.matchAll(/\]\((https:\/\/reway\.com\.au\/[^)]+|https:\/\/reway\.com\.au\/)\)/g),m=>m[1]).filter(link=>!link.endsWith('.csv'))
 assert.deepEqual(sitePages.sort(),[...seen].sort(),'Unexpected or duplicate text directory URL')

@@ -26,6 +26,33 @@
 - [澳洲技术移民常见问题：EOI、职业评估与获邀](https://reway.com.au/faq/): 提交 EOI 算递交签证吗？英语成绩更新后怎么办？在中国和澳洲有工作经历如何核对分数？Reway 按问题列出澳洲内政部原文和实用查询工具。
 - [澳洲移民法研讀室｜移民法與移民規例中英對照](https://reway.com.au/migration/): 澳洲移民法中英逐段對照閱讀。按法條、章節及簽證分類，附引用預覽、跳轉和瀏覽器書籤。
 - [PTE Academic 四科免费练习与模拟考试](https://reway.com.au/pte/practice/): 免登录浏览 PTE Academic 口语、写作、阅读和听力题库，自选题型练习或参加模拟考试。登录会员后可批改作答、查看解析并保存学习记录。
+- [PTE 口语免费练习 | Speaking](https://reway.com.au/pte/practice/speaking/): 如果长句容易掉词，从 RS 开始。想练习整理多人观点，选择 SGD。需要练习请求和协商，选择 RTS。 免登录在线练习，登录后可批改和保存记录。
+- [PTE 写作免费练习 | Writing](https://reway.com.au/pte/practice/writing/): 经常写出不完整的句子，先练 SWT。容易偏题，先给 WE 的每一段写一句提纲，再对照题目逐段检查。 免登录在线练习，登录后可批改和保存记录。
+- [PTE 阅读免费练习 | Reading](https://reway.com.au/pte/practice/reading/): 选词犹豫时练两类填空。读懂单句却抓不到上下文时选 RO。容易混淆作者观点和例子时选阅读单选或多选。 免登录在线练习，登录后可批改和保存记录。
+- [PTE 听力免费练习 | Listening](https://reway.com.au/pte/practice/listening/): 听得懂却拼不对时选 WFD 或听力填空。需要跟读文本时选 HIW。想练习归纳主旨时选 SST 或 HCS。 免登录在线练习，登录后可批改和保存记录。
+- [PTE Academic 免费模拟考试 | Mock Test](https://reway.com.au/pte/practice/mock-test/): 选择短卷熟悉四科题型，或用全长卷练习时间分配。也可以自选题型，集中练习最容易超时的部分。 免登录在线练习，登录后可批改和保存记录。
+- [PTE RA 朗读文章练习 | Read Aloud](https://reway.com.au/pte/practice/speaking/read-aloud/): 用意群标出停顿，再连贯朗读。第一遍关注句意，第二遍检查单词结尾。 免登录在线练习，登录后可批改和保存记录。
+- [PTE RS 复述句子练习 | Repeat Sentence](https://reway.com.au/pte/practice/speaking/repeat-sentence/): 先听完整句子，记住动作和地点，再按原顺序复述。 免登录在线练习，登录后可批改和保存记录。
+- [PTE DI 描述图片练习 | Describe Image](https://reway.com.au/pte/practice/speaking/describe-image/): 先交代图表展示的对象，再比较最高和最低值，最后描述整体变化。 免登录在线练习，登录后可批改和保存记录。
+- [PTE RL 复述讲座练习 | Retell Lecture](https://reway.com.au/pte/practice/speaking/retell-lecture/): 听讲座时用箭头记录因果关系，复述时解释研究发现和局限。 免登录在线练习，登录后可批改和保存记录。
+- [PTE ASQ 简短问答练习 | Answer Short Question](https://reway.com.au/pte/practice/speaking/answer-short-question/): 先判断问题在问人、地点还是物品，再用简短的英语词组回答。 免登录在线练习，登录后可批改和保存记录。
+- [PTE SGD 总结小组讨论练习 | Summarize Group Discussion](https://reway.com.au/pte/practice/speaking/summarize-group-discussion/): 为每位发言人留一栏笔记。先概括共同议题，再说明意见分歧和折中方案。 免登录在线练习，登录后可批改和保存记录。
+- [PTE RTS 情境回应练习 | Respond to a Situation](https://reway.com.au/pte/practice/speaking/respond-to-a-situation/): 判断你在和谁说话，说明遇到的问题，并提出对方能执行的请求。 免登录在线练习，登录后可批改和保存记录。
+- [PTE SWT 概括文章练习 | Summarize Written Text](https://reway.com.au/pte/practice/writing/summarize-written-text/): 找出研究行动、主要结果和限制条件，用一个完整英文句子串起来。 免登录在线练习，登录后可批改和保存记录。
+- [PTE WE 议论文练习 | Write Essay](https://reway.com.au/pte/practice/writing/write-essay/): 先确定立场，再给每个主体段安排一个理由和一个具体例子。 免登录在线练习，登录后可批改和保存记录。
+- [PTE FIB-D 下拉填空练习 | Fill in the Blanks · Dropdown](https://reway.com.au/pte/practice/reading/fill-in-the-blanks-dropdown/): 下拉选词时，先看空格前后的语法结构，再比较同义词的固定搭配。 免登录在线练习，登录后可批改和保存记录。
+- [PTE MCMA-R 阅读多选练习 | Multiple Choice · Multiple Answers](https://reway.com.au/pte/practice/reading/multiple-choice-multiple-answers/): 逐项找原文证据，特别留意时间、范围和绝对化的措辞。 免登录在线练习，登录后可批改和保存记录。
+- [PTE RO 段落排序练习 | Reorder Paragraph](https://reway.com.au/pte/practice/reading/reorder-paragraphs/): 先找到能独立引入话题的句子，再根据指代词和时间顺序连接段落。 免登录在线练习，登录后可批改和保存记录。
+- [PTE FIB-W 拖拽填空练习 | Fill in the Blanks · Drag and Drop](https://reway.com.au/pte/practice/reading/fill-in-the-blanks-drag-and-drop/): 先把候选词按词性分组，从限制最多的空格入手，再通读整段。 免登录在线练习，登录后可批改和保存记录。
+- [PTE MCSA-R 阅读单选练习 | Multiple Choice · Single Answer](https://reway.com.au/pte/practice/reading/multiple-choice-single-answer/): 先读题干，区分作者的主要目的和文中提到的具体事实。 免登录在线练习，登录后可批改和保存记录。
+- [PTE SST 听力摘要练习 | Summarize Spoken Text](https://reway.com.au/pte/practice/listening/summarize-spoken-text/): 听到转折时另起一行记笔记，用自己的话概括问题、干预方法和结果。 免登录在线练习，登录后可批改和保存记录。
+- [PTE MCMA-L 听力多选练习 | Multiple Choice · Multiple Answers](https://reway.com.au/pte/practice/listening/multiple-choice-multiple-answers/): 先浏览所有选项，听到计划变化时更新笔记，区分提议和最终安排。 免登录在线练习，登录后可批改和保存记录。
+- [PTE FIB-L 听力填空练习 | Fill in the Blanks · Type In](https://reway.com.au/pte/practice/listening/fill-in-the-blanks-type-in/): 播放前预测空格词性，播放时跟住文本，结束后检查拼写和单复数。 免登录在线练习，登录后可批改和保存记录。
+- [PTE HCS 选择摘要练习 | Highlight Correct Summary](https://reway.com.au/pte/practice/listening/highlight-correct-summary/): 先记住录音的结论，再判断每个摘要是否准确保留主旨和限制条件。 免登录在线练习，登录后可批改和保存记录。
+- [PTE MCSA-L 听力单选练习 | Multiple Choice · Single Answer](https://reway.com.au/pte/practice/listening/multiple-choice-single-answer/): 明确问题问的是原因、时间还是地点。先听完更正信息，再做一次选择。 免登录在线练习，登录后可批改和保存记录。
+- [PTE SMW 选择缺词练习 | Select Missing Word](https://reway.com.au/pte/practice/listening/select-missing-word/): 根据末句语法和整段逻辑预测被提示音替代的结尾，再比较选项。 免登录在线练习，登录后可批改和保存记录。
+- [PTE HIW 标记错词练习 | Highlight Incorrect Words](https://reway.com.au/pte/practice/listening/highlight-incorrect-words/): 一边听一边逐词跟读屏幕文本，只标出录音与文字不同的位置。 免登录在线练习，登录后可批改和保存记录。
+- [PTE WFD 听写句子练习 | Write from Dictation](https://reway.com.au/pte/practice/listening/write-from-dictation/): 听完先按意群写出句子骨架，再补冠词、介词和词尾。最后从头默读一遍。 免登录在线练习，登录后可批改和保存记录。
 
 ## English resources
 

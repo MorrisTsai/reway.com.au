@@ -1,3 +1,4 @@
+import {pages as landings,buildPractice} from './pte-pages.mjs'
 import {trends} from './grant-trends.mjs'
 import {previewTags} from './preview.mjs'
 import {lodgementTables} from './lodgements.mjs'
@@ -558,6 +559,7 @@ for(const l of languages)for(const page of pages){
  for(const alt of languages)check('link[hreflang="'+locale(page,alt)+'"]','href',origin+alt.path+page)
 }
 // Practice has one shared Chinese entry point and no translated app.
+buildPractice(site)
 const practiceURL=origin+'/pte/practice/'
 const practice=parse(fs.readFileSync(path.join(site,'pte/practice/index.html'),'utf8'))
 if(practice.querySelector('link[rel=canonical]')?.getAttribute('href')!==practiceURL ||
@@ -565,6 +567,13 @@ if(practice.querySelector('link[rel=canonical]')?.getAttribute('href')!==practic
  throw Error('Check practice indexing before publication')
 revisions[practiceURL]=revision(practice,previous[practiceURL])
 resources.get('zh-CN').push('- ['+practice.querySelector('h1').text+']('+practiceURL+'): '+practice.querySelector('meta[name=description]').getAttribute('content'))
+for(const {url} of landings){
+ const doc=parse(fs.readFileSync(path.join(site,url,'index.html'),'utf8'))
+ const address=origin+url
+ if(doc.querySelector('link[rel=canonical]').getAttribute('href')!==address)throw Error(address)
+ revisions[address]=revision(doc,previous[address])
+ resources.get('zh-CN').push('- ['+doc.querySelector('title').text.split(' | Reway')[0]+']('+address+'): '+doc.querySelector('meta[name=description]').getAttribute('content'))
+}
 if(missing===0){
 fs.writeFileSync(path.join(site,'llms.txt'),resourceDirectory())
 fs.writeFileSync(historyFile,JSON.stringify(revisions,null,1)+'\n')
@@ -572,6 +581,7 @@ fs.writeFileSync(path.join(site,'sitemap.xml'),`<?xml version="1.0" encoding="UT
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${languages.flatMap(l=>open.map(p=>`  <url><loc>${origin+l.path+p}</loc><lastmod>${revisions[origin+l.path+p].date}</lastmod>${sitemapImages.get(origin+l.path+p)}</url>`)).join('\n')}
   <url><loc>${practiceURL}</loc><lastmod>${revisions[practiceURL].date}</lastmod></url>
+${landings.map(({url})=>'  <url><loc>'+origin+url+'</loc><lastmod>'+revisions[origin+url].date+'</lastmod></url>').join('\n')}
 </urlset>
 `)
 }
