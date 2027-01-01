@@ -2,19 +2,13 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {parse} from 'node-html-parser'
-import {items} from '../../pte/practice/trial.mjs'
 import {trends} from './grant-trends.mjs'
 const read=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8')
-test('Four original questions, unique options and feedback without membership',()=>{
- assert.equal(items.length,4)
- assert.deepEqual(items.map(q=>q.options[q.answer]),['minimise','A larger share of visits took place in the evening.','B → C → A','Nevertheless'])
- for(const q of items){
-  assert.equal(new Set(q.options).size,4)
-  assert.ok(q.why.length>20)
- }
- const trial=parse(read('pte/practice/index.html')).querySelector('#free-reading')
- assert.ok(trial.querySelector('button[data-retry]'))
- assert.doesNotMatch(read('pte/practice/trial.mjs'),/fetch\(|localStorage|sendBeacon|\/api\//)
+test('Guest practice does not offer a client-side answer key',()=>{
+ const html=read('pte/practice/index.html')
+ assert.doesNotMatch(html,/trial.mjs|free-reading/)
+ assert.match(html,/免登录浏览题库/)
+ assert.match(read('pte/practice/member.mjs'),/guest\/question/)
 })
 test('Both languages match all 21 historical rows, PDF pages and annual differences',()=>{
  const csv=read('190-grants/primary-189-190-491-2020-2025.csv').trim().split(/\r?\n/).map(line=>line.slice(1,-1).split('","'))

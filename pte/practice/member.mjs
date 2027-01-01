@@ -15,6 +15,8 @@ async function authorPreview(){
 export let own=false
 // The signed-in member's number, and requests to the member service on their behalf.
 export let member=''
+export let guest=false
+export function asGuest(){guest=true}
 export const account=call
 const HELPER='http://127.0.0.1:8778'
 export let pack=null
@@ -47,19 +49,21 @@ const addresses=(q,to)=>({...q,...(q.image&&{image:to(q.image)}),...(q.images&&{
 const intact=q=>!/残缺|待补|不完整|不全|仅大意|缺失|残篇/.test(q.title||'')&&!/…{2}|\.{5}/.test(q.prompt||'')&&(q.type!=='RA'||/[.!?"”’)]$/.test((q.prompt||'').trim()))
 // {questions,sounds}: what exists, with titles only. sounds: samples that have a recording.
 export async function list(){
+ if(guest)return call('/practice/guest/list')
  if(!own)return call('/practice/list')
  const [bank,ids]=await Promise.all([read('bank.json'),read('audio/index.json')])
  mine=new Map(bank.map(q=>[q.id,{...q,audio:!q.audioPending&&ids.includes(q.id)&&'audio/'+q.id+'.mp3'}]))
  return {questions:bank.map(q=>({id:q.id,type:q.type,title:q.type==='ASQ'?q.transcript:q.title,state:q.state,reconstructed:q.reconstructed,audio:!!mine.get(q.id).audio,text:!!q.transcript,intact:intact(q)})),sounds:ids.filter(id=>!mine.has(id))}
 }
 export async function find(text){
+ if(guest)return []
  if(!own)return (await call('/practice/search',{text})).ids
  return [...mine.values()].filter(q=>[q.title,q.prompt,q.transcript].join('\n').toLowerCase().includes(text.toLowerCase())).map(q=>q.id)
 }
 // The question as it is practised, without its answer.
-export const question=async id=>own?mine.has(id)?addresses(mine.get(id),mineAt):{audio:mineAt('audio/'+id+'.mp3')}:addresses(await call('/practice/question/'+id),path=>API+path)
+export const question=async id=>own?mine.has(id)?addresses(mine.get(id),mineAt):{audio:mineAt('audio/'+id+'.mp3')}:addresses(await call((guest?'/practice/guest/question/':'/practice/question/')+encodeURIComponent(id)),path=>API+path)
 // The whole question with answer and notes, for after submitting.
-export const answer=async id=>own?addresses({...mine.get(id),ref:(notes??=await read('refs.json'))[id]},mineAt):addresses(await call('/practice/answer/'+id),path=>API+path)
+export const answer=async id=>guest?Promise.reject(Error('请登录后查看答案')):own?addresses({...mine.get(id),ref:(notes??=await read('refs.json'))[id]},mineAt):addresses(await call('/practice/answer/'+id),path=>API+path)
 let last={at:0,state:'offline'}
 // Windows opens the installed program for reway-pte: links. A browser cannot tell whether it is installed, so pages only
 // open it by themselves after this browser has been connected once.
@@ -124,6 +128,7 @@ const base64=blob=>new Promise((resolve,reject)=>{
 })
 // q comes from answer().
 export async function score(q,body,told){
+ if(guest)throw Error('请登录后批改')
  const options=data=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(250000)})
  if(own)return fetch('/score',options({id:q.id,...body}))
  const where=await grader()

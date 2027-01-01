@@ -15,8 +15,8 @@
   }
   document.addEventListener('click', e => {
     const target = e.target
-    if (target.closest('#free-reading [data-retry]')) count('trial-start')
-    if (target.closest('#free-reading a[href*="from=reading-trial"]')) count('trial-register')
+
+    if (target.closest('a[href*="from=reading-trial"]')) count('trial-register')
     if (target.closest('#trends a[href*="homeaffairs.gov.au/"]')) count('source-open')
   })
   document.addEventListener('toggle', e => {
@@ -25,6 +25,7 @@
   document.addEventListener('click', e => {
     e.target.closest('#trends summary')?.parentElement.setAttribute('data-interacted', '')
   })
+  document.addEventListener('reway-trial-start', () => count('trial-start'))
   document.addEventListener('reway-trial-finish', () => count('trial-complete'))
   document.addEventListener('reway-verified', () => {
     count(new URLSearchParams(location.search).get('from') === 'reading-trial' ? 'trial-signup' : 'signup')

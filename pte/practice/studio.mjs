@@ -10,7 +10,7 @@ import {dictationCues} from './dictation-advice.mjs?v=4'
 import {formatPreview,writingTarget,writingSummary} from './writing-preview.mjs?v=6'
 import {types,byType as scoredTypes,sections,groups,shuffle,grade,words,practiceRate,practiceSection,raBreakdown,readingTotals,scoreReview,writingCount,strategy,form,formatBands,hiwWords,isChoice} from './model.mjs?v=30'
 import {readingReview,readingScope} from './reading-review.mjs?v=17'
-import {own,member,account,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,grader,online,known,launch,outdated,ahead,installedVersion,pack,score as sendScore} from './member.mjs?v=11'
+import {guest,asGuest,own,member,account,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,grader,online,known,launch,outdated,ahead,installedVersion,pack,score as sendScore} from './member.mjs?v=guest1'
 import {priorComparison,firstByMaterial,meanPracticePercent} from './skill-coverage.mjs?v=43'
 import {desk} from './desk.mjs?v=58'
 import {submittedPractice} from './notebook.mjs?v=4'
@@ -71,16 +71,21 @@ let db,bank=[],lookup,historyList=[],latest={},practised=new Set(),state={},sess
 const DEFAULTS=()=>({goal:15,star:[],review:[],vocab:[],rate:1,mastered:[],plan:[],known:[],spelled:[],notes:{},target:['','','','',''],exam:'',scores:[],flash:[],templates:{},folders:[]})
 Object.assign(state,DEFAULTS())
 // Members who share a browser each have their own copy. The author's page without a member service uses the plain names.
+
+const guestDrafts=new Map(),visits=[]
+const temporary=new Map()
+const memoryStorage={getItem:k=>temporary.get(k)??null,setItem:(k,v)=>temporary.set(k,v),removeItem:k=>temporary.delete(k)}
+const storage=()=>guest?memoryStorage:window.localStorage
 const named=name=>member?name+':'+member:name
 const runKey=()=>named('pte:run')
 const record={history:historyList,next:0,state,base:DEFAULTS(),version:0,defaults:DEFAULTS()},unsent=new Set(),recorded=new Set()
 let cloud,saved={waiting:0,error:''}
-const keepState=()=>localStorage.setItem(named('pte:preferences'),JSON.stringify(member?{state,base:record.base,version:record.version}:state))
+const keepState=()=>storage().setItem(named('pte:preferences'),JSON.stringify(member?{state,base:record.base,version:record.version}:state))
 const save=()=>{keepState();cloud?.soon()}
 // Every change of an answer goes through here. The answers are kept together with the place reached in the account's list.
 const keepLog=()=>store('put',named('log'),member?{next:record.next,attempts:historyList,conflicts:record.conflicts}:historyList)
 async function log(...changed){if(cloud)await cloud.touch(...changed);await keepLog();cloud?.soon()}
-const store=(action,key,value)=>new Promise((resolve,reject)=>{
+const store=(action,key,value)=>guest?Promise.resolve(action==='get'?guestDrafts.get(key):action==='put'?guestDrafts.set(key,value):action==='delete'?guestDrafts.delete(key):[...guestDrafts.keys()]):new Promise((resolve,reject)=>{
  const tx=db.transaction('local',action==='get'?'readonly':'readwrite')
  const obj=tx.objectStore('local')
  const req=action==='put'?obj.put(value,key):obj[action](key)
@@ -98,6 +103,7 @@ async function ask(id){
  return asked.get(id)
 }
 async function solve(id){
+ if(guest)throw Error('请先登录会员查看答案')
  if(!solved.has(id))solved.set(id,lookup[id].original?await ask(id):recordedSource({...lookup[id],...await loadAnswer(id)}))
  return solved.get(id)
 }
@@ -115,7 +121,7 @@ const playable=q=>q.state!=='review'&&(ready(q)||textOnly(q))
 const ready=q=>q.state!=='review'&&(!byType[q.type].voice||hasAudio(q)||q.type==='RTS')
 const intact=q=>q.intact!==false
 const pool=(k,voice=false)=>bank.filter(q=>q.type===k&&playable(q)&&(!voice||intact(q)&&(!byType[k].voice||hasAudio(q)))).sort((a,b)=>Number(!!hasAudio(b))-Number(!!hasAudio(a)))
-const my=desk({$,state,save,move,btn,icon,escape,notify,empty,bank:()=>bank,history:()=>historyList.filter(exercise),latest:()=>latest,isDue,playable,complete:h=>complete(h),solve,start,unfinished:()=>JSON.parse(localStorage.getItem(runKey())||'null'),redraw(to,skill){
+const my=desk({$,state,save,move,btn,icon,escape,notify,empty,bank:()=>bank,history:()=>historyList.filter(exercise),latest:()=>latest,isDue,playable,complete:h=>complete(h),solve,start,unfinished:()=>JSON.parse(storage().getItem(runKey())||'null'),redraw(to,skill){
  if(to==='rows')return rows()
  if(to==='list')return library()
  if(skill!=null)section=skill
@@ -137,7 +143,7 @@ function claimGuestLog(){
    guest.onsuccess=()=>{
     const attempts=guest.result
     if(!Array.isArray(attempts)||!attempts.length)return
-    localStorage.setItem(named('pte:tell'),'1')
+    storage().setItem(named('pte:tell'),'1')
     result={next:0,attempts}
     local.put(result,named('log'))
     local.delete('log')
@@ -162,8 +168,8 @@ function claimGuestLog(){
 // Move an unfinished guest run only if this account has no run of
 // its own. The local packet stays outside the synced practice history.
 async function claimGuestRun(){
- const raw=localStorage.getItem('pte:run')
- if(!raw||localStorage.getItem(runKey()))return
+ const raw=storage().getItem('pte:run')
+ if(!raw||storage().getItem(runKey()))return
  const s=JSON.parse(raw)
  if(!Number.isSafeInteger(s?.run)||!Array.isArray(s.ids))return
  const from='pte:submitted:'+s.run
@@ -174,15 +180,15 @@ async function claimGuestRun(){
   tx.onabort=()=>{
    // localStorage is not part of the IndexedDB transaction. Restore its
    // pointer too if the packet copy failed, for example on quota errors.
-   if(moved&&localStorage.getItem(runKey())===raw&&!localStorage.getItem('pte:run')){
-    localStorage.removeItem(runKey())
-    localStorage.setItem('pte:run',raw)
+   if(moved&&storage().getItem(runKey())===raw&&!storage().getItem('pte:run')){
+    storage().removeItem(runKey())
+    storage().setItem('pte:run',raw)
    }
    reject(tx.error)
   }
   const guest=local.get(from),own=local.get(named(from))
   own.onsuccess=()=>{
-   if(localStorage.getItem('pte:run')!==raw||localStorage.getItem(runKey())||own.result)return
+   if(storage().getItem('pte:run')!==raw||storage().getItem(runKey())||own.result)return
    const p=guest.result
    if(!p&&s.phase==='submitting')return
    if(p){
@@ -190,15 +196,15 @@ async function claimGuestRun(){
     local.put(p,named(from))
     local.delete(from)
    }
-   localStorage.setItem(runKey(),raw)
-   localStorage.removeItem('pte:run')
+   storage().setItem(runKey(),raw)
+   storage().removeItem('pte:run')
    moved=true
   }
  })
 }
 // Reads this browser's copy. Records from before they belonged to an account go to the member who opens the page first.
 async function restore(){
- const read=name=>JSON.parse(localStorage.getItem(name)||'null')
+ const read=name=>JSON.parse(storage().getItem(name)||'null')
  let prefs=read(named('pte:preferences')),log=await store('get',named('log')),first=false
  if(member){
   const guestPrefs=prefs?null:read('pte:preferences')
@@ -241,28 +247,28 @@ async function restore(){
   status(v){saved=v;const el=$('#saved');if(el)el.innerHTML=savedText()}})
  if(first){
   keepState()
-  localStorage.removeItem('pte:preferences')
-  localStorage.setItem(named('pte:tell'),'1')
+  storage().removeItem('pte:preferences')
+  storage().setItem(named('pte:tell'),'1')
  }
  // The page used to say that answers stay on this computer, so older ones are only sent after the member has read this.
- if(localStorage.getItem(named('pte:tell')))cloud.hold(true)
+ if(storage().getItem(named('pte:tell')))cloud.hold(true)
 }
 function tell(){
  modal('练习记录改为保存到会员账号',`<p>作答、分数、批改结果、计划、单词、收藏和考试成绩会保存到你的账号，换电脑登录也能看到。这个浏览器里以前的记录也会一起保存。</p><p>录音保存在你作答的电脑上；使用在线批改时会上传，批完即删。详情见<a class="lk" href="/privacy.html#members">隐私政策</a>。</p><div class="row">${btn('close','知道了','primary')}</div>`)
- panel.addEventListener('close',()=>{localStorage.removeItem(named('pte:tell'));cloud.hold(false)},{once:true})
+ panel.addEventListener('close',()=>{storage().removeItem(named('pte:tell'));cloud.hold(false)},{once:true})
 }
 function savedText(){
  if(!cloud)return ''
  const conflict=saved.conflicts?'有 '+saved.conflicts+' 个作答时间与其他记录冲突，已暂停同步这些作答。请先备份本机记录，保留原设备上的录音。':''
- if(localStorage.getItem(named('pte:tell')))return conflict+'以前的记录还没有保存到会员账号。'+btn('tell','查看说明','link')
+ if(storage().getItem(named('pte:tell')))return conflict+'以前的记录还没有保存到会员账号。'+btn('tell','查看说明','link')
  if(saved.waiting)return conflict+'有 '+saved.waiting+' 项正在保存到会员账号'+(saved.error?'：'+escape(saved.error)+' '+btn('saveNow','重试','link'):'…')
  if(saved.error)return conflict+'暂时读不到账号里的记录：'+escape(saved.error)+' '+btn('saveNow','重试','link')
  return conflict||'已保存到会员账号'
 }
 async function init(){
- if(!await openMember())return gate()
- db=await new Promise((resolve,reject)=>{const r=indexedDB.open('rewayAcademic',1);r.onupgradeneeded=()=>r.result.createObjectStore('local');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
- const [{questions}]=await Promise.all([loadList(),restore()])
+ if(!await openMember())asGuest()
+ if(!guest)db=await new Promise((resolve,reject)=>{const r=indexedDB.open('rewayAcademic',1);r.onupgradeneeded=()=>r.result.createObjectStore('local');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
+ const [{questions}]=await Promise.all([loadList(),guest?null:restore()])
  bank=questions.map(recordedSource)
  lookup=Object.fromEntries(bank.map(q=>[q.id,q]))
  lookup.intro=intro
@@ -281,9 +287,10 @@ async function init(){
  }
  $('#settings').innerHTML=icon('settings')
  $('#subbar').hidden=false
- showPack()
+ if(!guest)showPack()
  draw()
- if(localStorage.getItem(named('pte:tell'))&&location.hash!=='#pack')tell()
+ if(storage().getItem(named('pte:tell'))&&location.hash!=='#pack')tell()
+ if(location.hash==='#pack'&&guest)return signInForMarking()
  if(location.hash==='#pack'&&!own){history.replaceState(null,'',location.pathname);packPanel()}
  const asked=location.hash.slice(1)
  if(byType[asked])openList(asked)
@@ -291,13 +298,15 @@ async function init(){
  else if(my.views[asked]||['mock','review','history'].includes(asked)){view=asked;draw()}
  else if(asked==='stars')openList('','stars')
 }
-function gate(){
- $('#nav').innerHTML=''
- move(`${scene('PTE Academic 练习中心')}
- <section class="sheet"><div class="join"><p>注册会员后，可按题型练习口语、写作、阅读和听力，也可以参加模拟考试，查看成绩并复习错题。</p>
- <p><a class="lk" href="/pte/guide/">查看答题指南</a> · <a class="lk" href="/pte/exam/">了解考试题型</a></p>
- <div class="row"><a class="go" href="/account/?next=practice#register">注册会员</a><a class="lk" href="/account/?next=practice#login">登录</a></div></div>
- <ol class="steps"><li><b>注册会员</b><p>用邮箱收取验证码，完成注册。</p></li><li><b>开始练习</b><p>口语和写作可以在线批改，免费但需要排队。作答和录音会传到 Reway 的批改电脑，批完即删。练习记录保存在会员账号，换电脑也能看到。</p></li><li><b>想更快，可以装在自己的电脑上</b><p>不用排队，录音不会上传。${needs}</p></li></ol></section>`)
+const guestLinks='<a class="go" href="/account/?next=practice#login">登录批改</a> <a class="lk" href="/account/?next=practice&amp;from=reading-trial#register">注册会员</a>'
+const guestBanner='<aside class="guest-note"><span><b>访客练习</b>　四科和模拟考试均可直接作答。需要批改和保存记录，请先登录再练习。</span><div class="row">'+guestLinks+'</div></aside>'
+function signInForMarking(){
+ modal('登录后使用批改和解析','<p>访客可以练习和模考。需要批改时，请先登录再作答。当前作答不会随登录转移。</p><div class="row">'+guestLinks+'</div>')
+}
+function guestHistory(){
+ move(heading('本次练习','仅记录本页练过的题号，刷新或离开后清除。访客作答不批改。')+
+  '<section class="sheet">'+(visits.length?visits.slice().reverse().map(id=>'<div class="item"><b class="grow">'+escape(id)+'</b>'+btn('retry:'+id,'再练一次','soft')+'</div>').join(''):empty('还没有完成练习'))+
+  '<div class="row">'+guestLinks+'</div></section>')
 }
 const needs='需要 Windows 电脑、8 GB 以上显存的 NVIDIA 显卡，以及约 30 GB 硬盘空间。'
 let packState
@@ -377,18 +386,19 @@ function draw(){
  if(view==='list')library()
  if(view==='mock')mock()
  if(view==='review')review()
- if(view==='history')historyPage()
+ if(view==='history')guest?guestHistory():historyPage()
  my.views[view]?.()
 }
 const heading=(title,sub='')=>'<div class="heading"><h1>'+title+'</h1><p>'+sub+'</p></div>'
 const skills=['speaking','writing','reading','listening']
 function home(){
  const daily=today().filter(exercise),last=historyList.findLast(h=>exercise(h)&&lookup[h.id]?.state!=='review'),next=last?.type,goal=state.goal
- const resumed=localStorage.getItem(runKey())
+ const resumed=storage().getItem(runKey())
  const line=resumed?'继续未完成的练习':last?'继续练习 · '+byType[next].cn:''
  const planned=my.progress(day(Date.now())),count=k=>planned.reduce((s,p)=>s+p[k],0),left=my.until(),due=count('n')-count('done')
- const done=daily.filter(submittedPractice).length,rest=Math.min(100,done/goal*100),minutes=Math.round(daily.reduce((s,h)=>s+h.elapsed,0)/60)
+ const done=guest?visits.length:daily.filter(submittedPractice).length,rest=Math.min(100,done/goal*100),minutes=Math.round(daily.reduce((s,h)=>s+h.elapsed,0)/60)
  move(`${scene('今天练哪一科？',true)}
+ ${guest?guestBanner:""}
  <section class="sheet" id="types" aria-labelledby="skill-${section}">
  <div class="spread above">${!resumed&&due>0?btn('planAll',icon('play',17)+'按今天的计划练 · 还剩 '+due+' 题','primary'):line?btn(resumed?'resume':'quick:'+next,icon('play',17)+line,'primary'):btn('go:mock','先做一套模拟考试 '+icon('right',17),'lk')}${btn('search',icon('search',17)+' 搜索题库','lk')}</div>
  <div class="types">${types.filter(t=>t.section===section).map(t=>{
@@ -456,10 +466,10 @@ const paper=(short,random=false)=>assemblePaper(types,code=>{
 const shortage=p=>p.gaps.length?'按可用的不同材料出题，以下题型数量不足：'+p.gaps.map(g=>g.type+' '+g.count+'/'+g.target).join('、')+'。':''
 function mock(){
  const short=paper(true),long=paper(false)
- move(heading('模拟考试','客观题即时批改，口语与写作在本机后台估分，交卷后统一查看。')+
- `<div class="mockgrid">${[['short',short.ids.length+' 题',short.gaps.length?'短卷体验':'全题型体验',shortage(short)||'每种题型 1 道，听力材料不重复。'],['long',long.ids.length+' 题',long.gaps.length?'缩短流程演练':'全长流程演练',shortage(long)||'按 37 / 16 / 17 配题，同卷避开重复材料。'],['custom','自选','专项小测','自由选择题型与数量，提交整组后查看解析。']].map(([k,n,t,s])=>'<section class="box"><h2>'+t+'</h2><b>'+n+'</b><p>'+s+'</p>'+btn('setup:'+k,'设置考试 '+icon('right',17),'primary')+'</section>').join('')}</div>
- <section class="box"><h3>考前说明</h3><p>模拟考试以英文显示题目，单次播放、录音和提交。整卷结束后统一复盘。全长演练使用阅读 26 分钟、听力 34 分钟的分部计时，口语与写作逐题计时。短卷按题计时。</p><p>题数不含自我介绍。完整全长卷评完后显示本机练习指数，不代表官方成绩。练习记录保存在会员账号，录音只在作答的电脑上。</p></section>`+
- (localStorage.getItem(runKey())?btn('resume','继续未完成的练习','primary'):''))
+ move(heading('模拟考试',guest?'免登录计时演练，不批改、不生成分数。需要批改请先登录。':'客观题即时批改，口语与写作在本机后台估分，交卷后统一查看。')+
+ `<div class="mockgrid">${[['short',short.ids.length+' 题',short.gaps.length?'短卷体验':'全题型体验',shortage(short)||'每种题型 1 道，听力材料不重复。'],['long',long.ids.length+' 题',long.gaps.length?'缩短流程演练':'全长流程演练',shortage(long)||'按 37 / 16 / 17 配题，同卷避开重复材料。'],['custom','自选','专项小测',guest?'自由选择题型与数量。':'自由选择题型与数量，提交整组后查看解析。']].map(([k,n,t,s])=>'<section class="box"><h2>'+t+'</h2><b>'+n+'</b><p>'+s+'</p>'+btn('setup:'+k,'设置考试 '+icon('right',17),'primary')+'</section>').join('')}</div>
+ <section class="box"><h3>考前说明</h3><p>模拟考试以英文显示题目，单次播放、录音和提交。全长演练使用阅读 26 分钟、听力 34 分钟的分部计时，口语与写作逐题计时。短卷按题计时。</p><p>题数不含自我介绍。${guest?"访客作答和录音不会上传，离开页面即清除。":"完整全长卷评完后显示练习指数，不代表官方成绩。"}</p></section>`+
+ (storage().getItem(runKey())?btn('resume','继续未完成的练习','primary'):''))
 }
 function setup(kind){
  const custom=kind==='custom',preview=custom?null:paper(kind==='short')
@@ -983,7 +993,7 @@ byType.INTRO={code:'INTRO',name:'Personal Introduction',cn:'自我介绍',task:'
 function persist(){
  if(!session)return
  session.changed=Date.now()
- localStorage.setItem(runKey(),JSON.stringify(session))
+ storage().setItem(runKey(),JSON.stringify(session))
 }
 const timed=()=>session.mode!=='free'
 async function getMic(token=epoch){
@@ -1005,7 +1015,7 @@ function cleanup(){
 async function start(ids,mode='free',silent=false,planIds){
  if(ids.some(id=>lookup[id]?.state==='review'))return notify('题目资料待核对，暂不计分。可查看原资料。')
  if(!ids.length)return notify('当前筛选没有可作答的题目')
- const previousRun=!session&&JSON.parse(localStorage.getItem(runKey())||'null')
+ const previousRun=!session&&JSON.parse(storage().getItem(runKey())||'null')
  if(previousRun&&!confirm(previousRun.phase==='submitting'?'上次练习有尚未完成的提交。开始新练习将放弃该作答及录音。':'已有未完成的练习，开始新练习会替换原进度。已提交的记录会保留。'))return
  if(mode!=='free'&&!silent&&ids.some(id=>byType[lookup[id]?.type]?.section===0||id==='intro')){
   try{await getMic()}catch{notify('未取得麦克风权限，可选择不录音演练');return}
@@ -1019,6 +1029,7 @@ async function start(ids,mode='free',silent=false,planIds){
  panel.close();cleanup()
  // The picture and sound addresses inside last at least 12 hours.
  if(Date.now()-openedAt>6*3600000){asked.clear();solved.clear();openedAt=Date.now()}
+ if(guest)document.dispatchEvent(new Event('reway-trial-start'))
  session={ids,mode,silent,planIds,i:0,run:Date.now(),items:[],start:Date.now(),back:view,phase:'new'}
  await question()
 }
@@ -1175,7 +1186,7 @@ async function question(resume=false){
  </div>
  ${isTimed?'':my.templateFor(k)}
  <div class="spread bottom">${isTimed?'<span>Answers cannot be changed after submission.</span>':btn('restart',icon('sync',16)+' 重新练习','link')}
- <div class="row">${!isTimed?btn('skip','跳过','link'):''}${btn('submit',(isTimed?'Next':'提交答案')+icon('right',17),'primary','id="submit"')}</div></div></section>`)
+ <div class="row">${guest&&!isTimed?btn("marking","登录批改","link"):""}${!isTimed?btn('skip','跳过','link'):''}${btn('submit',(isTimed?'Next':guest?(session.i+1===session.ids.length?'完成练习':'完成并下一题'):'提交答案')+icon('right',17),'primary','id="submit"')}</div></div></section>`)
  if(!isTimed)timer=setInterval(()=>{if($('#time'))$('#time').textContent=fmt((Date.now()-answerStart)/1000)},500)
  if(isTimed&&!oral){
   setTimer(t.limit,()=>submit(true),limit.deadline)
@@ -1301,6 +1312,16 @@ async function submit(auto=false){
   if(ist)session.error||='未取得有效录音'
   else{ending=false;session.recorded=false;notify('找不到录音，请重新录音后再提交');return}
  }
+ if(guest){
+  if(q.id!=='intro'){
+   visits.push(q.id)
+   practised.add(practiceId(q.id))
+   document.dispatchEvent(new Event('reway-trial-finish'))
+  }
+  guestDrafts.delete('draft:'+session.run)
+  ending=false
+  return advance()
+ }
  if(q.id==='intro'){ending=false;return advance()}
  const packet={id:q.id,type:q.type,sourceStamp:session.sourceStamp,answer:a,elapsed:Math.max(0,Math.round((submittedAt-session.started)/1000)),
   time:Math.max(submittedAt,(historyList.at(-1)?.time??0)+1),textOnly:textOnly(q),focused:!!session.locked,
@@ -1401,6 +1422,7 @@ async function advanceOnce(){
  if(session.mode==='long'&&next<session.ids.length&&session.ends?.[typeOf(next).section]<=Date.now()){
   // Questions left when a section's time is over count as not answered.
   while(next<session.ids.length&&session.ends?.[typeOf(next).section]<=Date.now())next++
+  if(!guest){
   const missing=[]
   try{
    const {saved,remaining}=expiredSlots(session,historyList,next)
@@ -1425,14 +1447,16 @@ async function advanceOnce(){
   }
   refresh()
   if(missing.map(h=>applyReviewResult(state,reviewIndex,h)).some(Boolean))save()
+  }
  }
  if(next===session.ids.length)return finish()
  session.i=next
  return question()
 }
 function finish(){
+ if(guest)guestDrafts.delete('draft:'+session.run)
  const run=session.run,back=session.back,ist=timed()
- cleanup();releaseMic();session=null;localStorage.removeItem(runKey())
+ cleanup();releaseMic();session=null;storage().removeItem(runKey())
  document.body.classList.remove('working');view=ist?'history':back;nav()
  if(historyList.some(h=>h.run===run))showReport(run)
  else draw()
@@ -1710,6 +1734,7 @@ window.addEventListener('beforeunload',()=>{if(session&&session.phase!=='submitt
 
 async function action(el){
  const [a,v,w,clipEnd]=el.dataset.act.split(':')
+ if(guest&&['marking','pack','packCheck','packLaunch','ref','flashAnswer','saveNow','tell','evaluate','correct','rubric','original','retrySubmission'].includes(a))return signInForMarking()
  if(a==='savedAttempt')return savedAttempt(+v,w)
  if(sharedTimes.has(+v)&&['detail','reviewExample','evaluate','correct','rubric','original','fix','download','gapAudio','fusionAudio','guidedAudio','compareAudio','phone'].includes(a))
   return notify('作答时间相同，请到学习记录核对原作答。')
@@ -1741,7 +1766,7 @@ async function action(el){
  case 'vocab':vocab();return
  case 'addword':{const word=$('#newWord').value.trim();if(word&&!state.vocab.includes(word)){state.vocab.unshift(word);save();vocab()}return}
  case 'import':{
-  const text=(await solve(v)).transcript
+  const text=(guest?await ask(v):await solve(v)).transcript
   modal('为 '+v+' 添加本机音频','<p>选择与该题原文一致的音频。仅保存在当前浏览器。</p><input id="file" type="file" accept="audio/*"><p class="reference">'+escape(text||'此题仅有参考资料，无法直接加入作答队列。')+'</p>')
   $('#file').onchange=async e=>{
    const f=e.target.files[0];if(!f)return
@@ -1831,8 +1856,8 @@ async function action(el){
  case 'retrySubmission':if(!ending&&session?.phase==='submitting')return sendTimed();return
  case 'resume':{
   if(ending)return
-  session=JSON.parse(localStorage.getItem(runKey()))
-  if(!session||session.ids.some(id=>!lookup[id])){localStorage.removeItem(runKey());session=null;notify('题库已变化，已保留已交记录');return home()}
+  session=JSON.parse(storage().getItem(runKey()))
+  if(!session||session.ids.some(id=>!lookup[id])){storage().removeItem(runKey());session=null;notify('题库已变化，已保留已交记录');return home()}
   if(session.ids.slice(session.i).some(id=>lookup[id].state==='review'||(session.mode!=='free'&&!intact(lookup[id])))){
    session=null
    return notify('剩余题目含待核对或不完整资料。已保留进度，请另开练习。')
@@ -1856,10 +1881,10 @@ async function action(el){
    submissions.clear(session).catch(()=>notify('未能清除本机草稿'))
    return finish()
   }
-  if(!confirm(timed()?'End this session? Submitted answers will be kept.':'结束本组练习？未提交的本题将不保存。'))return
+  if(!confirm(guest?'结束练习？本题作答不会保存。':timed()?'End this session? Submitted answers will be kept.':'结束本组练习？未提交的本题将不保存。'))return
   return finish()
  case 'setup':setup(v);return
- case 'speaker':$('#equipment').innerHTML='<audio controls autoplay src="'+escape(sample)+'"></audio>';return
+ case 'speaker':if(guest){const q=await loadQuestion('RS-021001');if(!q.audio)return notify('测试音频暂不可用');$('#equipment').innerHTML='<audio controls autoplay src="'+escape(q.audio)+'"></audio>';return}$('#equipment').innerHTML='<audio controls autoplay src="'+escape(sample)+'"></audio>';return
  case 'testmic':{
   try{
    const stream=await getMic()
