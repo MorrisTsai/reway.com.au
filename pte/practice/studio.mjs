@@ -10,7 +10,7 @@ import {dictationCues} from './dictation-advice.mjs?v=4'
 import {formatPreview,writingTarget,writingSummary} from './writing-preview.mjs?v=6'
 import {types,byType as scoredTypes,sections,groups,shuffle,grade,words,practiceRate,practiceSection,raBreakdown,readingTotals,scoreReview,writingCount,strategy,form,formatBands,hiwWords,isChoice} from './model.mjs?v=30'
 import {readingReview,readingScope} from './reading-review.mjs?v=17'
-import {own,member,account,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,helper,known,launch,outdated,ahead,installedVersion,pack,score as sendScore} from './member.mjs?v=10'
+import {own,member,account,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,grader,online,known,launch,outdated,ahead,installedVersion,pack,score as sendScore} from './member.mjs?v=11'
 import {priorComparison,firstByMaterial,meanPracticePercent} from './skill-coverage.mjs?v=43'
 import {desk} from './desk.mjs?v=57'
 import {submittedPractice} from './notebook.mjs?v=4'
@@ -248,7 +248,7 @@ async function restore(){
  if(localStorage.getItem(named('pte:tell')))cloud.hold(true)
 }
 function tell(){
- modal('练习记录改为保存到会员账号',`<p>作答、分数、批改结果、计划、单词、收藏和考试成绩会保存到你的账号，换电脑登录也能看到。这个浏览器里以前的记录也会一起保存。</p><p>录音不会上传，仍然只在你作答的电脑上。详情见<a class="lk" href="/privacy.html#members">隐私政策</a>。</p><div class="row">${btn('close','知道了','primary')}</div>`)
+ modal('练习记录改为保存到会员账号',`<p>作答、分数、批改结果、计划、单词、收藏和考试成绩会保存到你的账号，换电脑登录也能看到。这个浏览器里以前的记录也会一起保存。</p><p>录音保存在你作答的电脑上；使用在线批改时会上传，批完即删。详情见<a class="lk" href="/privacy.html#members">隐私政策</a>。</p><div class="row">${btn('close','知道了','primary')}</div>`)
  panel.addEventListener('close',()=>{localStorage.removeItem(named('pte:tell'));cloud.hold(false)},{once:true})
 }
 function savedText(){
@@ -297,18 +297,18 @@ function gate(){
  <section class="sheet"><div class="join"><p>注册会员后，可按题型练习口语、写作、阅读和听力，也可以参加模拟考试，查看成绩并复习错题。</p>
  <p><a class="lk" href="/pte/guide/">查看答题指南</a> · <a class="lk" href="/pte/exam/">了解考试题型</a></p>
  <div class="row"><a class="go" href="/account/?next=practice#register">注册会员</a><a class="lk" href="/account/?next=practice#login">登录</a></div></div>
- <ol class="steps"><li><b>注册会员</b><p>用邮箱收取验证码，完成注册。</p></li><li><b>安装批改程序</b><p>${needs}</p></li><li><b>开始练习</b><p>网页会自动连接批改程序。口语和写作在你的电脑上批改，录音不会上传。练习记录保存在会员账号，换电脑也能看到。</p></li></ol></section>`)
+ <ol class="steps"><li><b>注册会员</b><p>用邮箱收取验证码，完成注册。</p></li><li><b>开始练习</b><p>口语和写作可以在线批改，免费但需要排队。作答和录音会传到 Reway 的批改电脑，批完即删。练习记录保存在会员账号，换电脑也能看到。</p></li><li><b>想更快，可以装在自己的电脑上</b><p>不用排队，录音不会上传。${needs}</p></li></ol></section>`)
 }
 const needs='需要 Windows 电脑、8 GB 以上显存的 NVIDIA 显卡，以及约 30 GB 硬盘空间。'
 let packState
 // Keeps the header label current and grades saved answers once the pack is reachable.
 async function showPack(fresh=false){
  if(own)return 'ready'
- packState=await helper(fresh)
+ packState=await grader(fresh)
  const el=$('#pack')
- el.hidden=false;el.className=packState==='ready'?'on':''
- el.textContent=packState==='ready'?(outdated()?'批改程序可更新':'批改程序已连接'):packState==='setup'?'批改程序未装完':'连接批改程序'
- if(packState==='ready')for(const h of historyList)if(h.offline&&lookup[h.id])enqueue(h)
+ el.hidden=false;el.className=packState==='ready'||packState==='online'?'on':''
+ el.textContent=packState==='ready'?(outdated()?'批改程序可更新':'批改程序已连接'):packState==='online'?'在线批改':packState==='setup'?'批改程序未装完':'连接批改程序'
+ if(packState==='ready'||packState==='online')for(const h of historyList)if(h.offline&&lookup[h.id])enqueue(h)
  return packState
 }
 // Submitting an answer opens the installed program; the answer is graded as soon as it responds.
@@ -322,8 +322,9 @@ async function wake(){
  }
 }
 function packPanel(){
+ const ways=online?'<section class="box"><h3>在线批改（测试版）</h3><p>不用安装，免费使用，需要排队。作答和录音会传到 Reway 的批改电脑，批完即删。</p><h3>装在自己的电脑上</h3><p>不用排队，录音不会离开你的电脑。程序启动后会优先使用。</p></section>':''
  const size=pack?Math.max(.1,pack.bytes/1048576).toFixed(1)+' MB':''
- modal('批改程序','<p id="packStatus" role="status">正在检测…</p><p id="packVersion"></p><p>'+btn('packCheck','重新检测','soft')+btn('packLaunch','启动批改程序','primary')+'</p><section id="packInstall" hidden><h3 id="packTitle"></h3><ol class="steps"><li><b>下载安装程序</b><p>'+needs+'</p>'+(pack?'<a class="soft" href="'+escape(pack.path)+'">下载安装程序 · '+size+'</a>':'<p>安装程序正在准备，暂时无法下载。</p>')+'</li><li><b>运行安装</b><p>选好位置后点“安装”，程序会下载约 23 GB 的批改模型和运行环境。中途可以关闭，下次接着下载。</p></li><li><b>允许连接</b><p>浏览器询问是否打开 Reway PTE、是否允许访问本机设备时，请选择允许。</p></li></ol></section>')
+ modal('批改程序',ways+'<p id="packStatus" role="status">正在检测…</p><p id="packVersion"></p><p>'+btn('packCheck','重新检测','soft')+btn('packLaunch','启动批改程序','primary')+'</p><section id="packInstall" hidden><h3 id="packTitle"></h3><ol class="steps"><li><b>下载安装程序</b><p>'+needs+'</p>'+(pack?'<a class="soft" href="'+escape(pack.path)+'">下载安装程序 · '+size+'</a>':'<p>安装程序正在准备，暂时无法下载。</p>')+'</li><li><b>运行安装</b><p>选好位置后点“安装”，程序会下载约 23 GB 的批改模型和运行环境。中途可以关闭，下次接着下载。</p></li><li><b>允许连接</b><p>浏览器询问是否打开 Reway PTE、是否允许访问本机设备时，请选择允许。</p></li></ol></section>')
  checkPack()
 }
 let packTimer
@@ -338,13 +339,15 @@ async function checkPack(retries=15){
  if(!el.isConnected)return
  button.disabled=false
  if(!panel.open)return
+ $('#packVersion').hidden=state==='online'
+ panel.querySelector('[data-act="packLaunch"]').className=state==='online'?'soft':'primary'
  $('#packVersion').textContent='本机版本 '+(installedVersion()||'未知')+' · 下载版本 '+(pack?.version||'暂无')
  $('#packInstall').hidden=ahead()
- $('#packTitle').textContent=outdated()?'更新批改程序':state==='offline'?'还没有安装？':'重新安装'
- el.className=state==='ready'?'ok':'miss'
- el.textContent=state==='ready'?(outdated()?'已连接，但有新版本，请下载新的安装程序并运行。':'已连接。口语和写作会在这台电脑上批改。'):state==='setup'?'批改程序已启动，但模型文件还没装完。请右键屏幕右下角的程序图标，选择“修复安装”。':'还没有连接到批改程序。启动后这里会自动更新。'
+ $('#packTitle').textContent=outdated()?'更新批改程序':state==='offline'||state==='online'?'还没有安装？':'重新安装'
+ el.className=state==='ready'||state==='online'?'ok':'miss'
+ el.textContent=state==='ready'?(outdated()?'已连接，但有新版本，请下载新的安装程序并运行。':'已连接。口语和写作会在这台电脑上批改。'):state==='online'?'在线批改已连接。口语和写作会排队批改。':state==='setup'?'批改程序已启动，但模型文件还没装完。请右键屏幕右下角的程序图标，选择“修复安装”。':'还没有连接到批改程序。启动后这里会自动更新。'
  if(ahead())el.textContent+=' 本机版本较新，无需下载旧版。'
- if(state!=='ready'&&retries>0)packTimer=setTimeout(()=>{if(el.isConnected)checkPack(retries-1)},4000)
+ if(state!=='ready'&&state!=='online'&&retries>0)packTimer=setTimeout(()=>{if(el.isConnected)checkPack(retries-1)},4000)
  else if(state==='offline')el.textContent='尚未连接。启动程序后请点“重新检测”。'
 }
 function refresh(){
@@ -657,6 +660,14 @@ function recordingData(blob){
   reader.onerror=reject;reader.readAsDataURL(blob)
  })
 }
+// What the member reads while an answer is in the online queue. Kept out of the saved record.
+const places=new Map()
+function queued(h,job){
+ const minutes=Math.max(1,Math.round(job.seconds/60))
+ const text=!job.open?'在线批改暂时中断，作答已保存，恢复后会继续。':job.state==='full'?'现在排队的人较多，正在等待空位，请保持页面打开。':job.state==='working'?'正在在线批改，可以继续下一题。':'在线批改排队中，前面还有 '+job.ahead+' 题，约 '+minutes+' 分钟。可以继续下一题，结果会自动保存。'
+ places.set(h.time,text)
+ for(const el of document.querySelectorAll('[data-place="'+h.time+'"]'))if(el.textContent!==text)el.textContent=text
+}
 function enqueue(h,request){
  if(sharedTimes.has(h.time))return
  if(!eligible(h)||queue.has(h.time))return
@@ -685,7 +696,7 @@ function enqueue(h,request){
     asked.delete(h.id);solved.delete(h.id)
     return
    }
-   const res=await sendScore(question,{answer:h.answer||'',audio,correction})
+   const res=await sendScore(question,{answer:h.answer||'',audio,correction},job=>queued(h,job))
    if(res.status===422)h.unclearAudio=(await res.json()).error==='unclear-audio'
    if(!res.ok)throw Error('grader')
    const data=await res.json().catch(err=>{
@@ -732,7 +743,7 @@ function enqueue(h,request){
     await log(h)
     if(!h.failed&&!h.sourceChanged)await regrades.clear(h)
    }catch{notify('无法保存评分或清除重评草稿，请检查浏览器空间')}
-   finally{queue.delete(h.time)}
+   finally{queue.delete(h.time);places.delete(h.time)}
    scoreUI(h)
   }
  }).catch(()=>notify('请在复盘页重试批改'))
@@ -781,7 +792,7 @@ function modelFeedback(q,h){
  if(lookup?.[h.id]?.state==='review')return '<p>题目资料待核对，原作答保留，暂停批改。</p>'
  if(!eligible(h))return '<p>本题未取得有效作答。</p>'
  if(elsewhere(h)&&(h.failed||h.pending||!d))return summary+'<p role="status">这台设备没有原录音。本次结果尚未确认，暂不计分。请在保存录音的设备上核对批改状态或重试。</p>'
- if(h.pending)return summary+'<p role="status">本机批改中，可以继续下一题。结果将自动保存到学习记录。</p>'
+ if(h.pending)return summary+'<p role="status" data-place="'+h.time+'">'+escape(places.get(h.time)||(packState==='online'?'正在上传作答，可以继续下一题。结果将自动保存到学习记录。':'本机批改中，可以继续下一题。结果将自动保存到学习记录。'))+'</p>'
  if(h.failed&&h.invalidGrade)return summary+'<p role="status">返回的作答或评分分项不一致，未采用这次结果。作答已保留，请核对批改程序版本后重试。</p>'+(own?'':btn('pack','核对批改程序版本','soft'))+btn('evaluate:'+h.time,'重新批改','soft')
  if(h.failed&&h.unclearAudio)return summary+'<p role="status">录音未能可靠识别，已保留原音，本次不计分。请回听录音，检查音量后重新录制。</p>'+btn('evaluate:'+h.time,'重试识别','soft')
  if(h.offline)return summary+'<p role="status">作答和录音已保存。连接本机批改程序后会自动批改。</p>'+btn('pack','连接批改程序','primary')

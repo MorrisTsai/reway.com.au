@@ -18,6 +18,8 @@ export let member=''
 export const account=call
 const HELPER='http://127.0.0.1:8778'
 export let pack=null
+// This member may have answers graded on Reway's own grading computer.
+export let online=false
 // A recording for the headphone check.
 export let sample='/local/audio/RS-021001.mp3'
 // Resolves to true when questions can be loaded, false when the visitor has to sign in.
@@ -27,6 +29,8 @@ export async function open(){
  if(!session.get())return false
  try{
   const r=await call('/practice/session')
+  // Only listed accounts for now. Everyone else gets an error here and keeps the local program.
+  online=await call('/online/status').then(r=>typeof r.open==='boolean',()=>false)
   member=r.member;sample=API+r.sample;pack=r.pack&&{...r.pack,path:API+r.pack.path}
   return true
  }catch(err){
@@ -74,6 +78,43 @@ export async function helper(fresh=false){
  last={...last,at:Date.now(),state}
  return state
 }
+// ready and setup as above, online when Reway's grading computer takes the answers instead.
+let seen={at:0,open:false}
+export async function grader(fresh=false){
+ const state=await helper(fresh)
+ if(state==='ready'||!online)return state
+ if(fresh||Date.now()-seen.at>4000)seen={at:Date.now(),open:await call('/online/status').then(r=>r.open,()=>false)}
+ return seen.open?'online':state
+}
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+// Waits in the queue. told({ahead,seconds,state}) runs after every look.
+async function sendOnline(data,told){
+ const offline=()=>Object.assign(Error('offline'),{offline:true})
+ const submit=async()=>{
+  // Another answer of this member may still be waiting (429), or the queue is full (503). Both pass.
+  for(let i=0;i<120;i++)try{return await call('/online/answers',data,AbortSignal.timeout(250000))}
+  catch(err){
+   if(![429,503].includes(err.status))throw err.status===400||err.status===413?err:offline()
+   told?.({state:'full',open:true});await pause(5000)
+  }
+  throw Error('queue')
+ }
+ let job=await submit(),again=true,quiet=0
+ for(;;){
+  if(job.state==='done')return new Response(JSON.stringify(job.result),{status:job.status})
+  told?.(job)
+  // The answer stays in this browser, so giving up only means sending it later.
+  quiet=job.open?0:quiet+1
+  if(quiet>30)throw offline()
+  await pause(4000)
+  try{job=await call('/online/answers/'+job.id)}
+  catch(err){
+   if(err.status===404&&again){again=false;job=await submit()}
+   else if(err.status&&err.status!==429)throw offline()
+   else job={...job,open:false}
+  }
+ }
+}
 export const installedVersion=()=>last.state!=='offline'&&typeof last.version==='string'?last.version.trim():''
 export const outdated=()=>newerPack(pack?.version,installedVersion())
 export const ahead=()=>newerPack(installedVersion(),pack?.version)
@@ -82,10 +123,11 @@ const base64=blob=>new Promise((resolve,reject)=>{
  reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(blob)
 })
 // q comes from answer().
-export async function score(q,body){
+export async function score(q,body,told){
  const options=data=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(250000)})
  if(own)return fetch('/score',options({id:q.id,...body}))
- if(await helper()!=='ready')throw Object.assign(Error('offline'),{offline:true})
+ const where=await grader()
+ if(where!=='ready'&&where!=='online')throw Object.assign(Error('offline'),{offline:true})
  const images=q.type==='DI'?await Promise.all((q.images?.length?q.images:[q.image]).map(async path=>{
   // The copy cached by <img> has no CORS header, so it cannot be read here.
   const r=await fetch(path,{cache:'no-store'})
@@ -93,7 +135,9 @@ export async function score(q,body){
   return base64(await r.blob())
  })):[]
  const {id,type,title,prompt,transcript,answer}=q
- try{return await fetch(HELPER+'/score',options({question:{id,type,title,prompt,transcript,answer},images,...(q.type==='RS'&&q.audio&&body.audio?{reference:q.audio}:{}),...body}))}
+ const data={question:{id,type,title,prompt,transcript,answer},images,...(q.type==='RS'&&q.audio&&body.audio?{reference:q.audio}:{}),...body}
+ if(where==='online')return sendOnline(data,told)
+ try{return await fetch(HELPER+'/score',options(data))}
  catch(err){
   if(err.name==='TypeError'){last.at=0;throw Object.assign(err,{offline:true})}
   throw err
