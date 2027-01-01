@@ -5,6 +5,11 @@ import {parse} from 'node-html-parser'
 import {trends} from './grant-trends.mjs'
 const read=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8')
 test('Guest practice does not offer a client-side answer key',()=>{
+ const studio=read('pte/practice/studio.mjs')
+ assert.ok(studio.includes('practice=target&&!timed()&&!guest'))
+ const submit=studio.slice(studio.indexOf('async function submit('),studio.indexOf('function pendingSubmission('))
+ assert.match(submit,/if\(guest\)\{[^]*?return advance\(\)\s*\}[^]*?return sendTimed/)
+ assert.ok(studio.includes('guest?null:restore()'))
  const html=read('pte/practice/index.html')
  assert.doesNotMatch(html,/trial.mjs|free-reading/)
  assert.match(html,/免登录浏览题库/)

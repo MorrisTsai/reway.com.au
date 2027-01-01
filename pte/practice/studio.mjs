@@ -72,6 +72,7 @@ const DEFAULTS=()=>({goal:15,star:[],review:[],vocab:[],rate:1,mastered:[],plan:
 Object.assign(state,DEFAULTS())
 // Members who share a browser each have their own copy. The author's page without a member service uses the plain names.
 
+// Guest recordings and UI state stay in memory, outside the member sync and import paths.
 const guestDrafts=new Map(),visits=[]
 const temporary=new Map()
 const memoryStorage={getItem:k=>temporary.get(k)??null,setItem:(k,v)=>temporary.set(k,v),removeItem:k=>temporary.delete(k)}
@@ -456,7 +457,7 @@ function rows(){
  $('#rows').innerHTML=`<div class="spread rowlabel"><span>共 ${a.length} 题 · ${a.filter(x=>ready(x)).length} 题可直接作答${a.some(textOnly)?' · 其余可练速记':''}</span><span class="row">${a.some(q=>byType[q.type].voice)&&!search.trim()?btn('titles',titles?'隐藏题目内容':'显示题目内容','link'):''}${btn('quick:all','顺序练习 '+icon('right',16),'link')}</span></div>`+
  a.slice(15*listPage,15*listPage+15).map(q=>`<div class="item">${star(q)}<div class="grow"><b>${q.type}　#${escape(q.id.slice(q.type.length+1))} ${q.reconstructed?' · 重建版':q.original?' · 自编':''}</b>
  ${veiled(q)?'':'<p>'+escape(q.title)+'</p>'}<small class="muted">${[byType[q.type].voice?(hasAudio(q)?'有声练习':q.state==='review'?'资料待核对':'文字资料 · 未配音'):'',latest[q.id]?'已练习':practised.has(practiceId(q.id))?'已练过同题其他编号':''].filter(Boolean).join(' · ')}</small></div>
- ${filter==='stars'?my.folderPick(q.id):''}${byType[q.type].voice&&!hasAudio(q)?btn('import:'+q.id,'配音','link'):''}${btn('ref:'+q.id,'资料','link')}${playable(q)?btn('start:'+q.id,textOnly(q)?'速记':'练习','soft'):''}</div>`).join('')+
+ ${filter==='stars'?my.folderPick(q.id):''}${byType[q.type].voice&&!hasAudio(q)?btn('import:'+q.id,'配音','link'):''}${btn('ref:'+q.id,guest?'登录看解析':'资料','link')}${playable(q)?btn('start:'+q.id,textOnly(q)?'速记':'练习','soft'):''}</div>`).join('')+
  (pages>1?'<div class="row center">'+btn('prev','上一页','soft',listPage?'':'disabled')+(listPage+1)+' / '+pages+btn('nextpage','下一页','soft',listPage+1>=pages?'disabled':'')+'</div>':a.length?'':empty('没有符合条件的题目'))
 }
 const paper=(short,random=false)=>assemblePaper(types,code=>{
@@ -483,7 +484,7 @@ function setup(kind){
 function settings(){
  modal('练习设置',`<label>每日目标（题）<input id="goal" type="number" min="1" max="500" value="${state.goal}"></label>
  <label>练习音频速度<select id="rate">${[.75,.9,1,1.1,1.25,1.5].map(n=>'<option '+(state.rate===n?'selected':'')+' value="'+n+'">'+n+' ×</option>').join('')}</select></label>
- <p>本机题库 · ${bank.length} 条记录，含 ${bank.filter(q=>q.state==='review').length} 条待核对资料。${own?'记录和录音仅保存在当前浏览器，清理网站数据会移除记录。':'练习记录、计划和单词保存在会员账号。录音只在这个浏览器，清理网站数据会移除录音。'}</p>
+ <p>练习题库 · ${bank.length} 条记录，含 ${bank.filter(q=>q.state==='review').length} 条待核对资料。${guest?'访客只在当前页面暂存练习进度，刷新后清除。':own?'记录和录音仅保存在当前浏览器，清理网站数据会移除记录。':'练习记录、计划和单词保存在会员账号。录音只在这个浏览器，清理网站数据会移除录音。'}</p>
  <div class="row">${btn('export','导出学习记录','soft')}${btn('apply','保存设置','primary')}</div>`)
 }
 async function reference(id){
@@ -1104,7 +1105,7 @@ function widgets(q){
 }
 const initial=q=>q.type==='RO'||q.type==='HIW'||q.type.startsWith('MCMA')?[]:q.type.startsWith('FIB')?Array(gaps(q)).fill(''):q.options?.length?null:''
 function editor(k){
- const target=writingTarget(k),practice=target&&!timed()
+ const target=writingTarget(k),practice=target&&!timed()&&!guest
  return `<div class="editor"><div class="spread"><b>Your response</b><div class="row mini">${['Cut','Copy','Paste'].map(v=>btn('edit:'+v,v,'link')).join('')}</div></div><textarea spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" id="answer" rows="${k==='WE'?13:k==='WFD'?4:7}" placeholder="Type your answer here…">${escape(session.answer)}</textarea><div class="spread"><span id="wc">Total Word Count: ${target?writingCount(session.answer):words(session.answer).length}</span><span>${practice?'':target}</span></div>${practice?'<details class="aids"><summary>格式分预估</summary><div id="formatPreview" aria-live="polite" aria-atomic="true">'+formatPreview(k,session.answer)+'</div></details>':''}</div>`
 }
 let memoryTimer
@@ -1423,30 +1424,30 @@ async function advanceOnce(){
   // Questions left when a section's time is over count as not answered.
   while(next<session.ids.length&&session.ends?.[typeOf(next).section]<=Date.now())next++
   if(!guest){
-  const missing=[]
-  try{
-   const {saved,remaining}=expiredSlots(session,historyList,next)
-   const missed=await Promise.all(remaining.map(({id})=>solve(id)))
-   if(token!==epoch||!session)return
-   for(const [i,q] of missed.entries()){
-    const answer=initial(q)
-    const h={id:q.id,type:q.type,answer,elapsed:0,time:Math.max(Date.now(),(historyList.at(-1)?.time??0)+1),
-     run:session.run,slot:remaining[i].slot,mode:session.mode,skipped:true,...grade(q,answer)}
-    historyList.push(h);missing.push(h)
+   const missing=[]
+   try{
+    const {saved,remaining}=expiredSlots(session,historyList,next)
+    const missed=await Promise.all(remaining.map(({id})=>solve(id)))
+    if(token!==epoch||!session)return
+    for(const [i,q] of missed.entries()){
+     const answer=initial(q)
+     const h={id:q.id,type:q.type,answer,elapsed:0,time:Math.max(Date.now(),(historyList.at(-1)?.time??0)+1),
+      run:session.run,slot:remaining[i].slot,mode:session.mode,skipped:true,...grade(q,answer)}
+     historyList.push(h);missing.push(h)
+    }
+    if(missing.length)await log(...missing)
+    if(token!==epoch||!session)return
+    for(const time of [...saved,...missing.map(h=>h.time)])if(!session.items.includes(time))session.items.push(time)
+   }catch(err){
+    for(const h of missing){
+     const at=historyList.indexOf(h)
+     if(at>=0)historyList.splice(at,1)
+    }
+    if(token===epoch)stuck(err,'advance')
+    return
    }
-   if(missing.length)await log(...missing)
-   if(token!==epoch||!session)return
-   for(const time of [...saved,...missing.map(h=>h.time)])if(!session.items.includes(time))session.items.push(time)
-  }catch(err){
-   for(const h of missing){
-    const at=historyList.indexOf(h)
-    if(at>=0)historyList.splice(at,1)
-   }
-   if(token===epoch)stuck(err,'advance')
-   return
-  }
-  refresh()
-  if(missing.map(h=>applyReviewResult(state,reviewIndex,h)).some(Boolean))save()
+   refresh()
+   if(missing.map(h=>applyReviewResult(state,reviewIndex,h)).some(Boolean))save()
   }
  }
  if(next===session.ids.length)return finish()
@@ -1695,7 +1696,7 @@ function handleInput(e){
   session.answer=el.value
   if($('#wc'))$('#wc').textContent='Total Word Count: '+(formatBands[current().type]?writingCount(el.value):words(el.value).length)
   const preview=$('#formatPreview')
-  if(preview){const html=formatPreview(current().type,el.value);if(preview.innerHTML!==html)preview.innerHTML=html}
+  if(!guest&&preview){const html=formatPreview(current().type,el.value);if(preview.innerHTML!==html)preview.innerHTML=html}
  }else if(el.dataset.gap!=null)session.answer[+el.dataset.gap]=el.value
  else if(el.dataset.choice!=null){
   if(el.type==='radio')session.answer=+el.dataset.choice
