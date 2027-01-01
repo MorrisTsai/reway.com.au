@@ -76,7 +76,7 @@ export function units(root,visit){
 export const htmlOptions={comment:true,blockTextElements:{script:true,style:true}}
 // Build-time bilingual sections have their own data sources, not dictionary keys.
 export function sourceTemplate(html){
- return html.replace(/<!-- (directory|leaders|occupation-grants|other-grants|chart-download):start -->[\s\S]*?<!-- \1:end -->/g,'<!-- $1:start --><!-- $1:end -->')
+ return html.replace(/<!-- (trends|directory|leaders|occupation-grants|other-grants|chart-download):start -->[\s\S]*?<!-- \1:end -->/g,'<!-- $1:start --><!-- $1:end -->')
   .replace(/<!-- schema:start -->[\s\S]*?<!-- schema:end -->\r?\n/,'')
   .replace(/^[ \t]*<meta (?:property="og:image:(?:type|width|height|alt)"|name="twitter:(?:card|image|image:alt)")[^>]*>\r?\n/gm,'')
 }

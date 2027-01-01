@@ -1,3 +1,4 @@
+import {trends} from './grant-trends.mjs'
 import {previewTags} from './preview.mjs'
 import {lodgementTables} from './lodgements.mjs'
 // Writes /<language>/… pages from the source pages and the files in i18n/<language>/.
@@ -282,6 +283,10 @@ function occupationGrants(page,l){
  return block('occupation-grants','<h2 id="grants-2025-26">2025–26 · '+heading+'</h2><p>'+detail+'</p>'+tables.join('\n')+'<p>'+note+' <a href="'+stateData.url+'#page=26">Department of Home Affairs · PDF p. 26</a></p>'+lodgementTables(software?['261312','261313']:[code],zh,stateReports))
 }
 function structured(html,page,l){
+ if(page==='/190-grants/'){
+  const stats=JSON.parse(fs.readFileSync(path.join(site,'pr/grants.json'),'utf8'))
+  html=html.replace(between('trends'),()=>block('trends',trends(stats,l.code==='zh-CN')))
+ }
  if(html.includes('<!-- occupation-grants:start -->'))html=html.replace(between('occupation-grants'),()=>occupationGrants(page,l))
  if(page==='/migration/'){
   const rows=sourceDocuments().map(({title,shortTitle,version,sourceUrl})=>{

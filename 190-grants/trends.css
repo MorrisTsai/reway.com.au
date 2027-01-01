@@ -1,0 +1,7 @@
+#trends .trend-item{margin:9px 0;border:1px solid #d0dcd6;padding:0 clamp(10px,2vw,20px);border-radius:12px;background:#fffdf8}
+#trends summary{padding:16px 0;color:#174c45;font-weight:650;cursor:pointer}
+#trends details[open] summary{border-bottom:1px solid #d0dcd6}
+#trends table{width:100%;min-width:0;font-variant-numeric:tabular-nums;font-size:clamp(12px,3.2vw,16px);border-collapse:collapse;margin-bottom:16px}
+#trends th,#trends td{padding:9px 1px;text-align:right;white-space:nowrap;border-bottom:1px solid #ddd}
+#trends th:first-child{text-align:left}
+#trends .delta{font-weight:700;color:#165851}
