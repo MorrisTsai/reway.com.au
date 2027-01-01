@@ -10,7 +10,7 @@ import {dictationCues} from './dictation-advice.mjs?v=4'
 import {formatPreview,writingTarget,writingSummary} from './writing-preview.mjs?v=6'
 import {types,byType as scoredTypes,sections,groups,shuffle,grade,words,practiceRate,practiceSection,raBreakdown,readingTotals,scoreReview,writingCount,strategy,form,formatBands,hiwWords,isChoice} from './model.mjs?v=30'
 import {readingReview,readingScope} from './reading-review.mjs?v=17'
-import {own,member,account,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,helper,known,launch,outdated,ahead,installedVersion,pack,score as sendScore} from './member.mjs?v=9'
+import {own,member,account,open as openMember,list as loadList,find,question as loadQuestion,answer as loadAnswer,sample,helper,known,launch,outdated,ahead,installedVersion,pack,score as sendScore} from './member.mjs?v=10'
 import {priorComparison,firstByMaterial,meanPracticePercent} from './skill-coverage.mjs?v=43'
 import {desk} from './desk.mjs?v=57'
 import {submittedPractice} from './notebook.mjs?v=4'
@@ -739,6 +739,7 @@ function enqueue(h,request){
 // Recordings store sounds as dictionary codes. Show a spelling with an everyday word.
 const soundWords={AA:'o（hot）',AE:'a（cat）',AH:'u（cup）',AO:'aw（saw）',AW:'ow（now）',AY:'i（my）',B:'b',CH:'ch',D:'d',DH:'th（this）',EH:'e（bed）',ER:'er（her）',EY:'ay（day）',F:'f',G:'g',HH:'h',IH:'i（sit）',IY:'ee（see）',JH:'j',K:'k',L:'l',M:'m',N:'n',NG:'ng（sing）',OW:'o（go）',OY:'oy（boy）',P:'p',R:'r',S:'s',SH:'sh',T:'t',TH:'th（think）',UH:'oo（book）',UW:'oo（too）',V:'v',W:'w',Y:'y（yes）',Z:'z',ZH:'s（vision）'}
 const soundName=code=>soundWords[code.replace(/\d$/,'')]??code.toLowerCase()
+const validPart=n=>Number.isFinite(n)&&n>=0&&n<=1
 function acousticFeedback(d,h){
  const words=d.words
  if(!Array.isArray(words)||words.some(w=>typeof w?.word!=='string'||!Number.isFinite(w.score))||
@@ -826,7 +827,13 @@ function modelFeedback(q,h){
   const b=raBreakdown(d),pct=x=>Math.round(x*100)+'%'
   s+='<p>练习估分 '+pct(b.rate)+' · 朗读准确率 '+pct(b.content)+'、发音 '+pct(b.clarity)+'、流利度 '+pct(b.fluency)+'，三项取平均。</p>'
  }else if(d.scoringModel==='oral-v1'){
-  if(delivery&&!d.gate&&!review)s+='<p>分项合计 '+h.score+' / '+h.max+' · 练习估分 '+Math.round(100*practiceRate(h))+'%。发音和流利度独立计分。</p>'
+  if(delivery&&!d.gate&&!review)s+='<p>分项合计 '+h.score+' / '+h.max+' · 练习估分 '+Math.round(100*practiceRate(h))+'%。'+(d.repeatMatch?'发音和流利度已按和原句的吻合度调整。':'发音和流利度独立计分。')+'</p>'
+  if(h.type==='RS'&&!d.gate&&!review&&validPart(d.repeatMatch?.share)&&d.repeatMatch.before){
+   const {share,before}=d.repeatMatch
+   s+='<h3>和原句的吻合度 · '+Math.round(100*share)+'%</h3><p>'+(share<1?
+    '录音里只听到一部分原句，发音由 '+before.clarity+' 调整为 '+d.traits.clarity+'，流利度由 '+before.fluency+' 调整为 '+d.traits.fluency+'。':
+    '录音里听到了完整的原句，发音和流利度没有扣减。')+'</p><p class="muted">逐段比对你和原句的声音，不比语速和长短。这是练习估分，官方没有公布具体算法。</p>'
+  }
   if(d.review?.check)s+='<h3>内容核对</h3><p>'+escape(d.review.check)+'</p>'
   if(d.review?.quote)s+='<p class="muted">作答片段</p><p class="reference" lang="en">'+escape(d.review.quote)+'</p>'
   if(h.type==='ASQ')s+='<p>按答案意思计分，不另评发音或流利度。</p>'

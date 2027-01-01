@@ -93,7 +93,7 @@ export async function score(q,body){
   return base64(await r.blob())
  })):[]
  const {id,type,title,prompt,transcript,answer}=q
- try{return await fetch(HELPER+'/score',options({question:{id,type,title,prompt,transcript,answer},images,...body}))}
+ try{return await fetch(HELPER+'/score',options({question:{id,type,title,prompt,transcript,answer},images,...(q.type==='RS'&&q.audio&&body.audio?{reference:q.audio}:{}),...body}))}
  catch(err){
   if(err.name==='TypeError'){last.at=0;throw Object.assign(err,{offline:true})}
   throw err
